@@ -6214,7 +6214,7 @@
 	(footprint "DropOut_Busbar:Busbar_Cu_19.05x3.175mm_L176.05mm_2xD6.5mm_P157mm"
 		(layer "F.Cu")
 		(uuid "5fd33094-930d-42dc-ac25-dfd0db34dfb4")
-		(at 155 70.6)
+		(at 155.025 70.6)
 		(descr "Busbar, 1/8 x 3/4 in C110 copper flat bar (3.175 x 19.05 mm), 176.05 mm long, 2 x Ø6.5 M6 clearance holes at 157 mm on Würth REDCUBE 74660016R terminals; net tie: one B.Cu pad in each terminal's pad 1 ring, 5.7 mm +x of its spigot; courtyard = bar outline, https://github.com/karlTbowers/dropout-kicad-library/blob/main/drawings/DropOut_Busbar/Busbar_Cu_19.05x3.175mm_L176.05mm_2xD6.5mm_P157mm.svg")
 		(tags "busbar net tie copper flat bar C110 REDCUBE M6")
 		(property "Reference" "BB902"
@@ -23047,7 +23047,7 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "0e89c781-6a6e-45ce-981b-c9dde47820cf")
-		(at 214.6 44.75)
+		(at 163.25 70.3)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R406"
@@ -28204,7 +28204,7 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "1fd5b6f5-c967-4dcc-9a78-fdcad37f728b")
-		(at 219.455 60.5 180)
+		(at 143.475 70.3 180)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R420"
@@ -29032,7 +29032,7 @@
 	(footprint "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "212e0117-874b-4e55-ba8c-36e73fe68c93")
-		(at 142.6 74.45 180)
+		(at 142.375 72.425 180)
 		(descr "Exposed copper test pad, diameter 1.0mm, solder mask opening only (no paste, no part), https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py")
 		(tags "test point pad exposed copper")
 		(property "Reference" "TP422"
@@ -31851,13 +31851,13 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "3380fe53-77d6-4db0-ae56-492e15d73018")
-		(at 202.05 69.1 180)
+		(at 158.975 70.3)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R213"
 			(at 0 1.15 0)
 			(layer "B.SilkS")
-			(uuid "bb09f496-f55b-4e7c-8510-fe42936fbbff")
+			(uuid "ea8e795c-9b2b-4387-a70b-7faf840ceb86")
 			(effects
 				(font
 					(size 1 1)
@@ -31869,7 +31869,7 @@
 		(property "Value" "10k"
 			(at 0 -1.15 0)
 			(layer "B.Fab")
-			(uuid "a0405020-655f-4af5-a11d-45da28d77360")
+			(uuid "eb5cf822-af68-46e9-87f0-8860aeed05d4")
 			(effects
 				(font
 					(size 1 1)
@@ -31882,7 +31882,7 @@
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "e34a4ea2-4466-4fd6-91c9-1bd0f52dcb37")
+			(uuid "041c88dc-1d83-4e6a-b71b-80730c3bb079")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31894,7 +31894,7 @@
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "cb85b21a-2dd7-4371-935e-534fc1d47bb2")
+			(uuid "e1a7b05e-5945-42bf-8bfc-994ccde83082")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -31916,7 +31916,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -31930,7 +31930,7 @@
 			)
 		)
 		(property "MPN" "AC0402JR-0710KL"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -31944,7 +31944,7 @@
 			)
 		)
 		(property "DigiKey_PN" "YAG3517CT-ND"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -31958,7 +31958,7 @@
 			)
 		)
 		(property "Mouser_PN" "603-AC0402JR-0710KL"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -31972,7 +31972,7 @@
 			)
 		)
 		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -31986,7 +31986,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -32000,7 +32000,7 @@
 			)
 		)
 		(property "Power" "1/16W"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -32014,7 +32014,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -32028,7 +32028,7 @@
 			)
 		)
 		(property "Case" "0402"
-			(at 0 0 0)
+			(at 0 0 180)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -32088,7 +32088,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.455 0 180)
+			(at -0.455 0)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -32098,7 +32098,7 @@
 			(uuid "03a833d8-e6ed-484c-b575-30ec2394865f")
 		)
 		(pad "2" smd roundrect
-			(at 0.455 0 180)
+			(at 0.455 0)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -32123,7 +32123,7 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "33b521d5-4c49-46c5-9226-3039fdaeb19a")
-		(at 209.8 48.4 90)
+		(at 218.5454 48.8021 90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R409"
@@ -32378,7 +32378,7 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "3446d350-6b58-4f3e-b324-b84c86457c52")
-		(at 219.4 59.05 180)
+		(at 141.55 70.3 180)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R419"
@@ -34384,11 +34384,11 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "3c63336d-f4ca-4035-a105-4c8708c2bfb4")
-		(at 212.1 44.9 90)
+		(at 139.6 70.3 180)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R211"
-			(at -1.74 0.05 180)
+			(at -1.74 0.05 270)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "635c6594-ba5f-4d1c-bc1d-0c955573758d")
@@ -34401,7 +34401,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 0 -1.15 90)
+			(at 0 -1.15 0)
 			(layer "B.Fab")
 			(uuid "69c310a7-0f62-4335-9d80-3cd214d3652c")
 			(effects
@@ -34413,7 +34413,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "50fa7c6a-456d-4e3e-b75a-2e936fdc741f")
@@ -34425,7 +34425,7 @@
 			)
 		)
 		(property "Description" "Yageo AC thick film chip resistor, 10 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "9846d105-484f-44cc-b68d-bc8d99a5fb55")
@@ -34437,7 +34437,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "f57151bd-395b-4bc5-a4fd-e3f303f0f121")
@@ -34450,7 +34450,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "9b3968d9-4651-4713-b7fc-05e4a949cc06")
@@ -34462,7 +34462,7 @@
 			)
 		)
 		(property "MPN" "AC0402JR-0710KL"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "34afaefe-6d54-48e6-a768-53ce94f018b9")
@@ -34474,7 +34474,7 @@
 			)
 		)
 		(property "DigiKey_PN" "YAG3517CT-ND"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "c33cfade-c4a4-4bcf-b2ed-53ae66e3cd32")
@@ -34486,7 +34486,7 @@
 			)
 		)
 		(property "Mouser_PN" "603-AC0402JR-0710KL"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "f2bff891-3804-4577-ba53-183cf80fda1c")
@@ -34498,7 +34498,7 @@
 			)
 		)
 		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "b42a1b39-90da-463c-9bd9-78c721e0fc7e")
@@ -34510,7 +34510,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "c152d7ec-a36c-4ee1-bce5-29eccb653c41")
@@ -34522,7 +34522,7 @@
 			)
 		)
 		(property "Power" "1/16W"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "36686275-b745-49ea-ad8f-aaa4ac931a73")
@@ -34534,7 +34534,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "240535ed-8005-4179-86da-922122164b14")
@@ -34546,7 +34546,7 @@
 			)
 		)
 		(property "Case" "0402"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "aa588517-493d-42d1-87f2-fbb0b0737d2d")
@@ -34592,7 +34592,7 @@
 			(uuid "5d3479b4-825c-49cf-978a-4a90f212cb0b")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(uuid "41b363ce-3e0e-408b-b923-a91b37642619")
 			(effects
@@ -34604,7 +34604,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.455 0 90)
+			(at -0.455 0 180)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -34614,7 +34614,7 @@
 			(uuid "bd2b0baf-b1a3-4c8b-8cb8-d3f865f647b6")
 		)
 		(pad "2" smd roundrect
-			(at 0.455 0 90)
+			(at 0.455 0 180)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -35591,14 +35591,14 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "4156e468-13d8-47e4-a9b1-33d73fbadc83")
-		(at 202.08 67.44 180)
+		(at 204.95 60.55 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R411"
-			(at 0.33 -1.21 0)
+			(at 0.33 -1.21 90)
 			(unlocked yes)
 			(layer "B.SilkS")
-			(uuid "66ef9288-5692-41af-bb83-b10c4a357de2")
+			(uuid "a0ed8ae6-d908-41e8-81e5-be9a1dcda1e5")
 			(effects
 				(font
 					(size 1 1)
@@ -35608,9 +35608,9 @@
 			)
 		)
 		(property "Value" "33R"
-			(at 0 -1.15 0)
+			(at 0 -1.15 90)
 			(layer "B.Fab")
-			(uuid "9ca915bc-1f11-4645-97dc-3dabf676612d")
+			(uuid "0eb0fa17-1342-4d2b-ab02-14c89103c7fa")
 			(effects
 				(font
 					(size 1 1)
@@ -35620,10 +35620,10 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "7ba60b8f-06a6-4311-935c-0c6f0d3a1754")
+			(uuid "fda9000e-5810-4f97-a40a-42237d29e0e1")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35632,10 +35632,10 @@
 			)
 		)
 		(property "Description" "Yageo AC thick film chip resistor, 33 Ω ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "4b8692da-7bd3-4388-90b7-833175a2d15d")
+			(uuid "87acd885-e161-4f65-bf4e-c633573c6e49")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -35644,7 +35644,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "f209ecfc-da97-47a0-8804-564be5276127")
@@ -35657,7 +35657,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "4fc5a0a1-900e-4eb0-a43f-6cf265d5d15b")
@@ -35669,7 +35669,7 @@
 			)
 		)
 		(property "MPN" "AC0402JR-0733RL"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "ea608198-522c-4c4d-a1c1-45ae92f6658f")
@@ -35681,7 +35681,7 @@
 			)
 		)
 		(property "DigiKey_PN" "YAG3543CT-ND"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "0678e119-f405-43b5-a75a-78a51b291e13")
@@ -35693,7 +35693,7 @@
 			)
 		)
 		(property "Mouser_PN" "603-AC0402JR-0733RL"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "911229cb-c140-45ee-95ef-1d47636f0dc4")
@@ -35705,7 +35705,7 @@
 			)
 		)
 		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e28db139-9a22-44ef-89f4-280cfd20a91e")
@@ -35717,7 +35717,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "84daff4e-6923-41c4-b6fb-bb72cd96fdbb")
@@ -35729,7 +35729,7 @@
 			)
 		)
 		(property "Power" "1/16W"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "a82771f4-e37f-4853-85b8-a7acc2f3d1c1")
@@ -35741,7 +35741,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "144ee09d-6eed-4763-b6f9-5c482e36044f")
@@ -35753,7 +35753,7 @@
 			)
 		)
 		(property "Case" "0402"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "26f3ff2d-a385-42c9-b835-6883835a039c")
@@ -35799,7 +35799,7 @@
 			(uuid "5064ddc9-7ee2-4619-a8f3-2e7140da1bc2")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(uuid "ba6733db-72ab-4e00-96d1-ac918a08d8b9")
 			(effects
@@ -35811,7 +35811,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.455 0 180)
+			(at -0.455 0 270)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -35821,7 +35821,7 @@
 			(uuid "88447818-ee02-4893-aa10-59d975db8c42")
 		)
 		(pad "2" smd roundrect
-			(at 0.455 0 180)
+			(at 0.455 0 270)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -36956,7 +36956,7 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "440f530a-556f-4ce3-8c96-221eded8fcea")
-		(at 212.4 54.7 -90)
+		(at 221.1454 55.1021 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R416"
@@ -43005,7 +43005,7 @@
 	(footprint "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "4fc43dbb-071d-429e-ae0b-d0d60485c947")
-		(at 163.9 74.65)
+		(at 161.575 73.175)
 		(descr "Exposed copper test pad, diameter 1.0mm, solder mask opening only (no paste, no part), https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py")
 		(tags "test point pad exposed copper")
 		(property "Reference" "TP410"
@@ -47251,7 +47251,7 @@
 	(footprint "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "5dd1b613-10eb-49b1-bb93-188bb6ddb848")
-		(at 161.85 73.85 180)
+		(at 159.475 73.3 180)
 		(descr "Exposed copper test pad, diameter 1.0mm, solder mask opening only (no paste, no part), https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py")
 		(tags "test point pad exposed copper")
 		(property "Reference" "TP210"
@@ -55653,11 +55653,11 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "7d2d1de7-c115-4204-b42d-63624e086b68")
-		(at 209.3 67.675 90)
+		(at 156.825 70.3)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R203"
-			(at 0 -5.95 270)
+			(at 0 -5.95 180)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "a1259bb9-8cb1-480e-a4ff-3ba16a0435af")
@@ -55670,7 +55670,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 0 -1.15 90)
+			(at 0 -1.15 0)
 			(layer "B.Fab")
 			(uuid "c5dab897-1433-4541-beaa-372b92a072fe")
 			(effects
@@ -55682,7 +55682,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "7921f56e-a2d6-468f-85d5-04ff9fed94a5")
@@ -55694,7 +55694,7 @@
 			)
 		)
 		(property "Description" "Yageo AC thick film chip resistor, 10 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "169eacbb-1e28-4346-81e4-f7512f4e7ef7")
@@ -55706,7 +55706,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "baf047c0-3a9b-42d0-88eb-c6e601f7da6c")
@@ -55719,7 +55719,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "0dc46832-421d-4d3f-83a0-9451300ebe1b")
@@ -55731,7 +55731,7 @@
 			)
 		)
 		(property "MPN" "AC0402JR-0710KL"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2fc8bd0f-4f7c-4848-8e6f-451682ef2f07")
@@ -55743,7 +55743,7 @@
 			)
 		)
 		(property "DigiKey_PN" "YAG3517CT-ND"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "78a39dbb-7b79-422b-93e8-ce7c327c6f37")
@@ -55755,7 +55755,7 @@
 			)
 		)
 		(property "Mouser_PN" "603-AC0402JR-0710KL"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "52bb94e5-e40d-4f55-9378-a68619e716ca")
@@ -55767,7 +55767,7 @@
 			)
 		)
 		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "243325c7-f981-426f-9e3b-bb35de73b7f0")
@@ -55779,7 +55779,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "d5d389a5-da91-4de9-bca3-38877fbe9268")
@@ -55791,7 +55791,7 @@
 			)
 		)
 		(property "Power" "1/16W"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2269cee2-5ec6-460c-81a6-f5b748167c97")
@@ -55803,7 +55803,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "85a8ea24-31ed-4842-8cbc-a6d2c628c3ed")
@@ -55815,7 +55815,7 @@
 			)
 		)
 		(property "Case" "0402"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2aaabccb-f8cc-4d91-b228-96786985079f")
@@ -55861,7 +55861,7 @@
 			(uuid "a310aabc-293c-4bee-88c4-1f6cac9bf0ef")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(uuid "ad3fcf66-260a-4f4b-b70a-d22cc9ecf282")
 			(effects
@@ -55873,7 +55873,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.455 0 90)
+			(at -0.455 0)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -55883,7 +55883,7 @@
 			(uuid "ea70392c-0880-4b1f-913e-da55b6e544ae")
 		)
 		(pad "2" smd roundrect
-			(at 0.455 0 90)
+			(at 0.455 0)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -58022,7 +58022,7 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "82c7daa0-6cbf-4920-9280-a674bdce6195")
-		(at 214.55 43.2)
+		(at 161.125 70.3)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R407"
@@ -59866,7 +59866,7 @@
 	(footprint "DropOut_Capacitor_SMD:C_0805_2012Metric"
 		(layer "B.Cu")
 		(uuid "88b03ed7-066a-4335-a1e0-aad1c8a8fa24")
-		(at 210.75 52.25)
+		(at 219.4954 52.6521)
 		(descr "Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Murata GCM21B and TDK CGA4 datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Capacitor_SMD.yaml)")
 		(tags "capacitor")
 		(property "Reference" "C405"
@@ -61433,11 +61433,11 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "91a54b78-806d-46db-9979-d9e23ae76ce8")
-		(at 213.49 58.09 -90)
+		(at 209.925 53.425)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R417"
-			(at -0.14 -2.41 0)
+			(at -0.14 -2.41 90)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "826572ec-1856-4496-9cd7-cd2ce63ea199")
@@ -61450,7 +61450,7 @@
 			)
 		)
 		(property "Value" "33R"
-			(at 0 -1.15 90)
+			(at 0 -1.15 0)
 			(layer "B.Fab")
 			(uuid "b041be2e-06c5-4a35-a161-d8d035eb6463")
 			(effects
@@ -61462,7 +61462,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "99d59946-a288-4abe-9e8e-1dbdfd6193d9")
@@ -61474,7 +61474,7 @@
 			)
 		)
 		(property "Description" "Yageo AC thick film chip resistor, 33 Ω ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "3519705d-aa0b-40c9-b254-11cf9a35d3f4")
@@ -61486,7 +61486,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "afeb8c4a-c438-4850-8685-37b0a251f40d")
@@ -61499,7 +61499,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "b266ca5c-1b64-42f6-96c1-2bb98fa120b7")
@@ -61511,7 +61511,7 @@
 			)
 		)
 		(property "MPN" "AC0402JR-0733RL"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "87c38374-265b-4f70-ab06-a142a9b4352f")
@@ -61523,7 +61523,7 @@
 			)
 		)
 		(property "DigiKey_PN" "YAG3543CT-ND"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "19d9656f-e30f-4e20-9199-d4a4d6fc349e")
@@ -61535,7 +61535,7 @@
 			)
 		)
 		(property "Mouser_PN" "603-AC0402JR-0733RL"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "3349cb58-1bbc-4f13-8396-9fd6a2afefe9")
@@ -61547,7 +61547,7 @@
 			)
 		)
 		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6f6a987d-1def-42eb-b37a-15849b3b0d37")
@@ -61559,7 +61559,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "808f8494-e707-401e-9956-164371847acc")
@@ -61571,7 +61571,7 @@
 			)
 		)
 		(property "Power" "1/16W"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2107e3c6-a149-42cc-87cf-445f5df10872")
@@ -61583,7 +61583,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "8c064b44-fd47-4812-baf7-cfbe7fda0699")
@@ -61595,7 +61595,7 @@
 			)
 		)
 		(property "Case" "0402"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "dcfc8bf2-dff4-4f8b-8108-0c92b574b778")
@@ -61641,7 +61641,7 @@
 			(uuid "b12e8b59-00d9-4439-865f-585640ef1e7e")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(uuid "4dbd63d5-6c9d-4e72-9c48-f0a4bea958fe")
 			(effects
@@ -61653,7 +61653,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.455 0 270)
+			(at -0.455 0)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -61663,7 +61663,7 @@
 			(uuid "1d171a93-2a6f-40c1-a8a1-9954dfb89b0f")
 		)
 		(pad "2" smd roundrect
-			(at 0.455 0 270)
+			(at 0.455 0)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -64203,7 +64203,7 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "9d77c800-b4e1-4f36-8498-7948e3493b6e")
-		(at 207.53 61.03 -90)
+		(at 203.925 60.55 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R415"
@@ -66783,7 +66783,7 @@
 	(footprint "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "ab597062-01a0-4088-9a15-7f6d272f6265")
-		(at 140.5 74.5 180)
+		(at 140.525 74.25 180)
 		(descr "Exposed copper test pad, diameter 1.0mm, solder mask opening only (no paste, no part), https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py")
 		(tags "test point pad exposed copper")
 		(property "Reference" "TP421"
@@ -70190,7 +70190,7 @@
 	(footprint "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "b186355d-9f1b-4eb8-8444-b58a257ccc2f")
-		(at 139.15 72.8 180)
+		(at 139.175 72.375 180)
 		(descr "Exposed copper test pad, diameter 1.0mm, solder mask opening only (no paste, no part), https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py")
 		(tags "test point pad exposed copper")
 		(property "Reference" "TP211"
@@ -72007,7 +72007,7 @@
 	(footprint "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "b8e4fc59-fb84-4390-8992-96bac85dc026")
-		(at 141.75 31.65)
+		(at 153.025 34.15)
 		(descr "Exposed copper test pad, diameter 1.0mm, solder mask opening only (no paste, no part), https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py")
 		(tags "test point pad exposed copper")
 		(property "Reference" "TP307"
@@ -72628,7 +72628,7 @@
 	(footprint "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "ba974095-2320-476c-a23c-231d3a153945")
-		(at 210.8296 50.2229)
+		(at 219.575 50.625)
 		(descr "Exposed copper test pad, diameter 1.0mm, solder mask opening only (no paste, no part), https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py")
 		(tags "test point pad exposed copper")
 		(property "Reference" "TP411"
@@ -77278,11 +77278,11 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "cdd6d238-d380-4b92-b551-1d6d9d1aab82")
-		(at 206.825 68.2 180)
+		(at 206.975 60.55 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R410"
-			(at 3.11 -0.01 0)
+			(at 3.11 -0.01 90)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "420d4bfd-44f2-41d5-ad6a-718568578586")
@@ -77295,7 +77295,7 @@
 			)
 		)
 		(property "Value" "33R"
-			(at 0 -1.15 0)
+			(at 0 -1.15 90)
 			(layer "B.Fab")
 			(uuid "cdf97b56-812a-41fe-a16e-bee58667eb68")
 			(effects
@@ -77307,7 +77307,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "1e0ac3a5-5b29-4b4a-904c-12e2a5e2702c")
@@ -77319,7 +77319,7 @@
 			)
 		)
 		(property "Description" "Yageo AC thick film chip resistor, 33 Ω ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "2f1c1e5e-2089-4156-989b-f395e1b1ec9e")
@@ -77331,7 +77331,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "d372ac22-bf96-4d1f-a7ef-a0aa16204cd9")
@@ -77344,7 +77344,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "4b92824f-28d6-4bad-b275-36031b2f5e25")
@@ -77356,7 +77356,7 @@
 			)
 		)
 		(property "MPN" "AC0402JR-0733RL"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "eb1533f9-25ed-445a-aa82-b076b9a67336")
@@ -77368,7 +77368,7 @@
 			)
 		)
 		(property "DigiKey_PN" "YAG3543CT-ND"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e7f59d89-5717-4a0a-876f-e9d834d96f59")
@@ -77380,7 +77380,7 @@
 			)
 		)
 		(property "Mouser_PN" "603-AC0402JR-0733RL"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e6bce133-a37b-4ce7-9b10-0a06ac9373db")
@@ -77392,7 +77392,7 @@
 			)
 		)
 		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "de90f46a-fd70-4d81-8e84-465aef3ccd2d")
@@ -77404,7 +77404,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "7a6f3ed2-be2d-4e55-a8f9-728409cf2e27")
@@ -77416,7 +77416,7 @@
 			)
 		)
 		(property "Power" "1/16W"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "5e01ab07-22b9-4c5c-96d1-b0da474eb428")
@@ -77428,7 +77428,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "a14296a3-c788-4820-acc0-ff2f6edbd34f")
@@ -77440,7 +77440,7 @@
 			)
 		)
 		(property "Case" "0402"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "ec01a9a2-d5a6-4536-bff2-874101dc68ff")
@@ -77486,7 +77486,7 @@
 			(uuid "f92f77fb-8e89-4074-80f8-6c4bc49a4294")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(uuid "6b31a870-2431-4db7-8893-adeb47d98085")
 			(effects
@@ -77498,7 +77498,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.455 0 180)
+			(at -0.455 0 270)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -77508,7 +77508,7 @@
 			(uuid "6fa270ec-7b28-4f48-9ca3-f5b7aa9e8207")
 		)
 		(pad "2" smd roundrect
-			(at 0.455 0 180)
+			(at 0.455 0 270)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -79638,7 +79638,7 @@
 	(footprint "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
 		(layer "B.Cu")
 		(uuid "d3feb9d3-c94d-4f45-b1ca-f51e91fa2020")
-		(at 162.3 76.1)
+		(at 163.7 73.175)
 		(descr "Exposed copper test pad, diameter 1.0mm, solder mask opening only (no paste, no part), https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py")
 		(tags "test point pad exposed copper")
 		(property "Reference" "TP409"
@@ -81441,11 +81441,11 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "dad19d17-cc25-40b7-afad-26ff434d062e")
-		(at 206.775 69.875 180)
+		(at 207.975 60.55 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R412"
-			(at 2.9 0.67 0)
+			(at 2.9 0.67 90)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "0c1c930c-e58a-46c6-988c-ad83c508ac18")
@@ -81458,7 +81458,7 @@
 			)
 		)
 		(property "Value" "33R"
-			(at 0 -1.15 0)
+			(at 0 -1.15 90)
 			(layer "B.Fab")
 			(uuid "cf4265d2-0275-4dde-9ee3-a2b2b1cc4c58")
 			(effects
@@ -81470,7 +81470,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "5a883a84-07ef-4d9a-915c-1ee61adecf34")
@@ -81482,7 +81482,7 @@
 			)
 		)
 		(property "Description" "Yageo AC thick film chip resistor, 33 Ω ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "003a163f-a0e2-453b-a758-a45724752bbb")
@@ -81494,7 +81494,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "077f1341-ea15-437c-9927-feb86e015efe")
@@ -81507,7 +81507,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "196c4cbc-8745-4316-86f2-65629d9618b0")
@@ -81519,7 +81519,7 @@
 			)
 		)
 		(property "MPN" "AC0402JR-0733RL"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "33ff46e0-4b7f-4a61-811e-34f6f5345835")
@@ -81531,7 +81531,7 @@
 			)
 		)
 		(property "DigiKey_PN" "YAG3543CT-ND"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6a2c3811-5b58-4f24-8e3b-76a23b943cff")
@@ -81543,7 +81543,7 @@
 			)
 		)
 		(property "Mouser_PN" "603-AC0402JR-0733RL"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "c37266b7-0380-404b-a268-f53c421af9f2")
@@ -81555,7 +81555,7 @@
 			)
 		)
 		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "7dfe016f-789e-4eb0-9096-05a4641de4c9")
@@ -81567,7 +81567,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "0d8c8211-2aba-48af-8c8c-1e838c8adce8")
@@ -81579,7 +81579,7 @@
 			)
 		)
 		(property "Power" "1/16W"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "a9d8dbc5-2717-4177-970b-0a8ebdb3ebcc")
@@ -81591,7 +81591,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "eff8b6c6-c2c9-407a-860a-e6ac660bd337")
@@ -81603,7 +81603,7 @@
 			)
 		)
 		(property "Case" "0402"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "d8225410-b80c-4552-bd7b-0b8e42340b74")
@@ -81649,7 +81649,7 @@
 			(uuid "4aff0ae8-0c5d-43da-8a32-2011fe50d55f")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(uuid "c6bbf27d-299d-4515-9cad-d0d8e8fca3bd")
 			(effects
@@ -81661,7 +81661,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.455 0 180)
+			(at -0.455 0 270)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -81671,7 +81671,7 @@
 			(uuid "76851194-2b3f-4c91-98d0-9c1c49560c70")
 		)
 		(pad "2" smd roundrect
-			(at 0.455 0 180)
+			(at 0.455 0 270)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -82850,11 +82850,11 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "dca7be2f-afae-4964-9b5a-0fbea8bc99b7")
-		(at 199.12 70.15 180)
+		(at 205.975 60.55 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R413"
-			(at 5.52 -1.72 0)
+			(at 5.52 -1.72 90)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(uuid "72e15313-4f14-4e81-a82b-d2ee27a09fdf")
@@ -82867,7 +82867,7 @@
 			)
 		)
 		(property "Value" "33R"
-			(at 0 -1.15 0)
+			(at 0 -1.15 90)
 			(layer "B.Fab")
 			(uuid "f3aa55af-4ab8-4392-8cf0-c5a191386086")
 			(effects
@@ -82879,7 +82879,7 @@
 			)
 		)
 		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "4605f234-7ff3-40ee-b8d5-d66bce451ed7")
@@ -82891,7 +82891,7 @@
 			)
 		)
 		(property "Description" "Yageo AC thick film chip resistor, 33 Ω ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "39b663c1-c63a-4593-a88f-b4ec449e73a2")
@@ -82903,7 +82903,7 @@
 			)
 		)
 		(property "KiLib_Generator" "SMD_2terminal_chip_molded"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "1450513b-a233-471a-95b2-d47d6f7d3795")
@@ -82916,7 +82916,7 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "f0142faf-4cba-491c-9ed7-e1e3b912de84")
@@ -82928,7 +82928,7 @@
 			)
 		)
 		(property "MPN" "AC0402JR-0733RL"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "0c31502a-581e-4054-9bc8-987bb2e681b6")
@@ -82940,7 +82940,7 @@
 			)
 		)
 		(property "DigiKey_PN" "YAG3543CT-ND"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "ba70add7-ce4c-4e56-a340-2817a915ed5a")
@@ -82952,7 +82952,7 @@
 			)
 		)
 		(property "Mouser_PN" "603-AC0402JR-0733RL"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "92a238c4-545a-4c20-aaf8-1e7228f1e244")
@@ -82964,7 +82964,7 @@
 			)
 		)
 		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "6cc0dbf0-fd71-4383-815c-d6dfd12e1de4")
@@ -82976,7 +82976,7 @@
 			)
 		)
 		(property "Tolerance" "±5%"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "e7e964d7-6366-4957-a532-2f9abcf8c8f3")
@@ -82988,7 +82988,7 @@
 			)
 		)
 		(property "Power" "1/16W"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "89f30462-a40b-449d-88bd-f6331423c5cb")
@@ -83000,7 +83000,7 @@
 			)
 		)
 		(property "Voltage" "50V"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "1d76db12-8f23-481f-a939-e261fe0b8930")
@@ -83012,7 +83012,7 @@
 			)
 		)
 		(property "Case" "0402"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
 			(uuid "7ec40fcf-0339-428f-bb28-742cfa88ecbe")
@@ -83058,7 +83058,7 @@
 			(uuid "e88d6be9-5c88-4d12-aa0a-7c6fa379e44d")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 0 90)
 			(layer "B.Fab")
 			(uuid "9ab1483c-a791-4191-8209-6d5b24d74c35")
 			(effects
@@ -83070,7 +83070,7 @@
 			)
 		)
 		(pad "1" smd roundrect
-			(at -0.455 0 180)
+			(at -0.455 0 270)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -83080,7 +83080,7 @@
 			(uuid "f4784ddf-d311-4297-a042-0d0110874554")
 		)
 		(pad "2" smd roundrect
-			(at 0.455 0 180)
+			(at 0.455 0 270)
 			(size 0.59 0.6)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(roundrect_rratio 0.25)
@@ -88971,7 +88971,7 @@
 	(footprint "DropOut_Resistor_SMD:R_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "eda163a8-503e-4f82-a160-1d220f8479a0")
-		(at 212.95 52.34 -90)
+		(at 221.6954 52.7421 -90)
 		(descr "Resistor SMD 0402 (1005 Metric), square (rectangular) end terminal, IPC-7351 nominal, (Body size source: envelope of Yageo AC0402 and Panasonic ERJ-2G/ERJ-2R datasheets, https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/SMD_2terminal_chip_molded/DropOut_Resistor_SMD.yaml)")
 		(tags "resistor")
 		(property "Reference" "R414"
@@ -97946,6 +97946,14 @@
 		(uuid "d44ffd00-12c3-4bca-89d0-c1ac506b7b46")
 	)
 	(via
+		(at 156.37 70.3)
+		(size 0.45)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "3V3_MAIN")
+		(uuid "028bf62d-6350-4c93-a05a-10ea51283c6c")
+	)
+	(via
 		(at 214 40.2)
 		(size 0.45)
 		(drill 0.25)
@@ -97969,6 +97977,14 @@
 		(layers "F.Cu" "B.Cu")
 		(net "3V3_MAIN")
 		(uuid "0a0237fd-6ee0-4d6f-baee-b8a9c3bd1e4c")
+	)
+	(via
+		(at 142.005 70.3)
+		(size 0.45)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "3V3_MAIN")
+		(uuid "0efd3e8f-861a-43cc-adff-5ac70411a500")
 	)
 	(via
 		(at 201.329099 47.0898)
@@ -98001,6 +98017,22 @@
 		(layers "F.Cu" "B.Cu")
 		(net "3V3_MAIN")
 		(uuid "174b941f-f6f3-4299-995a-df84d521693a")
+	)
+	(via
+		(at 160.67 70.3)
+		(size 0.45)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "3V3_MAIN")
+		(uuid "19903ae3-0ba5-44c0-bb9f-23a754aa39a2")
+	)
+	(via
+		(at 140.055 70.3)
+		(size 0.45)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "3V3_MAIN")
+		(uuid "2199f45e-3163-4225-a2ba-ff19d45d26a5")
 	)
 	(via
 		(at 209.3068 37.5222)
@@ -98158,6 +98190,14 @@
 		(uuid "61460b28-fdc2-4d5c-a26a-29f5f4478a52")
 	)
 	(via
+		(at 158.52 70.3)
+		(size 0.45)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "3V3_MAIN")
+		(uuid "6421563f-f51f-4da0-87fa-68182c9f3b62")
+	)
+	(via
 		(at 85.1 46.95)
 		(size 0.45)
 		(drill 0.25)
@@ -98165,6 +98205,14 @@
 		(free yes)
 		(net "3V3_MAIN")
 		(uuid "6871906a-f367-470e-b76a-2b75ced27697")
+	)
+	(via
+		(at 143.93 70.3)
+		(size 0.45)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "3V3_MAIN")
+		(uuid "6a1ebb7c-b864-4d25-99a1-a06b7c2f03f0")
 	)
 	(via
 		(at 86.9 48.7)
@@ -98267,6 +98315,14 @@
 		(free yes)
 		(net "3V3_MAIN")
 		(uuid "934714eb-8cc4-482b-b14f-886b569cedfe")
+	)
+	(via
+		(at 162.795 70.3)
+		(size 0.45)
+		(drill 0.25)
+		(layers "F.Cu" "B.Cu")
+		(net "3V3_MAIN")
+		(uuid "9530c35b-3e57-4864-ab36-21946c6c8948")
 	)
 	(via
 		(at 150.225 35.815)
@@ -105345,52 +105401,52 @@
 		(uuid "e23d1eab-0e72-4983-b0ff-4db0cdfc2da1")
 	)
 	(segment
+		(start 143.5 64.55)
+		(end 149.3 64.55)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/TMP175_ALERT_L")
+		(uuid "03d29e22-0147-4315-82dc-aa30724a984d")
+	)
+	(segment
+		(start 139.175 72.575)
+		(end 139.15 72.6)
+		(width 0.15)
+		(layer "B.Cu")
+		(net "/TMP175_ALERT_L")
+		(uuid "04f0a2f9-41c3-4c8a-8b12-77eae7684716")
+	)
+	(segment
+		(start 149.3 64.55)
+		(end 165.875 64.55)
+		(width 0.15)
+		(layer "B.Cu")
+		(net "/TMP175_ALERT_L")
+		(uuid "162d2efd-f7dd-43e2-823f-a116119188fb")
+	)
+	(segment
 		(start 141.500001 77.625)
 		(end 142.2 77.625)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/TMP175_ALERT_L")
-		(uuid "41e1ac6c-eb87-4401-a468-73bf9585ccfe")
+		(uuid "31e119e2-6591-4895-b247-131cc955c753")
 	)
 	(segment
-		(start 168.3 66.975)
-		(end 168.35 66.925)
-		(width 0.15)
+		(start 139.15 70.305)
+		(end 139.145 70.3)
+		(width 0.2)
 		(layer "B.Cu")
 		(net "/TMP175_ALERT_L")
-		(uuid "645ba7d3-d986-48a3-8ea7-e62e4017e5aa")
+		(uuid "5691d4b9-3eb0-43df-bec8-c89f81c7802c")
 	)
 	(segment
-		(start 139.15 72.8)
-		(end 139.15 75.274999)
-		(width 0.15)
+		(start 139.145 68.905)
+		(end 143.5 64.55)
+		(width 0.2)
 		(layer "B.Cu")
 		(net "/TMP175_ALERT_L")
-		(uuid "66a9b9d8-cbd5-4702-ba08-237739e1c366")
-	)
-	(segment
-		(start 146.875 66.975)
-		(end 168.3 66.975)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/TMP175_ALERT_L")
-		(uuid "805896a4-3fd5-490a-94e2-caaa12563347")
-	)
-	(segment
-		(start 139.15 72.8)
-		(end 141.05 72.8)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/TMP175_ALERT_L")
-		(uuid "8d4242be-cc71-465a-904b-d935d85c27ef")
-	)
-	(segment
-		(start 141.05 72.8)
-		(end 146.875 66.975)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/TMP175_ALERT_L")
-		(uuid "a2dd91ba-a386-4b30-8c7e-caa5b86d987e")
+		(uuid "7cd9f314-870b-4b92-bb9f-c7e49304b9ec")
 	)
 	(segment
 		(start 139.15 75.274999)
@@ -105398,63 +105454,87 @@
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/TMP175_ALERT_L")
-		(uuid "f4cb9e67-c5b2-4298-b0bc-20fc73c35aa4")
+		(uuid "8044cc11-3539-4194-a703-471e7e1b93f0")
 	)
 	(segment
-		(start 159.85 73.85)
-		(end 161.85 73.85)
+		(start 139.15 72.6)
+		(end 139.15 75.274999)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "/INA228_ALERT_L")
-		(uuid "286a5f0a-c1e8-4396-827d-6c956f15cf4e")
+		(net "/TMP175_ALERT_L")
+		(uuid "b750ae70-103c-4658-a77a-73909fe2068a")
 	)
 	(segment
-		(start 161.85 73.85)
-		(end 162.9 72.8)
+		(start 139.15 72.35)
+		(end 139.15 70.305)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/TMP175_ALERT_L")
+		(uuid "c50df142-81af-4fdf-b0b8-75c77766c765")
+	)
+	(segment
+		(start 139.175 72.375)
+		(end 139.15 72.35)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/TMP175_ALERT_L")
+		(uuid "cefd2bf9-205e-4b17-b2e5-86c4415e8eee")
+	)
+	(segment
+		(start 139.175 72.375)
+		(end 139.175 72.575)
 		(width 0.15)
 		(layer "B.Cu")
-		(net "/INA228_ALERT_L")
-		(uuid "73dec6e3-b4b4-49ab-bb43-8b2dbd64b5bd")
+		(net "/TMP175_ALERT_L")
+		(uuid "f4b721d7-4463-4d41-b725-082e648f7785")
+	)
+	(segment
+		(start 139.145 70.3)
+		(end 139.145 68.905)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/TMP175_ALERT_L")
+		(uuid "fe7c0cd0-de5c-4b3e-8ce5-5cf1c0a3a815")
 	)
 	(segment
 		(start 159.5 76.15)
-		(end 159.5 74.2)
+		(end 159.5 73.35)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/INA228_ALERT_L")
-		(uuid "80f0485a-7469-4bf3-9f6a-a6f67d27cb33")
+		(uuid "1a4ed9d0-1445-4a05-876c-8767f842755b")
 	)
 	(segment
-		(start 162.9 72.8)
-		(end 167 72.8)
+		(start 159.475 73.3)
+		(end 159.475 70.255)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/INA228_ALERT_L")
+		(uuid "36a60b2e-433a-4e94-aa33-2fd2831d81ee")
+	)
+	(segment
+		(start 159.475 73.325)
+		(end 159.475 73.3)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/INA228_ALERT_L")
-		(uuid "9be0c27d-ef80-4e33-beb5-e3df3d564c32")
+		(uuid "ab7ee219-6201-4aba-a0bb-f431c7a09fdf")
 	)
 	(segment
-		(start 159.5 74.2)
-		(end 159.85 73.85)
+		(start 159.475 70.255)
+		(end 159.47 70.25)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/INA228_ALERT_L")
+		(uuid "e19d50e0-9939-4d35-a9de-41267605416c")
+	)
+	(segment
+		(start 159.5 73.35)
+		(end 159.475 73.325)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/INA228_ALERT_L")
-		(uuid "c4de6796-874b-48bc-8c28-717027e03cca")
-	)
-	(segment
-		(start 202.5236 67.4264)
-		(end 202.535 67.44)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/MCU and NVM/SPI4_SWITCH1_CS_L_MCU")
-		(uuid "569fccd2-5353-45bc-9e97-658a0b88cc90")
-	)
-	(segment
-		(start 202.4236 67.3264)
-		(end 202.5236 67.4264)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/MCU and NVM/SPI4_SWITCH1_CS_L_MCU")
-		(uuid "72977a96-4576-47ee-be2a-39d94cfd7389")
+		(uuid "f024abc2-11af-4703-829b-d0d519b13268")
 	)
 	(segment
 		(start 205.7 57.9)
@@ -105489,22 +105569,6 @@
 		(uuid "2e6f7636-4999-4362-b51a-b8f3f818d048")
 	)
 	(segment
-		(start 147.7 68.5)
-		(end 167.375 68.5)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/BATT_MON")
-		(uuid "62f36cc2-4540-46c5-8228-103960f5bb3d")
-	)
-	(segment
-		(start 145.45 73.225)
-		(end 145.45 70.75)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/BATT_MON")
-		(uuid "7ba8e0c4-46a6-41dc-98b6-d2cdd21bde00")
-	)
-	(segment
 		(start 145.2125 76.975)
 		(end 145.2125 78.5375)
 		(width 0.1)
@@ -105521,28 +105585,28 @@
 		(uuid "99a76ead-75ef-431c-96d0-db9b03d9b1b0")
 	)
 	(segment
+		(start 149.925 66.275)
+		(end 165.15 66.275)
+		(width 0.15)
+		(layer "B.Cu")
+		(net "/BATT_MON")
+		(uuid "ced0c18d-44c3-41f5-8fb3-56910f8ad0c3")
+	)
+	(segment
 		(start 145.2 73.475)
-		(end 145.45 73.225)
+		(end 145.2 71)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/BATT_MON")
-		(uuid "b319de73-276f-44b3-a5ea-e364afa17406")
+		(uuid "f78e0238-1eee-4a21-98ee-2851cfabd643")
 	)
 	(segment
-		(start 167.375 68.5)
-		(end 167.45 68.575)
+		(start 145.2 71)
+		(end 149.925 66.275)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/BATT_MON")
-		(uuid "b53940d0-f044-4f57-b769-2ce663946b6e")
-	)
-	(segment
-		(start 145.45 70.75)
-		(end 147.7 68.5)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/BATT_MON")
-		(uuid "e5c0be6f-ba35-45d5-a01f-c0ab546c8f4c")
+		(uuid "f98ad8fc-a163-443a-8e54-025e96ba310b")
 	)
 	(via
 		(at 196.475 57.475)
@@ -105666,11 +105730,11 @@
 	)
 	(segment
 		(start 156.8 75.1)
-		(end 156.8 72.9)
-		(width 0.15)
+		(end 156.8 71.48)
+		(width 0.2)
 		(layer "B.Cu")
 		(net "/LM_FLT_L")
-		(uuid "1834dab8-175b-4e0c-8e7f-846bb03931e6")
+		(uuid "1dbe8e41-68f6-4af8-a21d-5890d7095507")
 	)
 	(segment
 		(start 156.45 75.45)
@@ -105681,20 +105745,12 @@
 		(uuid "4ab674f0-139c-4c73-bacd-156ffae6182d")
 	)
 	(segment
-		(start 156.8 72.9)
-		(end 157.35 72.35)
-		(width 0.15)
+		(start 157.28 71)
+		(end 157.28 70.3)
+		(width 0.2)
 		(layer "B.Cu")
 		(net "/LM_FLT_L")
-		(uuid "68925f91-37de-45cd-9fda-d4f9e9d0c966")
-	)
-	(segment
-		(start 157.35 72.35)
-		(end 167.1 72.35)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/LM_FLT_L")
-		(uuid "aa0c105e-7399-422d-9656-82e6c70d7bdd")
+		(uuid "82be9ef1-8d3e-4fc7-9473-172e0b7ca084")
 	)
 	(segment
 		(start 153.55 75.45)
@@ -105705,20 +105761,20 @@
 		(uuid "e7af14dd-948d-4f08-a707-632069543994")
 	)
 	(segment
-		(start 168.225 67.575)
-		(end 168.3 67.65)
-		(width 0.15)
+		(start 156.8 71.48)
+		(end 157.28 71)
+		(width 0.2)
 		(layer "B.Cu")
-		(net "/I2C1_TEMP_SCL")
-		(uuid "018557ae-e1ca-466b-853d-803825796da4")
+		(net "/LM_FLT_L")
+		(uuid "ef09be78-9487-4931-8f1f-8739f0cf1956")
 	)
 	(segment
-		(start 140.5 74.5)
-		(end 140.5 74.15)
-		(width 0.15)
+		(start 140.525 74.25)
+		(end 140.5 74.225)
+		(width 0.2)
 		(layer "B.Cu")
 		(net "/I2C1_TEMP_SCL")
-		(uuid "2577d85a-7647-40b7-85fb-54a8d49a7782")
+		(uuid "1008481c-cabb-4840-a4d1-aeb0ad41ef1f")
 	)
 	(segment
 		(start 142.2 76.975)
@@ -105726,23 +105782,63 @@
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/I2C1_TEMP_SCL")
-		(uuid "5ca3fe7d-8d2b-448d-b80b-67205493fbf7")
+		(uuid "1b1442be-a0cc-4f65-babb-0d2fe679561a")
 	)
 	(segment
-		(start 147.075 67.575)
-		(end 168.225 67.575)
+		(start 141.095 72.305)
+		(end 141.095 70.3)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SCL")
+		(uuid "31257770-d2e1-4626-921a-091594403341")
+	)
+	(segment
+		(start 141.095 69.405)
+		(end 145.35 65.15)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SCL")
+		(uuid "5fc0571b-fb3b-4444-86d0-58d5fe0ba3b9")
+	)
+	(segment
+		(start 140.5 74.275)
+		(end 140.525 74.25)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SCL")
+		(uuid "7338ec1c-0799-4f25-b9d6-ce8d953a8b08")
+	)
+	(segment
+		(start 149.5 65.15)
+		(end 165.8 65.15)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/I2C1_TEMP_SCL")
-		(uuid "7bd70565-a2d4-4638-b04f-a891c12f1fb6")
+		(uuid "73ed746d-ffc8-4007-bb17-ce76f06902d1")
 	)
 	(segment
-		(start 140.5 74.15)
-		(end 147.075 67.575)
-		(width 0.15)
+		(start 145.35 65.15)
+		(end 149.5 65.15)
+		(width 0.2)
 		(layer "B.Cu")
 		(net "/I2C1_TEMP_SCL")
-		(uuid "893e71f5-c60a-4b8f-a033-71e46bc40861")
+		(uuid "998f318f-c70a-4a8f-9f86-f511ef2f18f6")
+	)
+	(segment
+		(start 140.5 74.225)
+		(end 140.5 72.9)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SCL")
+		(uuid "a2e70bdf-92c4-4aa2-ab4e-d24a53b9eafb")
+	)
+	(segment
+		(start 141.095 70.3)
+		(end 141.095 69.405)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SCL")
+		(uuid "d50bec71-75eb-41a4-8664-5f532fbf7f64")
 	)
 	(segment
 		(start 141.575 76.975)
@@ -105750,15 +105846,23 @@
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/I2C1_TEMP_SCL")
-		(uuid "d4a66bee-2b2a-4b8c-94b6-8231b338ddac")
+		(uuid "ebbc32b2-d07d-4c17-b443-b702ba9ea76d")
 	)
 	(segment
 		(start 140.5 75.9)
-		(end 140.5 74.5)
+		(end 140.5 74.275)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/I2C1_TEMP_SCL")
-		(uuid "f91a98b3-a9a2-4a98-b325-01d985335663")
+		(uuid "f08116af-5d46-4786-9453-e2263cc52c3e")
+	)
+	(segment
+		(start 140.5 72.9)
+		(end 141.095 72.305)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SCL")
+		(uuid "fc880341-87a4-4e17-9e87-d2a1adb556c4")
 	)
 	(segment
 		(start 146.4 116.45)
@@ -105921,52 +106025,92 @@
 		(uuid "cca1eb95-1326-4bf7-bc49-c7b1c27f1dc8")
 	)
 	(segment
-		(start 147.35 68.05)
-		(end 168.95 68.05)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/I2C1_TEMP_SDA")
-		(uuid "0fcbfcb0-6019-458f-af85-724c45e37909")
-	)
-	(segment
-		(start 142.6 74.45)
-		(end 142.6 72.8)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/I2C1_TEMP_SDA")
-		(uuid "580df7f5-f883-4595-bf81-5febaf6dcb9e")
-	)
-	(segment
-		(start 142.6 72.8)
-		(end 147.35 68.05)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/I2C1_TEMP_SDA")
-		(uuid "73c30c4a-1bd1-478b-b424-89867d19a841")
-	)
-	(segment
-		(start 168.95 68.05)
-		(end 169 68)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/I2C1_TEMP_SDA")
-		(uuid "dae16655-96d0-495a-8b06-cf55530df872")
-	)
-	(segment
-		(start 142.6 75.925)
-		(end 142.6 74.45)
+		(start 142.375 72.45)
+		(end 142.375 72.425)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/I2C1_TEMP_SDA")
-		(uuid "e24a1ec1-16c7-4f44-b0a6-1166864fdb8c")
+		(uuid "3112fa04-9cdb-44b6-b949-a83f17d49283")
+	)
+	(segment
+		(start 142.4 72.4)
+		(end 142.4 71.65)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SDA")
+		(uuid "3bdf1a98-0568-4d9e-a713-9dda4efe6214")
+	)
+	(segment
+		(start 146.075 65.75)
+		(end 149.65 65.75)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SDA")
+		(uuid "481c8a65-9f05-41c9-8649-cc50f915d94b")
+	)
+	(segment
+		(start 149.65 65.75)
+		(end 165.975736 65.75)
+		(width 0.15)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SDA")
+		(uuid "8a1b7ba3-a8be-4901-bab5-f731b87900f5")
+	)
+	(segment
+		(start 143.02 71.03)
+		(end 143.02 70.3)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SDA")
+		(uuid "92de0c3f-2f3e-463c-b05d-f677949f104e")
+	)
+	(segment
+		(start 143.02 68.805)
+		(end 146.075 65.75)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SDA")
+		(uuid "98d840cb-7346-43a8-9586-004f5f5e1e17")
+	)
+	(segment
+		(start 142.2 72.625)
+		(end 142.375 72.45)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SDA")
+		(uuid "9cec1a9d-1937-4238-a9e0-9f9006b03103")
 	)
 	(segment
 		(start 142.2 76.325)
-		(end 142.6 75.925)
+		(end 142.2 72.625)
 		(width 0.2)
 		(layer "B.Cu")
 		(net "/I2C1_TEMP_SDA")
-		(uuid "e434ce79-2d93-43b2-b572-d86e86c53380")
+		(uuid "9fde3c18-c90b-4596-b72e-fc8cc33d96e8")
+	)
+	(segment
+		(start 142.4 71.65)
+		(end 143.02 71.03)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SDA")
+		(uuid "a8b9a9c1-366b-41fb-9e72-224c1f9f12e3")
+	)
+	(segment
+		(start 142.375 72.425)
+		(end 142.4 72.4)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SDA")
+		(uuid "ac07715f-07d5-4d0b-a0b6-8aeae871302b")
+	)
+	(segment
+		(start 143.02 70.3)
+		(end 143.02 68.805)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C1_TEMP_SDA")
+		(uuid "b7ff26f8-bc7e-498a-bf2e-1e4ad089e102")
 	)
 	(segment
 		(start 71.2 116.6)
@@ -106025,16 +106169,16 @@
 		(uuid "cc2bf575-0242-436c-9d07-5df915ee7815")
 	)
 	(segment
-		(start 209.9 48.955)
-		(end 209.8 48.855)
+		(start 218.6454 49.3571)
+		(end 218.5454 49.2571)
 		(width 0.1)
 		(layer "B.Cu")
 		(net "/MCU and NVM/SPI4_SWITCH1_SCK_MCU")
 		(uuid "2c8d97cd-37ea-47c2-b91e-07a134e2ac97")
 	)
 	(segment
-		(start 209.9 48.9543)
-		(end 209.9 48.955)
+		(start 218.6454 49.3564)
+		(end 218.6454 49.3571)
 		(width 0.1)
 		(layer "B.Cu")
 		(net "/MCU and NVM/SPI4_SWITCH1_SCK_MCU")
@@ -106545,8 +106689,8 @@
 		(uuid "907e8171-d238-4281-9438-d5363e2abcaa")
 	)
 	(segment
-		(start 212.3823 54.245)
-		(end 212.4 54.245)
+		(start 221.1277 54.6471)
+		(end 221.1454 54.6471)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/MCU and NVM/SPI3_SWITCH3_MOSI_MCU")
@@ -106569,8 +106713,8 @@
 		(uuid "6faee993-1a63-4b0b-baa2-4aec87ca11a2")
 	)
 	(segment
-		(start 212.9567 51.885)
-		(end 212.95 51.885)
+		(start 221.7021 52.2871)
+		(end 221.6954 52.2871)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/MCU and NVM/SPI5_SWITCH2_CS_L_MCU")
@@ -106625,44 +106769,60 @@
 		(uuid "65c28922-8c5b-49ca-882b-d32e4e6efd77")
 	)
 	(segment
-		(start 164.5 76.1)
-		(end 166.9 73.7)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/I2C0_TELEMETRY_SCL")
-		(uuid "0556bef1-1f4b-4f0b-a2dd-f67d383cb740")
-	)
-	(segment
-		(start 166.9 73.7)
-		(end 167.95 73.7)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/I2C0_TELEMETRY_SCL")
-		(uuid "289c09be-5279-4cb4-b051-a390abb1d29d")
-	)
-	(segment
-		(start 160.55 76.1)
-		(end 162.3 76.1)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/I2C0_TELEMETRY_SCL")
-		(uuid "59708761-fb9d-4094-b5eb-c40f0732809d")
-	)
-	(segment
 		(start 160.5 76.15)
-		(end 160.55 76.1)
+		(end 160.5 75.225)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/I2C0_TELEMETRY_SCL")
-		(uuid "6ec25a54-636e-4653-8dab-ac08f7808d51")
+		(uuid "0d897cdc-172e-4fc8-bfbe-8650a86519ce")
 	)
 	(segment
-		(start 162.3 76.1)
-		(end 164.5 76.1)
+		(start 163.7 70.305)
+		(end 163.705 70.3)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C0_TELEMETRY_SCL")
+		(uuid "32e6d736-ede2-4de2-b5e6-e876f0d4a606")
+	)
+	(segment
+		(start 160.5 75.225)
+		(end 161.4 74.325)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/I2C0_TELEMETRY_SCL")
-		(uuid "f152bd33-66e3-43db-80b4-5293ec560450")
+		(uuid "603744bf-9b3f-41ee-b104-a03a9fcfa42e")
+	)
+	(segment
+		(start 163.7 73.775)
+		(end 163.7 73.175)
+		(width 0.15)
+		(layer "B.Cu")
+		(net "/I2C0_TELEMETRY_SCL")
+		(uuid "769d5e68-7d19-4a9b-875b-7c67d83c57b0")
+	)
+	(segment
+		(start 163.7 73.175)
+		(end 163.7 70.305)
+		(width 0.2)
+		(layer "B.Cu")
+		(net "/I2C0_TELEMETRY_SCL")
+		(uuid "7ae271da-60d8-4e23-b28f-098d87ac43a2")
+	)
+	(segment
+		(start 161.4 74.325)
+		(end 163.15 74.325)
+		(width 0.15)
+		(layer "B.Cu")
+		(net "/I2C0_TELEMETRY_SCL")
+		(uuid "ded6dafb-34f8-4fe2-9860-131706a627be")
+	)
+	(segment
+		(start 163.15 74.325)
+		(end 163.7 73.775)
+		(width 0.15)
+		(layer "B.Cu")
+		(net "/I2C0_TELEMETRY_SCL")
+		(uuid "e3062d52-4eb1-4594-8a34-631a8745ade3")
 	)
 	(via
 		(at 196.5291 49.4898)
@@ -106689,20 +106849,20 @@
 		(uuid "daf285bb-59e5-47e5-8522-30158daaae1a")
 	)
 	(segment
-		(start 160 74.75)
-		(end 160.1 74.65)
-		(width 0.15)
+		(start 161.575 70.305)
+		(end 161.58 70.3)
+		(width 0.2)
 		(layer "B.Cu")
 		(net "/I2C0_TELEMETRY_SDA")
-		(uuid "2b0dab6d-2052-45fd-a0f5-09c6febdf0cc")
+		(uuid "1bad990f-db7c-44f4-a7a5-8367373e9b05")
 	)
 	(segment
-		(start 163.9 74.65)
-		(end 165.4 73.15)
-		(width 0.15)
+		(start 161.575 73.175)
+		(end 161.575 70.305)
+		(width 0.2)
 		(layer "B.Cu")
 		(net "/I2C0_TELEMETRY_SDA")
-		(uuid "5cfdd582-284d-45e9-9a1e-efe3b1c5877f")
+		(uuid "29a45d2e-9804-43e3-9d88-46432c1ccdbf")
 	)
 	(segment
 		(start 160 76.15)
@@ -106710,23 +106870,15 @@
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/I2C0_TELEMETRY_SDA")
-		(uuid "612e0c3f-77d2-403d-b21a-90d9e1c83058")
+		(uuid "79b3761a-45e9-47f4-bce8-c7d81c0c0fd7")
 	)
 	(segment
-		(start 165.4 73.15)
-		(end 167 73.15)
+		(start 160 74.75)
+		(end 161.575 73.175)
 		(width 0.15)
 		(layer "B.Cu")
 		(net "/I2C0_TELEMETRY_SDA")
-		(uuid "9f3ac978-88d8-487a-9b0d-f7e1dfd1a96c")
-	)
-	(segment
-		(start 160.1 74.65)
-		(end 163.9 74.65)
-		(width 0.15)
-		(layer "B.Cu")
-		(net "/I2C0_TELEMETRY_SDA")
-		(uuid "fa24ec2c-617f-4631-830d-a869afeb3937")
+		(uuid "d0b0fa4b-ef21-4db7-b32e-d4dc3374835c")
 	)
 	(segment
 		(start 158.45 38.75)
