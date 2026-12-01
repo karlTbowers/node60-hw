@@ -10722,7 +10722,7 @@
 	)
 	(rectangle
 		(start 231.14 322.58)
-		(end 492.76 373.38)
+		(end 552.45 373.38)
 		(stroke
 			(width 0.254)
 			(type dash)
@@ -11546,10 +11546,6 @@
 		(uuid "186075d9-216a-562e-ba4a-8ff50d73a8fa")
 	)
 	(no_connect
-		(at 655.32 337.82)
-		(uuid "194a659a-186b-5d83-96d7-8e3c92595f8c")
-	)
-	(no_connect
 		(at 655.32 347.98)
 		(uuid "1a1f1da5-6fd9-56ac-bcc8-9df7c5ae0fec")
 	)
@@ -12255,7 +12251,7 @@
 	)
 	(wire
 		(pts
-			(xy 388.62 330.2) (xy 388.62 332.74)
+			(xy 434.34 330.2) (xy 434.34 332.74)
 		)
 		(stroke
 			(width 0)
@@ -12365,7 +12361,7 @@
 	)
 	(wire
 		(pts
-			(xy 439.42 360.68) (xy 439.42 363.22)
+			(xy 485.14 360.68) (xy 485.14 363.22)
 		)
 		(stroke
 			(width 0)
@@ -12762,6 +12758,16 @@
 			(type default)
 		)
 		(uuid "4660d228-7ba2-59c1-9830-0b0da38f64c2")
+	)
+	(wire
+		(pts
+			(xy 619.76 101.6) (xy 622.3 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "480c9c15-81c3-5bf0-8cb8-2639af0788fd")
 	)
 	(wire
 		(pts
@@ -13425,6 +13431,36 @@
 	)
 	(wire
 		(pts
+			(xy 389.89 330.2) (xy 389.89 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "85503dc1-3d7a-40ed-aa5d-5717b583f74c")
+	)
+	(wire
+		(pts
+			(xy 412.75 330.2) (xy 412.75 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bea457b6-91bc-4a1c-935f-530d18da74e7")
+	)
+	(wire
+		(pts
+			(xy 655.32 337.82) (xy 652.78 337.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4731d93-4d74-4f3e-b883-f56ca1309381")
+	)
+	(wire
+		(pts
 			(xy 80.01 106.68) (xy 80.01 109.22)
 		)
 		(stroke
@@ -13555,7 +13591,7 @@
 	)
 	(wire
 		(pts
-			(xy 464.82 360.68) (xy 464.82 363.22)
+			(xy 510.54 360.68) (xy 510.54 363.22)
 		)
 		(stroke
 			(width 0)
@@ -13602,6 +13638,16 @@
 			(type default)
 		)
 		(uuid "9bde5139-e728-50b7-8027-e8dd5d22e419")
+	)
+	(wire
+		(pts
+			(xy 393.7 360.68) (xy 393.7 367.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9c156fb4-a0a3-43ed-8ed5-96ff384063c5")
 	)
 	(wire
 		(pts
@@ -14025,7 +14071,7 @@
 	)
 	(wire
 		(pts
-			(xy 464.82 330.2) (xy 464.82 332.74)
+			(xy 510.54 330.2) (xy 510.54 332.74)
 		)
 		(stroke
 			(width 0)
@@ -14145,7 +14191,7 @@
 	)
 	(wire
 		(pts
-			(xy 388.62 360.68) (xy 388.62 363.22)
+			(xy 434.34 360.68) (xy 434.34 363.22)
 		)
 		(stroke
 			(width 0)
@@ -14155,7 +14201,7 @@
 	)
 	(wire
 		(pts
-			(xy 414.02 360.68) (xy 414.02 363.22)
+			(xy 459.74 360.68) (xy 459.74 363.22)
 		)
 		(stroke
 			(width 0)
@@ -14285,7 +14331,7 @@
 	)
 	(wire
 		(pts
-			(xy 414.02 330.2) (xy 414.02 332.74)
+			(xy 459.74 330.2) (xy 459.74 332.74)
 		)
 		(stroke
 			(width 0)
@@ -14405,7 +14451,7 @@
 	)
 	(wire
 		(pts
-			(xy 439.42 330.2) (xy 439.42 332.74)
+			(xy 485.14 330.2) (xy 485.14 332.74)
 		)
 		(stroke
 			(width 0)
@@ -14452,6 +14498,16 @@
 			(type default)
 		)
 		(uuid "f2899deb-9c0f-5b12-8911-0747f467876b")
+	)
+	(wire
+		(pts
+			(xy 713.74 114.3) (xy 711.2 114.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f30810eb-4bab-50b9-870e-80fa01ffde07")
 	)
 	(wire
 		(pts
@@ -15013,6 +15069,36 @@
 		)
 		(uuid "ca458b7b-e6f2-447c-8e81-92819f2234a8")
 	)
+	(label "SPI2_FLASH_MISO"
+		(at 389.89 336.55 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cb578d85-b29f-4417-844c-90ca38fcdb7b")
+	)
+	(label "FLASH_HOLD_L"
+		(at 412.75 336.55 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "07738881-fc3c-4d5f-bab0-1ba693db5856")
+	)
+	(label "FLASH_HOLD_L"
+		(at 652.78 337.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b20fffbf-fd18-4a34-bb0e-c4fd4f49756d")
+	)
 	(label "SPI5_SWITCH2_MOSI_MCU"
 		(at 472.44 228.6 0)
 		(effects
@@ -15123,8 +15209,18 @@
 		)
 		(uuid "f096a245-dfd7-51a6-80ab-583c7371ff19")
 	)
+	(label "SPI2_FLASH_MOSI"
+		(at 393.7 367.03 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f4d81cb6-2f68-40e6-9955-6e4d40885d4e")
+	)
 	(label "1V1_MCU_V11"
-		(at 439.42 332.74 270)
+		(at 485.14 332.74 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15232,7 +15328,7 @@
 	)
 	(hierarchical_label "I2C1_TEMP_SDA"
 		(shape bidirectional)
-		(at 464.82 363.22 270)
+		(at 510.54 363.22 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15362,6 +15458,17 @@
 		)
 		(uuid "4586a682-9eb4-5569-ab6f-3921f1f4dbfd")
 	)
+	(hierarchical_label "3V3_MAIN_PG"
+		(shape input)
+		(at 622.3 101.6 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "46896197-20a7-5afe-95b3-fb0ca1433c8e")
+	)
 	(hierarchical_label "I2C1_TEMP_SCL"
 		(shape output)
 		(at 246.38 266.7 270)
@@ -15394,6 +15501,17 @@
 			(justify right)
 		)
 		(uuid "4be2736a-3e9b-5b44-b2e4-5eeea930f66f")
+	)
+	(hierarchical_label "1V5_CORE_PG"
+		(shape input)
+		(at 711.2 114.3 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "4e19689e-dbd4-5349-99e2-d8cdefdc9689")
 	)
 	(hierarchical_label "RESET_L"
 		(shape bidirectional)
@@ -15595,7 +15713,7 @@
 	)
 	(hierarchical_label "I2C0_TELEMETRY_SCL"
 		(shape output)
-		(at 388.62 332.74 270)
+		(at 434.34 332.74 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15661,7 +15779,7 @@
 	)
 	(hierarchical_label "I2C1_TEMP_SCL"
 		(shape output)
-		(at 439.42 363.22 270)
+		(at 485.14 363.22 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15672,7 +15790,7 @@
 	)
 	(hierarchical_label "I2C0_TELEMETRY_SDA"
 		(shape bidirectional)
-		(at 414.02 332.74 270)
+		(at 459.74 332.74 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15760,7 +15878,7 @@
 	)
 	(hierarchical_label "SPI3_SWITCH3_MISO"
 		(shape input)
-		(at 388.62 363.22 270)
+		(at 434.34 363.22 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15837,7 +15955,7 @@
 	)
 	(hierarchical_label "SPI3_SWITCH3_CS_L"
 		(shape output)
-		(at 414.02 363.22 270)
+		(at 459.74 363.22 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15879,51 +15997,9 @@
 		)
 		(uuid "fefba1da-f21a-56bc-8824-4007699d0fbf")
 	)
-	(wire
-		(pts
-			(xy 619.76 101.6) (xy 622.3 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "480c9c15-81c3-5bf0-8cb8-2639af0788fd")
-	)
-	(hierarchical_label "3V3_MAIN_PG"
-		(shape input)
-		(at 622.3 101.6 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "46896197-20a7-5afe-95b3-fb0ca1433c8e")
-	)
-	(wire
-		(pts
-			(xy 713.74 114.3) (xy 711.2 114.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f30810eb-4bab-50b9-870e-80fa01ffde07")
-	)
-	(hierarchical_label "1V5_CORE_PG"
-		(shape input)
-		(at 711.2 114.3 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "4e19689e-dbd4-5349-99e2-d8cdefdc9689")
-	)
 	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
-		(at 414.02 360.68 0)
+		(at 459.74 360.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15933,7 +16009,7 @@
 		(dnp no)
 		(uuid "00ba8d1c-a0b9-41fe-bb28-364c25342bf1")
 		(property "Reference" "TP420"
-			(at 416.052 359.41 0)
+			(at 461.772 359.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15944,7 +16020,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Pad_D1.0mm"
-			(at 416.052 361.95 0)
+			(at 461.772 361.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15955,7 +16031,7 @@
 			)
 		)
 		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
-			(at 414.02 360.68 0)
+			(at 459.74 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15966,7 +16042,7 @@
 			)
 		)
 		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
-			(at 414.02 360.68 0)
+			(at 459.74 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15977,7 +16053,7 @@
 			)
 		)
 		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
-			(at 414.02 360.68 0)
+			(at 459.74 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15988,7 +16064,7 @@
 			)
 		)
 		(property "Manufacturer" "DropOut"
-			(at 414.02 360.68 0)
+			(at 459.74 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15999,7 +16075,7 @@
 			)
 		)
 		(property "MPN" "TestPoint_Pad_D1.0mm"
-			(at 414.02 360.68 0)
+			(at 459.74 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16010,7 +16086,7 @@
 			)
 		)
 		(property "DigiKey_PN" "-"
-			(at 414.02 360.68 0)
+			(at 459.74 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16021,7 +16097,7 @@
 			)
 		)
 		(property "Mouser_PN" "-"
-			(at 414.02 360.68 0)
+			(at 459.74 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16032,7 +16108,7 @@
 			)
 		)
 		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
-			(at 414.02 360.68 0)
+			(at 459.74 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16549,7 +16625,7 @@
 	)
 	(symbol
 		(lib_id "DropOut_Connector:S1751-46R")
-		(at 464.82 330.2 0)
+		(at 510.54 330.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16559,7 +16635,7 @@
 		(dnp no)
 		(uuid "098d172e-64bf-53e4-b7cb-7edad1ccc17d")
 		(property "Reference" "TP412"
-			(at 466.852 328.93 0)
+			(at 512.572 328.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16570,7 +16646,7 @@
 			)
 		)
 		(property "Value" "S1751-46R"
-			(at 466.852 331.47 0)
+			(at 512.572 331.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16581,7 +16657,7 @@
 			)
 		)
 		(property "Footprint" "DropOut_TestPoint:TestPoint_Harwin_S1751"
-			(at 464.82 330.2 0)
+			(at 510.54 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16592,7 +16668,7 @@
 			)
 		)
 		(property "Datasheet" "https://content.harwin.com/m/c5b84e6a45e9b9f6/original/DRG-02202-Technical-Drawing-Datasheet-S1751R-pdf.pdf"
-			(at 464.82 330.2 0)
+			(at 510.54 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16603,7 +16679,7 @@
 			)
 		)
 		(property "Description" "Harwin SMD test terminal, closed loop 3.25x1.63mm, 2.0mm high, brass, 100% tin, 2 A, -55 to +125 °C, tape and reel"
-			(at 464.82 330.2 0)
+			(at 510.54 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16614,7 +16690,7 @@
 			)
 		)
 		(property "Manufacturer" "Harwin"
-			(at 464.82 330.2 0)
+			(at 510.54 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16625,7 +16701,7 @@
 			)
 		)
 		(property "MPN" "S1751-46R"
-			(at 464.82 330.2 0)
+			(at 510.54 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16636,7 +16712,7 @@
 			)
 		)
 		(property "DigiKey_PN" "952-1478-1-ND"
-			(at 464.82 330.2 0)
+			(at 510.54 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16647,7 +16723,7 @@
 			)
 		)
 		(property "Mouser_PN" "855-S1751-46R"
-			(at 464.82 330.2 0)
+			(at 510.54 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16658,7 +16734,7 @@
 			)
 		)
 		(property "Temperature_Grade" "-55 to +125 °C"
-			(at 464.82 330.2 0)
+			(at 510.54 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16669,7 +16745,7 @@
 			)
 		)
 		(property "Notes" "Ground test point (probe loop) for a scope ground spring or clip. Same part loose: S1751-46."
-			(at 464.82 330.2 0)
+			(at 510.54 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16845,7 +16921,7 @@
 	)
 	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
-		(at 439.42 330.2 0)
+		(at 485.14 330.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16855,7 +16931,7 @@
 		(dnp no)
 		(uuid "0c74725b-c2a3-5bdd-88c5-d1ea5ab74a65")
 		(property "Reference" "TP411"
-			(at 441.452 328.93 0)
+			(at 487.172 328.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16866,7 +16942,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Pad_D1.0mm"
-			(at 441.452 331.47 0)
+			(at 487.172 331.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16877,7 +16953,7 @@
 			)
 		)
 		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
-			(at 439.42 330.2 0)
+			(at 485.14 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16888,7 +16964,7 @@
 			)
 		)
 		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
-			(at 439.42 330.2 0)
+			(at 485.14 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16899,7 +16975,7 @@
 			)
 		)
 		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
-			(at 439.42 330.2 0)
+			(at 485.14 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16910,7 +16986,7 @@
 			)
 		)
 		(property "Manufacturer" "DropOut"
-			(at 439.42 330.2 0)
+			(at 485.14 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16921,7 +16997,7 @@
 			)
 		)
 		(property "MPN" "TestPoint_Pad_D1.0mm"
-			(at 439.42 330.2 0)
+			(at 485.14 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16932,7 +17008,7 @@
 			)
 		)
 		(property "DigiKey_PN" "-"
-			(at 439.42 330.2 0)
+			(at 485.14 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16943,7 +17019,7 @@
 			)
 		)
 		(property "Mouser_PN" "-"
-			(at 439.42 330.2 0)
+			(at 485.14 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16954,7 +17030,7 @@
 			)
 		)
 		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
-			(at 439.42 330.2 0)
+			(at 485.14 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19716,7 +19792,7 @@
 	)
 	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
-		(at 414.02 330.2 0)
+		(at 459.74 330.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19726,7 +19802,7 @@
 		(dnp no)
 		(uuid "2c2bce03-7ca2-5bfe-8118-9b48173e7445")
 		(property "Reference" "TP410"
-			(at 416.052 328.93 0)
+			(at 461.772 328.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19737,7 +19813,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Pad_D1.0mm"
-			(at 416.052 331.47 0)
+			(at 461.772 331.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19748,7 +19824,7 @@
 			)
 		)
 		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
-			(at 414.02 330.2 0)
+			(at 459.74 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19759,7 +19835,7 @@
 			)
 		)
 		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
-			(at 414.02 330.2 0)
+			(at 459.74 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19770,7 +19846,7 @@
 			)
 		)
 		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
-			(at 414.02 330.2 0)
+			(at 459.74 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19781,7 +19857,7 @@
 			)
 		)
 		(property "Manufacturer" "DropOut"
-			(at 414.02 330.2 0)
+			(at 459.74 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19792,7 +19868,7 @@
 			)
 		)
 		(property "MPN" "TestPoint_Pad_D1.0mm"
-			(at 414.02 330.2 0)
+			(at 459.74 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19803,7 +19879,7 @@
 			)
 		)
 		(property "DigiKey_PN" "-"
-			(at 414.02 330.2 0)
+			(at 459.74 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19814,7 +19890,7 @@
 			)
 		)
 		(property "Mouser_PN" "-"
-			(at 414.02 330.2 0)
+			(at 459.74 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19825,7 +19901,7 @@
 			)
 		)
 		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
-			(at 414.02 330.2 0)
+			(at 459.74 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24220,7 +24296,7 @@
 	)
 	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
-		(at 388.62 330.2 0)
+		(at 434.34 330.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -24230,7 +24306,7 @@
 		(dnp no)
 		(uuid "52d7ee6b-b8ed-5096-834d-99317d7edf27")
 		(property "Reference" "TP409"
-			(at 390.652 328.93 0)
+			(at 436.372 328.93 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24241,7 +24317,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Pad_D1.0mm"
-			(at 390.652 331.47 0)
+			(at 436.372 331.47 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24252,7 +24328,7 @@
 			)
 		)
 		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
-			(at 388.62 330.2 0)
+			(at 434.34 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24263,7 +24339,7 @@
 			)
 		)
 		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
-			(at 388.62 330.2 0)
+			(at 434.34 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24274,7 +24350,7 @@
 			)
 		)
 		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
-			(at 388.62 330.2 0)
+			(at 434.34 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24285,7 +24361,7 @@
 			)
 		)
 		(property "Manufacturer" "DropOut"
-			(at 388.62 330.2 0)
+			(at 434.34 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24296,7 +24372,7 @@
 			)
 		)
 		(property "MPN" "TestPoint_Pad_D1.0mm"
-			(at 388.62 330.2 0)
+			(at 434.34 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24307,7 +24383,7 @@
 			)
 		)
 		(property "DigiKey_PN" "-"
-			(at 388.62 330.2 0)
+			(at 434.34 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24318,7 +24394,7 @@
 			)
 		)
 		(property "Mouser_PN" "-"
-			(at 388.62 330.2 0)
+			(at 434.34 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24329,7 +24405,7 @@
 			)
 		)
 		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
-			(at 388.62 330.2 0)
+			(at 434.34 330.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27366,6 +27442,139 @@
 			(project "node60"
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
 					(reference "R408")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
+		(at 393.7 360.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "80bdd756-bf4c-49b8-af38-ed03b1116a55")
+		(property "Reference" "TP424"
+			(at 395.732 359.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint_Pad_D1.0mm"
+			(at 395.732 361.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
+			(at 393.7 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
+			(at 393.7 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
+			(at 393.7 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DropOut"
+			(at 393.7 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TestPoint_Pad_D1.0mm"
+			(at 393.7 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey_PN" "-"
+			(at 393.7 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "-"
+			(at 393.7 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
+			(at 393.7 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d37042ff-78ee-4ecf-a82e-8b57bb526530")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "TP424")
 					(unit 1)
 				)
 			)
@@ -31051,7 +31260,7 @@
 	)
 	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
-		(at 464.82 360.68 0)
+		(at 510.54 360.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -31061,7 +31270,7 @@
 		(dnp no)
 		(uuid "a32430da-4325-50bb-a9de-121c64e0622f")
 		(property "Reference" "TP422"
-			(at 466.852 359.41 0)
+			(at 512.572 359.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31072,7 +31281,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Pad_D1.0mm"
-			(at 466.852 361.95 0)
+			(at 512.572 361.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -31083,7 +31292,7 @@
 			)
 		)
 		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
-			(at 464.82 360.68 0)
+			(at 510.54 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31094,7 +31303,7 @@
 			)
 		)
 		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
-			(at 464.82 360.68 0)
+			(at 510.54 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31105,7 +31314,7 @@
 			)
 		)
 		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
-			(at 464.82 360.68 0)
+			(at 510.54 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31116,7 +31325,7 @@
 			)
 		)
 		(property "Manufacturer" "DropOut"
-			(at 464.82 360.68 0)
+			(at 510.54 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31127,7 +31336,7 @@
 			)
 		)
 		(property "MPN" "TestPoint_Pad_D1.0mm"
-			(at 464.82 360.68 0)
+			(at 510.54 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31138,7 +31347,7 @@
 			)
 		)
 		(property "DigiKey_PN" "-"
-			(at 464.82 360.68 0)
+			(at 510.54 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31149,7 +31358,7 @@
 			)
 		)
 		(property "Mouser_PN" "-"
-			(at 464.82 360.68 0)
+			(at 510.54 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31160,7 +31369,7 @@
 			)
 		)
 		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
-			(at 464.82 360.68 0)
+			(at 510.54 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -31642,6 +31851,272 @@
 			(project "node60"
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
 					(reference "#PWR04026")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
+		(at 389.89 330.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ae8e4824-d3e3-4040-936f-d0ca2fc2f577")
+		(property "Reference" "TP423"
+			(at 391.922 328.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint_Pad_D1.0mm"
+			(at 391.922 331.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
+			(at 389.89 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
+			(at 389.89 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
+			(at 389.89 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DropOut"
+			(at 389.89 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TestPoint_Pad_D1.0mm"
+			(at 389.89 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey_PN" "-"
+			(at 389.89 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "-"
+			(at 389.89 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
+			(at 389.89 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "aa8e48ad-01c7-4039-bb61-8f55b5121a5e")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "TP423")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
+		(at 412.75 330.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4a690cc5-a5db-477b-ab36-04d5b96a79a2")
+		(property "Reference" "TP425"
+			(at 414.782 328.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint_Pad_D1.0mm"
+			(at 414.782 331.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DropOut"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TestPoint_Pad_D1.0mm"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey_PN" "-"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "-"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e4720d8b-ccd2-4b3e-ab8e-2d320138055e")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "TP425")
 					(unit 1)
 				)
 			)
@@ -33863,7 +34338,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 464.82 332.74 0)
+		(at 510.54 332.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -33873,7 +34348,7 @@
 		(dnp no)
 		(uuid "dcd80c8c-144e-5675-9087-44207e69cf3a")
 		(property "Reference" "#PWR04035"
-			(at 464.82 332.74 0)
+			(at 510.54 332.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33884,7 +34359,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 464.82 337.64 0)
+			(at 510.54 337.64 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -33894,7 +34369,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 464.82 332.74 0)
+			(at 510.54 332.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33905,7 +34380,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 464.82 332.74 0)
+			(at 510.54 332.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -33916,7 +34391,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 464.82 332.74 0)
+			(at 510.54 332.74 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34670,7 +35145,7 @@
 	)
 	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
-		(at 439.42 360.68 0)
+		(at 485.14 360.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -34680,7 +35155,7 @@
 		(dnp no)
 		(uuid "e2599d12-e2ce-5c71-9e66-3a6af1d223a0")
 		(property "Reference" "TP421"
-			(at 441.452 359.41 0)
+			(at 487.172 359.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34691,7 +35166,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Pad_D1.0mm"
-			(at 441.452 361.95 0)
+			(at 487.172 361.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -34702,7 +35177,7 @@
 			)
 		)
 		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
-			(at 439.42 360.68 0)
+			(at 485.14 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34713,7 +35188,7 @@
 			)
 		)
 		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
-			(at 439.42 360.68 0)
+			(at 485.14 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34724,7 +35199,7 @@
 			)
 		)
 		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
-			(at 439.42 360.68 0)
+			(at 485.14 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34735,7 +35210,7 @@
 			)
 		)
 		(property "Manufacturer" "DropOut"
-			(at 439.42 360.68 0)
+			(at 485.14 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34746,7 +35221,7 @@
 			)
 		)
 		(property "MPN" "TestPoint_Pad_D1.0mm"
-			(at 439.42 360.68 0)
+			(at 485.14 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34757,7 +35232,7 @@
 			)
 		)
 		(property "DigiKey_PN" "-"
-			(at 439.42 360.68 0)
+			(at 485.14 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34768,7 +35243,7 @@
 			)
 		)
 		(property "Mouser_PN" "-"
-			(at 439.42 360.68 0)
+			(at 485.14 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -34779,7 +35254,7 @@
 			)
 		)
 		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
-			(at 439.42 360.68 0)
+			(at 485.14 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36295,7 +36770,7 @@
 	)
 	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
-		(at 388.62 360.68 0)
+		(at 434.34 360.68 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -36305,7 +36780,7 @@
 		(dnp no)
 		(uuid "f41112bb-d7c5-4829-ae33-ae0a7145f71e")
 		(property "Reference" "TP419"
-			(at 390.652 359.41 0)
+			(at 436.372 359.41 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -36316,7 +36791,7 @@
 			)
 		)
 		(property "Value" "TestPoint_Pad_D1.0mm"
-			(at 390.652 361.95 0)
+			(at 436.372 361.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -36327,7 +36802,7 @@
 			)
 		)
 		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
-			(at 388.62 360.68 0)
+			(at 434.34 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36338,7 +36813,7 @@
 			)
 		)
 		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
-			(at 388.62 360.68 0)
+			(at 434.34 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36349,7 +36824,7 @@
 			)
 		)
 		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
-			(at 388.62 360.68 0)
+			(at 434.34 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36360,7 +36835,7 @@
 			)
 		)
 		(property "Manufacturer" "DropOut"
-			(at 388.62 360.68 0)
+			(at 434.34 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36371,7 +36846,7 @@
 			)
 		)
 		(property "MPN" "TestPoint_Pad_D1.0mm"
-			(at 388.62 360.68 0)
+			(at 434.34 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36382,7 +36857,7 @@
 			)
 		)
 		(property "DigiKey_PN" "-"
-			(at 388.62 360.68 0)
+			(at 434.34 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36393,7 +36868,7 @@
 			)
 		)
 		(property "Mouser_PN" "-"
-			(at 388.62 360.68 0)
+			(at 434.34 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -36404,7 +36879,7 @@
 			)
 		)
 		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
-			(at 388.62 360.68 0)
+			(at 434.34 360.68 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

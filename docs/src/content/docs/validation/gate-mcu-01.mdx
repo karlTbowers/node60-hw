@@ -1,9 +1,19 @@
 ---
 title: GATE-MCU-01 result
-description: S32K344EHT1MMMST package map audit, all 257 balls, passed 2026-10-28; re-run for DEC-018 passed 2026-10-30; open since 2026-11-19 for DEC-028's three balls and DEC-029's two.
+description: S32K344EHT1MMMST package map audit, all 257 balls, passed 2026-10-28; re-run for DEC-018 passed 2026-10-30; open since 2026-11-19 for DEC-028's three balls, DEC-029's two and, since 2026-11-30, A1 for FLASH_HOLD_L.
 ---
 
-**Open since 2026-11-19** for the three balls DEC-028 added (A12, B12, C12) and, since 2026-11-25, the two DEC-029 added (U1, T17); see the re-runs below. The machine checks passed for all five; the user's sign-off is outstanding. **Passed on 2026-10-28; re-run passed on 2026-10-30.** The user signed off the audit of all 257 balls of U401 (S32K344EHT1MMMST, 257MAPBGA), after a machine cross-check that found no differences, and signed off the re-run for DEC-018's eight added balls on 2026-10-30.
+**Open since 2026-11-19** for the three balls DEC-028 added (A12, B12, C12) and, since 2026-11-25, the two DEC-029 added (U1, T17) and, since 2026-11-30, A1 for `FLASH_HOLD_L`; see the re-runs below. The machine checks passed for all six; the user's sign-off is outstanding. **Passed on 2026-10-28; re-run passed on 2026-10-30.** The user signed off the audit of all 257 balls of U401 (S32K344EHT1MMMST, 257MAPBGA), after a machine cross-check that found no differences, and signed off the re-run for DEC-018's eight added balls on 2026-10-30.
+
+## Re-run for FLASH_HOLD_L: open since 2026-11-30
+
+On 2026-11-30 the user put the log flash's HOLD#/RESET# pin (U402 pin 7, <a href="../../decisions/dec-011/">DEC-011</a>) on the MCU, which uses one more ball. **The gate is open until the user signs this re-run off.**
+
+| Ball | Port | Net | Function | IBIS port | BSDL cell | Pad state through reset |
+|---|---|---|---|---|---|---|
+| A1 | PTG10 | `FLASH_HOLD_L` | GPIO[202] | PTG10 | GPIO_202 | Hi-Z |
+
+Machine check, 2026-11-30: the library pin table (from NXP's IOMUX table), the IBIS model and the BSDL file (Hardware Design Package Rev. E2) give the same port for the ball. It is a plain GPIO output; the ball's only other function is EIRQ[26]. The IBIS model gives it the slowest pad type with no drive-strength setting (`c40esf3_p_io_super_slow_mv_nodse`), which suits a static control line. R403 (10 kΩ to 3V3_MAIN) holds the line high while the pad is Hi-Z, and TP425 is its test point. The pad's supply (VDD_HV_A or VDD_HV_B) was not looked up; both are on 3V3_MAIN. The ball was unconnected with a no-connect flag in the earlier audits.
 
 ## Re-run for DEC-029: open since 2026-11-25
 

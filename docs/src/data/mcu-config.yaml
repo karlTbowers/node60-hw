@@ -350,6 +350,13 @@ SPI2_FLASH_CS_L:
   pull: none
   init: high
   note: R401 holds the flash deselected through reset
+FLASH_HOLD_L:
+  function: GPIO
+  group: gpio
+  dir: out
+  pull: none
+  init: high
+  note: U402 pin 7 (HOLD#/RESET#/IO3), on ball A1 since 2026-11-30 (user); R403 holds it high through reset, TP425. Set it high before the first flash access. The ball's only other function is EIRQ[26]
 
 # Debug and service
 SWD_CLK:

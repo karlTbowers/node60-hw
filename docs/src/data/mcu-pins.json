@@ -15,10 +15,14 @@
    "alternates": [
     "EIRQ[26]"
    ],
-   "net": null,
-   "connects": [],
-   "externalPull": null,
-   "function": null
+   "net": "FLASH_HOLD_L",
+   "connects": [
+    "R403 10k to 3V3_MAIN",
+    "TP425 test point",
+    "U402 HOLD_L/RESET_L/IO3"
+   ],
+   "externalPull": "10k up to 3V3_MAIN (R403)",
+   "function": "GPIO"
   },
   {
    "ball": "A2",
@@ -1150,6 +1154,7 @@
    ],
    "net": "SPI2_FLASH_MISO",
    "connects": [
+    "TP423 test point",
     "U402 SO/IO1"
    ],
    "externalPull": null,
@@ -1218,6 +1223,7 @@
    ],
    "net": "SPI2_FLASH_MOSI",
    "connects": [
+    "TP424 test point",
     "U402 SI/IO0"
    ],
    "externalPull": null,
@@ -11463,7 +11469,6 @@
     "EIRQ[31]"
    ],
    "freeBalls": [
-    "A1",
     "A2",
     "A6",
     "A13",
