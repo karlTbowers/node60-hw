@@ -622,14 +622,10 @@
     "WKPU[21]",
     "ADC0_P7"
    ],
-   "net": "T1S_IRQ_L",
-   "connects": [
-    "R508 10k to 3V3_MAIN",
-    "TP502 test point",
-    "U501 IRQ_L"
-   ],
-   "externalPull": "10k up to 3V3_MAIN (R508)",
-   "function": "EIRQ[17]"
+   "net": null,
+   "connects": [],
+   "externalPull": null,
+   "function": null
   },
   {
    "ball": "B4",
@@ -7305,10 +7301,14 @@
     "EIRQ[7]",
     "CMP0_IN3"
    ],
-   "net": null,
-   "connects": [],
-   "externalPull": null,
-   "function": null
+   "net": "T1S_IRQ_L",
+   "connects": [
+    "R508 10k to 3V3_MAIN",
+    "TP502 test point",
+    "U501 IRQ_L"
+   ],
+   "externalPull": "10k up to 3V3_MAIN (R508)",
+   "function": "EIRQ[7]"
   },
   {
    "ball": "R5",
@@ -9263,7 +9263,7 @@
     "RTS"
    ],
    "example": {
-    "TX": "M1",
+    "TX": "B3",
     "RX": "A2"
    },
    "blockedBy": {},
@@ -9300,6 +9300,7 @@
       "LPUART2_TX"
      ],
      "free": [
+      "B3",
       "M1",
       "M3",
       "U9"
@@ -9987,7 +9988,7 @@
     "SCK": "A6",
     "SIN": "B6",
     "SOUT": "A2",
-    "PCS": "D1"
+    "PCS": "B3"
    },
    "blockedBy": {},
    "signals": {
@@ -9999,6 +10000,7 @@
       "LPSPI2_PCS3"
      ],
      "free": [
+      "B3",
       "D1",
       "D6",
       "E2",
@@ -10064,7 +10066,7 @@
     "SCK": "M17",
     "SIN": "E2",
     "SOUT": "L17",
-    "PCS": "H14"
+    "PCS": "B3"
    },
    "blockedBy": {},
    "signals": {
@@ -10076,6 +10078,7 @@
       "LPSPI3_PCS3"
      ],
      "free": [
+      "B3",
       "H14",
       "H16",
       "H17",
@@ -10085,8 +10088,7 @@
       "K16",
       "M6",
       "M14",
-      "M15",
-      "R4"
+      "M15"
      ]
     },
     "SCK": {
@@ -10219,8 +10221,7 @@
      ],
      "free": [
       "C14",
-      "D13",
-      "R4"
+      "D13"
      ]
     },
     "SCK": {
@@ -10786,6 +10787,9 @@
    ],
    "example": {},
    "blockedBy": {
+    "BCLK": [
+     "T1S_IRQ_L"
+    ],
     "D0": [
      "I2C0_TELEMETRY_SDA"
     ]
@@ -10795,9 +10799,7 @@
      "signals": [
       "SAI1_BCLK"
      ],
-     "free": [
-      "R4"
-     ]
+     "free": []
     },
     "D0": {
      "signals": [
@@ -10833,6 +10835,7 @@
     "ADC0_MA[2]",
     "ADC0_P2",
     "ADC0_P5",
+    "ADC0_P7",
     "ADC0_S8",
     "ADC0_S9",
     "ADC0_S10",
@@ -10852,6 +10855,7 @@
    "freeBalls": [
     "A2",
     "A13",
+    "B3",
     "B14",
     "B15",
     "B17",
@@ -11036,7 +11040,6 @@
     "P11",
     "P16",
     "R3",
-    "R4",
     "R8",
     "R11",
     "R17",
@@ -11320,6 +11323,7 @@
     "A2",
     "A8",
     "A13",
+    "B3",
     "B7",
     "B14",
     "C3",
@@ -11405,7 +11409,6 @@
     "R1",
     "R2",
     "R3",
-    "R4",
     "R8",
     "R9",
     "R11",
@@ -11438,13 +11441,12 @@
     "EIRQ[2]",
     "EIRQ[4]",
     "EIRQ[6]",
-    "EIRQ[17]",
+    "EIRQ[7]",
     "EIRQ[23]"
    ],
    "free": [
     "EIRQ[3]",
     "EIRQ[5]",
-    "EIRQ[7]",
     "EIRQ[8]",
     "EIRQ[9]",
     "EIRQ[10]",
@@ -11454,6 +11456,7 @@
     "EIRQ[14]",
     "EIRQ[15]",
     "EIRQ[16]",
+    "EIRQ[17]",
     "EIRQ[18]",
     "EIRQ[19]",
     "EIRQ[20]",
@@ -11473,6 +11476,7 @@
     "A6",
     "A13",
     "A17",
+    "B3",
     "B6",
     "B7",
     "B14",
@@ -11538,7 +11542,6 @@
     "P15",
     "P16",
     "R3",
-    "R4",
     "R8",
     "R9",
     "R11",
@@ -11582,6 +11585,7 @@
     "WKPU[14]",
     "WKPU[15]",
     "WKPU[18]",
+    "WKPU[21]",
     "WKPU[23]",
     "WKPU[30]",
     "WKPU[32]",
@@ -11611,6 +11615,7 @@
    ],
    "freeBalls": [
     "A2",
+    "B3",
     "B8",
     "B14",
     "C13",
@@ -11657,7 +11662,6 @@
    "free": [
     "CMP0_IN0",
     "CMP0_IN1",
-    "CMP0_IN3",
     "CMP0_IN4",
     "CMP0_IN7",
     "CMP0_OUT",
@@ -11669,7 +11673,6 @@
     "L4",
     "N1",
     "R3",
-    "R4",
     "T3",
     "T5"
    ]
@@ -11700,6 +11703,7 @@
     "CMP2_RRT"
    ],
    "freeBalls": [
+    "B3",
     "F8",
     "G4",
     "H4"

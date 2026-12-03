@@ -11810,7 +11810,7 @@
 		(uuid "7e8f6f83-7c61-562e-b693-2c0520c1c6d2")
 	)
 	(no_connect
-		(at 589.28 220.98)
+		(at 424.18 111.76)
 		(uuid "8013de66-ba0e-5ef3-8a0e-0c9ca9413e2f")
 	)
 	(no_connect
@@ -12641,7 +12641,7 @@
 	)
 	(wire
 		(pts
-			(xy 424.18 111.76) (xy 421.64 111.76)
+			(xy 589.28 220.98) (xy 586.74 220.98)
 		)
 		(stroke
 			(width 0)
@@ -15372,7 +15372,7 @@
 	)
 	(hierarchical_label "T1S_IRQ_L"
 		(shape input)
-		(at 421.64 111.76 180)
+		(at 586.74 220.98 180)
 		(effects
 			(font
 				(size 1.27 1.27)

@@ -23,7 +23,7 @@ Rev A listed Zephyr as a basis requirement (REQ-FW-001) and relied on it in seve
 | Function | Node60 part / peripheral | Zephyr compatible | Status |
 |---|---|---|---|
 | Pin mux | SIUL2 | `nxp,s32k3-siul2-pinctrl` | Upstream |
-| GPIO and pin interrupts | SIUL2 GPIO + EIRQ | `nxp,siul2-gpio`, `nxp,siul2-eirq` | Upstream. Every interrupt ball in the pin plan is in the driver's EIRQ map, on distinct lines (0, 1, 2, 6, 17, 23; line 4 added for `INA228_ALERT_L` on 2026-11-19, DEC-028) |
+| GPIO and pin interrupts | SIUL2 GPIO + EIRQ | `nxp,siul2-gpio`, `nxp,siul2-eirq` | Upstream. Every interrupt ball in the pin plan is in the driver's EIRQ map, on distinct lines (0, 1, 2, 6, 17, 23; line 4 added for `INA228_ALERT_L` on 2026-11-19, DEC-028; line 17 became line 7 on 2026-12-03, when the user moved `T1S_IRQ_L` from B3 to R4) |
 | Output switch SPI | LPSPI3 / 4 / 5 | `nxp,lpspi` | Upstream; native PCS0 chip selects |
 | Output switch device | TPS2HCS08A-Q1 × 3 | none | **Out-of-tree driver to write**, three instances |
 | Log flash | LPSPI2 + IS25LP032D | `nxp,lpspi` + `jedec,spi-nor` | Upstream (FCB, NVS) |

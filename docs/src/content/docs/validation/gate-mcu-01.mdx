@@ -1,9 +1,19 @@
 ---
 title: GATE-MCU-01 result
-description: S32K344EHT1MMMST package map audit, all 257 balls, passed 2026-10-28; re-run for DEC-018 passed 2026-10-30; open since 2026-11-19 for DEC-028's three balls, DEC-029's two and, since 2026-11-30, A1 for FLASH_HOLD_L.
+description: S32K344EHT1MMMST package map audit, all 257 balls, passed 2026-10-28; re-run for DEC-018 passed 2026-10-30; open since 2026-11-19 for DEC-028's three balls, DEC-029's two, since 2026-11-30 A1 for FLASH_HOLD_L and, since 2026-12-03, R4 for T1S_IRQ_L.
 ---
 
-**Open since 2026-11-19** for the three balls DEC-028 added (A12, B12, C12) and, since 2026-11-25, the two DEC-029 added (U1, T17) and, since 2026-11-30, A1 for `FLASH_HOLD_L`; see the re-runs below. The machine checks passed for all six; the user's sign-off is outstanding. **Passed on 2026-10-28; re-run passed on 2026-10-30.** The user signed off the audit of all 257 balls of U401 (S32K344EHT1MMMST, 257MAPBGA), after a machine cross-check that found no differences, and signed off the re-run for DEC-018's eight added balls on 2026-10-30.
+**Open since 2026-11-19** for the three balls DEC-028 added (A12, B12, C12) and, since 2026-11-25, the two DEC-029 added (U1, T17) , since 2026-11-30 A1 for `FLASH_HOLD_L` and, since 2026-12-03, R4 for `T1S_IRQ_L`; see the re-runs below. The machine checks passed for all seven; the user's sign-off is outstanding. **Passed on 2026-10-28; re-run passed on 2026-10-30.** The user signed off the audit of all 257 balls of U401 (S32K344EHT1MMMST, 257MAPBGA), after a machine cross-check that found no differences, and signed off the re-run for DEC-018's eight added balls on 2026-10-30.
+
+## Re-run for T1S_IRQ_L on R4: open since 2026-12-03
+
+On 2026-12-03 the user moved the PHY's interrupt line from ball B3 to R4, on the side of U401 that faces the PHY. B3 goes back to unconnected with a no-connect flag. **The gate is open until the user signs this re-run off.**
+
+| Ball | Port | Net | Function | IBIS port | BSDL cell | Pad state through reset |
+|---|---|---|---|---|---|---|
+| R4 | PTE8 | `T1S_IRQ_L` | EIRQ[7] | PTE8 | GPIO_136 | Hi-Z |
+
+Machine check, 2026-12-03: the library pin table (from NXP's IOMUX table), the IBIS model and the BSDL file (Hardware Design Package Rev. E2) give the same port for the ball, and EIRQ[7] is in the ball's alternate list. No other interrupt line uses EIRQ 7; the lines are now 0, 1, 2, 4, 6, 7 and 23, and line 17 is free again. Zephyr's `nxp_s32k344_m7.dtsi` (main, read 2026-12-03) maps PTE8 to EIRQ 7. R508 (10 kΩ to 3V3_MAIN) and TP502 stay on the line. The tables of 2026-10-28 below still show B3.
 
 ## Re-run for FLASH_HOLD_L: open since 2026-11-30
 

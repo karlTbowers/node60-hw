@@ -78,12 +78,12 @@ MDIO0_T1S_MDIO:
   pull: none
   note: R507 is the MDIO pull-up
 T1S_IRQ_L:
-  function: EIRQ[17]
+  function: EIRQ[7]
   group: irq
   dir: in
   pull: none
   edge: falling
-  note: PHY IRQ_N (open-drain, level); re-read the PHY status after the edge
+  note: PHY IRQ_N (open-drain, level); re-read the PHY status after the edge. On ball R4 (PTE8) since 2026-12-03 (user), on the BGA's side facing the PHY; B3 (PTA9, EIRQ[17]) until then
 T1S_TERM_END:
   function: GPIO
   group: gpio
