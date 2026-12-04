@@ -376,7 +376,13 @@ SWD_SWO:
   group: debug
   dir: out
   pull: none
-  note: J401 pin 6
+  note: J401 pin 6; the same ball is JTAG_TDO when the probe runs JTAG
+JTAG_TDI:
+  function: JTAG_TDI
+  group: debug
+  dir: in
+  pull: none
+  note: J401 pin 8, on ball F8 since 2026-12-04 (user), so J401 carries full JTAG as well as SWD (boundary scan of the BGA). Reset default function with the pad's internal pull-up. R421 (10 kΩ to 3V3_MAIN) has a footprint but is not fitted (user, 2026-12-04): NXP's HDG Rev. E2, Table 26, recommends a pull-up but calls it optional
 UART0_DEBUG_TX:
   function: LPUART0_TX
   group: uart

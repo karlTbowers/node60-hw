@@ -35,6 +35,7 @@ Rev A listed Zephyr as a basis requirement (REQ-FW-001) and relied on it in seve
 | T1S PHY | LAN8670 rev. D0 | `microchip,t1s-phy` | Upstream; supports LAN8670/1/2 rev. C1, C2 and D0, with PLCA |
 | Watchdog | SWT | `nxp,s32-swt` | Upstream (DEC-005) |
 | Console | LPUART0 | `nxp,lpuart` | Upstream |
+| Flash and debug | SWD on J401 | west's `jlink` runner, `--device=S32K344` | Upstream runner. SEGGER J-Link with `west flash` and `west debug` (user, 2026-12-03); the board's `board.cmake` in the firmware repo has to name the runner |
 | DMA (optional) | eDMA | `nxp,mcux-edma` | Upstream |
 
 ## Consequences

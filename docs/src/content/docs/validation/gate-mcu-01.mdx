@@ -1,9 +1,19 @@
 ---
 title: GATE-MCU-01 result
-description: S32K344EHT1MMMST package map audit, all 257 balls, passed 2026-10-28; re-run for DEC-018 passed 2026-10-30; open since 2026-11-19 for DEC-028's three balls, DEC-029's two, since 2026-11-30 A1 for FLASH_HOLD_L and, since 2026-12-03, R4 for T1S_IRQ_L.
+description: S32K344EHT1MMMST package map audit, all 257 balls, passed 2026-10-28; re-run for DEC-018 passed 2026-10-30; open since 2026-11-19 for DEC-028's three balls, DEC-029's two, since 2026-11-30 A1 for FLASH_HOLD_L, since 2026-12-03 R4 for T1S_IRQ_L and, since 2026-12-04, F8 for JTAG_TDI.
 ---
 
-**Open since 2026-11-19** for the three balls DEC-028 added (A12, B12, C12) and, since 2026-11-25, the two DEC-029 added (U1, T17) , since 2026-11-30 A1 for `FLASH_HOLD_L` and, since 2026-12-03, R4 for `T1S_IRQ_L`; see the re-runs below. The machine checks passed for all seven; the user's sign-off is outstanding. **Passed on 2026-10-28; re-run passed on 2026-10-30.** The user signed off the audit of all 257 balls of U401 (S32K344EHT1MMMST, 257MAPBGA), after a machine cross-check that found no differences, and signed off the re-run for DEC-018's eight added balls on 2026-10-30.
+**Open since 2026-11-19** for the three balls DEC-028 added (A12, B12, C12) and, since 2026-11-25, the two DEC-029 added (U1, T17) , since 2026-11-30 A1 for `FLASH_HOLD_L`, since 2026-12-03 R4 for `T1S_IRQ_L` and, since 2026-12-04, F8 for `JTAG_TDI`; see the re-runs below. The machine checks passed for all eight; the user's sign-off is outstanding. **Passed on 2026-10-28; re-run passed on 2026-10-30.** The user signed off the audit of all 257 balls of U401 (S32K344EHT1MMMST, 257MAPBGA), after a machine cross-check that found no differences, and signed off the re-run for DEC-018's eight added balls on 2026-10-30.
+
+## Re-run for JTAG_TDI on F8: open since 2026-12-04
+
+On 2026-12-04 the user had JTAG_TDI wired from ball F8 to pin 8 of the debug header J401, so the header carries full JTAG as well as SWD and the BGA can be boundary-scanned. Until then F8 was unconnected and debug was SWD only. **The gate is open until the user signs this re-run off.**
+
+| Ball | Port | Net | Function | IBIS port | BSDL cell | Pad state through reset |
+|---|---|---|---|---|---|---|
+| F8 | PTC5 | `JTAG_TDI` | JTAG_TDI | PTC5 | GPIO_69, `TAP_SCAN_IN` | JTAG_TDI with the internal weak pull-up |
+
+Machine check, 2026-12-04: the library pin table (from NXP's IOMUX table), the IBIS model and the BSDL file (Hardware Design Package Rev. E2) give the same port for the ball, and JTAG_TDI is in the ball's alternate list. The BSDL file names the four TAP pins as the board now wires them: TCK on GPIO_68 (F7, `SWD_CLK`), TMS on GPIO_4 (F6, `SWD_DIO`), TDO on GPIO_10 (G8, `SWD_SWO`) and TDI on GPIO_69 (F8), with TCK up to 10 MHz. The line has a pull-up footprint, R421 (10 kΩ to 3V3_MAIN, 0402), which is not fitted (user, 2026-12-04): NXP's Hardware Design Guidelines Rev. E2 (Table 26, section 4.2) recommend 4.7 to 10 kΩ on the JTAG signals but call it optional, since the pad has an internal weak pull-up. The tables of 2026-10-28 below still show F8 as unused.
 
 ## Re-run for T1S_IRQ_L on R4: open since 2026-12-03
 
@@ -82,7 +92,7 @@ The library symbol was generated from the IOMUX table, so the IBIS and BSDL file
 - **Ball map:** 257 of 257 balls match. The 220 signal and oscillator balls match all three sources. The 37 supply balls match the IOMUX supply table, and their names match the IBIS model where it lists them.
 - **Functions:** all 43 used signals have their planned function on their ball. External interrupt lines are all different (EIRQ 0, 1, 2, 6, 17, 23).
 - **RMII:** TXD0/TXD1 sit on the opposite balls from NXP's TJA1100 example (PTD7/PTC2); each ball offers both data lines, so this is valid. CRS_DV, RX_ER, MDC and MDIO use NXP's other listed balls.
-- **Unused:** 177 balls are unconnected, including JTAG_TDI (F8): debug is SWD only. Unused GPIOs stay disabled, as the Hardware Design Guidelines Rev. E2 (Table 33) require.
+- **Unused:** 177 balls are unconnected, including JTAG_TDI (F8): debug is SWD only (F8 was wired to J401 on 2026-12-04; see the re-run above). Unused GPIOs stay disabled, as the Hardware Design Guidelines Rev. E2 (Table 33) require.
 
 ### Addendum, 2026-10-28 (DEC-017)
 
