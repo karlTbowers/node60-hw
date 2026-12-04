@@ -31,21 +31,21 @@ Totals on the form for the board (230 × 110 mm, 5 boards, S1000-2M, ENIG, 1 oz 
 
 - J1: "Compatible with via diameters from 0.15 to 0.55 mm".
 - J2: holes for every covering but untented "should be less than or equal to 0.5mm", and larger holes are "not recommended".
-- J4: "Via hole size: 0.2 to 0.5 mm". Annular ring "0.05 mm minimum, 0.075 mm preferred". Example pad/hole pairs 0.20/0.30, 0.20/0.35, 0.25/0.40, 0.30/0.40 and 0.30/0.45 ("Free"). Filled vias "should be placed more than 0.45 mm from regular PTHs or NPTHs".
+- J4: "Via hole size: 0.2 to 0.5 mm". Annular ring "0.05 mm minimum, 0.075 mm preferred". Example hole/pad pairs 0.20/0.30, 0.20/0.35, 0.25/0.40, 0.30/0.40 and 0.30/0.45 ("Free"). Filled vias "should be placed more than 0.45 mm from regular PTHs or NPTHs".
 - J3 tooltip: "Vias should be at most 0.5 mm in diameter to avoid incomplete filling. Vias violating this size will be left unfilled."
 
 Design to 0.20 to 0.50 mm holes with a ring of 0.075 mm or more. On the hand-route board no via's hole edge is within 0.45 mm of a PTH or NPTH hole edge (44 such holes checked).
 
 **Which vias get filled.** This is the important one. The quote-form tooltip says: "If you choose Epoxy/Copper paste Filled & Capped, only untented vias ≤ 0.3mm will be filled with epoxy resin. For tented vias, only those ≤ 0.5mm will be filled. Please remark when…". It then lists what a remark should cover: "Untented vias between 0.3mm-0.5mm need to be filled", specific sizes or areas, or "Your Gerber includes a via plugging/filling layer". J2 says: "please leave a note or upload an image along with your design files to explain which vias should be filled. Alternatively, you can specify to fill all vias of a particular diameter."
 
-A via in an SMD pad sits in the pad's mask opening, so it is untented on that side. **A via in a pad with a hole over 0.30 mm is not filled unless the order says so.** On the board that covers:
+A via in an SMD pad sits in the pad's mask opening, so it is untented on that side. The tooltip doesn't say whether "0.3mm" is the drill or the pad. J2's "via holes… ≤ 0.5mm" suggests the drill, but JLCPCB calls the pad the "via diameter" elsewhere, so this is an inference and goes to JLCPCB as question (d). If it means the drill, **a via in a pad with a hole over 0.30 mm is not filled unless the order says so.** On the board that covers:
 
 - `main`'s nine 0.60/0.33 mm vias in U501's exposed pad.
 - Any 0.80/0.40 mm preset placed in a pad. None are used today.
 
 **Flatness.** J2's quality standard for epoxy- and copper-filled vias, verbatim: "Hole surface copper thickness ≥ 5um, leveled solder pads have a 127um depression and protrusion within 50um." It is ambiguous: 127 µm and 50 µm may be the depression and protrusion limits, or something else. It goes to JLCPCB as question (c). J4 gives cap plating "of up to 25μm". The form's "Dimple ≤ 10μm" line belongs to the HDI blind-via process, not to this one.
 
-**PCBA.** J6 states no condition on vias in pads. It lists BGA support (pitch 0.5 mm standard) and X-ray for BGAs. J5 says via-in-pad under BGA pads must be epoxy or copper filled and capped, never ink plugged.
+**PCBA.** J6 states no condition on vias in pads. Its table gives a minimum BGA spacing of 0.5 mm (Economic) and 0.3 mm (Standard), with X-ray for BGAs. J5 says via-in-pad under BGA pads must be epoxy or copper filled and capped, never ink plugged.
 
 **Other.**
 
@@ -72,7 +72,7 @@ What the pages say:
 | 0.60 / 0.30 mm | 0.15 mm | Hole + 0.30 |
 | 0.80 / 0.40 mm | 0.20 mm | Hole + 0.40 |
 
-**Copper weight and paid options.** The form offers inner copper of 0.5, 1 and 2 oz, and the board keeps 2 oz (DEC-027: the VBAT planes). If 0.254 mm did apply to vias, 1 oz inner would bring it to the 1 oz PTH figures: 0.15 mm minimum, 0.20 mm recommended. That still wouldn't pass any 0.20 mm-hole via that fits between U401's balls, and it would undo the reason for DEC-027. The form has no paid option that tightens the via ring: no "high-spec" or "advanced" ring choice. Its only via options are the hole-size tiers in §3. If JLCPCB answers that 2 oz inner vias need more, the fallback is §3's "unused inner pads removed" column, not a different copper weight.
+**Copper weight and paid options.** The form offers inner copper of 0.5, 1 and 2 oz, and the board keeps 2 oz (DEC-027: the VBAT planes). If 0.254 mm did apply to vias, 1 oz inner would bring it to the 1 oz PTH figures: 0.15 mm minimum, 0.20 mm recommended. That still wouldn't pass any 0.20 mm-hole via that fits between U401's balls, and it would undo the reason for DEC-027. The form has no option that changes the via ring. On 2026-12-04 its High-spec Options section held outer and inner copper, Specify Stackup, Via Covering, the min-via tiers (§3), outline tolerance and Confirm Production File. The Advanced Options fields recorded on 2026-11-01 (`docs/src/content/docs/pcb-fabrication.mdx`, Quote form selections) are Kelvin test, paper, appearance class, silkscreen, box, inspection report and remark. None of them is a via or ring choice. If JLCPCB answers that 2 oz inner vias need more, the fallback is §3's "unused inner pads removed" column, not a different copper weight.
 
 ## 3. Recommended via set
 
@@ -104,17 +104,21 @@ J3's tooltip: "additional charge is needed for 0.2mm hole/0.4mm diameter, while 
 
 **Recommendation: keep the five presets.** Change how two of them are used and how the order is written, and leave the U401 vias as they are.
 
-1. **BGA via 0.35 / 0.20 mm. Keep.** Its ring is J4's preferred 0.075 mm, its pad is J1's preferred hole + 0.15, and it is the only size in the table that keeps 0.15 mm In3 webs with the inner pads kept. Nothing on the board changes. If JLCPCB refuses a 0.075 mm ring on the 2 oz inner layers, **set U401's vias to keep pads on connected layers only**: the webs rise to 0.20 mm, and the pad that remains on an inner layer is where the via joins a plane (merged into it) or an In2/In3 track (a real ring). If those need more, grow those vias to 0.40 / 0.20 (0.10 ring, 0.20 web). That is a via-property change plus a zone refill, not a re-route. Check it on a copy with DRC before relying on it.
+1. **BGA via 0.35 / 0.20 mm. Keep.** Its ring is J4's preferred 0.075 mm, its pad is J1's preferred hole + 0.15, and with 0.30 / 0.20 (whose 0.05 mm ring is only JLCPCB's minimum) it is one of only two sizes in the table that keep at least 0.15 mm In3 webs with the inner pads kept. Nothing on the board changes. If JLCPCB refuses a 0.075 mm ring on the 2 oz inner layers, **set U401's vias to keep pads on connected layers only**: by arithmetic (not yet tried in KiCad) the webs rise to 0.20 mm, and the pad that remains on an inner layer is where the via joins a plane (merged into it) or an In2/In3 track (a real ring). If those need more, grow those vias to 0.40 / 0.20 (0.10 ring, 0.20 web). That is a via-property change plus a zone refill, not a re-route. Check it on a copy with DRC before relying on it.
 2. **Default via 0.45 / 0.25 mm. Keep.** Free, 0.10 mm ring, and 8:1 aspect ratio at 2.0 mm. 0.45 / 0.20 is free too and gives a 0.125 mm ring, but at 10:1 it plates less evenly and has more resistance. That isn't worth changing 2,400 routed vias.
-3. **In-pad power via 0.60 / 0.30 mm.** Use this, not 0.80 / 0.40, for vias in FET tabs, switch thermal pads and U501's exposed pad: 0.30 mm holes are filled even when untented. Keep 0.80 / 0.40 for tented vias outside pads; tented vias up to 0.5 mm are filled. On `main`, U501's nine 0.60/0.33 mm vias would not be filled as drawn. Either make them 0.60/0.30 (Microchip's C04-2500 gives 0.33 mm, "filled or tented") or name them in the order remark.
+3. **Vias in power and thermal pads.** Nothing changes on the board. The FET-tab and switch-pad vias are 0.45 / 0.25 mm on both boards, and every in-pad via on the hand-route board has a hole of 0.30 mm or less. When a larger via must go in a pad, pick 0.60 / 0.30 rather than 0.80 / 0.40: its hole is at the default fill limit (if the limit means the drill). Keep 0.80 / 0.40 for tented vias outside pads; tented vias up to 0.5 mm are filled. U501's exposed-pad vias stay 0.60 / 0.33 mm as Microchip's C04-2500 asks (handbook chapter 05: "follow each datasheet's thermal-via recommendation"), and the order remark names 0.33 mm so they are filled. Neither 0.60 / 0.30 nor 0.80 / 0.40 fits between U401's balls: their pads come 0.096 mm and −0.004 mm from the ball pads, against 0.10 mm in ESCAPE_U401, and leave no In3 web.
 4. **Copper paste: not worth it.** Take a 0.25 mm via with 18 µm plating (J1). The barrel conducts about 0.0131 mm² × 390 W/(m·K); the 8 W/(m·K) paste core adds about 6 % (7 % for a 0.30 mm hole), and epoxy (not stated, about 0.3–0.5) adds well under 1 %. That makes $352.80 for about 6 % more heat per via. Adding more 0.45/0.25 vias to the FET tabs does more. Copper paste doesn't lower the electrical resistance noticeably either.
-5. **Order remark** (wording in §4) so every via, in a pad or not, is filled and capped. Also tick **Confirm Production File** to check JLCPCB's filled-via map before production. J2 recommends it, and the orders over $300 already force it.
+5. **Order remark**, whatever JLCPCB answers, so every via, in a pad or not, is filled and capped:
+
+   > Via covering: epoxy filled and capped on ALL vias, both sides, including untented vias inside SMD pads. Via drills used: 0.20, 0.25, 0.30, 0.33 and 0.40 mm; fill every one of them. Please send the production file for approval.
+
+   Add KiCad's IPC-4761 filling and capping drill files if JLCPCB asks for them in (d). Also tick **Confirm Production File** to check JLCPCB's filled-via map before production. J2 recommends it, and the orders over $300 already force it.
 
 **Effect on the quote:** none. The board stays on the 0.2 mm option (+$37.90) that it was quoted with. The U401 vias are the only ones that need it (on the hand-route board: 51 × 0.35/0.20, 50 of them under U401, plus 6 × 0.40/0.20). The 0.15 mm tier gains nothing. It costs $19.68 more and runs at 13:1.
 
-**Hand-route board survey** (`e17637f`; KiCad Python, read only, `survey.py` in the session scratchpad):
+**Hand-route board survey** (`e17637f`; KiCad Python, read only: `survey.py` and `pth.py` in this folder, run on a copy from `git show layout/hand-route:node60.kicad_pcb`):
 
-| Via | Count | In U401's outline | In a same-net SMD pad |
+| Via | Count | In U401's footprint bounding box | In a same-net SMD pad |
 |---|---|---|---|
 | 0.35 / 0.20 | 51 | 50 | 29 (decaps) |
 | 0.40 / 0.20 | 6 | 1 | 5 |
@@ -131,7 +135,7 @@ No in-pad via has a hole over 0.30 mm, so every via in a pad on the hand-route b
 > (a) Does the "PTH annular ring 2 oz: 0.254 mm or above" rule on your capabilities page apply to vias on 2 oz inner layers, or only to component through-holes? Our smallest via is a 0.35 mm pad on a 0.20 mm drill (0.075 mm ring), used on all layers. Others are 0.40/0.20, 0.45/0.25, 0.60/0.30 and 0.80/0.40 mm. If 0.075 mm is not accepted on the 2 oz inner layers, what is the smallest inner-layer via pad you accept for a 0.20 mm and a 0.25 mm drill?
 > (b) Do you accept vias with their unused (non-functional) inner-layer pads removed? Do you remove non-functional pads yourselves at CAM, or keep them as drawn?
 > (c) Your via-covering article gives the quality standard for filled and capped vias as "leveled solder pads have a 127um depression and protrusion within 50um". What are the maximum dimple (depression) and maximum protrusion of a capped via in a pad, and the minimum cap copper thickness?
-> (d) We want every via filled and capped, including untented vias in SMD pads with drills of 0.20, 0.25 and 0.30 mm, and tented vias up to 0.40 mm. Is the remark "Fill and cap all vias (drill 0.20, 0.25, 0.30, 0.33 and 0.40 mm), including vias in SMD pads" enough? Or should we supply KiCad's IPC-4761 filling/capping drill files or a separate via-fill layer?
+> (d) Your quote form says that with Epoxy Filled & Capped "only untented vias ≤ 0.3mm will be filled". Is that 0.3 mm the drill diameter or the via pad diameter? We want every via filled and capped, including untented vias in SMD pads with drills of 0.20, 0.25, 0.30 and 0.33 mm, and tented vias up to 0.40 mm. Is the remark "Fill and cap all vias (drill 0.20, 0.25, 0.30, 0.33 and 0.40 mm), including vias in SMD pads" enough? Or should we supply KiCad's IPC-4761 filling/capping drill files or a separate via-fill layer?
 > (e) Are 0.20 mm drills through 2.0 mm (10:1) filled and capped reliably, or would you prefer 0.25 mm drills wherever there is room?
 >
 > Thank you.
@@ -139,5 +143,5 @@ No in-pad via has a hole over 0.30 mm, so every via in a pad on the hand-route b
 ## Follow-ups (not done here)
 
 - **U501's exposed pad has no vias on `layout/hand-route`.** Microchip asks for a 3 × 3 array (F01 on `main`). Restore it before sign-off, with 0.30 mm holes or an order remark.
-- If JLCPCB refuses (a): trial "connected layers only" on U401's vias on a copy of the board, with DRC and `plane_pieces.py` on In3.
+- If JLCPCB refuses (a): trial "connected layers only" on U401's vias on a copy of the board, with DRC and `plane_pieces.py` on In3. The 0.20 mm webs are arithmetic until then.
 - The docs pages (`pcb-settings.mdx`, `pcb-fabrication.mdx`) describe `main`'s board of 2026-11-13. Their via counts change once the hand-route lands.
