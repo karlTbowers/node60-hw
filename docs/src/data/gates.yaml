@@ -47,7 +47,7 @@
 - id: GATE-TMP-02
   title: TMP175 interface
   group: temperature
-  evidence: Verify address straps, shared-bus operation with INA228, startup, readback, fault handling, and optional ALERT interrupt
+  evidence: Verify address straps, operation on its own bus (LPI2C1, DEC-028), startup, readback, fault handling, and the ALERT interrupt
   blocks: Firmware baseline
   status: open
   page: subsystems/temperature
@@ -160,9 +160,9 @@
 - id: GATE-MCU-01
   title: Package map
   group: freeze
-  evidence: S32K344EHT1MMMST package-specific pin audit of all 257 balls (signal, power and unused) against NXP's ball map and IOMUX table, including EXTAL/XTAL for the 16 MHz crystal (DEC-015) and the unused-pin handling. Passed 2026-10-28; re-run for DEC-018's eight added balls (A15, A16, B13, G16, E14, E15, F14, G15) and passed 2026-10-30
+  evidence: 'S32K344EHT1MMMST package-specific pin audit of all 257 balls (signal, power and unused) against NXP''s ball map and IOMUX table, including EXTAL/XTAL for the 16 MHz crystal (DEC-015) and the unused-pin handling. Passed 2026-10-28; re-run for DEC-018''s eight added balls (A15, A16, B13, G16, E14, E15, F14, G15) and passed 2026-10-30. Open again since 2026-11-19 for DEC-028''s three added balls (A12, B12, C12) since 2026-11-25 for DEC-029''s two (U1, T17) since 2026-11-30 for A1 (FLASH_HOLD_L), since 2026-12-03 for R4 (T1S_IRQ_L, moved from B3) and since 2026-12-04 for F8 (JTAG_TDI to J401 pin 8): the IOMUX, IBIS and BSDL checks passed for the first five on 2026-11-25, for A1 on 2026-11-30, for R4 on 2026-12-03 and for F8 on 2026-12-04, and the user''s sign-off is outstanding'
   blocks: Schematic
-  status: passed
+  status: open
   page: subsystems/compute
   result: /node60-hw/validation/gate-mcu-01/
 

@@ -78,12 +78,12 @@ MDIO0_T1S_MDIO:
   pull: none
   note: R507 is the MDIO pull-up
 T1S_IRQ_L:
-  function: EIRQ[17]
+  function: EIRQ[7]
   group: irq
   dir: in
   pull: none
   edge: falling
-  note: PHY IRQ_N (open-drain, level); re-read the PHY status after the edge
+  note: PHY IRQ_N (open-drain, level); re-read the PHY status after the edge. On ball R4 (PTE8) since 2026-12-03 (user), on the BGA's side facing the PHY; B3 (PTA9, EIRQ[17]) until then
 T1S_TERM_END:
   function: GPIO
   group: gpio
@@ -269,13 +269,32 @@ I2C0_TELEMETRY_SCL:
   group: i2c
   dir: od
   pull: none
-  note: INA228 (U202) and TMP175 (U203); R406 is the bus pull-up
+  note: INA228 (U202) alone on this bus since 2026-11-19; R406 is the bus pull-up
 I2C0_TELEMETRY_SDA:
   function: LPI2C0_SDA
   group: i2c
   dir: od
   pull: none
   note: R407 is the bus pull-up
+I2C1_TEMP_SCL:
+  function: LPI2C1_SCL
+  group: i2c
+  dir: od
+  pull: none
+  note: TMP175 (U203) alone on this bus (user, 2026-11-19); R419 is the bus pull-up
+I2C1_TEMP_SDA:
+  function: LPI2C1_SDA
+  group: i2c
+  dir: od
+  pull: none
+  note: R420 is the bus pull-up
+INA228_ALERT_L:
+  function: EIRQ[4]
+  group: irq
+  dir: in
+  pull: none
+  edge: falling
+  note: INA228 ALERT (U202), open-drain, active low by default; R213 pull-up (user, 2026-11-19)
 TMP175_ALERT_L:
   function: EIRQ[23]
   group: irq
@@ -289,6 +308,21 @@ LM_FLT_L:
   pull: none
   edge: falling
   note: LM74910H fault (U201)
+
+# Regulator power-good lines (DEC-029, 2026-11-25). Open drain, high = good; pull-ups R310/R311 10 kΩ to 3V3_MAIN
+# on the regulators sheet. Plain inputs here; each ball is on a free EIRQ line if firmware wants an edge.
+3V3_MAIN_PG:
+  function: GPIO
+  group: gpio
+  dir: in
+  pull: none
+  note: U302 (LMQ66430) PG, R310 pull-up, TP309. Low below 89-94.2 % or above 104-111 % of 3.3 V; U304 resets the MCU at 3.10 V, so firmware sees it low only on overvoltage or at start-up. EIRQ[8] is free on this ball
+1V5_CORE_PG:
+  function: GPIO
+  group: gpio
+  dir: in
+  pull: none
+  note: U303 (TPS628502) PG, R311 pull-up, TP310. Low below 87-93 % or above 107-113 % of 1.5 V, in soft start and in thermal shutdown. EIRQ[18] is free on this ball
 
 # Log flash (IS25LP032D, U402)
 SPI2_FLASH_SCK_MCU:
@@ -316,6 +350,13 @@ SPI2_FLASH_CS_L:
   pull: none
   init: high
   note: R401 holds the flash deselected through reset
+FLASH_HOLD_L:
+  function: GPIO
+  group: gpio
+  dir: out
+  pull: none
+  init: high
+  note: U402 pin 7 (HOLD#/RESET#/IO3), on ball A1 since 2026-11-30 (user); R403 holds it high through reset, TP425. Set it high before the first flash access. The ball's only other function is EIRQ[26]
 
 # Debug and service
 SWD_CLK:
@@ -335,7 +376,13 @@ SWD_SWO:
   group: debug
   dir: out
   pull: none
-  note: J401 pin 6
+  note: J401 pin 6; the same ball is JTAG_TDO when the probe runs JTAG
+JTAG_TDI:
+  function: JTAG_TDI
+  group: debug
+  dir: in
+  pull: none
+  note: 'J401 pin 8, on ball F8 since 2026-12-04 (user), so J401 carries full JTAG as well as SWD (boundary scan of the BGA). Reset default function with the pad''s internal pull-up. R421 (10 kΩ to 3V3_MAIN) has a footprint but is not fitted (user, 2026-12-04): NXP''s HDG Rev. E2, Table 26, recommends a pull-up but calls it optional'
 UART0_DEBUG_TX:
   function: LPUART0_TX
   group: uart

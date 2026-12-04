@@ -6,15 +6,35 @@ description: JLCPCB instant quotes for Node60's 230 × 110 mm board in 6 and 8 l
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import Ref from '../../components/Ref.astro';
 
-**Node60 is built on 6 layers, 2.0 mm, by JLCPCB, on its stackup JLC062012-1080** (<Ref id="DEC-027" />, 2026-11-03). <Ref id="DEC-023" /> made the board 2.0 mm thick because JLCPCB builds 6 and 8 layers only up to 2.0 mm, and <Ref id="DEC-024" /> shrank it to 230 × 110 mm. The outer copper weight (below) and the via option are still open. This page holds the JLCPCB prototype quotes that led to the choice (<Ref id="S34" />), taken on **2026-11-01**, with every selection on JLCPCB's quote form so they can be rebuilt by hand, the stackup JLCPCB builds for each, and the via stack.
+**Node60 is built on 6 layers, 2.0 mm, by JLCPCB, on its stackup JLC062012-1080, in Nan Ya NP-175F** (<Ref id="DEC-027" />, 2026-11-03; laminate since rev. C, 2026-12-04). <Ref id="DEC-023" /> made the board 2.0 mm thick because JLCPCB builds 6 and 8 layers only up to 2.0 mm, and <Ref id="DEC-024" /> shrank it to 230 × 110 mm. The outer copper weight (below) and the via option are still open. This page holds the JLCPCB prototype quotes that led to the choice (<Ref id="S34" />), taken on **2026-11-01**, with every selection on JLCPCB's quote form so they can be rebuilt by hand, the stackup JLCPCB builds for each, and the via stack, and the laminate quotes of **2026-12-04**.
 
 <Aside type="caution" title="Dated observations, not quotes">
-These are instant prices from JLCPCB's web form on 2026-11-01, without Gerbers. JLCPCB reviews the real files after upload and may change the price. Re-quote before ordering.
+These are instant prices from JLCPCB's web form on 2026-11-01 and 2026-12-04, without Gerbers. JLCPCB reviews the real files after upload and may change the price. Re-quote before ordering.
 </Aside>
 
-## Results
+## Laminate (2026-12-04)
 
-Five boards, 230 × 110 mm, Shengyi S1000-2M (Tg 170), ENIG, 1 oz outer and 2 oz inner copper, epoxy-filled and capped vias with a 0.20 mm minimum hole. Only the layer count and the thickness change.
+On 2026-12-04 the form no longer offered Shengyi S1000-2M on JLC062012-1080: with S1000-2M only JLC062012-3313 can be chosen, and with 1080 chosen S1000-2M is greyed out. The user kept the stackup and chose **Nan Ya NP-175F** ("NP175F-TG170" on the form; <Ref id="DEC-027" /> rev. C). Same board as below: five boards, 230 × 110 mm, 6 layers, 2.0 mm, ENIG 1 U", 1 oz outer and 2 oz inner copper, epoxy filled and capped vias, 7–8 days, before shipping.
+
+| Laminate | Tg | Z expansion 50–260 °C | Stackups offered | 0.2 mm via option | 0.3 mm via option |
+|---|---|---|---|---:|---:|
+| **Nan Ya NP-175F (chosen), JLC062012-1080** | 170–175 °C (<Ref id="S46" />) | ≤ 3.0 % | 1080, 3313, 2116 | **$228.20** | $190.30 |
+| Shengyi S1000-2M, JLC062012-3313 | 180 °C DSC (<Ref id="S45" />) | 2.4 % | 3313 only | $369.79 | $331.89 |
+| Shengyi S1000-2M, no stackup specified | 180 °C DSC | 2.4 % | JLCPCB chooses | $263.21 | $225.31 |
+| Nan Ya NP-155F, JLC062012-1080 | 150–155 °C | not found | 1080, 3313, 2116 | $227.79 | not read |
+| Kingboard KB-6165, JLC062012-1080 | 153 °C (<Ref id="S47" />) | 3 % | 1080, 3313, 2116 | $227.38 | not read |
+| JLCPCB FR4 TG155 (no maker named), JLC062012-1080 | 155 °C | not published | 1080, 3313, 2116 | $223.44 | not read |
+| JLCPCB FR4 TG135 (no maker named), JLC062012-1080 | 135 °C | not published | 1080, 3313, 2116 | not allowed (the form switches to TG155) | $181.60 |
+
+- **Stackup fee.** JLC062012-3313 adds a $105.53 stackup fee with any laminate (NP-175F on 3313 is $334.78) and pushes the order over $300, which locks Confirm Production File on ($1.05). JLC062012-1080 has no fee.
+- **Material charge.** NP-175F $8.70, NP-155F $8.29, KB-6165 $7.88, FR4 TG155 $3.94, S1000-2M $43.71, FR4 TG135 none.
+- **Via options** (0.2 mm option: $19.68 plus the 4-wire Kelvin test it forces, $18.22) and **copper-paste fill** (+$351.75 with any laminate) are as in [Via stack](#via-stack).
+- **Laminate figures** are typical values for reference. S1000-2M's are from Shengyi's own data sheet; NP-175F's from third-party copies of Nan Ya's NP-175FR and NP-175FM sheets (Nan Ya's site didn't load); KB-6165's from Kingboard's product list, where it isn't among the automotive laminates.
+- **The board file doesn't change:** its stackup names the glass styles (1080 × 2, 2116 × 3) and JLCPCB's 1080 stackup is the same on NP-175F, as the form's View Stackup shows.
+
+## Results (2026-11-01)
+
+Five boards, 230 × 110 mm, Shengyi S1000-2M (Tg 170; replaced by NP-175F on 2026-12-04, see above), ENIG, 1 oz outer and 2 oz inner copper, epoxy-filled and capped vias with a 0.20 mm minimum hole. Only the layer count and the thickness change.
 
 | | 6 layers, 2.0 mm (chosen) | 6 layers, 1.6 mm | 8 layers, 1.6 mm | 8 layers, 2.0 mm |
 |---|---:|---:|---:|---:|
@@ -102,7 +122,7 @@ Every field on JLCPCB's quote form (<Ref id="S34" />), top to bottom, as set for
 
 **When rebuilding a quote, check the form after every change.** It resets fields without saying so:
 
-- Choosing 6 or 8 layers switches the product to Advanced PCB/PCBA. The material starts at FR4 TG135 on 6 layers; pick Shengyi S1000-2M. With the 0.2 mm via on 6 layers JLCPCB requires Tg 155 or better and greys out the TG135 and NP-140F materials.
+- Choosing 6 or 8 layers switches the product to Advanced PCB/PCBA. The material starts at FR4 TG135 on 6 layers; pick NP175F-TG170 (S1000-2M on 2026-11-01; since 2026-12-04 S1000-2M can't be combined with JLC062012-1080, see [Laminate](#laminate-2026-12-04)). With the 0.2 mm via on 6 layers JLCPCB requires Tg 155 or better and greys out the TG135 and NP-140F materials.
 - Changing the thickness sets Specify Stackup back to No on 6 layers.
 - Going from 6 to 8 layers set the surface finish back to OSP.
 - Going from 1.6 to 2.0 mm on 8 layers set the inner copper back to 0.5 oz.
@@ -237,14 +257,15 @@ The same in all four quotes. JLCPCB's standard multilayer process makes through 
 | Minimum drill | 0.20 mm (KiCad rule `min_through_hole_diameter`); Default class 0.25 mm. Via presets in the PCB editor: 0.35/0.20, 0.40/0.20, 0.45/0.25, 0.60/0.30 and 0.80/0.40 mm (see [KiCad PCB settings](../pcb-settings/)) | `node60.kicad_pro` |
 | Minimum pad | 0.35 mm (rule `min_via_diameter`, annular ring ≥ 0.075 mm); Default class 0.45 mm. JLCPCB wants the pad 0.10 mm larger than the hole, 0.15 mm preferred | `node60.kicad_pro`, <Ref id="S35" /> |
 | Aspect ratio at 0.20 mm | 10 : 1 at 2.0 mm, 8 : 1 at 1.6 mm | |
-| Quote option | Min via hole size/diameter 0.2mm/(0.3/0.35mm): $19.68 plus the forced 4-wire Kelvin test, $18.22 | Quote form |
+| Quote option | Min via hole size/diameter 0.2mm/(0.3/0.35mm): $19.68 plus the forced 4-wire Kelvin test, $18.22. Re-read on 2026-12-04 for the 6-layer, 2.0 mm board: 0.3 mm option free, 0.25 mm $18.63 + $18.22, 0.2 mm $19.68 + $18.22, 0.15 mm $39.36 + $18.22; the 0.1 mm option needs a board of 1.0 mm or less. A 0.20 or 0.25 mm hole costs nothing extra when its pad is 0.45 mm or more | Quote form |
 | Hole plating | 18 µm average | <Ref id="S35" /> |
-| Fill and cap | Epoxy filled and copper capped, free on 6 layers and up. Tented vias up to 0.5 mm and untented vias up to 0.3 mm are filled. Capped vias can sit in pads, including the BGA's | Quote form, <Ref id="S35" /> |
+| Fill and cap | Epoxy filled and copper capped (POFV), free and the default on 6 layers and up; Tented and Plugged can't be chosen there. Copper-paste filled and capped (8 W/(m·K) fill) is the paid alternative: $351.75 for five boards (2026-12-04), worth about 6 % more heat per 0.25 mm via, so not used. Tented vias up to 0.5 mm and untented vias up to 0.3 mm (probably the drill; asked of JLCPCB) are filled by default. A via in a pad is untented, so the order remark asks for every via to be filled. Holes 0.15–0.55 mm (capabilities page); 0.5 mm at most (via-covering article); POFV ring 0.05 mm minimum, 0.075 mm preferred, and filled vias more than 0.45 mm from PTH and NPTH holes (2022 news). Capped vias can sit in pads, including the BGA's | Quote form, <Ref id="S35" />, <Ref id="S42" />, <Ref id="S43" />, <Ref id="S44" /> |
+| Capped-via flatness | Via-covering article: cap copper ≥ 5 µm, "leveled solder pads have a 127um depression and protrusion within 50um" (ambiguous; asked of JLCPCB, see `placement/2026-12-04-jlc-vias/REPORT.md`) | <Ref id="S42" /> |
 | Tenting, filling, capping | Tented both sides, filled and capped (`node60.kicad_pcb` via protection; filling and capping set 2026-11-04 to match the order) | `node60.kicad_pcb` |
 | Inner-layer clearance | Via hole to copper ≥ 0.20 mm, so plane antipads ≥ hole + 0.40 mm (0.60 mm for a 0.20 mm hole) | <Ref id="S35" /> |
 | Hole to hole | Via to via ≥ 0.20 mm; pad holes ≥ 0.45 mm | <Ref id="S35" /> |
 | Track and space by copper | 1 oz multilayer: 0.09 / 0.09 mm (0.076 mm allowed in BGA fan-outs). 2 oz: 0.15 / 0.15 mm, so any signal routed on a 2 oz inner layer needs 0.15 mm | <Ref id="S35" /> |
-| PTH annular ring | 1 oz multilayer: 0.20 mm recommended, 0.15 mm minimum; 2 oz: 0.254 mm (applies to the AT13/ATM13 and other through-hole pads on the 2 oz inner layers) | <Ref id="S35" /> |
+| PTH annular ring | 1 oz multilayer: 0.20 mm recommended, 0.15 mm minimum; 2 oz: 0.254 mm (applies to the AT13/ATM13 and other through-hole pads on the 2 oz inner layers). JLCPCB's pages give vias their own rule (pad ≥ hole + 0.10 mm, + 0.15 preferred, no copper weight given); whether 0.254 mm also applies to vias on the 2 oz inner layers is open with JLCPCB (see [KiCad PCB settings](../pcb-settings/#open-with-jlcpcb)) | <Ref id="S35" /> |
 
 The small via option is there for the S32K344's 0.8 mm-pitch LFBGA-257 (0.34 mm ball pads). Dog-bone vias sit on a 0.8 mm grid between the balls. A 0.45 mm via pad still clears the balls (0.17 mm), but leaves only 0.35 mm between neighbouring vias; passing one 0.10 mm track between them at the Default class's 0.15 mm clearance needs a via pad of 0.40 mm or less, and JLCPCB charges the via surcharge for any pad under 0.45 mm. If the BGA is fanned out with vias in the pads instead (capped vias allow it), the argument changes; the routing will decide.
 

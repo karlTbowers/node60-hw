@@ -15,10 +15,14 @@
    "alternates": [
     "EIRQ[26]"
    ],
-   "net": null,
-   "connects": [],
-   "externalPull": null,
-   "function": null
+   "net": "FLASH_HOLD_L",
+   "connects": [
+    "R403 10k to 3V3_MAIN",
+    "TP425 test point",
+    "U402 HOLD_L/RESET_L/IO3"
+   ],
+   "externalPull": "10k up to 3V3_MAIN (R403)",
+   "function": "GPIO"
   },
   {
    "ball": "A2",
@@ -241,6 +245,7 @@
    "net": "TMP175_ALERT_L",
    "connects": [
     "R211 10k to 3V3_MAIN",
+    "TP211 test point",
     "U203 ALERT"
    ],
    "externalPull": "10k up to 3V3_MAIN (R211)",
@@ -264,10 +269,14 @@
     "ADC1_S13",
     "WKPU[31]"
    ],
-   "net": null,
-   "connects": [],
-   "externalPull": null,
-   "function": null
+   "net": "INA228_ALERT_L",
+   "connects": [
+    "R213 10k to 3V3_MAIN",
+    "TP210 test point",
+    "U202 ALERT_L"
+   ],
+   "externalPull": "10k up to 3V3_MAIN (R213)",
+   "function": "EIRQ[4]"
   },
   {
    "ball": "A13",
@@ -434,7 +443,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -611,14 +622,10 @@
     "WKPU[21]",
     "ADC0_P7"
    ],
-   "net": "T1S_IRQ_L",
-   "connects": [
-    "R508 10k to 3V3_MAIN",
-    "TP502 test point",
-    "U501 IRQ_L"
-   ],
-   "externalPull": "10k up to 3V3_MAIN (R508)",
-   "function": "EIRQ[17]"
+   "net": null,
+   "connects": [],
+   "externalPull": null,
+   "function": null
   },
   {
    "ball": "B4",
@@ -817,10 +824,14 @@
     "WKPU[2]",
     "ADC1_S16"
    ],
-   "net": null,
-   "connects": [],
-   "externalPull": null,
-   "function": null
+   "net": "I2C1_TEMP_SCL",
+   "connects": [
+    "R419 2.2k to 3V3_MAIN",
+    "TP421 test point",
+    "U203 SCL"
+   ],
+   "externalPull": "2.2k up to 3V3_MAIN (R419)",
+   "function": "LPI2C1_SCL"
   },
   {
    "ball": "B13",
@@ -913,7 +924,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -1137,6 +1150,7 @@
    ],
    "net": "SPI2_FLASH_MISO",
    "connects": [
+    "TP423 test point",
     "U402 SO/IO1"
    ],
    "externalPull": null,
@@ -1205,6 +1219,7 @@
    ],
    "net": "SPI2_FLASH_MOSI",
    "connects": [
+    "TP424 test point",
     "U402 SI/IO0"
    ],
    "externalPull": null,
@@ -1314,10 +1329,14 @@
     "WKPU[3]",
     "ADC1_S18"
    ],
-   "net": null,
-   "connects": [],
-   "externalPull": null,
-   "function": null
+   "net": "I2C1_TEMP_SDA",
+   "connects": [
+    "R420 2.2k to 3V3_MAIN",
+    "TP422 test point",
+    "U203 SDA"
+   ],
+   "externalPull": "2.2k up to 3V3_MAIN (R420)",
+   "function": "LPI2C1_SDA"
   },
   {
    "ball": "C13",
@@ -1516,7 +1535,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -1771,7 +1792,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -2046,15 +2069,21 @@
     "R203 10k to LM_FLT_L",
     "R211 10k to TMP175_ALERT_L",
     "R212 10k to NTC_RSENSE",
+    "R213 10k to INA228_ALERT_L",
     "R302 0R to 3V3_MAIN_REG",
     "R306 100k to 1V5_EN",
     "R308 4.7k to RESET_L",
+    "R310 10k to 3V3_MAIN_PG",
+    "R311 10k to 1V5_CORE_PG",
     "R401 10k to SPI2_FLASH_CS_L",
     "R402 10k to FLASH_WP_L",
     "R403 10k to FLASH_HOLD_L",
     "R404 10k to SWD_DIO",
     "R406 2.2k to I2C0_TELEMETRY_SCL",
     "R407 2.2k to I2C0_TELEMETRY_SDA",
+    "R419 2.2k to I2C1_TEMP_SCL",
+    "R420 2.2k to I2C1_TEMP_SDA",
+    "R421 10k to JTAG_TDI, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -2496,10 +2525,13 @@
     "EIRQ[5]",
     "ADC1_S14"
    ],
-   "net": null,
-   "connects": [],
+   "net": "JTAG_TDI",
+   "connects": [
+    "J401 Pin_8",
+    "R421 10k to 3V3_MAIN, not fitted"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "JTAG_TDI"
   },
   {
    "ball": "F9",
@@ -2788,7 +2820,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -3026,15 +3060,21 @@
     "R203 10k to LM_FLT_L",
     "R211 10k to TMP175_ALERT_L",
     "R212 10k to NTC_RSENSE",
+    "R213 10k to INA228_ALERT_L",
     "R302 0R to 3V3_MAIN_REG",
     "R306 100k to 1V5_EN",
     "R308 4.7k to RESET_L",
+    "R310 10k to 3V3_MAIN_PG",
+    "R311 10k to 1V5_CORE_PG",
     "R401 10k to SPI2_FLASH_CS_L",
     "R402 10k to FLASH_WP_L",
     "R403 10k to FLASH_HOLD_L",
     "R404 10k to SWD_DIO",
     "R406 2.2k to I2C0_TELEMETRY_SCL",
     "R407 2.2k to I2C0_TELEMETRY_SDA",
+    "R419 2.2k to I2C1_TEMP_SCL",
+    "R420 2.2k to I2C1_TEMP_SDA",
+    "R421 10k to JTAG_TDI, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -3088,7 +3128,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -3459,15 +3501,21 @@
     "R203 10k to LM_FLT_L",
     "R211 10k to TMP175_ALERT_L",
     "R212 10k to NTC_RSENSE",
+    "R213 10k to INA228_ALERT_L",
     "R302 0R to 3V3_MAIN_REG",
     "R306 100k to 1V5_EN",
     "R308 4.7k to RESET_L",
+    "R310 10k to 3V3_MAIN_PG",
+    "R311 10k to 1V5_CORE_PG",
     "R401 10k to SPI2_FLASH_CS_L",
     "R402 10k to FLASH_WP_L",
     "R403 10k to FLASH_HOLD_L",
     "R404 10k to SWD_DIO",
     "R406 2.2k to I2C0_TELEMETRY_SCL",
     "R407 2.2k to I2C0_TELEMETRY_SDA",
+    "R419 2.2k to I2C1_TEMP_SCL",
+    "R420 2.2k to I2C1_TEMP_SDA",
+    "R421 10k to JTAG_TDI, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -3538,15 +3586,21 @@
     "R203 10k to LM_FLT_L",
     "R211 10k to TMP175_ALERT_L",
     "R212 10k to NTC_RSENSE",
+    "R213 10k to INA228_ALERT_L",
     "R302 0R to 3V3_MAIN_REG",
     "R306 100k to 1V5_EN",
     "R308 4.7k to RESET_L",
+    "R310 10k to 3V3_MAIN_PG",
+    "R311 10k to 1V5_CORE_PG",
     "R401 10k to SPI2_FLASH_CS_L",
     "R402 10k to FLASH_WP_L",
     "R403 10k to FLASH_HOLD_L",
     "R404 10k to SWD_DIO",
     "R406 2.2k to I2C0_TELEMETRY_SCL",
     "R407 2.2k to I2C0_TELEMETRY_SDA",
+    "R419 2.2k to I2C1_TEMP_SCL",
+    "R420 2.2k to I2C1_TEMP_SDA",
+    "R421 10k to JTAG_TDI, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -3783,7 +3837,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -4002,7 +4058,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -4187,7 +4245,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -4407,7 +4467,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -4649,7 +4711,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -5083,15 +5147,21 @@
     "R203 10k to LM_FLT_L",
     "R211 10k to TMP175_ALERT_L",
     "R212 10k to NTC_RSENSE",
+    "R213 10k to INA228_ALERT_L",
     "R302 0R to 3V3_MAIN_REG",
     "R306 100k to 1V5_EN",
     "R308 4.7k to RESET_L",
+    "R310 10k to 3V3_MAIN_PG",
+    "R311 10k to 1V5_CORE_PG",
     "R401 10k to SPI2_FLASH_CS_L",
     "R402 10k to FLASH_WP_L",
     "R403 10k to FLASH_HOLD_L",
     "R404 10k to SWD_DIO",
     "R406 2.2k to I2C0_TELEMETRY_SCL",
     "R407 2.2k to I2C0_TELEMETRY_SDA",
+    "R419 2.2k to I2C1_TEMP_SCL",
+    "R420 2.2k to I2C1_TEMP_SDA",
+    "R421 10k to JTAG_TDI, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -5350,7 +5420,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -5552,15 +5624,21 @@
     "R203 10k to LM_FLT_L",
     "R211 10k to TMP175_ALERT_L",
     "R212 10k to NTC_RSENSE",
+    "R213 10k to INA228_ALERT_L",
     "R302 0R to 3V3_MAIN_REG",
     "R306 100k to 1V5_EN",
     "R308 4.7k to RESET_L",
+    "R310 10k to 3V3_MAIN_PG",
+    "R311 10k to 1V5_CORE_PG",
     "R401 10k to SPI2_FLASH_CS_L",
     "R402 10k to FLASH_WP_L",
     "R403 10k to FLASH_HOLD_L",
     "R404 10k to SWD_DIO",
     "R406 2.2k to I2C0_TELEMETRY_SCL",
     "R407 2.2k to I2C0_TELEMETRY_SDA",
+    "R419 2.2k to I2C1_TEMP_SCL",
+    "R420 2.2k to I2C1_TEMP_SDA",
+    "R421 10k to JTAG_TDI, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -5652,7 +5730,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -5984,8 +6064,7 @@
    "connects": [
     "R406 2.2k to 3V3_MAIN",
     "TP409 test point",
-    "U202 SCL",
-    "U203 SCL"
+    "U202 SCL"
    ],
    "externalPull": "2.2k up to 3V3_MAIN (R406)",
    "function": "LPI2C0_SCL"
@@ -6315,15 +6394,21 @@
     "R203 10k to LM_FLT_L",
     "R211 10k to TMP175_ALERT_L",
     "R212 10k to NTC_RSENSE",
+    "R213 10k to INA228_ALERT_L",
     "R302 0R to 3V3_MAIN_REG",
     "R306 100k to 1V5_EN",
     "R308 4.7k to RESET_L",
+    "R310 10k to 3V3_MAIN_PG",
+    "R311 10k to 1V5_CORE_PG",
     "R401 10k to SPI2_FLASH_CS_L",
     "R402 10k to FLASH_WP_L",
     "R403 10k to FLASH_HOLD_L",
     "R404 10k to SWD_DIO",
     "R406 2.2k to I2C0_TELEMETRY_SCL",
     "R407 2.2k to I2C0_TELEMETRY_SDA",
+    "R419 2.2k to I2C1_TEMP_SCL",
+    "R420 2.2k to I2C1_TEMP_SDA",
+    "R421 10k to JTAG_TDI, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -6531,7 +6616,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -6713,8 +6800,7 @@
    "connects": [
     "R407 2.2k to 3V3_MAIN",
     "TP410 test point",
-    "U202 SDA",
-    "U203 SDA"
+    "U202 SDA"
    ],
    "externalPull": "2.2k up to 3V3_MAIN (R407)",
    "function": "LPI2C0_SDA"
@@ -6910,7 +6996,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -7223,10 +7311,14 @@
     "EIRQ[7]",
     "CMP0_IN3"
    ],
-   "net": null,
-   "connects": [],
-   "externalPull": null,
-   "function": null
+   "net": "T1S_IRQ_L",
+   "connects": [
+    "R508 10k to 3V3_MAIN",
+    "TP502 test point",
+    "U501 IRQ_L"
+   ],
+   "externalPull": "10k up to 3V3_MAIN (R508)",
+   "function": "EIRQ[7]"
   },
   {
    "ball": "R5",
@@ -7318,15 +7410,21 @@
     "R203 10k to LM_FLT_L",
     "R211 10k to TMP175_ALERT_L",
     "R212 10k to NTC_RSENSE",
+    "R213 10k to INA228_ALERT_L",
     "R302 0R to 3V3_MAIN_REG",
     "R306 100k to 1V5_EN",
     "R308 4.7k to RESET_L",
+    "R310 10k to 3V3_MAIN_PG",
+    "R311 10k to 1V5_CORE_PG",
     "R401 10k to SPI2_FLASH_CS_L",
     "R402 10k to FLASH_WP_L",
     "R403 10k to FLASH_HOLD_L",
     "R404 10k to SWD_DIO",
     "R406 2.2k to I2C0_TELEMETRY_SCL",
     "R407 2.2k to I2C0_TELEMETRY_SDA",
+    "R419 2.2k to I2C1_TEMP_SCL",
+    "R420 2.2k to I2C1_TEMP_SDA",
+    "R421 10k to JTAG_TDI, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -7440,15 +7538,21 @@
     "R203 10k to LM_FLT_L",
     "R211 10k to TMP175_ALERT_L",
     "R212 10k to NTC_RSENSE",
+    "R213 10k to INA228_ALERT_L",
     "R302 0R to 3V3_MAIN_REG",
     "R306 100k to 1V5_EN",
     "R308 4.7k to RESET_L",
+    "R310 10k to 3V3_MAIN_PG",
+    "R311 10k to 1V5_CORE_PG",
     "R401 10k to SPI2_FLASH_CS_L",
     "R402 10k to FLASH_WP_L",
     "R403 10k to FLASH_HOLD_L",
     "R404 10k to SWD_DIO",
     "R406 2.2k to I2C0_TELEMETRY_SCL",
     "R407 2.2k to I2C0_TELEMETRY_SDA",
+    "R419 2.2k to I2C1_TEMP_SCL",
+    "R420 2.2k to I2C1_TEMP_SDA",
+    "R421 10k to JTAG_TDI, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -7674,7 +7778,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -7952,7 +8058,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -8188,7 +8296,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -8480,7 +8590,9 @@
     "C214 100nF to 3V3_MAIN",
     "C215 100nF to 3V3_MAIN",
     "C216 100nF to NTC_RSENSE",
-    "C217 47uF to VBAT_FILT",
+    "C217 47uF to VBAT_FILT, not fitted",
+    "C218 4.7uF to VBAT_PROT",
+    "C219 100nF to VBAT_IN",
     "C301 1uF to VBAT_PROT",
     "C302 2.2uF to VDDAU_AON_REG",
     "C303 100nF to VBAT_FILT",
@@ -8659,10 +8771,14 @@
     "TRGMUX_IN11",
     "ADC1_X[3]"
    ],
-   "net": null,
-   "connects": [],
-   "externalPull": null,
-   "function": null
+   "net": "1V5_CORE_PG",
+   "connects": [
+    "R311 10k to 3V3_MAIN",
+    "TP310 test point",
+    "U303 PG"
+   ],
+   "externalPull": "10k up to 3V3_MAIN (R311)",
+   "function": "GPIO"
   },
   {
    "ball": "U1",
@@ -8680,10 +8796,14 @@
     "EIRQ[8]",
     "WKPU[39]"
    ],
-   "net": null,
-   "connects": [],
-   "externalPull": null,
-   "function": null
+   "net": "3V3_MAIN_PG",
+   "connects": [
+    "R310 10k to 3V3_MAIN",
+    "TP309 test point",
+    "U302 PG"
+   ],
+   "externalPull": "10k up to 3V3_MAIN (R310)",
+   "function": "GPIO"
   },
   {
    "ball": "U2",
@@ -9100,8 +9220,8 @@
     "RTS"
    ],
    "example": {
-    "TX": "B12",
-    "RX": "C12"
+    "TX": "M6",
+    "RX": "M7"
    },
    "blockedBy": {},
    "signals": {
@@ -9126,7 +9246,6 @@
       "LPUART1_RX"
      ],
      "free": [
-      "C12",
       "M7",
       "N15"
      ]
@@ -9136,7 +9255,6 @@
       "LPUART1_TX"
      ],
      "free": [
-      "B12",
       "M6",
       "N14"
      ]
@@ -9157,7 +9275,7 @@
     "RTS"
    ],
    "example": {
-    "TX": "M1",
+    "TX": "B3",
     "RX": "A2"
    },
    "blockedBy": {},
@@ -9194,6 +9312,7 @@
       "LPUART2_TX"
      ],
      "free": [
+      "B3",
       "M1",
       "M3",
       "U9"
@@ -9335,7 +9454,7 @@
     "RTS"
    ],
    "example": {
-    "TX": "A12",
+    "TX": "U8",
     "RX": "D6"
    },
    "blockedBy": {},
@@ -9355,7 +9474,6 @@
       "LPUART6_TX"
      ],
      "free": [
-      "A12",
       "U8",
       "U12"
      ]
@@ -9552,8 +9670,7 @@
       "LPUART11_TX"
      ],
      "free": [
-      "P13",
-      "T17"
+      "P13"
      ]
     }
    }
@@ -9662,8 +9779,7 @@
       "LPUART14_RX"
      ],
      "free": [
-      "K2",
-      "U1"
+      "K2"
      ]
     },
     "TX": {
@@ -9733,7 +9849,7 @@
     "SCK": "L4",
     "SIN": "N14",
     "SOUT": "P3",
-    "PCS": "A12"
+    "PCS": "A13"
    },
    "blockedBy": {},
    "signals": {
@@ -9749,11 +9865,8 @@
       "LPSPI0_PCS7"
      ],
      "free": [
-      "A12",
       "A13",
-      "B12",
       "B14",
-      "C12",
       "L2",
       "L10",
       "M16",
@@ -9810,7 +9923,7 @@
     "SCK": "J17",
     "SIN": "J16",
     "SOUT": "F16",
-    "PCS": "A12"
+    "PCS": "B7"
    },
    "blockedBy": {},
    "signals": {
@@ -9824,10 +9937,8 @@
       "LPSPI1_PCS5"
      ],
      "free": [
-      "A12",
       "B7",
       "C3",
-      "C12",
       "D1",
       "F17",
       "K14",
@@ -9889,7 +10000,7 @@
     "SCK": "A6",
     "SIN": "B6",
     "SOUT": "A2",
-    "PCS": "D1"
+    "PCS": "B3"
    },
    "blockedBy": {},
    "signals": {
@@ -9901,6 +10012,7 @@
       "LPSPI2_PCS3"
      ],
      "free": [
+      "B3",
       "D1",
       "D6",
       "E2",
@@ -9910,8 +10022,7 @@
       "P12",
       "R12",
       "T9",
-      "T12",
-      "T17"
+      "T12"
      ]
     },
     "SCK": {
@@ -9967,7 +10078,7 @@
     "SCK": "M17",
     "SIN": "E2",
     "SOUT": "L17",
-    "PCS": "H14"
+    "PCS": "B3"
    },
    "blockedBy": {},
    "signals": {
@@ -9979,6 +10090,7 @@
       "LPSPI3_PCS3"
      ],
      "free": [
+      "B3",
       "H14",
       "H16",
       "H17",
@@ -9988,8 +10100,7 @@
       "K16",
       "M6",
       "M14",
-      "M15",
-      "R4"
+      "M15"
      ]
     },
     "SCK": {
@@ -10054,7 +10165,6 @@
      ],
      "free": [
       "A8",
-      "A12",
       "A13",
       "B14",
       "D8",
@@ -10063,7 +10173,6 @@
       "P13",
       "R12",
       "R14",
-      "T17",
       "U16",
       "U17"
      ]
@@ -10124,8 +10233,7 @@
      ],
      "free": [
       "C14",
-      "D13",
-      "R4"
+      "D13"
      ]
     },
     "SCK": {
@@ -10178,9 +10286,7 @@
      "signals": [
       "LPI2C0_HREQ"
      ],
-     "free": [
-      "B12"
-     ]
+     "free": []
     },
     "SCL": {
      "signals": [
@@ -10221,8 +10327,11 @@
   {
    "kind": "LPI2C",
    "name": "LPI2C1",
-   "status": "available",
-   "used": {},
+   "status": "used",
+   "used": {
+    "LPI2C1_SCL": "B12",
+    "LPI2C1_SDA": "C12"
+   },
    "required": [
     "SCL",
     "SDA"
@@ -10233,8 +10342,8 @@
     "HREQ"
    ],
    "example": {
-    "SCL": "B12",
-    "SDA": "C12"
+    "SCL": "C9",
+    "SDA": "D10"
    },
    "blockedBy": {},
    "signals": {
@@ -10242,16 +10351,13 @@
      "signals": [
       "LPI2C1_HREQ"
      ],
-     "free": [
-      "F8"
-     ]
+     "free": []
     },
     "SCL": {
      "signals": [
       "LPI2C1_SCL"
      ],
      "free": [
-      "B12",
       "C9",
       "P17",
       "U8",
@@ -10269,7 +10375,6 @@
       "LPI2C1_SDA"
      ],
      "free": [
-      "C12",
       "D10",
       "N16",
       "R8"
@@ -10386,7 +10491,6 @@
      ],
      "free": [
       "B8",
-      "C12",
       "L15",
       "R12",
       "T9"
@@ -10398,7 +10502,6 @@
      ],
      "free": [
       "A8",
-      "B12",
       "L16",
       "P12",
       "U9"
@@ -10523,8 +10626,7 @@
       "C7",
       "G3",
       "M1",
-      "R16",
-      "T17"
+      "R16"
      ]
     }
    }
@@ -10695,6 +10797,9 @@
    ],
    "example": {},
    "blockedBy": {
+    "BCLK": [
+     "T1S_IRQ_L"
+    ],
     "D0": [
      "I2C0_TELEMETRY_SDA"
     ]
@@ -10704,9 +10809,7 @@
      "signals": [
       "SAI1_BCLK"
      ],
-     "free": [
-      "R4"
-     ]
+     "free": []
     },
     "D0": {
      "signals": [
@@ -10742,6 +10845,7 @@
     "ADC0_MA[2]",
     "ADC0_P2",
     "ADC0_P5",
+    "ADC0_P7",
     "ADC0_S8",
     "ADC0_S9",
     "ADC0_S10",
@@ -10761,10 +10865,10 @@
    "freeBalls": [
     "A2",
     "A13",
+    "B3",
     "B14",
     "B15",
     "B17",
-    "C12",
     "E2",
     "F16",
     "F17",
@@ -10805,30 +10909,22 @@
     "ADC1_S10",
     "ADC1_S11",
     "ADC1_S12",
-    "ADC1_S13",
     "ADC1_S14",
     "ADC1_S15",
-    "ADC1_S16",
-    "ADC1_S18",
     "ADC1_S19",
     "ADC1_S20",
     "ADC1_S22",
     "ADC1_S23",
     "ADC1_X[1]",
-    "ADC1_X[2]",
-    "ADC1_X[3]"
+    "ADC1_X[2]"
    ],
    "freeBalls": [
-    "A12",
     "B7",
-    "B12",
-    "C12",
     "C14",
     "D11",
     "D12",
     "D16",
     "F1",
-    "F8",
     "G14",
     "H14",
     "H16",
@@ -10850,8 +10946,7 @@
     "R16",
     "R17",
     "T11",
-    "T13",
-    "T17"
+    "T13"
    ]
   },
   {
@@ -10933,14 +11028,12 @@
     "eMIOS_0_CH[23]_X"
    ],
    "freeBalls": [
-    "A12",
     "A13",
     "B7",
     "B14",
     "C11",
     "E2",
     "F2",
-    "F8",
     "H16",
     "H17",
     "J16",
@@ -10955,7 +11048,6 @@
     "P11",
     "P16",
     "R3",
-    "R4",
     "R8",
     "R11",
     "R17",
@@ -10963,7 +11055,6 @@
     "T6",
     "T9",
     "T11",
-    "T17",
     "U2",
     "U3",
     "U5",
@@ -11009,10 +11100,8 @@
     "A13",
     "B7",
     "B8",
-    "B12",
     "C3",
     "C10",
-    "C12",
     "C16",
     "D1",
     "D3",
@@ -11093,8 +11182,6 @@
     "T6",
     "T9",
     "T15",
-    "T17",
-    "U1",
     "U2",
     "U3",
     "U16"
@@ -11199,7 +11286,6 @@
     "T1",
     "T12",
     "T13",
-    "U1",
     "U11",
     "U12",
     "U16"
@@ -11239,21 +11325,18 @@
     "FXIO_D26",
     "FXIO_D27",
     "FXIO_D28",
-    "FXIO_D29",
-    "FXIO_D30"
+    "FXIO_D29"
    ],
    "freeBalls": [
     "A2",
     "A8",
-    "A12",
     "A13",
+    "B3",
     "B7",
-    "B12",
     "B14",
     "C3",
     "C7",
     "C9",
-    "C12",
     "C13",
     "D1",
     "D3",
@@ -11266,7 +11349,6 @@
     "F1",
     "F2",
     "F4",
-    "F8",
     "F10",
     "F11",
     "F12",
@@ -11334,7 +11416,6 @@
     "R1",
     "R2",
     "R3",
-    "R4",
     "R8",
     "R9",
     "R11",
@@ -11349,7 +11430,6 @@
     "T12",
     "T13",
     "T15",
-    "U1",
     "U5",
     "U8",
     "U10",
@@ -11366,15 +11446,14 @@
     "EIRQ[0]",
     "EIRQ[1]",
     "EIRQ[2]",
+    "EIRQ[4]",
     "EIRQ[6]",
-    "EIRQ[17]",
+    "EIRQ[7]",
     "EIRQ[23]"
    ],
    "free": [
     "EIRQ[3]",
-    "EIRQ[4]",
     "EIRQ[5]",
-    "EIRQ[7]",
     "EIRQ[8]",
     "EIRQ[9]",
     "EIRQ[10]",
@@ -11384,6 +11463,7 @@
     "EIRQ[14]",
     "EIRQ[15]",
     "EIRQ[16]",
+    "EIRQ[17]",
     "EIRQ[18]",
     "EIRQ[19]",
     "EIRQ[20]",
@@ -11399,22 +11479,19 @@
     "EIRQ[31]"
    ],
    "freeBalls": [
-    "A1",
     "A2",
     "A6",
-    "A12",
     "A13",
     "A17",
+    "B3",
     "B6",
     "B7",
-    "B12",
     "B14",
     "B15",
     "B17",
     "C7",
     "C8",
     "C9",
-    "C12",
     "D1",
     "D6",
     "D7",
@@ -11425,7 +11502,6 @@
     "F1",
     "F2",
     "F4",
-    "F8",
     "F15",
     "F16",
     "F17",
@@ -11472,7 +11548,6 @@
     "P15",
     "P16",
     "R3",
-    "R4",
     "R8",
     "R9",
     "R11",
@@ -11489,8 +11564,6 @@
     "T13",
     "T14",
     "T15",
-    "T17",
-    "U1",
     "U2",
     "U3",
     "U5",
@@ -11507,8 +11580,6 @@
    "used": [],
    "free": [
     "WKPU[1]",
-    "WKPU[2]",
-    "WKPU[3]",
     "WKPU[5]",
     "WKPU[7]",
     "WKPU[8]",
@@ -11520,9 +11591,9 @@
     "WKPU[14]",
     "WKPU[15]",
     "WKPU[18]",
+    "WKPU[21]",
     "WKPU[23]",
     "WKPU[30]",
-    "WKPU[31]",
     "WKPU[32]",
     "WKPU[33]",
     "WKPU[34]",
@@ -11530,7 +11601,6 @@
     "WKPU[36]",
     "WKPU[37]",
     "WKPU[38]",
-    "WKPU[39]",
     "WKPU[40]",
     "WKPU[41]",
     "WKPU[42]",
@@ -11551,11 +11621,9 @@
    ],
    "freeBalls": [
     "A2",
-    "A12",
+    "B3",
     "B8",
-    "B12",
     "B14",
-    "C12",
     "C13",
     "C14",
     "D8",
@@ -11589,7 +11657,6 @@
     "T11",
     "T13",
     "T15",
-    "U1",
     "U11",
     "U14"
    ]
@@ -11601,7 +11668,6 @@
    "free": [
     "CMP0_IN0",
     "CMP0_IN1",
-    "CMP0_IN3",
     "CMP0_IN4",
     "CMP0_IN7",
     "CMP0_OUT",
@@ -11613,7 +11679,6 @@
     "L4",
     "N1",
     "R3",
-    "R4",
     "T3",
     "T5"
    ]
@@ -11644,7 +11709,7 @@
     "CMP2_RRT"
    ],
    "freeBalls": [
-    "F8",
+    "B3",
     "G4",
     "H4"
    ]
@@ -11660,7 +11725,6 @@
     "LCU0_OUT3",
     "LCU0_OUT4",
     "LCU0_OUT5",
-    "LCU0_OUT6",
     "LCU0_OUT7",
     "LCU0_OUT8",
     "LCU0_OUT9",
@@ -11669,9 +11733,7 @@
    ],
    "freeBalls": [
     "A13",
-    "B12",
     "B14",
-    "C12",
     "C13",
     "C14",
     "D13",
@@ -11723,7 +11785,6 @@
     "T12",
     "T13",
     "T15",
-    "T17",
     "U9",
     "U10",
     "U11",
@@ -11747,7 +11808,6 @@
     "TRGMUX_IN8",
     "TRGMUX_IN9",
     "TRGMUX_IN10",
-    "TRGMUX_IN11",
     "TRGMUX_IN15",
     "TRGMUX_OUT0",
     "TRGMUX_OUT3",
@@ -11756,7 +11816,6 @@
     "TRGMUX_OUT9",
     "TRGMUX_OUT10",
     "TRGMUX_OUT11",
-    "TRGMUX_OUT12",
     "TRGMUX_OUT13",
     "TRGMUX_OUT14",
     "TRGMUX_OUT15"
@@ -11779,8 +11838,6 @@
     "T9",
     "T11",
     "T15",
-    "T17",
-    "U1",
     "U2",
     "U3",
     "U5",

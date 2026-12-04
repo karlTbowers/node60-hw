@@ -48,4 +48,4 @@ Channels offered by at least one free ball. Several channels often share a ball,
 
 <McuPinout view="supplies" />
 
-Unused GPIO balls stay unconnected and disabled, as NXP's Hardware Design Guidelines Rev. E2 (Table 33) require. JTAG_TDI (F8) is unused: debug is SWD only.
+Unused GPIO balls stay unconnected and disabled, as NXP's Hardware Design Guidelines Rev. E2 (Table 33) require. JTAG_TDI (F8) goes to pin 8 of the debug header J401 since 2026-12-04, so the header carries JTAG as well as SWD.

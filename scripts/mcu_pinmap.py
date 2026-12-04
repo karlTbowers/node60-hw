@@ -82,6 +82,8 @@ def strip_signal(alt):
 def connections(tree):
     """ball -> (net, [connections]) for U401; connections describe the rest of the net."""
     value = {c.get("ref"): c.findtext("value") for c in tree.iter("comp")}
+    # Parts marked "do not populate" on the schematic: their footprint is on the board, the part is not.
+    dnp = {c.get("ref") for c in tree.iter("comp") if any(p.get("name") == "dnp" for p in c.iter("property"))}
     nets, pin_net = {}, {}
     for n in tree.iter("net"):
         nodes = [(x.get("ref"), x.get("pin"), x.get("pinfunction") or "") for x in n.iter("node")]
@@ -103,6 +105,9 @@ def connections(tree):
                 if r2[0] in "RC" and r2[1].isdigit():
                     far = [short(pin_net[(r2, q)]) for q in ("1", "2") if q != p2 and (r2, q) in pin_net]
                     far = far[0] if far else "?"
+                    if r2 in dnp:
+                        conns.append(f"{r2} {value[r2]} to {far}, not fitted")
+                        continue
                     conns.append(f"{r2} {value[r2]} to {far}")
                     if r2[0] == "R" and value[r2] not in ("0R", "0"):
                         if far == "GND":
