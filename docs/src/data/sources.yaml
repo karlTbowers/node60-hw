@@ -120,7 +120,7 @@
 - id: S34
   title: JLCPCB online PCB quote (instant quotes for Node60's 230 × 110 mm board, 6 and 8 layers, 1.6 and 2.0 mm)
   url: https://cart.jlcpcb.com/quote
-  verified: 2026-11-01
+  verified: 2026-12-04
 - id: S35
   title: JLCPCB PCB manufacturing capabilities (drilling, traces, thickness, copper weights)
   url: https://jlcpcb.com/capabilities/pcb-capabilities
@@ -159,6 +159,18 @@
 - id: S44
   title: 'JLCPCB help, "BGA Design Guidelines - PCB Layout Recommendations for BGA packages" (last updated 2026-09-08; filled vias in BGA pads)'
   url: https://jlcpcb.com/help/article/BGA-Design-Guidelines---PCB-Layout-Recommendations-for-BGA-packages
+  verified: 2026-12-04
+- id: S45
+  title: Shengyi S1000-2M product data sheet (Tg 180 °C DSC, Td 355 °C, T288 30 min, Z expansion 2.4 %; DEC-027 rev. C)
+  url: https://www.syst.com.cn/cn/Product/info_255.aspx?itemid=10979
+  verified: 2026-12-04
+- id: S46
+  title: Nan Ya NP-175FR data sheet, third-party copy (Tg 175 ± 5 °C, Td 351 °C, T288 > 20 min, Z expansion ≤ 3.0 %; DEC-027 rev. C; Nan Ya's own site did not load)
+  url: https://www.epectec.com/downloads/NAN-YA-NP-175FR-Data-Sheet.pdf
+  verified: 2026-12-04
+- id: S47
+  title: Kingboard laminate product list (KB-6165 Tg 153 °C, Td 348 °C, Z expansion 3 %; DEC-027 rev. C)
+  url: https://www.kblaminates.com/list/196.html
   verified: 2026-12-04
 - id: Z1
   title: Upstream Zephyr S32 SoC tree

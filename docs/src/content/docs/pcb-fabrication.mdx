@@ -6,15 +6,35 @@ description: JLCPCB instant quotes for Node60's 230 × 110 mm board in 6 and 8 l
 import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 import Ref from '../../components/Ref.astro';
 
-**Node60 is built on 6 layers, 2.0 mm, by JLCPCB, on its stackup JLC062012-1080** (<Ref id="DEC-027" />, 2026-11-03). <Ref id="DEC-023" /> made the board 2.0 mm thick because JLCPCB builds 6 and 8 layers only up to 2.0 mm, and <Ref id="DEC-024" /> shrank it to 230 × 110 mm. The outer copper weight (below) and the via option are still open. This page holds the JLCPCB prototype quotes that led to the choice (<Ref id="S34" />), taken on **2026-11-01**, with every selection on JLCPCB's quote form so they can be rebuilt by hand, the stackup JLCPCB builds for each, and the via stack.
+**Node60 is built on 6 layers, 2.0 mm, by JLCPCB, on its stackup JLC062012-1080, in Nan Ya NP-175F** (<Ref id="DEC-027" />, 2026-11-03; laminate since rev. C, 2026-12-04). <Ref id="DEC-023" /> made the board 2.0 mm thick because JLCPCB builds 6 and 8 layers only up to 2.0 mm, and <Ref id="DEC-024" /> shrank it to 230 × 110 mm. The outer copper weight (below) and the via option are still open. This page holds the JLCPCB prototype quotes that led to the choice (<Ref id="S34" />), taken on **2026-11-01**, with every selection on JLCPCB's quote form so they can be rebuilt by hand, the stackup JLCPCB builds for each, and the via stack, and the laminate quotes of **2026-12-04**.
 
 <Aside type="caution" title="Dated observations, not quotes">
-These are instant prices from JLCPCB's web form on 2026-11-01, without Gerbers. JLCPCB reviews the real files after upload and may change the price. Re-quote before ordering.
+These are instant prices from JLCPCB's web form on 2026-11-01 and 2026-12-04, without Gerbers. JLCPCB reviews the real files after upload and may change the price. Re-quote before ordering.
 </Aside>
 
-## Results
+## Laminate (2026-12-04)
 
-Five boards, 230 × 110 mm, Shengyi S1000-2M (Tg 170), ENIG, 1 oz outer and 2 oz inner copper, epoxy-filled and capped vias with a 0.20 mm minimum hole. Only the layer count and the thickness change.
+On 2026-12-04 the form no longer offered Shengyi S1000-2M on JLC062012-1080: with S1000-2M only JLC062012-3313 can be chosen, and with 1080 chosen S1000-2M is greyed out. The user kept the stackup and chose **Nan Ya NP-175F** ("NP175F-TG170" on the form; <Ref id="DEC-027" /> rev. C). Same board as below: five boards, 230 × 110 mm, 6 layers, 2.0 mm, ENIG 1 U", 1 oz outer and 2 oz inner copper, epoxy filled and capped vias, 7–8 days, before shipping.
+
+| Laminate | Tg | Z expansion 50–260 °C | Stackups offered | 0.2 mm via option | 0.3 mm via option |
+|---|---|---|---|---:|---:|
+| **Nan Ya NP-175F (chosen), JLC062012-1080** | 170–175 °C (<Ref id="S46" />) | ≤ 3.0 % | 1080, 3313, 2116 | **$228.20** | $190.30 |
+| Shengyi S1000-2M, JLC062012-3313 | 180 °C DSC (<Ref id="S45" />) | 2.4 % | 3313 only | $369.79 | $331.89 |
+| Shengyi S1000-2M, no stackup specified | 180 °C DSC | 2.4 % | JLCPCB chooses | $263.21 | $225.31 |
+| Nan Ya NP-155F, JLC062012-1080 | 150–155 °C | not found | 1080, 3313, 2116 | $227.79 | not read |
+| Kingboard KB-6165, JLC062012-1080 | 153 °C (<Ref id="S47" />) | 3 % | 1080, 3313, 2116 | $227.38 | not read |
+| JLCPCB FR4 TG155 (no maker named), JLC062012-1080 | 155 °C | not published | 1080, 3313, 2116 | $223.44 | not read |
+| JLCPCB FR4 TG135 (no maker named), JLC062012-1080 | 135 °C | not published | 1080, 3313, 2116 | not allowed (the form switches to TG155) | $181.60 |
+
+- **Stackup fee.** JLC062012-3313 adds a $105.53 stackup fee with any laminate (NP-175F on 3313 is $334.78) and pushes the order over $300, which locks Confirm Production File on ($1.05). JLC062012-1080 has no fee.
+- **Material charge.** NP-175F $8.70, NP-155F $8.29, KB-6165 $7.88, FR4 TG155 $3.94, S1000-2M $43.71, FR4 TG135 none.
+- **Via options** (0.2 mm option: $19.68 plus the 4-wire Kelvin test it forces, $18.22) and **copper-paste fill** (+$351.75 with any laminate) are as in [Via stack](#via-stack).
+- **Laminate figures** are typical values for reference. S1000-2M's are from Shengyi's own data sheet; NP-175F's from third-party copies of Nan Ya's NP-175FR and NP-175FM sheets (Nan Ya's site didn't load); KB-6165's from Kingboard's product list, where it isn't among the automotive laminates.
+- **The board file doesn't change:** its stackup names the glass styles (1080 × 2, 2116 × 3) and JLCPCB's 1080 stackup is the same on NP-175F, as the form's View Stackup shows.
+
+## Results (2026-11-01)
+
+Five boards, 230 × 110 mm, Shengyi S1000-2M (Tg 170; replaced by NP-175F on 2026-12-04, see above), ENIG, 1 oz outer and 2 oz inner copper, epoxy-filled and capped vias with a 0.20 mm minimum hole. Only the layer count and the thickness change.
 
 | | 6 layers, 2.0 mm (chosen) | 6 layers, 1.6 mm | 8 layers, 1.6 mm | 8 layers, 2.0 mm |
 |---|---:|---:|---:|---:|
@@ -102,7 +122,7 @@ Every field on JLCPCB's quote form (<Ref id="S34" />), top to bottom, as set for
 
 **When rebuilding a quote, check the form after every change.** It resets fields without saying so:
 
-- Choosing 6 or 8 layers switches the product to Advanced PCB/PCBA. The material starts at FR4 TG135 on 6 layers; pick Shengyi S1000-2M. With the 0.2 mm via on 6 layers JLCPCB requires Tg 155 or better and greys out the TG135 and NP-140F materials.
+- Choosing 6 or 8 layers switches the product to Advanced PCB/PCBA. The material starts at FR4 TG135 on 6 layers; pick NP175F-TG170 (S1000-2M on 2026-11-01; since 2026-12-04 S1000-2M can't be combined with JLC062012-1080, see [Laminate](#laminate-2026-12-04)). With the 0.2 mm via on 6 layers JLCPCB requires Tg 155 or better and greys out the TG135 and NP-140F materials.
 - Changing the thickness sets Specify Stackup back to No on 6 layers.
 - Going from 6 to 8 layers set the surface finish back to OSP.
 - Going from 1.6 to 2.0 mm on 8 layers set the inner copper back to 0.5 oz.
