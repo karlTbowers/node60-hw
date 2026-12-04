@@ -11561,26 +11561,6 @@
 		(at 485.14 119.38)
 		(uuid "1eae63bc-fb25-513e-94ab-7d031f409319")
 	)
-	(wire
-		(pts
-			(xy 86.36 368.3) (xy 88.9 368.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e99d576e-09d8-47d5-b05c-ecaa075333df")
-	)
-	(label "JTAG_TDI"
-		(at 88.9 368.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "8716cd57-eaf7-47da-85bd-3ab3b7456045")
-	)
 	(no_connect
 		(at 619.76 93.98)
 		(uuid "23d9b257-12fe-55b5-aeae-ff9f95e835e5")
@@ -11792,26 +11772,6 @@
 	(no_connect
 		(at 619.76 205.74)
 		(uuid "72a0b75e-ade6-5015-9106-644527a17f27")
-	)
-	(wire
-		(pts
-			(xy 713.74 101.6) (xy 711.2 101.6)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6fda8343-a6cc-4724-8dd4-0160dff0b57a")
-	)
-	(label "JTAG_TDI"
-		(at 711.2 101.6 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "3b953644-c544-490d-8c43-1ba99df6f989")
 	)
 	(no_connect
 		(at 619.76 124.46)
@@ -13253,6 +13213,16 @@
 	)
 	(wire
 		(pts
+			(xy 713.74 101.6) (xy 711.2 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6fda8343-a6cc-4724-8dd4-0160dff0b57a")
+	)
+	(wire
+		(pts
 			(xy 86.36 360.68) (xy 88.9 360.68)
 		)
 		(stroke
@@ -13473,26 +13443,6 @@
 	)
 	(wire
 		(pts
-			(xy 412.75 330.2) (xy 412.75 336.55)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bea457b6-91bc-4a1c-935f-530d18da74e7")
-	)
-	(wire
-		(pts
-			(xy 655.32 337.82) (xy 652.78 337.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4731d93-4d74-4f3e-b883-f56ca1309381")
-	)
-	(wire
-		(pts
 			(xy 80.01 106.68) (xy 80.01 109.22)
 		)
 		(stroke
@@ -13560,6 +13510,16 @@
 			(type default)
 		)
 		(uuid "8b583b92-ec91-5cd4-b807-4e5da3601195")
+	)
+	(wire
+		(pts
+			(xy 111.76 358.14) (xy 111.76 360.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f032266-fda0-4a7e-a413-224e8c6d8d71")
 	)
 	(wire
 		(pts
@@ -13993,6 +13953,16 @@
 	)
 	(wire
 		(pts
+			(xy 412.75 330.2) (xy 412.75 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bea457b6-91bc-4a1c-935f-530d18da74e7")
+	)
+	(wire
+		(pts
 			(xy 589.28 238.76) (xy 586.74 238.76)
 		)
 		(stroke
@@ -14140,6 +14110,16 @@
 			(type default)
 		)
 		(uuid "ca2690be-40f3-567e-b672-ab7bcd97669c")
+	)
+	(wire
+		(pts
+			(xy 111.76 350.52) (xy 111.76 347.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "caf8ef03-e0df-4113-9aed-c2fdde7c893b")
 	)
 	(wire
 		(pts
@@ -14413,6 +14393,16 @@
 	)
 	(wire
 		(pts
+			(xy 86.36 368.3) (xy 88.9 368.3)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e99d576e-09d8-47d5-b05c-ecaa075333df")
+	)
+	(wire
+		(pts
 			(xy 127 127) (xy 43.18 127)
 		)
 		(stroke
@@ -14560,6 +14550,16 @@
 			(type default)
 		)
 		(uuid "f3c5bb0e-c799-5b94-a872-bfc39240dcb8")
+	)
+	(wire
+		(pts
+			(xy 655.32 337.82) (xy 652.78 337.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4731d93-4d74-4f3e-b883-f56ca1309381")
 	)
 	(wire
 		(pts
@@ -14731,6 +14731,16 @@
 		)
 		(uuid "06b02ad0-9697-548c-94cf-a924e5fa5a04")
 	)
+	(label "FLASH_HOLD_L"
+		(at 412.75 336.55 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "07738881-fc3c-4d5f-bab0-1ba693db5856")
+	)
 	(label "SPI5_SWITCH2_CS_L_MCU"
 		(at 543.56 473.71 90)
 		(effects
@@ -14840,6 +14850,16 @@
 			(justify left bottom)
 		)
 		(uuid "3b69509a-cae3-5f10-9f41-65e5a2aabe8a")
+	)
+	(label "JTAG_TDI"
+		(at 711.2 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "3b953644-c544-490d-8c43-1ba99df6f989")
 	)
 	(label "FXOSC_XTAL"
 		(at 91.44 129.54 0)
@@ -14951,6 +14971,16 @@
 		)
 		(uuid "84bc203f-5b72-55a4-af3c-beb31f7b1693")
 	)
+	(label "JTAG_TDI"
+		(at 88.9 368.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8716cd57-eaf7-47da-85bd-3ab3b7456045")
+	)
 	(label "SWD_SWO"
 		(at 88.9 365.76 0)
 		(effects
@@ -15011,6 +15041,16 @@
 		)
 		(uuid "a314662d-c8f0-54b8-b3ff-9641c0b3b8e4")
 	)
+	(label "JTAG_TDI"
+		(at 111.76 360.68 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "aa758c5e-9ada-4a4c-9e5e-b48a6ef42723")
+	)
 	(label "SPI4_SWITCH1_MOSI_MCU"
 		(at 586.74 111.76 180)
 		(effects
@@ -15020,6 +15060,16 @@
 			(justify right bottom)
 		)
 		(uuid "b0c5c27e-7a85-5e40-b369-c9bc248e8e1f")
+	)
+	(label "FLASH_HOLD_L"
+		(at 652.78 337.82 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b20fffbf-fd18-4a34-bb0e-c4fd4f49756d")
 	)
 	(label "SPI4_SWITCH1_CS_L_MCU"
 		(at 482.6 473.71 90)
@@ -15110,26 +15160,6 @@
 			(justify right bottom)
 		)
 		(uuid "cb578d85-b29f-4417-844c-90ca38fcdb7b")
-	)
-	(label "FLASH_HOLD_L"
-		(at 412.75 336.55 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "07738881-fc3c-4d5f-bab0-1ba693db5856")
-	)
-	(label "FLASH_HOLD_L"
-		(at 652.78 337.82 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "b20fffbf-fd18-4a34-bb0e-c4fd4f49756d")
 	)
 	(label "SPI5_SWITCH2_MOSI_MCU"
 		(at 472.44 228.6 0)
@@ -16028,6 +16058,82 @@
 			(justify left)
 		)
 		(uuid "fefba1da-f21a-56bc-8824-4007699d0fbf")
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 111.76 347.98 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "001ba4a5-8eda-445b-b615-7d917743245d")
+		(property "Reference" "#PWR04040"
+			(at 111.76 347.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3_MAIN"
+			(at 111.76 343.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 111.76 347.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 111.76 347.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 111.76 347.98 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a618ff0b-e95c-4686-9208-7a41eac76c39")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "#PWR04040")
+					(unit 1)
+				)
+			)
+		)
 	)
 	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
@@ -23869,6 +23975,139 @@
 		)
 	)
 	(symbol
+		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
+		(at 412.75 330.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4a690cc5-a5db-477b-ab36-04d5b96a79a2")
+		(property "Reference" "TP425"
+			(at 414.782 328.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint_Pad_D1.0mm"
+			(at 414.782 331.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DropOut"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TestPoint_Pad_D1.0mm"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey_PN" "-"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "-"
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
+			(at 412.75 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e4720d8b-ccd2-4b3e-ab8e-2d320138055e")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "TP425")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DropOut_Resistor:AC0402JR-0733RL")
 		(at 502.92 480.06 0)
 		(unit 1)
@@ -30571,6 +30810,186 @@
 		)
 	)
 	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-0710KL")
+		(at 111.76 354.33 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "9cc5a197-6e86-4b0c-9901-189c3b065a01")
+		(property "Reference" "R421"
+			(at 114.3 351.103 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 114.3 352.881 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 111.76 354.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 111.76 354.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip resistor, 10 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 111.76 354.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 111.76 354.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-0710KL"
+			(at 114.3 358.215 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey_PN" "YAG3517CT-ND"
+			(at 111.76 354.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-0710KL"
+			(at 111.76 354.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 111.76 354.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "±5%"
+			(at 114.3 354.659 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" "1/16W"
+			(at 111.76 354.33 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 119.126 354.659 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Case" "0402"
+			(at 114.3 356.437 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "68f834ec-1d5d-4ba6-83e7-1a40b1587182")
+		)
+		(pin "2"
+			(uuid "8708b358-99b4-4142-83a3-cdbf9bd24e06")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "R421")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DropOut_Resistor:AC0402JR-0733RL")
 		(at 523.24 480.06 0)
 		(unit 1)
@@ -32022,139 +32441,6 @@
 		)
 	)
 	(symbol
-		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
-		(at 412.75 330.2 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "4a690cc5-a5db-477b-ab36-04d5b96a79a2")
-		(property "Reference" "TP425"
-			(at 414.782 328.93 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint_Pad_D1.0mm"
-			(at 414.782 331.47 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
-			(at 412.75 330.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
-			(at 412.75 330.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
-			(at 412.75 330.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "DropOut"
-			(at 412.75 330.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "TestPoint_Pad_D1.0mm"
-			(at 412.75 330.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "DigiKey_PN" "-"
-			(at 412.75 330.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser_PN" "-"
-			(at 412.75 330.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
-			(at 412.75 330.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e4720d8b-ccd2-4b3e-ab8e-2d320138055e")
-		)
-		(instances
-			(project "node60"
-				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
-					(reference "TP425")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 228.6 99.06 0)
 		(unit 1)
@@ -33131,292 +33417,6 @@
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "DropOut_Resistor:AC0402JR-0710KL")
-		(at 111.76 354.33 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "9cc5a197-6e86-4b0c-9901-189c3b065a01")
-		(property "Reference" "R421"
-			(at 114.3 351.103 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "10k"
-			(at 114.3 352.881 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
-			(at 111.76 354.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
-			(at 111.76 354.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Yageo AC thick film chip resistor, 10 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
-			(at 111.76 354.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 111.76 354.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "AC0402JR-0710KL"
-			(at 114.3 358.215 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-				(justify left)
-			)
-		)
-		(property "DigiKey_PN" "YAG3517CT-ND"
-			(at 111.76 354.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser_PN" "603-AC0402JR-0710KL"
-			(at 111.76 354.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
-			(at 111.76 354.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Tolerance" "±5%"
-			(at 114.3 354.659 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Power" "1/16W"
-			(at 111.76 354.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Voltage" "50V"
-			(at 119.126 354.659 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Case" "0402"
-			(at 114.3 356.437 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "68f834ec-1d5d-4ba6-83e7-1a40b1587182")
-		)
-		(pin "2"
-			(uuid "8708b358-99b4-4142-83a3-cdbf9bd24e06")
-		)
-		(instances
-			(project "node60"
-				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
-					(reference "R421")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 111.76 347.98 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "001ba4a5-8eda-445b-b615-7d917743245d")
-		(property "Reference" "#PWR04040"
-			(at 111.76 347.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "3V3_MAIN"
-			(at 111.76 343.58 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 111.76 347.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 111.76 347.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 111.76 347.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a618ff0b-e95c-4686-9208-7a41eac76c39")
-		)
-		(instances
-			(project "node60"
-				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
-					(reference "#PWR04040")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(wire
-		(pts
-			(xy 111.76 350.52) (xy 111.76 347.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "caf8ef03-e0df-4113-9aed-c2fdde7c893b")
-	)
-	(wire
-		(pts
-			(xy 111.76 358.14) (xy 111.76 360.68)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f032266-fda0-4a7e-a413-224e8c6d8d71")
-	)
-	(label "JTAG_TDI"
-		(at 111.76 360.68 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "aa758c5e-9ada-4a4c-9e5e-b48a6ef42723")
 	)
 	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
