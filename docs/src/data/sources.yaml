@@ -124,7 +124,7 @@
 - id: S35
   title: JLCPCB PCB manufacturing capabilities (drilling, traces, thickness, copper weights)
   url: https://jlcpcb.com/capabilities/pcb-capabilities
-  verified: 2026-11-01
+  verified: 2026-12-04
 - id: S36
   title: TI LMQ66430-Q1 data sheet, SNVSBV1F (U302; minimum on-time and fold-back behind DEC-026)
   url: https://www.ti.com/lit/gpn/LMQ66430-Q1
@@ -148,6 +148,18 @@
 - id: S41
   title: Omron G6K data sheet K106-E1, revised 2026-03 (high-frequency isolation curve, p. 5; K501 open-contact estimate)
   url: https://www.aratas.com/us-en/datasheet_pdf/K106-E1.pdf
+- id: S42
+  title: 'JLCPCB help, "Via Covering: Tented, Untented, Plugged, Epoxy-Filled and Copper-epoxy-filled" (last updated 2026-11-10; which vias are filled, order remarks, quality standard)'
+  url: https://jlcpcb.com/help/article/pcb-via-covering
+  verified: 2026-12-04
+- id: S43
+  title: 'JLCPCB news, "Free Via-in-Pad on 6-20 Layer PCBs with POFV" (2022-11-01; POFV annular ring 0.05 mm minimum, 0.075 mm preferred)'
+  url: https://jlcpcb.com/news/free-via-in-pad-6-20-layer-pcbs-pofv
+  verified: 2026-12-04
+- id: S44
+  title: 'JLCPCB help, "BGA Design Guidelines - PCB Layout Recommendations for BGA packages" (last updated 2026-09-08; filled vias in BGA pads)'
+  url: https://jlcpcb.com/help/article/BGA-Design-Guidelines---PCB-Layout-Recommendations-for-BGA-packages
+  verified: 2026-12-04
 - id: Z1
   title: Upstream Zephyr S32 SoC tree
   url: https://github.com/zephyrproject-rtos/zephyr/tree/main/soc/nxp/s32
