@@ -137619,6 +137619,37 @@
 		)
 	)
 	(zone
+		(layers "F.Cu" "B.Cu")
+		(uuid "c3bc6703-9338-4c9b-a619-751925c67b8e")
+		(name "ESCAPE_U501")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 151.825 34.325) (xy 160.175 34.325) (xy 160.175 42.675) (xy 151.825 42.675)
+			)
+		)
+	)
+	(zone
 		(net "/Regulators/3V3_MAIN_SW")
 		(layer "B.Cu")
 		(uuid "003e9931-49f0-4332-b572-38099f7f8735")
@@ -151166,6 +151197,37 @@
 		)
 	)
 	(zone
+		(layer "B.Cu")
+		(uuid "eb1e45d7-3d4d-4c96-b138-4946d7875550")
+		(name "T1S_PINS_U501")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 154 40.45) (xy 156.55 40.45) (xy 156.55 42.5) (xy 154 42.5)
+			)
+		)
+	)
+	(zone
 		(net "VBAT_PROT")
 		(layer "B.Cu")
 		(uuid "ec205566-868d-4a0d-8863-c260b796160d")
@@ -151690,6 +151752,37 @@
 				(xy 158.65009 97.93006) (xy 158.6245 98.025565) (xy 137.6 98.025565) (xy 137.6 94.741829) (xy 137.605023 94.706893)
 				(xy 137.609427 94.691895) (xy 137.647172 94.633144) (xy 137.648541 94.631957) (xy 137.70342 94.604477)
 				(xy 137.710979 94.602833) (xy 137.737332 94.6) (xy 150.485879 94.6)
+			)
+		)
+	)
+	(zone
+		(layers "B.Cu" "In4.Cu")
+		(uuid "1e72a4f5-8a92-4653-b19f-0be39cdd85d6")
+		(name "UNDER_Y401")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 187.08 48.155) (xy 192.37 48.155) (xy 192.37 52.745) (xy 187.08 52.745)
 			)
 		)
 	)
@@ -165445,6 +165538,37 @@
 				(xy 85.004456 71.005974) (xy 85.007723 71.00424) (xy 85.065739 70.989778) (xy 167.588341 70.925224)
 				(xy 167.610453 55.512432) (xy 167.615526 55.47751) (xy 167.619952 55.462516) (xy 167.657808 55.403799)
 				(xy 167.659117 55.402668) (xy 167.714157 55.375259) (xy 167.721861 55.373605) (xy 167.748379 55.370843)
+			)
+		)
+	)
+	(zone
+		(layer "In3.Cu")
+		(uuid "cc5ae43b-37e4-442f-98a6-9e95f564f9b0")
+		(name "POWER_ONLY_In3Cu_1")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks not_allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy 39.95 29.95) (xy 270.05 29.95) (xy 270.05 140.05) (xy 39.95 140.05)
 			)
 		)
 	)

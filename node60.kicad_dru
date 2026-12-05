@@ -98,6 +98,10 @@
 
 # T1S last, so it wins over the escape relaxation at U501. The line nets are the T1S_100R class
 # (node60.kicad_pro), the K501 legs (T1S_*_DROP, T1S_*_END) included.
+# Since the hand route (PR #81) the board has no T1S_COUPLED_F or T1S_COUPLED_IN2 area, so this rule
+# matches nothing: the trunk on F.Cu is no longer laid as a coupled pair. Decision F01 A (user,
+# 2026-12-04) left it so; whether the trunk is coupled again is decided at the T1S fix-up
+# (placement/2026-12-04-fixups/decisions/log.md).
 (rule "T1S pairs coupled"
 	(condition "A.inDiffPair('/T1S*') && (A.intersectsArea('T1S_COUPLED_F') || A.intersectsArea('T1S_COUPLED_IN2'))")
 	(constraint diff_pair_gap (min 0.14mm) (opt 0.15mm) (max 0.16mm)))

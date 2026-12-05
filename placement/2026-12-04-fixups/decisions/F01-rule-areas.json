@@ -1,0 +1,83 @@
+{
+ "id": "F01",
+ "name": "Rule areas after hand routing",
+ "question": "Which of the eight rule areas missing since the hand route should come back, and where?",
+ "board": "node60",
+ "stage": "Fix-ups, step 1",
+ "date": "2026-12-04",
+ "why_now": "Step 1 of the fix-up list. The hand route (merged to `main` in PR #81, board as of `ae17103`) left 6 of the board's 14 rule areas. In `node60.kicad_dru` a rule that names a missing area silently never matches, so DRC has stopped checking those rules. Every later step is judged by DRC, so the rule set comes first.\n\nNothing from before the hand route is assumed to stand: each area is measured against today's copper. U501 has moved 5.05 mm north, Y401 has moved and the T1S trunk has been re-laid, so an area put back at its old place would cover nothing.\n\nEach option was drawn on a scratch copy of the board and judged with `drc.sh` (zones refilled, the board's own `.kicad_pro` and `.kicad_dru`). The board in the repo is unchanged.",
+ "facts": [
+  {"label": "Areas on the board today", "value": "BUSBAR_GND, BUSBAR_VBAT_IN, ESCAPE_U401, UNDER_Y501, POWER_ONLY_In1Cu_1, POWER_ONLY_In4Cu_1", "source": "node60.kicad_pcb at ae17103"},
+  {"label": "Areas missing since the hand route", "value": "ESCAPE_U501, UNDER_Y401, T1S_PINS_U501, POWER_ONLY_In3Cu_1, SIGNAL_WINDOW_In2Cu_1, POWER_ONLY_In2Cu_1, T1S_COUPLED_F, T1S_COUPLED_IN2", "source": "main before PR #81 (1a2274b) against ae17103"},
+  {"label": "ESCAPE_U501", "value": "Lets tracks neck to 0.10 mm (JLCPCB's 1 oz minimum is 0.09 mm) to escape U501's QFN. Outside it and ESCAPE_U401, 0.15 mm is the minimum. U501's courtyard grown by 1 mm.", "source": "node60.kicad_dru 'Tracks under 0.15 mm only in the U401/U501 escape areas'; scripts/draw_rule_areas.py"},
+  {"label": "UNDER_Y401", "value": "Only the crystal's own nets and GND under the MCU crystal, on B.Cu and In4. Y401's courtyard grown by 0.5 mm.", "source": "node60.kicad_dru 'Under Y401: FXOSC nets and GND only'; placement decision D07"},
+  {"label": "T1S_PINS_U501", "value": "Exempts U501's line pins 28 to 32 from the T1S 0.75 mm rule (pin 29, VDDA, is 0.5 mm from pin 30, TRXP), for tracks and for outer-layer pours.", "source": "node60.kicad_dru 'T1S 0.75 mm from other nets' and '... pours on the outer layers'; D28"},
+  {"label": "POWER_ONLY_In3Cu_1", "value": "No tracks on In3 (vias allowed). In3 holds only planes today: 0 tracks.", "source": "scripts/draw_rule_areas.py --power-only; survey of ae17103"},
+  {"label": "SIGNAL_WINDOW_In2Cu_1 / POWER_ONLY_In2Cu_1", "value": "The old In2 plan: signal tracks only north of y 70, no pours there; power pours only south of it. Today In2 carries 465 track segments, 180 of them south of y 70 (switch SPI, FLT, SNS and NTC lines along the south edge), and pours north of y 70 (VBAT_PROT from y 60.8, 1V1_MCU_V11, VBAT_FILT).", "source": "placement decisions D12-1, D17; survey of ae17103"},
+  {"label": "T1S_COUPLED_F / T1S_COUPLED_IN2", "value": "Inside them T1S_P and T1S_N must keep a 0.14 to 0.16 mm gap. The old trunk ran coupled at y 46 with taps on In2. Today the trunk runs on F.Cu at y 47.85 to 50.05 with the lines 0.81 to 0.99 mm apart, and no T1S copper is on In2.", "source": "node60.kicad_dru 'T1S pairs coupled'; D16, D28; survey of ae17103"},
+  {"label": "DRC today (zones refilled)", "value": "110 errors: track width 72, clearance 16, hole clearance 13, shorts 4, items not allowed 3, mask bridges 2. 8 unconnected.", "source": "drc.sh on a copy of ae17103"}
+ ],
+ "options": [
+  {
+   "key": "A",
+   "name": "Four areas back, redrawn where the parts are now",
+   "summary": "Redraw ESCAPE_U501, UNDER_Y401 and T1S_PINS_U501 at today's U501 and Y401 positions, and put POWER_ONLY_In3Cu_1 back. Leave In2 without keep-outs and the trunk without a coupling area. That records the hand route's layer use as it is. The coupling question comes back at step 4, which touches the trunk anyway.",
+   "images": [{"path": "img/F01_A.svg", "caption": "B.Cu (pour) with F.Cu faint. New areas solid, the same areas on main before the hand route dashed grey. ESCAPE_U401 and UNDER_Y501 are on the board already and don't change."}],
+   "measures": [
+    {"label": "DRC errors", "value": "96 (from 110)", "limit": "fewer, none new", "status": "pass"},
+    {"label": "New errors from the areas", "value": "0", "limit": "0", "status": "pass"},
+    {"label": "Track-width errors", "value": "58 (from 72): the 14 at U501's escape clear", "limit": "", "status": "pass"},
+    {"label": "Unconnected", "value": "7 (from 8): U501 pin 32 (GND) joins the B.Cu pour, which T1S_PINS_U501 lets come close enough. The refill also shifts which small GND island at C219 and R503 is reported.", "limit": "", "status": "info"},
+    {"label": "In2 signal tracks checked against a keep-out", "value": "none", "limit": "", "status": "warn"},
+    {"label": "T1S pair coupling checked", "value": "no", "limit": "", "status": "warn"}
+   ],
+   "gains": ["DRC judges U501's escape, the crystal and U501's line pins again", "In3 stays plane-only", "No copper changes in this step"],
+   "costs": ["In2 has no layer rule: only ordinary clearances keep signals and pours apart there", "The 'T1S pairs coupled' rule stays in node60.kicad_dru but matches nothing. I add a comment there saying so, rather than deleting it"]
+  },
+  {
+   "key": "B",
+   "name": "A, plus the old In2 plan",
+   "summary": "As A, and redraw the In2 signal window north of y 70 with the power-only keep-out south of it, as CLAUDE.md's `--window In2.Cu:39.95,29.95,270.05,70.0` gives.",
+   "images": [{"path": "img/F01_B.svg", "caption": "In2.Cu as routed today. Yellow dashed: the old boundary at y 70. Red: the In2 track segments south of it."}],
+   "measures": [
+    {"label": "DRC errors", "value": "276", "limit": "fewer, none new", "status": "fail"},
+    {"label": "New errors from the areas", "value": "180 items not allowed (every In2 segment south of y 70)", "limit": "0", "status": "fail"},
+    {"label": "Track-width errors", "value": "58", "limit": "", "status": "info"},
+    {"label": "Unconnected", "value": "11, and 12 dangling vias: the window keeps VBAT_PROT, 1V1_MCU_V11 and VBAT_FILT pours out north of y 70", "limit": "", "status": "fail"},
+    {"label": "In2 signal tracks checked against a keep-out", "value": "yes", "limit": "", "status": "pass"},
+    {"label": "T1S pair coupling checked", "value": "no", "limit": "", "status": "warn"}
+   ],
+   "gains": ["In2 goes back to the D17 plan: a power layer in the band, signals only to the north"],
+   "costs": ["The south-edge switch routing on In2 would have to move: about 180 segments", "Three pours north of y 70 would have to be re-shaped", "Undoes a large part of the hand route"]
+  },
+  {
+   "key": "C",
+   "name": "A, plus T1S coupling on today's trunk",
+   "summary": "As A, and draw T1S_COUPLED_F over the trunk where it runs now (x 144.6 to 171.3, y 47.7 to 50.2), so the coupling rule applies again. The trunk would then have to be re-laid as a coupled pair at the T1S step.",
+   "images": [{"path": "img/F01_C.svg", "caption": "F.Cu around the trunk. Dashed grey: the old area at y 46. Blue: the area over today's trunk, with the gaps DRC measures."}],
+   "measures": [
+    {"label": "DRC errors", "value": "100", "limit": "fewer, none new", "status": "warn"},
+    {"label": "New errors from the areas", "value": "4 diff-pair gap errors: 0.81, 0.885, 0.985 and 1.90 mm against 0.14 to 0.16 mm", "limit": "0", "status": "fail"},
+    {"label": "Track-width errors", "value": "58", "limit": "", "status": "info"},
+    {"label": "Unconnected", "value": "7", "limit": "", "status": "info"},
+    {"label": "In2 signal tracks checked against a keep-out", "value": "none", "limit": "", "status": "warn"},
+    {"label": "T1S pair coupling checked", "value": "yes", "limit": "", "status": "pass"}
+   ],
+   "gains": ["Keeps D16/D28's coupled trunk as a checked requirement"],
+   "costs": ["The trunk has to be re-laid coupled before DRC passes", "Decides the T1S coupling question now, before the T1S fix in step 4"]
+  }
+ ],
+ "recommendation": {
+  "option": "A",
+  "why": "A brings back every check that still fits today's board, adds no errors, and clears 14 track-width errors and one open on the way. B fights the hand route's In2 routing: 180 errors and four broken pours to restore a plan you've clearly moved away from. If In2 needs a rule again, it should be drawn from today's layout as its own decision.\n\nC is a real question, but it's about the T1S line, not about the rule areas. Step 4 already re-works the trunk to remove the GND via that shorts T1S_N, so that's the place to decide whether the trunk is a coupled pair. Choosing C now is fine if you already know the answer."
+ },
+ "answer": "Reply in the session with A, B or C, or a change: for example \"A, but leave POWER_ONLY_In3 out\" or \"A and C\". Once you answer, I make that one change on branch `layout/fixups`, send you the PCB diff (each area's coordinates, before and after pictures, DRC before and after), and wait for your OK in KiCad before committing.",
+ "sources": [
+  "node60.kicad_pcb at ae17103 (main after PR #81); main before the hand route at 1a2274b",
+  "node60.kicad_dru: the rules that name each area",
+  "scripts/draw_rule_areas.py: how the part, window and power-only areas are drawn",
+  "placement/2026-11-13-kicad-happy-fixes/drc.sh: DRC with zones refilled under the board's own project",
+  "placement/2026-12-04-fixups/figs_f01.py: the pictures; addarea.py: the T1S and In3 areas on the trial copies",
+  "CLAUDE.md: placement decisions D07, D12-1, D16, D17, D28"
+ ]
+}
