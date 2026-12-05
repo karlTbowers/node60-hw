@@ -1,0 +1,175 @@
+{
+ "id": "F03b",
+ "name": "Output connector pin joins",
+ "question": "Should J904 to J909's pins join their pours solid, or keep thermal spokes?",
+ "board": "node60",
+ "stage": "Fix-ups, step 3b",
+ "date": "2026-12-05",
+ "why_now": "Step 3 showed that each output connector's pin 1 joins its OUT pours on F.Cu, B.Cu and In2 through four thermal spokes. Pin 2 joins the GND planes the same way. The rule 'High-current pads solid to their pours' lists the FETs, the shunt, the output switches and the battery terminals, but not J904 to J909, though each carries up to 10 A out and back.\n\nThe battery terminals in that rule are REDCUBE press-fit parts, never soldered, and the other parts in it are SMD and reflowed. J904 to J909 are Amphenol AT13 through-hole headers, soldered. Thermal spokes exist to make a through-hole joint easier to solder, so the choice here trades a little resistance against solderability.\n\nAll options were judged on copies of `118b802` with a trial rules file and zones refilled. Resistance is from `copper_r.py` at 85 °C on all six layers.",
+ "facts": [
+  {
+   "label": "The connectors",
+   "value": "Amphenol AT13-2P-BM04, 2-pin right-angle header, plated through holes (1.85 mm drill, 3.2 mm pad), pins 5.4 mm apart, soldered",
+   "source": "node60.kicad_pcb, J904 fields"
+  },
+  {
+   "label": "Spokes today",
+   "value": "Four 0.5 mm spokes across a 0.3 mm gap, on each pour layer the pin touches: OUT pours on F.Cu (1 oz), B.Cu (1 oz) and In2 (2 oz) for pin 1; GND planes on In1 and In4 (2 oz) for pin 2",
+   "source": "PWR_OUTn_F/B/In2 and PWR_GND_In1/In4 zone settings"
+  },
+  {
+   "label": "Rule today",
+   "value": "Solid for Q201 to Q204, R201, U601, U701, U801, J901, J902, J910, J911, BB901, BB902 pads on PWR_BATT nets or GND",
+   "source": "node60.kicad_dru 'High-current pads solid to their pours'"
+  },
+  {
+   "label": "DRC",
+   "value": "84 errors, 6 unconnected in every option: the join style adds or clears none",
+   "source": "judge.sh with each rules file"
+  }
+ ],
+ "options": [
+  {
+   "key": "A",
+   "name": "Both pins solid",
+   "summary": "Add J904 to J909 to the existing rule, so pin 1 (OUTn, class PWR_BATT) and pin 2 (GND) both join solid.",
+   "images": [
+    {
+     "path": "img/F03b_A.svg",
+     "caption": "F.Cu at J904, refilled: pin 1 joined solid to the OUT1 pour; pin 2 (GND) is cleared from it, as before."
+    }
+   ],
+   "measures": [
+    {
+     "label": "Output resistance, switch to pin 1",
+     "value": "0.58 to 0.65 mΩ (from 0.65 to 0.73)",
+     "limit": "",
+     "status": "pass"
+    },
+    {
+     "label": "GND return, J904 pin 2 to the GND terminals",
+     "value": "not measured: stopped once you answered",
+     "limit": "",
+     "status": "info"
+    },
+    {
+     "label": "Copper a solder joint has to heat",
+     "value": "both pins tied straight to every pour layer they touch: three OUT pours, or the two 2 oz GND planes",
+     "limit": "",
+     "status": "warn"
+    },
+    {
+     "label": "DRC errors",
+     "value": "84",
+     "limit": "no new",
+     "status": "pass"
+    }
+   ],
+   "gains": [
+    "About 0.07 mΩ less per output, about 7 mW at 10 A"
+   ],
+   "costs": [
+    "Harder to solder: pin 2 sinks into both 2 oz GND planes, pin 1 into three OUT pours. Hand soldering or rework of a header becomes slow, and a selective or wave joint may not fill the barrel"
+   ]
+  },
+  {
+   "key": "B",
+   "name": "Pin 1 solid, pin 2 keeps spokes",
+   "summary": "A new rule makes only the output pins (class PWR_BATT) of J904 to J909 solid. Pin 2 keeps its spokes to the GND planes.",
+   "images": [
+    {
+     "path": "img/F03b_B.svg",
+     "caption": "F.Cu at J904, refilled. On F.Cu it looks like A; the difference is on In1 and In4, where pin 2 keeps its spokes."
+    }
+   ],
+   "measures": [
+    {
+     "label": "Output resistance, switch to pin 1",
+     "value": "0.58 to 0.65 mΩ",
+     "limit": "",
+     "status": "pass"
+    },
+    {
+     "label": "GND return, J904 pin 2 to the GND terminals",
+     "value": "not measured: stopped once you answered",
+     "limit": "",
+     "status": "info"
+    },
+    {
+     "label": "Copper a solder joint has to heat",
+     "value": "pin 1 tied straight to three OUT pours",
+     "limit": "",
+     "status": "warn"
+    },
+    {
+     "label": "DRC errors",
+     "value": "84",
+     "limit": "no new",
+     "status": "pass"
+    }
+   ],
+   "gains": [
+    "The output side's spokes go, which is the half the measurement shows"
+   ],
+   "costs": [
+    "Pin 1 is still harder to solder",
+    "A second rule in node60.kicad_dru"
+   ]
+  },
+  {
+   "key": "C",
+   "name": "Keep the spokes",
+   "summary": "No change. Record in node60.kicad_dru, next to the rule, that J904 to J909 are left out on purpose because they're soldered through-hole parts.",
+   "images": [
+    {
+     "path": "img/F03b_0.svg",
+     "caption": "F.Cu at J904 as it is: pin 1 joins the OUT1 pour through four spokes."
+    }
+   ],
+   "measures": [
+    {
+     "label": "Output resistance, switch to pin 1",
+     "value": "0.65 to 0.73 mΩ",
+     "limit": "",
+     "status": "info"
+    },
+    {
+     "label": "GND return, J904 pin 2 to the GND terminals",
+     "value": "0.305 mΩ",
+     "limit": "",
+     "status": "info"
+    },
+    {
+     "label": "Copper a solder joint has to heat",
+     "value": "spokes on every layer",
+     "limit": "",
+     "status": "pass"
+    },
+    {
+     "label": "DRC errors",
+     "value": "84",
+     "limit": "no new",
+     "status": "pass"
+    }
+   ],
+   "gains": [
+    "Easiest to solder and rework",
+    "No board change; one comment in the rules file"
+   ],
+   "costs": [
+    "About 0.07 mΩ per output stays, about 7 mW at 10 A"
+   ]
+  }
+ ],
+ "recommendation": {
+  "option": "C",
+  "why": "The spokes cost about 0.07 mΩ per output, about 7 mW at 10 A, which is small against the 0.65 mΩ path. The solid join on a soldered header ties it to two 2 oz planes or three pours, and that costs on every board built and every rework. The parts in today's rule are either press-fit or reflowed, which is why they can be solid. A comment in the rules file keeps this from looking like an oversight again.\n\nIf the boards will be soldered by a process that copes with the heat sinking (selective soldering with preheat), A gives the lowest resistance."
+ },
+ "answer": "Answered in the session from the summary, before this page was published: \"lets go with recommendation C. Note: I am going to hand solder the connectors using a JBC soldering iron.\" Kept as the record.",
+ "sources": [
+  "node60.kicad_pcb at 118b802; J904 fields (Amphenol AT13-2P-BM04)",
+  "node60.kicad_dru: 'High-current pads solid to their pours'",
+  "placement/2026-12-04-fixups/judge.sh with trial rules files work/t3b_A.kicad_dru and t3b_B.kicad_dru",
+  "placement/2026-11-02-bars/power/copper_r.py: outputs from U601/U701/U801 OUT pins to J904-J909 pin 1; GND return from J904 pin 2 to J902 + J911 pin 1, 0.3 mm cells; 85 °C; all layers"
+ ]
+}

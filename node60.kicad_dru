@@ -87,6 +87,10 @@
 
 # High-current pads join their pours solid, not through thermal spokes. Scoped by footprint and
 # net so small parts' pads (0402 decaps, U201/U202 pins on VBAT_PROT) keep their reliefs.
+# The output connectors J904-J909 are left out on purpose (decision F03b C, user, 2026-12-05): they are
+# AT13 through-hole headers, hand soldered with a JBC iron, and a solid join would tie each pin to two
+# 2 oz GND planes or three OUT pours. Their four 0.5 mm spokes cost about 0.07 mOhm per output (about
+# 7 mW at 10 A). The parts listed here are press-fit (J901, J902, J910, J911) or reflowed SMD.
 (rule "High-current pads solid to their pours"
 	(condition "A.Type == 'Pad' && (A.memberOfFootprint('Q201') || A.memberOfFootprint('Q202') || A.memberOfFootprint('Q203') || A.memberOfFootprint('Q204') || A.memberOfFootprint('R201') || A.memberOfFootprint('U601') || A.memberOfFootprint('U701') || A.memberOfFootprint('U801') || A.memberOfFootprint('J901') || A.memberOfFootprint('J902') || A.memberOfFootprint('J910') || A.memberOfFootprint('J911') || A.memberOfFootprint('BB901') || A.memberOfFootprint('BB902')) && (A.NetClass == 'PWR_BATT' || A.NetName == 'GND')")
 	(constraint zone_connection solid))
