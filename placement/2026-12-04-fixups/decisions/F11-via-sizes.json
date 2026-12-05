@@ -1,0 +1,75 @@
+{
+ "id": "F11",
+ "name": "Via sizes and fill note",
+ "question": "Should every via in U401's ball field be 0.35/0.20 mm, the vias half on balls G8 and M4 move off them, and the odd 0.50/0.30 vias become presets?",
+ "board": "node60",
+ "stage": "Fix-ups, step 12",
+ "date": "2026-12-05",
+ "why_now": "Step 12 of the fix-up list. D23 (2026-11-04) made every via under U401 0.35/0.20 mm, so the In3 3V3 plane keeps webs of at least 0.15 mm between neighbouring vias (JLCPCB's 2 oz track width; thinner slivers are dropped from the fill). The hand route added 0.45/0.25 and 0.50/0.30 vias there, and three vias sit partly on a ball pad. The board also has ten 0.50/0.30 vias, a size that isn't one of the board's presets.\n\nThe via research of 2026-12-04 (branch `claude/jlc-via-in-pad-1efd3f`, `placement/2026-12-04-jlc-vias/REPORT.md`) found that JLCPCB fills untented vias only up to 0.3 mm unless the order asks for more. A via in a pad is untented on that side, and U501's six new vias (F06) have 0.33 mm holes.\n\nEach option was built on a copy of `76dc4d5`, refilled and judged with the board's own rules. Per your instruction, D23 isn't assumed to stand: the question includes whether 0.35/0.20 stays the size under U401.",
+ "facts": [
+  {"label": "Vias in U401's ball field today", "value": "75: 51 × 0.35/0.20, 22 × 0.45/0.25, 2 × 0.50/0.30", "source": "node60.kicad_pcb at 76dc4d5"},
+  {"label": "In3 webs under 0.15 mm between neighbouring non-3V3 vias", "value": "17 today, two of them negative (antipads overlap)", "source": "survey with the board's 0.15 mm inner clearance"},
+  {"label": "Vias on a ball pad", "value": "SWD_SWO via (0.35) 0.34 mm from ball G8's centre; I2C0 SCL via (0.50/0.30) overlapping ball M4 by 0.04 mm; I2C0 SDA via (0.50/0.30) 0.02 mm from ball P5's pad (same nets, so DRC doesn't flag them)", "source": "survey"},
+  {"label": "Why a via half on a ball matters", "value": "Its hole sits partly in the ball's solder-mask opening: solder can wick down an unfilled hole, or the cap's dimple sits under the ball. A via either centred in the ball (filled and capped) or off it at the cell centre is the usual practice.", "source": "JLCPCB BGA design guidelines (via-in-pad under BGA pads must be filled and capped); a judgement"},
+  {"label": "0.50/0.30 vias", "value": "10: 2 in U401's field (the SCL and SDA ones above), 8 north of the power band (I2C, ALERT, LM_FLT_L, BATT_MON, NTC_RSENSE) and one SW_LHI at (185.6, 137.5). Not a preset; JLCPCB would fill them (tented, ≤ 0.5 mm)", "source": "survey"},
+  {"label": "JLCPCB fill rule", "value": "With Epoxy Filled & Capped, only untented vias ≤ 0.3 mm and tented vias ≤ 0.5 mm are filled; others need a remark. Drills on the board after option A: 0.20, 0.25, 0.30 (one 0.60/0.30) and 0.33 mm (U501's six)", "source": "JLCPCB quote-form tooltip, 2026-12-04; REPORT.md §1"},
+  {"label": "Cost", "value": "None: the board is already quoted with the 0.2 mm via option", "source": "REPORT.md §3"}
+ ],
+ "options": [
+  {
+   "key": "A",
+   "name": "Normalise and add the fill remark",
+   "summary": "D23 stands. Every 0.45/0.25 and 0.50/0.30 via in U401's ball field becomes 0.35/0.20 in place (24 vias). The SWD_SWO, SCL and SDA vias move off their balls to a free cell beside them, with their short B.Cu and In2 stubs re-laid. The 8 other 0.50/0.30 vias become 0.45/0.25 in place. The order remark below goes into the PCB Remark line of `docs/src/content/docs/pcb-fabrication.mdx`.",
+   "images": [
+    {"path": "img/F11_A.png", "caption": "B.Cu under U401, today and with A. The yellow rings mark balls G8, M4 and P5 (SDA) (the rings sit a little off the balls in this rendering)."},
+    {"path": "img/F11_In3.png", "caption": "In3 under U401: the 3V3 plane with its antipads, today and with A."}
+   ],
+   "measures": [
+    {"label": "Vias in U401's field", "value": "75 × 0.35/0.20", "limit": "D23", "status": "pass"},
+    {"label": "In3 webs under 0.15 mm", "value": "13 (from 17), the worst -0.004 mm (from -0.054); the rest are off-grid vias, not size", "limit": "0", "status": "warn"},
+    {"label": "Vias on a ball", "value": "0 (from 3)", "limit": "0", "status": "pass"},
+    {"label": "DRC errors", "value": "63, none new", "limit": "no new", "status": "pass"},
+    {"label": "Unconnected", "value": "0", "limit": "0", "status": "pass"},
+    {"label": "Planes", "value": "every plane keeps its pieces; a 1 mm² F.Cu GND fill at C402 pad 2 now stands apart from the main F.Cu pour, joined through C402's via", "limit": "", "status": "pass"}
+   ],
+   "gains": ["One via size under the BGA, as D23 set", "No via in a ball's mask opening", "Only preset via sizes on the board", "The order says which vias to fill"],
+   "costs": ["27 vias change and 3 stubs re-laid in a crowded field", "13 thin In3 webs stay until those vias are put on the cell grid (not attempted here)"]
+  },
+  {
+   "key": "B",
+   "name": "Only the vias on balls",
+   "summary": "Move the SWD_SWO, SCL and SDA vias off their balls as in A, and add the order remark. Leave the other 0.45/0.25 vias under U401 and the 0.50/0.30 vias outside it as they are.",
+   "images": [],
+   "measures": [
+    {"label": "Vias on a ball", "value": "0", "limit": "0", "status": "pass"},
+    {"label": "In3 webs under 0.15 mm", "value": "about 17, two overlapping (not built)", "limit": "0", "status": "warn"},
+    {"label": "DRC", "value": "not built; the three moves alone add no error in A", "limit": "", "status": "info"}
+   ],
+   "gains": ["Fewer changes"],
+   "costs": ["D23 no longer holds under U401", "The In3 plane keeps its overlapping antipads", "A non-preset via size stays"]
+  },
+  {
+   "key": "C",
+   "name": "Order remark only",
+   "summary": "No board change. Add the remark so every via is filled.",
+   "images": [],
+   "measures": [
+    {"label": "Vias on a ball", "value": "3", "limit": "0", "status": "fail"},
+    {"label": "DRC errors", "value": "63", "limit": "", "status": "pass"}
+   ],
+   "gains": ["No board work"],
+   "costs": ["Three vias half in ball mask openings"]
+  }
+ ],
+ "recommendation": {
+  "option": "A",
+  "why": "It costs nothing at the fab, keeps D23's reason (the In3 webs) as far as sizes can, takes the three vias out of the ball openings, and leaves only preset sizes. DRC is unchanged.\n\nThe remark to add (all options):\n\n> Via covering: epoxy filled and capped on ALL vias, both sides, including untented vias inside SMD pads. Via drills used: 0.20, 0.25, 0.30 and 0.33 mm; fill every one of them. Please send the production file for approval.\n\nThe questions for JLCPCB in REPORT.md §4 (the 0.075 mm ring on 2 oz inner layers, the fill limit) stay open: they're yours to send."
+ },
+ "answer": "Reply A, B or C, or say if D23's 0.35/0.20 should change. Then I put the board in place with the diff and wait for your OK in KiCad.",
+ "sources": [
+  "node60.kicad_pcb at 76dc4d5",
+  "placement/2026-12-04-jlc-vias/REPORT.md on branch claude/jlc-via-in-pad-1efd3f (JLCPCB capabilities, via-covering article, quote form, BGA guidelines)",
+  "CLAUDE.md: D23 (vias under U401 0.35/0.20 for In3 webs)",
+  "placement/2026-12-04-fixups: movevia.py, deltrack.py, addtrack.py, work/s12_resize.py, judge.sh; plane_pieces.py from the 2026-11-13 run"
+ ]
+}
