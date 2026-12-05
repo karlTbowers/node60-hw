@@ -65,9 +65,11 @@
 	(condition "A.NetName == '/Regulators/3V3_MAIN_SW' || A.NetName == '/Regulators/1V5_CORE_SW'")
 	(constraint disallow via))
 
-# U303's own FB (pin 5) and SW (pin 7) pads are 0.7 mm apart, so the package itself is exempt.
+# U303's own FB (pin 5) and SW (pin 7) pads are 0.7 mm apart, so the package itself is exempt, and so is
+# the short switch-node track that leaves pin 7 inside U303's courtyard to reach the 1V5_CORE_SW_BOTTOM pour
+# (fix-up O5: any copper on pin 7 is within 1 mm of the FB track on pin 5). Pour and other tracks still count.
 (rule "1V5_CORE_FB 1 mm from the switch nodes"
-	(condition "A.NetName == '/Regulators/1V5_CORE_FB' && (B.NetName == '/Regulators/1V5_CORE_SW' || B.NetName == '/Regulators/3V3_MAIN_SW') && !(A.Type == 'Pad' && A.memberOfFootprint('U303')) && !(B.Type == 'Pad' && B.memberOfFootprint('U303'))")
+	(condition "A.NetName == '/Regulators/1V5_CORE_FB' && (B.NetName == '/Regulators/1V5_CORE_SW' || B.NetName == '/Regulators/3V3_MAIN_SW') && !(A.Type == 'Pad' && A.memberOfFootprint('U303')) && !(B.Type == 'Pad' && B.memberOfFootprint('U303')) && !(B.Type == 'Track' && B.intersectsCourtyard('U303'))")
 	(constraint clearance (min 1mm)))
 
 # Crystal and oscillator: only their own nets and GND under them, on their layer (B.Cu) and the
