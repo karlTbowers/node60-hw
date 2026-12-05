@@ -1,0 +1,16 @@
+VBAT_IN J901 to Q202 (all layers)	0.512 mohm
+VBAT_Q2D R201 to Q203+Q204 (all layers)	0.133 mohm
+VBAT_D Q201+Q202 to R201 (all layers)	0.163 mohm
+VBAT_IN J910 to Q201 (all layers)	0.436 mohm
+VBAT_IN J910 to Q201 (outer layers)	0.667 mohm
+VBAT_D Q201+Q202 to R201 (outer layers)	0.280 mohm
+OUT1 U601 to J904 (outer layers)	1.080 mohm
+OUT2 U601 to J905 (outer layers)	0.960 mohm
+OUT3 U701 to J906 (outer layers)	1.090 mohm
+OUT4 U701 to J907 (outer layers)	0.969 mohm
+OUT5 U801 to J908 (outer layers)	1.078 mohm
+OUT6 U801 to J909 (outer layers)	0.921 mohm
+VBAT_PROT Q203:3,4,5,6,7,8+Q204:3,4,5,6,7,8 -> U601:17 at 20 A: drop  15.86 mV
+VBAT_PROT Q203:3,4,5,6,7,8+Q204:3,4,5,6,7,8 -> U701:17 at 20 A: drop  10.38 mV
+VBAT_PROT Q203:3,4,5,6,7,8+Q204:3,4,5,6,7,8 -> U801:17 at 20 A: drop  14.68 mV
+VBAT_PROT all loads at once: 0.818 W in the copper  (489 vias joining layers, 331098 cells, 85 C)

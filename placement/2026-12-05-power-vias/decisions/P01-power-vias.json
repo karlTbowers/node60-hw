@@ -1,0 +1,86 @@
+{
+ "id": "P01",
+ "name": "More vias on power pads",
+ "question": "Which via additions should go on the board: the FET source pins, the bulk-cap and TVS ground pads, both, or none?",
+ "board": "node60",
+ "stage": "Power vias, after the fix-ups",
+ "date": "2026-12-05",
+ "why_now": "You asked for a survey of the power connections: more vias on the output switches' tabs and on the larger capacitors (power and GND pads), whether a different via size would help, and whether putting your hand-placed via fields on a straight grid would fit more.\n\nThe survey (`sites.py`) looked at 129 power pads: every capacitor of 1 µF or more, the output switches U601/U701/U801, the four FETs, the shunt R201, the regulators, the TVS D201 and the inductors' non-switching ends. A site counts only if it keeps 0.20 mm from every other net's copper on every layer, a 0.30 mm hole gap, 0.85 mm from T1S copper and no rule area that forbids vias. Each candidate set was then built on a copy of `1b49199`, refilled, judged by DRC with the board's own rules and measured with `copper_r.py` at 85 °C (`measure_paths.sh`, all six layers).\n\nOne correction to the question: the output switches' big tab (pad 17) is VBB, the supply (VBAT_PROT), not GND. Their GND is pin 1.",
+ "facts": [
+  {"label": "Output switch tabs (U601/U701/U801 pad 17)", "value": "40 vias each today, 0.45/0.25. A straight grid fits 40–41 of the same size, 50–53 of 0.35/0.20, or 32–33 of 0.60/0.30. They're full: no change proposed", "source": "regrid.py"},
+  {"label": "FET drain tabs (Q201–Q204 pad 9)", "value": "99 vias each. A straight 0.55 mm grid fits about 250 (Q202 only 65, F.Cu copper above it). Trial with Q201, Q203 and Q204 re-gridded: VBAT_Q2D 0.133 -> 0.131 mΩ, VBAT_D unchanged. Not worth hundreds of drills: no change proposed", "source": "regrid.py; trial t2, measure_paths.sh"},
+  {"label": "FET source pins (pins 3–8)", "value": "No vias today on any of the four FETs. Each 2.5 × 0.8 mm pin takes four 0.45/0.25 vias in a row: 24 per FET", "source": "sites.py"},
+  {"label": "Via size", "value": "A via's conductance is set by its barrel, so it grows with the hole's circumference, while the grid pitch grows with the hole too. At the tightest legal pitch, 0.35/0.20, 0.45/0.25 and 0.60/0.30 conduct within 5 % of each other per mm² of pad; 0.20 mm holes are also 10:1 and plate thinner. Keep 0.45/0.25 for power", "source": "18 µm plating (JLCPCB), 2.0 mm board; regrid.py counts"},
+  {"label": "Capacitor and TVS ground pads", "value": "The buck input and output caps (C206, C207, C217, C304, C305, C307, C308, C314–C316) have one GND via per pad; D201's GND pad (the TVS on VBAT_IN) has none. Sites for 70 more GND vias and 6 VBAT_FILT vias", "source": "sites.py"},
+  {"label": "Where more vias don't help", "value": "Pads whose current stays on their own layer, e.g. the buck output caps' 3V3_MAIN_REG and 1V5_CORE_REG side, which joins the inductor on B.Cu: no vias needed there", "source": "survey, which layers carry each net"}
+ ],
+ "options": [
+  {
+   "key": "A",
+   "name": "Source pins and cap/TVS grounds",
+   "summary": "172 new 0.45/0.25 vias, none moved: 48 VBAT_IN vias in Q201/Q202's source pins, 48 VBAT_PROT vias in Q203/Q204's source pins, 70 GND vias in the bulk caps' and D201's GND pads, 6 VBAT_FILT vias in C206/C304.",
+   "images": [
+    {"path": "img/P01_fets.png", "caption": "B.Cu at Q201 (top) and Q203: today and with A. The new vias are the rows of four in each source pin, west of the drain tab."},
+    {"path": "img/P01_caps.png", "caption": "B.Cu at the 3V3 buck's input and output caps: today one GND via per pad, with A three to five."},
+    {"path": "img/P01_caps15.png", "caption": "B.Cu at the 1V5 buck's output caps C314–C316."},
+    {"path": "img/P01_d201.png", "caption": "F.Cu at D201's GND pad: today no via, with A a field of them."}
+   ],
+   "measures": [
+    {"label": "VBAT_IN, J901 to Q202", "value": "0.512 -> 0.330 mΩ (−36 %); about 0.66 W less at 60 A", "limit": "", "status": "pass"},
+    {"label": "VBAT_IN, J910 to Q201", "value": "0.436 -> 0.317 mΩ (−27 %)", "limit": "", "status": "pass"},
+    {"label": "VBAT_PROT loss, 3 × 20 A", "value": "0.818 -> 0.645 W (−21 %); drops to U601/U701/U801 15.9/10.4/14.7 -> 13.1/7.3/11.8 mV", "limit": "", "status": "pass"},
+    {"label": "VBAT_D, VBAT_Q2D, OUT1–OUT6", "value": "unchanged", "limit": "", "status": "pass"},
+    {"label": "DRC", "value": "0 errors, 0 unconnected", "limit": "0", "status": "pass"},
+    {"label": "Planes", "value": "no plane splits. In1/In4 GND −40 mm² each, In3 VBAT_PROT −25 mm², In3 3V3 −24 mm², F.Cu VBAT_IN bar pour −58 mm²", "limit": "no new pieces", "status": "pass"}
+   ],
+   "gains": ["Lower loss on both battery paths", "Each buck cap and the TVS gets a short, wide ground into In1/In4 (lower inductance; not measured)"],
+   "costs": ["172 more drills, all filled and capped (free on this order)", "The vias under the VBAT_IN bar are VBAT_PROT and tented, as D01 allows"]
+  },
+  {
+   "key": "B",
+   "name": "Source pins only",
+   "summary": "Only the 96 vias in the four FETs' source pins.",
+   "images": [],
+   "measures": [
+    {"label": "VBAT_IN", "value": "as A: 0.512 -> 0.327 and 0.436 -> 0.316 mΩ (measured alone)", "limit": "", "status": "pass"},
+    {"label": "VBAT_PROT loss", "value": "about 0.645 W, as A (0.639 W with Q203/Q204's vias alone)", "limit": "", "status": "pass"},
+    {"label": "DRC", "value": "0 errors in each trial", "limit": "", "status": "pass"}
+   ],
+   "gains": ["All of the measured resistance gain"],
+   "costs": ["The buck caps keep one GND via per pad and D201's GND pad keeps none"]
+  },
+  {
+   "key": "C",
+   "name": "Cap and TVS grounds only",
+   "summary": "Only the 76 vias at the caps and D201.",
+   "images": [],
+   "measures": [
+    {"label": "Supply paths", "value": "unchanged (VBAT_PROT +0.001 W)", "limit": "", "status": "info"},
+    {"label": "DRC", "value": "0 errors", "limit": "", "status": "pass"}
+   ],
+   "gains": ["Lower ground inductance at the bucks and the TVS"],
+   "costs": ["Leaves the measured resistance gain on the table"]
+  },
+  {
+   "key": "D",
+   "name": "No change",
+   "summary": "Leave the vias as they are.",
+   "images": [],
+   "measures": [{"label": "Board work", "value": "none", "limit": "", "status": "info"}],
+   "gains": ["No change"],
+   "costs": ["Higher battery-path loss; D201 without a ground via"]
+  }
+ ],
+ "recommendation": {
+  "option": "A",
+  "why": "The source-pin vias are the largest single improvement the survey found: today the FETs' sources reach the inner layers only through vias in the pours beside them, so adding vias right in the pins cuts the VBAT_IN path by a third and the VBAT_PROT loss by a fifth, at no cost to any other path. The ground vias at the buck caps and the TVS cost nothing measurable and give each a proper low-inductance return; D201 having no ground via at all is worth fixing on its own.\n\nNot proposed, from the same survey: re-gridding the FET tabs (2.5 × the vias for 1.5 % on one path), changing the output switches' tab vias (already as many as a grid fits), and changing via size (no gain per mm²).\n\nIf you'd like fewer drills, B keeps all of the measured gain."
+ },
+ "answer": "Reply A, B, C or D, or name the parts to leave out. Then I put the board in place with the diff and wait for your OK in KiCad.",
+ "sources": [
+  "node60.kicad_pcb at 1b49199",
+  "placement/2026-12-05-power-vias: sites.py (survey), regrid.py (straight grids, three via sizes), apply_grid.py; trials t1 (Q201/Q202 sources), t2 (tab re-grid), t3 (caps, TVS), t4 (Q203/Q204 sources), all (A)",
+  "placement/2026-11-12-route/measure_paths.sh and placement/2026-11-02-bars/power/copper_r.py, 85 °C, 18 µm via plating",
+  "placement/2026-12-04-fixups/judge.sh (DRC, zones refilled, board's own rules); placement/2026-11-13-kicad-happy-fixes/plane_pieces.py",
+  "TPS2HCS08-Q1 pin-out: pad 17 is VBB"
+ ]
+}
