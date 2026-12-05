@@ -1,0 +1,139 @@
+{
+ "id": "F04",
+ "name": "Trunk GND vias",
+ "question": "How should the two GND vias on the T1S trunk be moved, and does the 0.75 mm T1S clearance still stand?",
+ "board": "node60",
+ "stage": "Fix-ups, step 4",
+ "date": "2026-12-05",
+ "why_now": "Step 4 of the fix-up list. The T1S trunk runs on F.Cu at y 47.85 (T1S_N) and y 48.9 (T1S_P), straight over two B.Cu GND pads with a via in each:\n\n- C301 pad 2 at (165.875, 47.85). C301 is the 1 µF input capacitor of U301 (VDDAU_AON). Its via sits on T1S_N, which shorts T1S_N to GND.\n- R520 pad 2 at (163.375, 47.425). R520 is the 100 kΩ from the termination centre tap to GND. Its via is 0.12 mm from T1S_N.\n\nThe rule 'T1S 0.75 mm from other nets' keeps every other net's track and via 0.75 mm from the line. With the trunk where it is, no via can sit anywhere between y 46.8 and 50.0 along it, and both pads lie wholly inside that band.\n\nWhether the trunk should be a coupled pair again (deferred in step 1) is step 4b, its own decision. These options leave the trunk where it is. Each was made on a copy of `f63315c`, refilled and judged with the board's own rules.",
+ "facts": [
+  {
+   "label": "The 0.75 mm rule",
+   "value": "Other nets' tracks and vias 0.75 mm from T1S tracks on every layer, other nets' pours 0.75 mm on the outer layers, for crosstalk; from Microchip AN1718's advice to keep pours off the line interface (D28). Both options keep it. If you'd drop or relax it, say so: the short at C301 must go either way.",
+   "source": "node60.kicad_dru; CLAUDE.md, D28"
+  },
+  {
+   "label": "C301",
+   "value": "1 µF, B.Cu, pads at (165.88, 44.95) VBAT_PROT and (165.88, 47.85) GND, 1.2 × 1.8 mm",
+   "source": "node60.kicad_pcb"
+  },
+  {
+   "label": "R520",
+   "value": "100 kΩ, B.Cu, pads at (163.38, 49.4) T1S_TERM_CT and (163.38, 47.42) GND. Carries microamps.",
+   "source": "node60.kicad_pcb"
+  },
+  {
+   "label": "Free room for a via",
+   "value": "North of the band, the In2 RESET_L track runs diagonally past R520 (it passes (163.4, 46.6)), and U301 sits north of both pads. South of the band at x 165.9 there is room at y 50.1, 0.89 mm from T1S_P.",
+   "source": "survey of f63315c"
+  },
+  {
+   "label": "DRC errors from these vias today",
+   "value": "1 short (T1S_N to GND at C301's via), 2 T1S clearances (C301's via 0.74 mm from T1S_P, R520's 0.12 mm from T1S_N)",
+   "source": "judge.sh on f63315c (84 errors)"
+  }
+ ],
+ "options": [
+  {
+   "key": "A",
+   "name": "Drop R520's via, move C301's via south",
+   "summary": "Delete R520's via: its pad 2 still joins the B.Cu GND pour, which is plenty for 100 kΩ. Move C301's via to (165.875, 50.1), south of the trunk, with a 0.4 mm B.Cu stub from the pad's south end (165.875, 48.6). Same via size (0.45/0.25).",
+   "images": [
+    {
+     "path": "img/F04_A.png",
+     "caption": "F.Cu (red) over B.Cu (blue). The two red lines across the middle are the trunk, T1S_N above and T1S_P below. The vias are gone from the trunk; C301's via sits south of it, joined by a stub on B.Cu under the F.Cu pour."
+    },
+    {
+     "path": "img/F04_0.png",
+     "caption": "Today, for comparison: R520's via 0.12 mm from T1S_N, and C301's via on T1S_N (the short)."
+    }
+   ],
+   "measures": [
+    {
+     "label": "DRC errors",
+     "value": "81 (from 84): the short and both T1S clearances clear",
+     "limit": "no new",
+     "status": "pass"
+    },
+    {
+     "label": "Unconnected",
+     "value": "6 (unchanged; R520 pad 2 joins through the B.Cu pour)",
+     "limit": "",
+     "status": "pass"
+    },
+    {
+     "label": "Closest via to the trunk",
+     "value": "0.89 mm (C301's new via to T1S_P)",
+     "limit": "0.75 mm",
+     "status": "pass"
+    },
+    {
+     "label": "C301's path to the GND planes",
+     "value": "pad to via: 1.5 mm stub, 0.4 mm wide (was via in pad)",
+     "limit": "",
+     "status": "warn"
+    }
+   ],
+   "gains": [
+    "Fixes the short and both clearances with two small edits"
+   ],
+   "costs": [
+    "C301's ground gets about 1.5 mm longer: a little more inductance on U301's 1 µF input cap"
+   ]
+  },
+  {
+   "key": "B",
+   "name": "As A, and tie R520 to U301's GND pad",
+   "summary": "As A, plus a 0.3 mm B.Cu track from R520 pad 2 north to U301's exposed GND pad (pin 7), so R520 has a copper path of its own besides the pour.",
+   "images": [
+    {
+     "path": "img/F04_B.png",
+     "caption": "The same view: as A, with R520's pad 2 tied north to U301's GND pad on B.Cu."
+    }
+   ],
+   "measures": [
+    {
+     "label": "DRC errors",
+     "value": "81 (from 84)",
+     "limit": "no new",
+     "status": "pass"
+    },
+    {
+     "label": "Unconnected",
+     "value": "6 (unchanged)",
+     "limit": "",
+     "status": "pass"
+    },
+    {
+     "label": "Closest via to the trunk",
+     "value": "0.89 mm",
+     "limit": "0.75 mm",
+     "status": "pass"
+    },
+    {
+     "label": "C301's path to the GND planes",
+     "value": "pad to via: 1.5 mm stub, 0.4 mm wide",
+     "limit": "",
+     "status": "warn"
+    }
+   ],
+   "gains": [
+    "R520's ground doesn't depend on the pour's fill"
+   ],
+   "costs": [
+    "One more track, for a resistor that carries microamps"
+   ]
+  }
+ ],
+ "recommendation": {
+  "option": "A",
+  "why": "Both fix the same three errors with nothing new. R520 carries microamps, and its pad sits in the B.Cu GND pour, so the extra track in B adds nothing you'd measure. C301's longer ground is the one real cost, in both. A via south of the trunk is the nearest place the 0.75 mm rule allows."
+ },
+ "answer": "Reply A or B, and say if the 0.75 mm T1S clearance should change. Then I put the board in place with the diff and wait for your OK in KiCad. Step 4b, the coupled-trunk question, follows.",
+ "sources": [
+  "node60.kicad_pcb at f63315c",
+  "node60.kicad_dru: 'T1S 0.75 mm from other nets'",
+  "placement/2026-12-04-fixups/movevia.py, addtrack.py: the options; judge.sh: DRC with zones refilled",
+  "Today's view for comparison: decisions/img/F04_0.png"
+ ]
+}
