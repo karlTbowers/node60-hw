@@ -1,0 +1,70 @@
+{
+ "id": "F06",
+ "name": "U501 pad vias",
+ "question": "How should U501's exposed pad reach the ground planes?",
+ "board": "node60",
+ "stage": "Fix-ups, step 6",
+ "date": "2026-12-05",
+ "why_now": "U501 (LAN8670 PHY, on B.Cu) has its only ground on its 3.5 × 3.5 mm exposed pad, pad 33. Today there is no via in that pad. It joins GND only through the B.Cu GND pour around it, and from there through whatever vias the pour reaches.\n\nThe 2026-11-13 fix-ups (F01 there) had put Microchip's 3 × 3 array in the pad. That array isn't on today's board: the hand route laid three RMII lines straight across the pad on In2, TX_EN at y 37.75, TXD0 at y 38.26 and TXD1 at y 38.85, from their vias west of U501 to U401 in the east. They fill the middle of the pad, so no via fits in its middle row.\n\nEach option was built on a copy of `f784d83`, refilled and judged with the board's own rules.",
+ "facts": [
+  {"label": "Microchip's land pattern", "value": "3 × 3 vias at 1.20 mm pitch, 0.33 mm hole, in the exposed pad. §6.4 calls the pad the primary ground, joined to the plane through an array of vias.", "source": "LAN8670/1/2 data sheet DS60001573K, §6.4 p. 230 and drawing C04-2500 Rev B, p. 267"},
+  {"label": "Exposed pad", "value": "3.5 × 3.5 mm at (156.0, 38.5), B.Cu, GND", "source": "node60.kicad_pcb"},
+  {"label": "Vias in the pad today", "value": "none", "source": "node60.kicad_pcb at f784d83"},
+  {"label": "In2 under the pad", "value": "TX_EN y 37.75, TXD0 y 38.26, TXD1 y 38.85, 0.15 mm each, x 151.3 to 159.2. A via needs 0.15 mm from them on In2, so with a 0.60 mm via the free rows are y ≤ 37.22 and y ≥ 39.38.", "source": "node60.kicad_pcb; node60.kicad_dru inner-layer clearance"},
+  {"label": "Via-in-pad", "value": "Free on 6 layers at JLCPCB, epoxy filled and capped; the board's vias are set filled and capped", "source": "DEC-027 rev. C"},
+  {"label": "RMII TX timing", "value": "TX setup is the tight path: 0.61 ns worst case. TX lines are kept short rather than matched.", "source": "CLAUDE.md, D27 A; rmii_timing.py"}
+ ],
+ "options": [
+  {
+   "key": "A",
+   "name": "Six vias, two rows",
+   "summary": "Microchip's 3 × 3 without its middle row: GND vias of 0.60/0.33 mm at x 154.83, 156.0 and 157.17 (Microchip's 1.17 mm grid, the paste windows' centres), rows at y 37.1 and y 39.55, north and south of the three In2 lines. No other copper moves.",
+   "images": [{"path": "img/F06_A.png", "caption": "B.Cu (blue) and In2 (orange) under U501. Left today, right with the six vias. The three orange lines across the pad are TX_EN, TXD0 and TXD1."}],
+   "measures": [
+    {"label": "Vias in the pad", "value": "6 of Microchip's 9", "limit": "9", "status": "warn"},
+    {"label": "DRC errors", "value": "81, none new", "limit": "no new", "status": "pass"},
+    {"label": "Unconnected", "value": "0", "limit": "0", "status": "pass"},
+    {"label": "In3 3V3 plane", "value": "loses 3.8 mm² to six antipads, piece count unchanged", "limit": "no new pieces", "status": "pass"},
+    {"label": "RMII routing", "value": "untouched", "limit": "", "status": "pass"}
+   ],
+   "gains": ["The PHY's ground goes straight down to In1 and In4", "Nothing else moves; RMII timing stays as checked"],
+   "costs": ["Two thirds of the array Microchip draws"]
+  },
+  {
+   "key": "B",
+   "name": "Move the TX lines, full 3 × 3",
+   "summary": "Re-route TX_EN, TXD0 and TXD1 off the pad on In2 (round U501's north edge), then fit all nine vias. Not built yet: if you choose it, I'll route it on a copy, re-run the RMII timing and bring it back as its own change before anything goes in.",
+   "images": [],
+   "measures": [
+    {"label": "Vias in the pad", "value": "9", "limit": "9", "status": "pass"},
+    {"label": "RMII routing", "value": "three locked TX lines re-routed, probably longer; timing to re-check against 0.61 ns setup", "limit": "", "status": "warn"},
+    {"label": "DRC", "value": "not measured", "limit": "", "status": "info"}
+   ],
+   "gains": ["Microchip's land pattern in full"],
+   "costs": ["Re-routes the tightest timing path on the board in a crowded corner (U501's pins, the T1S taps, the RMII vias)", "More steps"]
+  },
+  {
+   "key": "C",
+   "name": "No vias",
+   "summary": "Leave the pad joined only through the B.Cu GND pour.",
+   "images": [],
+   "measures": [
+    {"label": "Vias in the pad", "value": "0", "limit": "9", "status": "fail"},
+    {"label": "DRC errors", "value": "81", "limit": "", "status": "pass"}
+   ],
+   "gains": ["No change"],
+   "costs": ["The PHY's only ground goes through a pour broken up by its own pin escapes, against Microchip's guidance; worse return path and heat sinking"]
+  }
+ ],
+ "recommendation": {
+  "option": "A",
+  "why": "Six vias give the pad a short path to both GND planes with nothing else touched, and the RMII TX timing stays as checked. The PHY is a low-power part, so six vias carry its return current and heat comfortably; the middle row adds little over that. B is Microchip's drawing in full, but it costs a re-route of the board's tightest timing path for three extra vias."
+ },
+ "answer": "Reply A, B or C. Then I put the board in place with the diff and wait for your OK in KiCad.",
+ "sources": [
+  "node60.kicad_pcb at f784d83",
+  "Microchip LAN8670/1/2 data sheet DS60001573K: §6.4 p. 230, land pattern C04-2500 Rev B p. 267",
+  "placement/2026-11-13-kicad-happy-fixes/decisions/log.md F01 (the earlier nine vias)",
+  "placement/2026-12-04-fixups: addvia.py, judge.sh, fillxor.py; plane_pieces.py from the 2026-11-13 run"
+ ]
+}
