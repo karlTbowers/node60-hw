@@ -9,9 +9,11 @@
 # (2026-11-04, D20: either terminal may be the source).
 # Parts are kept out by the busbar footprints' courtyards (BB901, BB902), not here.
 
+# Except the shunt's sense lines (decision F12): R201's sense pads sit under the bar, so RS_SENSE_P and
+# RS_SENSE_N leave them on F.Cu under solder mask; the bar rests on the REDCUBE spigots 0.6 mm above the board.
 (rule "F.Cu under the VBAT_IN busbar: VBAT_IN only"
 	(layer "F.Cu")
-	(condition "A.intersectsArea('BUSBAR_VBAT_IN') && A.NetName != '/VBAT_IN'")
+	(condition "A.intersectsArea('BUSBAR_VBAT_IN') && A.NetName != '/VBAT_IN' && A.NetName != '/Power entry/RS_SENSE_P' && A.NetName != '/Power entry/RS_SENSE_N'")
 	(constraint disallow track zone))
 
 # Under the GND bar (placement decision D33 B, user, 2026-11-12): signal tracks of other nets may run on
