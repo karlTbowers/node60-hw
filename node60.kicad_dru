@@ -104,9 +104,9 @@
 # (node60.kicad_pro), the K501 legs (T1S_*_DROP, T1S_*_END) included.
 # Decision F04b B (user, 2026-12-05): the trunk is a coupled pair again, about 100 ohm by IPC-2141's
 # formulas (0.165 mm lines, 0.15 mm gap, 0.1375 mm to In1). Two T1S_COUPLED_F areas cover its straight
-# runs on F.Cu, west of the DC-block caps (x 144.9..151.2) and east of them (x 158.0..171.0); the caps,
-# the relay tap vias and the connector pins (4.2 mm apart) leave the rest uncoupled. No T1S copper on
-# In2 since the hand route, so T1S_COUPLED_IN2 isn't drawn.
+# runs on F.Cu, west of the DC-block caps (x 141.4..151.2, with the diagonal from J912 since F04c) and
+# east of them (x 158.0..171.0); the caps, the relay tap vias and the connector pins (4.2 mm apart)
+# leave the rest uncoupled. No T1S copper on In2 since the hand route, so T1S_COUPLED_IN2 isn't drawn.
 (rule "T1S pairs coupled"
 	(condition "A.inDiffPair('/T1S*') && (A.intersectsArea('T1S_COUPLED_F') || A.intersectsArea('T1S_COUPLED_IN2'))")
 	(constraint diff_pair_gap (min 0.14mm) (opt 0.15mm) (max 0.16mm)))
