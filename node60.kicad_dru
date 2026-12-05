@@ -132,9 +132,12 @@
 	(condition "A.NetClass == 'T1S_100R' && A.Type != 'Pad' && B.NetClass != 'T1S_100R' && B.Type != 'Pad' && B.Type != 'Zone' && !A.intersectsArea('T1S_PINS_U501')")
 	(constraint clearance (min 0.75mm)))
 
+# Pours are exempt only on U501's line pins themselves (T1S_PINS_U501_POUR, B.Cu, the pads plus 0.07 mm),
+# so the GND pour keeps 0.75 mm from the PHY pair below the pins; tracks keep the longer T1S_PINS_U501,
+# which lets pin 29's 3V3 track out past pin 30. Decision F02 C (user, 2026-12-04).
 (rule "T1S 0.75 mm from other nets' pours on the outer layers"
 	(layer outer)
-	(condition "A.NetClass == 'T1S_100R' && A.Type != 'Pad' && B.NetClass != 'T1S_100R' && B.Type != 'Pad' && B.Type == 'Zone' && !A.intersectsArea('T1S_PINS_U501')")
+	(condition "A.NetClass == 'T1S_100R' && A.Type != 'Pad' && B.NetClass != 'T1S_100R' && B.Type != 'Pad' && B.Type == 'Zone' && !A.intersectsArea('T1S_PINS_U501_POUR')")
 	(constraint clearance (min 0.75mm)))
 
 (rule "Buck switch nodes 10 mm from the T1S line"

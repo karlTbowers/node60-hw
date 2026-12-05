@@ -1,0 +1,74 @@
+{
+ "id": "F02",
+ "name": "Zone refill at U501",
+ "question": "How should the T1S exemption at U501's pins be drawn, so pin 29 can join C506 and the fills can be saved?",
+ "board": "node60",
+ "stage": "Fix-ups, step 2 (version 2)",
+ "date": "2026-12-04",
+ "why_now": "Version 2 of this page. You chose B (exemption on the pins only) and asked to join U501 pin 29 (VDDA, 3V3_MAIN) to C506 in the same step. On a copy, that combination fails DRC: any track out of pin 29 has to run within 0.75 mm of the PHY pair, because pin 29 is 0.5 mm from pin 30 (TRXP). With the exemption on the pins only, three new T1S errors appear.\n\nThe old area (before the hand route) reached 1.5 mm below the pins for this reason: it let pin 29's track out. The same area also lifts the pour rule there, which is what let the GND pour in between the PHY pair in version 1.\n\nOption C separates the two: the track exemption stays as step 1 drew it, and pours get their own area on the pins only. That needs one condition in `node60.kicad_dru` changed. All three options were measured on copies with the pin 29 track in place and zones refilled.",
+ "facts": [
+  {"label": "Pin 29 today", "value": "Not connected. A 3V3_MAIN track from C506 pad 1 (via in pad, 157.05, 42.615) stops at (156.157, 41.6), 0.3 mm short of the pad.", "source": "node60.kicad_pcb at 3601d8a; DRC unconnected list"},
+  {"label": "The join, in every option", "value": "Two 0.15 mm B.Cu segments: (156.157, 41.6) to (155.75, 41.6), then up into pin 29 at (155.75, 40.95). 0.15 mm from pin 28's pad, 0.28 mm from pin 30's.", "source": "addtrack.py"},
+  {"label": "U501 pins 28 to 32", "value": "Pads x 154.1 to 156.4, y 40.53 to 41.38: 32 GND, 31 T1S_PHY_N, 30 T1S_PHY_P, 29 3V3_MAIN (VDDA), 28 not connected. C506 is 10 nF, 0402, X7R.", "source": "node60.kicad_pcb; sheets/t1s.kicad_sch"},
+  {"label": "The two T1S rules", "value": "'T1S 0.75 mm from other nets' (tracks and vias, every layer) and '... pours on the outer layers'. Both exempt a T1S track that touches T1S_PINS_U501.", "source": "node60.kicad_dru; D28"},
+  {"label": "Errors that were there already", "value": "96 DRC errors and 7 unconnected before this step (two T1S errors are the GND vias by the trunk, step 4).", "source": "drc.sh on 3601d8a"}
+ ],
+ "options": [
+  {
+   "key": "A",
+   "name": "Step 1's area as drawn, pin 29 joined",
+   "summary": "Keep T1S_PINS_U501 at y 40.45 to 42.50, add the pin 29 track and save the refill. No rule change.",
+   "images": [{"path": "img/F02_A.svg", "caption": "B.Cu round U501's pins 28 to 32, refilled. The GND pour fills between the two PHY pair tracks."}],
+   "measures": [
+    {"label": "DRC errors", "value": "96", "limit": "no new", "status": "pass"},
+    {"label": "Unconnected", "value": "6 (pin 29 joins)", "limit": "", "status": "pass"},
+    {"label": "Closest GND pour to the PHY pair", "value": "0.10 mm, 1.3 mm below the pins", "limit": "0.75 mm outside the pins", "status": "warn"},
+    {"label": "U501 pin 32 joined to GND", "value": "yes", "limit": "", "status": "pass"},
+    {"label": "Rule file change", "value": "none", "limit": "", "status": "info"}
+   ],
+   "gains": ["No rule change; one area as step 1 drew it"],
+   "costs": ["GND pour 0.10 mm from the PHY pair for its first 1.5 mm"]
+  },
+  {
+   "key": "B",
+   "name": "Pins-only area, pin 29 joined",
+   "summary": "Your choice from version 1, with the pin 29 track added: T1S_PINS_U501 at y 40.45 to 41.45.",
+   "images": [{"path": "img/F02_B.svg", "caption": "The same view, refilled. The pour stays back from the pair, but the pin 29 track is now judged by the full 0.75 mm rule."}],
+   "measures": [
+    {"label": "DRC errors", "value": "99: three new T1S errors, the pin 29 track 0.50 and 0.56 mm from T1S_PHY_P", "limit": "no new", "status": "fail"},
+    {"label": "Unconnected", "value": "6 (pin 29 joins)", "limit": "", "status": "pass"},
+    {"label": "Closest GND pour to the PHY pair", "value": "0.29 mm at the pin, 0.75 mm below it", "limit": "0.75 mm outside the pins", "status": "pass"},
+    {"label": "U501 pin 32 joined to GND", "value": "yes", "limit": "", "status": "pass"},
+    {"label": "Rule file change", "value": "none", "limit": "", "status": "info"}
+   ],
+   "gains": ["Pour kept off the pair"],
+   "costs": ["Pin 29 can't be joined without breaking the T1S rule: there's no route out of pin 29 that keeps 0.75 mm from pin 30's track"]
+  },
+  {
+   "key": "C",
+   "name": "Split the exemption: tracks as step 1, pours on the pins",
+   "summary": "Keep T1S_PINS_U501 at y 40.45 to 42.50 for tracks. Add T1S_PINS_U501_POUR on B.Cu at x 154.00 to 156.55, y 40.45 to 41.45, and change the pour rule's condition in `node60.kicad_dru` from `!A.intersectsArea('T1S_PINS_U501')` to `!A.intersectsArea('T1S_PINS_U501_POUR')`. Then add the pin 29 track and save the refill.",
+   "images": [{"path": "img/F02_C.svg", "caption": "The same view, refilled. Pin 29 joined, and the pour reaches pin 32 but stays back from the pair below the pins."}],
+   "measures": [
+    {"label": "DRC errors", "value": "96", "limit": "no new", "status": "pass"},
+    {"label": "Unconnected", "value": "6 (pin 29 joins)", "limit": "", "status": "pass"},
+    {"label": "Closest GND pour to the PHY pair", "value": "0.29 mm at the pin, 0.75 mm below it", "limit": "0.75 mm outside the pins", "status": "pass"},
+    {"label": "U501 pin 32 joined to GND", "value": "yes", "limit": "", "status": "pass"},
+    {"label": "Rule file change", "value": "one condition in the pour rule, one new rule area", "limit": "", "status": "info"}
+   ],
+   "gains": ["Pin 29 joined with no DRC error", "The pour keeps 0.75 mm from the pair everywhere but the pins themselves"],
+   "costs": ["A second area, and one condition in the rules file changed"]
+  }
+ ],
+ "recommendation": {
+  "option": "C",
+  "why": "C is the only option that gets everything you asked for: pin 29 joined, the pour kept off the PHY pair, and no new DRC error. The pin 29 track still runs 0.50 mm from T1S_PHY_P for about 1 mm. That's inherent to the pin-out (VDDA beside TRXP), and the old design accepted it the same way."
+ },
+ "answer": "Reply A or C (B fails DRC with the pin 29 join). I then put that board, and for C the rules file, in place with the diff, and wait for your OK in KiCad before committing. KiCad must be closed while I copy the files in.",
+ "sources": [
+  "node60.kicad_pcb at 3601d8a (layout/fixups after step 1)",
+  "node60.kicad_dru: 'T1S 0.75 mm from other nets' and '... pours on the outer layers'",
+  "placement/2026-12-04-fixups: addtrack.py (the pin 29 join), addarea.py, judge.sh (DRC with a trial rules file), gap.py (pour to PHY pair), crop.py (pictures)",
+  "Version 1 of this page: refill alone; B chosen there, before the pin 29 join was added"
+ ]
+}
