@@ -1,0 +1,91 @@
+{
+  "id": "Q01",
+  "name": "Vias in the output shapes",
+  "question": "How should the OUT1–OUT6 shapes be stitched together: a 1.5 mm, 2.0 mm or 1.0 mm grid of vias, or as they are?",
+  "board": "node60",
+  "stage": "Power vias, outputs",
+  "date": "2026-12-06",
+  "why_now": "You asked for a review of the vias in the OUT1–OUT6 shapes, which the power-via review (P01) left out. You'd like more vias tying each output's shapes together on the various layers, and a more uniform look.\n\nEach output has copper on three layers. The shapes on F.Cu and B.Cu cover the whole cell. The In2 shape (`PWR_OUTn_In2`, from F03) covers the half nearest the switch.\n\n- **From the switch:** the switch's three OUT pins are on B.Cu, with one via in each. A 0.4 mm B.Cu track runs from the pins to the B.Cu shape.\n- **At the connector:** pin 1 of J904–J909 joins all three layers through its thermal spokes. The spokes stay, for hand soldering (F03b).\n- **Between them:** 25–29 hand-placed vias per output join the layers, in loose clusters.\n\nTo compare the options, I built each one on a copy of `7e4ebdd`. Each copy was refilled and judged by DRC with the board's own rules. I then solved each output's copper from the switch pins to connector pin 1 at 10 A and 85 °C (`out_r.py`, the same model as `copper_r.py`, with 18 µm via plating), which gives its resistance and each via's current.",
+  "facts": [
+    {"label": "Today", "value": "180 OUT vias, all 0.45/0.25: 28–32 per output. 18 of them are the three in each switch's OUT pins. Resistance switch to connector 0.62–0.72 mΩ (0.06–0.07 W at 10 A)", "source": "out_r.py on 7e4ebdd"},
+    {"label": "Where the current crosses layers", "value": "The three pin vias carry 1.4–1.7 A each at 10 A, nearly half the output's current. Of the other ~27 vias per output, 16–21 carry under 0.1 A: they sit away from the switch-to-connector path", "source": "out_r.py, per-via current"},
+    {"label": "The grids", "value": "One square grid of 0.45/0.25 vias, phased on each connector's pin 1, so all six cells share one pattern. A grid point is used wherever the via fits inside both the F.Cu and B.Cu shapes, 0.20 mm clear of other nets on every layer, with a 0.30 mm hole gap and 1.5 mm clear of the connector's pin-1 pad. The 162 vias outside the switch pins are replaced; the pin vias stay", "source": "grid.py"},
+    {"label": "Pin 1 and hand soldering", "value": "No grid via comes within 1.5 mm of the connector's pin-1 pad, and the spokes are unchanged. The pin's heat path to the shapes is the same as today", "source": "F03b; grid.py"},
+    {"label": "Via current", "value": "A 0.25 mm hole with 18 µm plating has about the cross-section of a 0.8 mm × 18 µm track, so about 1–1.5 A per via is a comfortable figure. Today's pin vias are at the top of that", "source": "estimate; IPC-2152 style figure, not measured"}
+  ],
+  "options": [
+    {
+      "key": "A", "name": "1.5 mm grid",
+      "summary": "About 600 vias in place of today's 162 (88–130 per output, with the 18 pin vias). The grid covers the F.Cu and B.Cu shapes, and joins In2 wherever its shape is present.",
+      "images": [
+        {"path": "img/out1.png", "caption": "OUT1 (U601 to J904): today, then the 2.0, 1.5 and 1.0 mm grids. F.Cu red, In2 orange, B.Cu blue; the output's own vias are white."},
+        {"path": "img/out2.png", "caption": "OUT2 (U601 to J905), the same four."},
+        {"path": "img/out3.png", "caption": "OUT3 (U701 to J906)."},
+        {"path": "img/out4.png", "caption": "OUT4 (U701 to J907)."},
+        {"path": "img/out5.png", "caption": "OUT5 (U801 to J908)."},
+        {"path": "img/out6.png", "caption": "OUT6 (U801 to J909)."}
+      ],
+      "measures": [
+        {"label": "Vias (all six outputs)", "value": "180 -> 620", "limit": "", "status": "info"},
+        {"label": "Resistance, switch to connector", "value": "0.62–0.72 -> 0.57–0.62 mΩ (−8 to −15 %)", "limit": "", "status": "pass"},
+        {"label": "Busiest via at 10 A", "value": "1.4–1.7 -> 1.0–1.2 A (a pin via)", "limit": "about 1.5 A", "status": "pass"},
+        {"label": "DRC", "value": "0 errors, 0 unconnected; warnings as today (silkscreen only)", "limit": "0", "status": "pass"},
+        {"label": "Inner planes", "value": "no plane splits; In1 and In4 GND −176 mm² each, In3 3V3 −186 mm²", "limit": "no new pieces", "status": "pass"},
+        {"label": "VBAT_PROT, 3 × 20 A", "value": "0.645 -> 0.648 W; drops to U601/U701/U801 13.1/7.3/11.8 -> 13.1/7.4/11.9 mV", "limit": "", "status": "pass"}
+      ],
+      "gains": ["The same even pattern in all six cells, tying F.Cu, In2 and B.Cu together everywhere", "The pin vias drop to about 1 A", "Lower resistance on every output"],
+      "costs": ["About 440 more drills (filled and capped, free on this order)", "Small antipad losses in the GND and 3V3 planes under the outputs; no splits"]
+    },
+    {
+      "key": "B", "name": "2.0 mm grid",
+      "summary": "About 300 vias in place of today's 162 (46–62 per output, plus the pin vias). The same pattern, with more space between vias.",
+      "images": [{"path": "img/out4.png", "caption": "OUT4: today, then the 2.0, 1.5 and 1.0 mm grids."}],
+      "measures": [
+        {"label": "Vias (all six outputs)", "value": "180 -> 320", "limit": "", "status": "info"},
+        {"label": "Resistance, switch to connector", "value": "0.62–0.72 -> 0.60–0.66 mΩ (−4 to −10 %)", "limit": "", "status": "pass"},
+        {"label": "Busiest via at 10 A", "value": "1.4–1.7 -> 1.2–1.35 A (a pin via)", "limit": "about 1.5 A", "status": "pass"},
+        {"label": "DRC", "value": "0 errors, 0 unconnected; warnings as today", "limit": "0", "status": "pass"},
+        {"label": "Inner planes", "value": "no plane splits; In1 and In4 GND −43 mm² each, In3 3V3 −82 mm²", "limit": "no new pieces", "status": "pass"},
+        {"label": "VBAT_PROT, 3 × 20 A", "value": "0.645 -> 0.642 W; drops unchanged within 0.1 mV", "limit": "", "status": "pass"}
+      ],
+      "gains": ["An even pattern with the fewest extra drills", "Planes barely touched"],
+      "costs": ["The pin vias stay above 1.2 A", "Half the resistance gain of A"]
+    },
+    {
+      "key": "C", "name": "1.0 mm grid",
+      "summary": "About 1,290 vias in place of today's 162 (195–263 per output, plus the pin vias). A dense field.",
+      "images": [{"path": "img/out1.png", "caption": "OUT1: today, then the 2.0, 1.5 and 1.0 mm grids."}],
+      "measures": [
+        {"label": "Vias (all six outputs)", "value": "180 -> 1,308", "limit": "", "status": "info"},
+        {"label": "Resistance, switch to connector", "value": "0.62–0.72 -> 0.54–0.59 mΩ (−13 to −20 %)", "limit": "", "status": "pass"},
+        {"label": "Busiest via at 10 A", "value": "1.4–1.7 -> 0.86–1.02 A", "limit": "about 1.5 A", "status": "pass"},
+        {"label": "DRC", "value": "0 errors, 0 unconnected; warnings as today", "limit": "0", "status": "pass"},
+        {"label": "Inner planes", "value": "no plane splits, but In1 and In4 GND −484 mm² each, In3 3V3 −428 mm², In3 VBAT_PROT −56 mm²", "limit": "no new pieces", "status": "warn"},
+        {"label": "VBAT_PROT, 3 × 20 A", "value": "0.645 -> 0.662 W (+2.6 %); drops +0.25–0.34 mV", "limit": "", "status": "warn"}
+      ],
+      "gains": ["The lowest resistance and via current"],
+      "costs": ["1,100 more drills", "The GND planes under the outputs become a sieve: about 480 mm² gone from each", "VBAT_PROT loss gets slightly worse, through In3's antipads under the cells"]
+    },
+    {
+      "key": "D", "name": "As they are",
+      "summary": "Keep today's 180 vias.",
+      "measures": [
+        {"label": "Board work", "value": "none", "limit": "", "status": "info"}
+      ],
+      "gains": ["No change; the outputs work as they are (0.07 W at 10 A)"],
+      "costs": ["The loose clusters stay; the pin vias carry 1.4–1.7 A"]
+    }
+  ],
+  "recommendation": {
+    "option": "A",
+    "why": "A gives what you asked for: one even pattern in every cell that ties F.Cu, In2 and B.Cu together. It takes the pin vias, today's busiest, down to about 1 A, and the resistance down by about a tenth. It does this without opening up the GND planes the way C does.\n\nThe resistance gain is small whichever grid you pick, because each output only loses about 0.07 W at 10 A today. The choice is mostly about the via current at the switch end and how the board looks.\n\nNot in this change: more vias right at the switch's OUT pins. The B.Cu copper there is a 0.4 mm track beside the pins, so the grid can't reach them. Widening that copper would be a placement change of its own.\n\nIf you'd rather keep the planes as whole as possible, B gives the same look with half the vias."
+  },
+  "answer": "Reply A, B, C or D, or ask for a different pitch. Then I put the board in place with the diff and wait for your OK in KiCad.",
+  "sources": [
+    "node60.kicad_pcb at 7e4ebdd",
+    "placement/2026-12-06-out-vias: grid.py (the grids), out_r.py (each output at 10 A, per-via current), work/outmap.py (pictures); trials work/g2.0, g1.5, g1.0",
+    "placement/2026-11-02-bars/power/copper_r.py (VBAT_PROT, all six layers, 85 °C)",
+    "placement/2026-12-04-fixups/judge.sh (DRC, zones refilled, board's own rules); placement/2026-11-13-kicad-happy-fixes/plane_pieces.py",
+    "F03b (spokes kept on J904–J909 for hand soldering)"
+  ]
+}
