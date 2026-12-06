@@ -164,7 +164,76 @@ def area_b():
     return ops
 
 
+def area_c():
+    """F17: the F15 fan-in south of U401, lanes k8 (SPI5_SWITCH2_SCK) to k21 (SW2_FLT_L) of the output-switch bundle.
+    Horizontals at 0.55 mm from y 61.125 (the window between the SW3_FLT_L and SW3_SNS vias, whose B.Cu tracks run
+    west and fix their y); the lower group's diagonals (k14-21, x + y kept from F15) and the middle group's (k10-13,
+    which thread J401's escape vias with a 1.55 mm vertical each) are concentric at 0.55 mm; the five drops from
+    U401 turn concentrically into their horizontals, all but SW2_FLT_L north-east of the 3V3_MAIN via at
+    (200.275, 65.38). Vias stay, except NTC_SW3's, which slides along its B.Cu diagonal onto its lane."""
+    ops = []
+    p = 0.55
+    yh = lambda k: 61.125 + p * (k - 8)
+    D = p * R2
+
+    def path(net, a, b, pts):
+        check45(net, pts); ops.append({'op': 'path', 'net': net, 'a': a, 'b': b, 'points': pts})
+
+    # k8, k9: keep their diagonals (x + y) up through J401's vias; only the horizontal moves
+    y = yh(8); path('/SPI5_SWITCH2_SCK', [207.975, 61.005], [215.49, 57.66],
+                    [P(207.975, 61.005), P(207.975 + (y - 61.005), y), P(273.15 - y, y), P(215.49, 57.66)])
+    y = yh(9); path('/SPI4_SWITCH1_MOSI', [206.975, 61.005], [220.15, 54.05],
+                    [P(206.975, 61.005), P(206.975, y - 0.275), P(207.25, y), P(274.2 - y, y), P(220.15, 54.05)])
+    # k10-13: lower diagonal -> vertical between J401's via columns -> upper diagonal -> north-run lane
+    yN = lambda k: 48.96 + p * k
+    KL = {10: 276.75}; KU = {10: 275.2}
+    for k in (11, 12, 13):
+        KL[k] = KL[10] + D * (k - 10); KU[k] = KU[10] + D * (k - 10)
+    XV = {10: 217.3, 11: 217.85, 12: 218.4, 13: 220.0}
+    mid = {10: ('/SPI5_SWITCH2_MOSI', (205.975, 61.005), 0.875, (257.1718, 54.46)),
+           11: ('/SPI4_SWITCH1_CS_L', (204.95, 61.005), 0.925, (256.944, 55.01)),
+           12: ('/SPI5_SWITCH2_MISO', (204.45, 62.75), None, (256.7162, 55.56)),
+           13: ('/SW3_FLT_L', (207.1, 63.9), None, (256.4884, 56.11))}
+    for k, (net, v, s, far) in mid.items():
+        y = yh(k); x = XV[k]
+        if s:                                       # down from the via row, then a 45 deg step onto the lane
+            head = [P(*v), P(v[0], y - s), P(v[0] + s, y)]
+        else:                                       # via beside its lane: one 45 deg step
+            head = [P(*v), P(v[0] + abs(y - v[1]), y)]
+        pts = head + [P(KL[k] - y, y), P(x, KL[k] - x), P(x, KU[k] - x), P(KU[k] - yN(k), yN(k)), P(*far)]
+        path(net, list(v), list(far), pts)
+    # k14-21: one diagonal each (x + y from its north-run corner, as F15 left it)
+    low = {14: ('/SPI3_SWITCH3_SCK', (224.04, 56.66)), 15: ('/SW3_SNS', (224.2678, 57.21)),
+           16: ('/NTC_SW3', (224.4956, 57.76)), 17: ('/SW2_SNS', (224.7235, 58.31)),
+           18: ('/NTC_SW1', (224.9513, 58.86)), 19: ('/SW1_SNS', (225.1791, 59.41)),
+           20: ('/SW1_FLT_L', (225.4069, 59.96)), 21: ('/SW2_FLT_L', (225.6347, 60.51))}
+    drop_c = {21: 134.2232}                         # SW2_FLT_L stays south-west of the 3V3 via
+    drop_c[20] = 135.6
+    for k in (19, 18, 17):
+        drop_c[k] = drop_c[20] + D * (20 - k)
+    drop_x = {17: 201.1, 18: 200.425, 19: 199.85, 20: 198.975, 21: 197.9}
+    drop_via = {17: (201.1, 59.2), 18: (200.4477, 59.152), 19: (199.8497, 59.2), 20: (198.975, 59.2), 21: (197.9, 59.2)}
+    for k, (net, top) in low.items():
+        y = yh(k); K = top[0] + top[1]
+        if k == 14:
+            v = (203.825, 61.005); head = [P(*v), P(v[0], y - 0.475), P(v[0] + 0.475, y)]
+        elif k == 15:
+            v = (207.15, 64.95); head = [P(*v), P(v[0] + (y - v[1]), y)]
+        elif k == 16:
+            v0 = (204.55, 65.425); v = (v0[0] + (y - v0[1]), y); head = [P(*v)]
+            ops += [{'op': 'via', 'net': net, 'from': list(v0), 'to': P(*v)},
+                    {'op': 'bmove', 'net': net, 'a': list(v0), 'b': [202.0, 62.875], 'to': P(*v)}]
+            v = v0                                  # the path starts at the old via spot
+            head = [P(v0[0] + (y - v0[1]), y)]
+        else:
+            v = drop_via[k]; x = drop_x[k]; c = drop_c[k]
+            head = [P(*v)] + ([P(x, v[1] + (v[0] - x))] if k == 18 else []) + [P(x, x - c), P(c + y, y)]   # NTC_SW1's via sits 0.02 off its vertical
+        pts = head + [P(K - y, y), P(*top)]
+        path(net, list(v), list(top), pts)
+    return ops
+
+
 out = sys.argv[1]
-for name, ops in (('A', area_a()), ('B', area_b())):
+for name, ops in (('A', area_a()), ('B', area_b()), ('C', area_c())):
     json.dump({'area': name, 'ops': ops}, open(os.path.join(out, f'lanes_{name}.json'), 'w'), indent=1)
     print(name, len(ops), 'ops,', sum(o['op'] == 'via' for o in ops), 'via moves')
