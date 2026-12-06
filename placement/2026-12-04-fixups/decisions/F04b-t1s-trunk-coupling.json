@@ -1,0 +1,62 @@
+{
+ "id": "F04b",
+ "name": "T1S trunk coupling",
+ "question": "Should the T1S trunk be re-laid as a coupled pair, or stay as you routed it?",
+ "board": "node60",
+ "stage": "Fix-ups, step 4b",
+ "date": "2026-12-05",
+ "why_now": "Deferred from step 1. Before the hand route the trunk ran as a coupled pair, with a 0.14 to 0.16 mm gap checked inside the T1S_COUPLED_F area (D16, D28). The hand route re-laid the trunk on F.Cu with the lines 0.8 to 1.9 mm apart, and moved the PHY and relay taps right next to it. Since step 1 the coupling rule is still in `node60.kicad_dru` but matches nothing.\n\nThis step settles whether coupling is still a requirement. If it is, re-laying the trunk is its own change afterwards, measured and shown like the others.",
+ "facts": [
+  {"label": "Trunk today", "value": "F.Cu, 0.165 mm lines. T1S_N at y 47.85 and T1S_P at y 48.9 east of the taps; 48.9 and 50.05 west of them. Gap 0.81 to 0.99 mm, 1.9 mm at the tap corner.", "source": "node60.kicad_pcb at 3dd72ba"},
+  {"label": "Lengths today (t1s_stubs.py)", "value": "Trunk J912 to J903: P 42.51, N 42.43 mm (0.08 mm apart). PHY stub 10.05 / 9.88 mm. Relay legs 3.86 / 3.87 mm. An end node dangles 19.5 to 22.9 mm past the relay.", "source": "placement/2026-11-02-bars/rules/t1s_stubs.py"},
+  {"label": "Lengths before the hand route", "value": "Trunk 38.91 / 38.92 mm, PHY stub 24.6 / 25.6 mm, relay legs 23.9 / 24.9 mm, dangling 11.2 to 27.7 mm. The hand route cut the stubs to less than half.", "source": "t1s_stubs.py on main at 1a2274b"},
+  {"label": "Stackup under the trunk", "value": "F.Cu 35 µm over 0.1375 mm of 1080 × 2 prepreg (εr 3.91) to the In1 GND plane", "source": "node60.kicad_pcb stackup (JLC062012-1080)"},
+  {"label": "Differential impedance, estimated", "value": "Today's 0.8 to 1.9 mm gap: about 120 Ω (the two lines barely couple; each is about 60 Ω to GND). 0.165 mm lines at a 0.15 mm gap: about 100 Ω. The cable and the PHY's termination are 100 Ω.", "source": "IPC-2141 edge-coupled microstrip formulas, ignoring the F.Cu GND pour 0.75 mm away (it pulls both figures down a little). An estimate, not a field solve; JLCPCB doesn't control impedance on this order"},
+  {"label": "Electrical length", "value": "The trunk is about 42 mm, about 0.3 ns. 10BASE-T1S signals at 12.5 MHz with edges of a few ns, so a 120 Ω section that short reflects little. Coupling matters more for common-mode: two lines 1 mm apart pick up and radiate more common-mode noise than a tight pair.", "source": "OPEN Alliance 10BASE-T1S / IEEE 802.3cg (12.5 MHz DME); a judgement, not a measurement"},
+  {"label": "DRC if coupling is checked again today", "value": "4 diff-pair gap errors (0.81, 0.885, 0.985 and 1.90 mm against 0.14 to 0.16 mm), measured in step 1's trial C", "source": "decision F01, trial C"}
+ ],
+ "options": [
+  {
+   "key": "A",
+   "name": "Keep the trunk as routed",
+   "summary": "Coupling is no longer a requirement. No copper changes. In `node60.kicad_dru`, the 'T1S pairs coupled' rule gets a comment saying it's unused by decision F04b A; it stays in the file so `prove_rules.py` and a later re-route can use it.",
+   "images": [{"path": "img/F04b_A.png", "caption": "F.Cu around the trunk today, J912 west and J903 east. The two lines run about 1 mm apart from connector to connector."}],
+   "measures": [
+    {"label": "Differential impedance (estimate)", "value": "about 120 Ω", "limit": "100 Ω line", "status": "warn"},
+    {"label": "Trunk length match P to N", "value": "0.08 mm", "limit": "0.5 mm", "status": "pass"},
+    {"label": "Stubs (PHY / relay)", "value": "10 / 3.9 mm", "limit": "short", "status": "pass"},
+    {"label": "DRC errors", "value": "81, unchanged", "limit": "", "status": "pass"},
+    {"label": "Board work", "value": "none", "limit": "", "status": "pass"}
+   ],
+   "gains": ["Keeps your short taps and the matched trunk as they are", "No rework"],
+   "costs": ["About 120 Ω instead of 100 Ω over 42 mm", "Weaker common-mode rejection on the line than a tight pair"]
+  },
+  {
+   "key": "B",
+   "name": "Re-lay the trunk as a coupled pair",
+   "summary": "Coupling stays a requirement. Draw T1S_COUPLED_F over the trunk's straight runs, so DRC checks the 0.14 to 0.16 mm gap, and then re-lay the trunk coupled as the next change, keeping today's short taps and the P/N match. The connector pins are 4.2 mm apart at each end, so the last few mm at each connector stay uncoupled.",
+   "images": [{"path": "img/F04b_B.png", "caption": "Step 1's trial: blue, T1S_COUPLED_F over today's trunk, with the gaps DRC reports. Dashed grey, the old area at y 46."}],
+   "measures": [
+    {"label": "Differential impedance (estimate)", "value": "about 100 Ω at a 0.15 mm gap", "limit": "100 Ω line", "status": "pass"},
+    {"label": "Trunk length match P to N", "value": "to be held within 0.5 mm in the re-route", "limit": "0.5 mm", "status": "info"},
+    {"label": "Stubs (PHY / relay)", "value": "kept as today in the re-route", "limit": "short", "status": "info"},
+    {"label": "DRC errors", "value": "85 once the area is drawn (4 gap errors), back to 81 when the trunk is re-laid", "limit": "", "status": "warn"},
+    {"label": "Board work", "value": "re-lay about 30 mm of the pair between the taps and the connectors", "limit": "", "status": "warn"}
+   ],
+   "gains": ["About 100 Ω, matching the cable and termination", "Better common-mode rejection and less radiation from the line", "The original D16/D28 intent"],
+   "costs": ["A re-route in a tight spot: U501, the taps, C301 and R520 sit right beside the trunk", "More steps before the board is clean"]
+  }
+ ],
+ "recommendation": {
+  "option": "B",
+  "why": "It's the more cautious choice for an automotive bus: a tight 100 Ω pair rejects common-mode noise and radiates less than two lines 1 mm apart, and the cost is one local re-route. The estimate says today's trunk is about 120 Ω. That's not a functional problem over 42 mm at T1S speeds, so A is a fair choice if you'd rather not touch the trunk again. Your shorter taps are worth keeping either way.\n\nIf you choose B, I'll try the coupled trunk on a copy next and bring you the route, with its lengths and DRC, before anything goes in."
+ },
+ "answer": "Reply A or B, or a change (for example a different gap or line width).",
+ "sources": [
+  "node60.kicad_pcb at 3dd72ba; main before the hand route at 1a2274b",
+  "placement/2026-11-02-bars/rules/t1s_stubs.py: lengths",
+  "IPC-2141 edge-coupled microstrip formulas (single-ended Z0 = 87/sqrt(er+1.41) ln(5.98h/(0.8w+t)); Zdiff = 2 Z0 (1 - 0.48 exp(-0.96 s/h)))",
+  "node60.kicad_dru: 'T1S pairs coupled'; CLAUDE.md, D16 and D28",
+  "Decision F01, trial C (the coupling area over today's trunk)"
+ ]
+}

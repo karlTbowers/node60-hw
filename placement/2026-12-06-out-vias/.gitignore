@@ -1,0 +1,5 @@
+work/*
+!work/outmap.py
+!work/pins/
+work/pins/*
+!work/pins/zoom.py

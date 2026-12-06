@@ -1,0 +1,147 @@
+{
+ "id": "F03",
+ "name": "Output copper on In2",
+ "question": "How should the six OUT copper areas on In2 be fixed, now that three of them short their outputs to GND?",
+ "board": "node60",
+ "stage": "Fix-ups, step 3",
+ "date": "2026-12-05",
+ "why_now": "Step 3 of the fix-up list. Each output has a filled copper rectangle on In2, drawn by hand. It's a graphic shape with a net, not a zone, so KiCad doesn't clear it round other nets' pads, holes or vias.\n\nOUT1, OUT3 and OUT5's rectangles run east from pin 1 toward their switch and cover the connector's pin 2, which is GND, so those three outputs are shorted to ground. All six also cover one of their connector's mounting holes (NPTH), and three reach within 0.05 to 0.10 mm of a FLT_L via.\n\nEach option was made on a copy of `c505f74`, refilled and judged with the board's own rules. Output resistance was measured with `copper_r.py` at 85 °C on all six layers.",
+ "facts": [
+  {
+   "label": "The shapes",
+   "value": "Six filled rectangles on In2, 0.2 mm outline, about 20 × 10 mm each: OUT1 x 55.3 to 75.35, OUT2 x 79.6 to 98.85, OUT3 x 130.1 to 150.15, OUT4 x 154.8 to 173.8, OUT5 x 204.6 to 224.65, OUT6 x 229.55 to 248.55, all y 118.3 to 128.8.",
+   "source": "node60.kicad_pcb at c505f74"
+  },
+  {
+   "label": "Connectors J904 to J909",
+   "value": "Pin 1 OUTn and pin 2 GND are plated through holes 5.4 mm apart (drill 1.85, pad 3.2 mm), plus three 3.43 mm NPTH mounting holes each. Odd outputs have pin 2 on the switch side, even outputs don't.",
+   "source": "node60.kicad_pcb"
+  },
+  {
+   "label": "DRC errors from the shapes",
+   "value": "3 shorts (OUT1, OUT3, OUT5 to GND at pin 2), 6 hole clearances (one NPTH per connector), 3 clearances to SW1/SW2/SW3_FLT_L vias at y 117.92",
+   "source": "judge.sh on c505f74 (96 errors in all)"
+  },
+  {
+   "label": "Why a zone fixes it",
+   "value": "A zone keeps its clearance (0.5 mm, as the outputs' F.Cu and B.Cu pours) from every other net's copper and from holes when it fills. A graphic shape is drawn as is.",
+   "source": "KiCad zone fill; PWR_OUT1_F settings"
+  },
+  {
+   "label": "Found on the way",
+   "value": "J904 to J909 aren't in the 'High-current pads solid to their pours' rule, so each output's pin 1 joins its pours on F.Cu and B.Cu (and In2 in option A) through four thermal spokes. This happens in every option. It's a rule question of its own, added to the list as step 3b. ",
+   "source": "node60.kicad_dru; picture below (F.Cu at J904)"
+  }
+ ],
+ "options": [
+  {
+   "key": "A",
+   "name": "Turn each shape into a zone",
+   "summary": "Replace each rectangle with a zone of the same outline, net and layer, named PWR_OUTn_In2, with the outputs' F.Cu pour settings: priority 20, 0.5 mm clearance, 0.25 mm minimum width, thermal pads. The fill then clears pin 2, the mounting hole and the FLT_L via.",
+   "images": [
+    {
+     "path": "img/F03_A.svg",
+     "caption": "In2 at J904 and J905 (OUT1, OUT2), refilled. Pin 2 and the mounting hole have their clearance rings, and pin 1 joins through spokes."
+    },
+    {
+     "path": "img/F03_0.svg",
+     "caption": "Today, for comparison: the rectangles cover pin 2 (GND) and the mounting hole."
+    },
+    {
+     "path": "img/F03_spokes_F.svg",
+     "caption": "F.Cu at J904 in every option: pin 1 (left) joins the OUT1 pour through four thermal spokes (step 3b)."
+    }
+   ],
+   "measures": [
+    {
+     "label": "DRC errors",
+     "value": "84 (from 96): the 3 shorts, 6 hole clearances and 3 via clearances clear",
+     "limit": "no new",
+     "status": "pass"
+    },
+    {
+     "label": "Output resistance, pin to connector, all layers",
+     "value": "0.65 to 0.73 mΩ",
+     "limit": "",
+     "status": "pass"
+    },
+    {
+     "label": "In2 copper per output",
+     "value": "162 to 178 mm², one piece each",
+     "limit": "",
+     "status": "info"
+    },
+    {
+     "label": "Unconnected",
+     "value": "6 (unchanged)",
+     "limit": "",
+     "status": "info"
+    }
+   ],
+   "gains": [
+    "Keeps the In2 copper you drew, now kept clear of other nets",
+    "Output resistance about half of option C's",
+    "Fills follow any later change near the connectors"
+   ],
+   "costs": [
+    "Six more zones to refill"
+   ]
+  },
+  {
+   "key": "C",
+   "name": "Remove the six shapes",
+   "summary": "Delete the In2 rectangles. The outputs run on F.Cu and B.Cu only, as before the hand route.",
+   "images": [
+    {
+     "path": "img/F03_C.svg",
+     "caption": "In2 at J904 and J905 with the rectangles removed. VBAT_PROT's In2 pour fills in behind."
+    }
+   ],
+   "measures": [
+    {
+     "label": "DRC errors",
+     "value": "84 (from 96)",
+     "limit": "no new",
+     "status": "pass"
+    },
+    {
+     "label": "Output resistance, pin to connector, all layers",
+     "value": "1.19 to 1.34 mΩ",
+     "limit": "",
+     "status": "warn"
+    },
+    {
+     "label": "In2 copper per output",
+     "value": "none",
+     "limit": "",
+     "status": "info"
+    },
+    {
+     "label": "Unconnected",
+     "value": "6 (unchanged)",
+     "limit": "",
+     "status": "info"
+    }
+   ],
+   "gains": [
+    "Simplest; nothing new to maintain"
+   ],
+   "costs": [
+    "Output resistance up 0.54 to 0.62 mΩ per output, about 5 to 6 mW more per output at 10 A"
+   ]
+  }
+ ],
+ "recommendation": {
+  "option": "A",
+  "why": "A keeps the extra In2 copper you added and fixes every error the shapes caused, because the fill now keeps its own clearances. The outputs come out at 0.65 to 0.73 mΩ instead of 1.19 to 1.34. C fixes the same errors by giving that copper up.\n\nThe resistance of today's shapes can't be measured: `copper_r.py` reads zones, pads, tracks and vias, not graphic shapes. So C's figures also stand for the board as it is now, minus the shorts."
+ },
+ "answer": "Reply A or C, or a change. Step 3b, the thermal spokes on J904 to J909's pin 1, comes after this as its own decision.",
+ "sources": [
+  "node60.kicad_pcb at c505f74",
+  "placement/2026-12-04-fixups/shapes_to_zones.py: option A",
+  "placement/2026-12-04-fixups/judge.sh: DRC with zones refilled",
+  "placement/2026-11-02-bars/power/copper_r.py: output resistance from U601/U701/U801 OUT pins to J904-J909 pin 1, 85 °C, all layers",
+  "placement/2026-11-12-route/r_jobs.json: the output jobs",
+  "node60.kicad_dru: 'High-current pads solid to their pours'"
+ ]
+}

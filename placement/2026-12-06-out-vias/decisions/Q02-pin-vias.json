@@ -1,0 +1,182 @@
+{
+  "id": "Q02",
+  "name": "Switch-pin vias",
+  "question": "Should a denser patch of vias go beside each switch's OUT pins, and how far out?",
+  "board": "node60",
+  "stage": "Power vias, outputs",
+  "date": "2026-12-06",
+  "why_now": "Q01 put a 1.5 mm via grid in all six output shapes. The busiest vias are still the three in each switch's OUT pins, at 1.0–1.2 A each at 10 A. You asked to look at the copper there next.\n\n**A correction first.** Q01 said the B.Cu copper beside the pins was only a 0.4 mm track, which would need widening. That was wrong: I read an overlay picture wrongly.\n\n- The B.Cu output shape (`PWR_OUTn_B`, priority 20) reaches the switch's OUT pins.\n- The pins join it solid, as the board's rule \"High-current pads solid to their pours\" asks for U601, U701 and U801.\n- The 0.4 mm track lies along the shape's top edge and adds nothing.\n\nSo there is no copper to widen. The pin vias are busiest only because they're the nearest way from B.Cu, where the pins are, to In2 and F.Cu. The 1.5 mm grid's nearest vias are about 0.7 mm from the pins.\n\nThe Q01 page now carries this correction.\n\nI tried a denser patch: grid points at 0.75 mm, half the 1.5 mm pitch so every 1.5 mm grid via stays where it is, used only near the pins. Each trial was built on a copy of `32710c5`, refilled, judged by DRC with the board's own rules, and solved at 10 A and 85 °C (`out_r.py`).",
+  "facts": [
+    {
+      "label": "Today",
+      "value": "620 OUT vias on the 1.5 mm grid. Busiest via at 10 A: 1.0–1.2 A, always a pin via. Switch to connector 0.57–0.62 mΩ",
+      "source": "out_r.py on 32710c5"
+    },
+    {
+      "label": "Pins and shape",
+      "value": "Pins 6–8 and 9–11 of U601/U701/U801 join the B.Cu output shape solid. The shape reaches the pins; the 0.4 mm track along its edge is redundant",
+      "source": "node60.kicad_dru; B.Cu fill"
+    },
+    {
+      "label": "Where a patch can go",
+      "value": "West of the west pins and east of the east pins, in the output shape. Between the pins and the switch's tab is a GND channel and the VBAT_PROT tab, so no vias there",
+      "source": "B.Cu at U601, U701, U801"
+    },
+    {
+      "label": "Below the patch",
+      "value": "In3 carries VBAT_PROT under the switches down to y 122. A patch's antipads take a little of it",
+      "source": "plane_pieces.py"
+    },
+    {
+      "label": "Loss, all six outputs at 10 A",
+      "value": "Outputs today 0.34 W in total; A takes 28 mW off. VBAT_PROT (the feed to the three switches) today 0.648 W; A adds 19 mW. Net about −9 mW",
+      "source": "out_r.py, copper_r.py"
+    }
+  ],
+  "options": [
+    {
+      "key": "A",
+      "name": "Patch within 2.5 mm of the pins",
+      "summary": "55 more 0.45/0.25 vias, 6–10 per output, on the 0.75 mm half-grid within 2.5 mm of the switch's OUT pins.",
+      "images": [
+        {
+          "path": "img/Q02_u601.png",
+          "caption": "B.Cu at U601 (OUT1 west, OUT2 east): today, A and B. Orange is the output shapes, purple the VBAT_PROT tab, green GND."
+        }
+      ],
+      "measures": [
+        {
+          "label": "Vias added",
+          "value": "55 (620 -> 675)",
+          "limit": "",
+          "status": "info"
+        },
+        {
+          "label": "Busiest via at 10 A",
+          "value": "1.0–1.2 -> 0.74–0.89 A",
+          "limit": "about 1.5 A",
+          "status": "pass"
+        },
+        {
+          "label": "Resistance, switch to connector",
+          "value": "0.57–0.62 -> 0.53–0.58 mΩ (about −7 %)",
+          "limit": "",
+          "status": "pass"
+        },
+        {
+          "label": "DRC",
+          "value": "0 errors, 0 unconnected; warnings as today",
+          "limit": "0",
+          "status": "pass"
+        },
+        {
+          "label": "Inner planes",
+          "value": "no plane splits; In1 and In4 GND −30 mm² each, In3 VBAT_PROT −31 mm²",
+          "limit": "no new pieces",
+          "status": "pass"
+        },
+        {
+          "label": "VBAT_PROT, 3 × 20 A",
+          "value": "0.648 -> 0.667 W (+3 %); drops to U601/U701/U801 13.1/7.4/11.9 -> 13.4/7.7/12.2 mV",
+          "limit": "",
+          "status": "warn"
+        }
+      ],
+      "gains": [
+        "Every via under 0.9 A at 10 A",
+        "A further 7 % off each output's resistance (about 28 mW less in the six outputs at 10 A each)"
+      ],
+      "costs": [
+        "The patch sits over In3's VBAT_PROT feed to the switch's tab, and its antipads cost about 19 mW there at 3 × 20 A: net, the loss is almost unchanged",
+        "A visibly denser patch beside each switch: the 1.5 mm grid with the half-grid points filled in"
+      ]
+    },
+    {
+      "key": "B",
+      "name": "Patch within 4 mm of the pins",
+      "summary": "128 more vias, 18–24 per output: the same half-grid over a wider area.",
+      "images": [
+        {
+          "path": "img/Q02_u601.png",
+          "caption": "B.Cu at U601: today, A and B."
+        }
+      ],
+      "measures": [
+        {
+          "label": "Vias added",
+          "value": "128 (620 -> 748)",
+          "limit": "",
+          "status": "info"
+        },
+        {
+          "label": "Busiest via at 10 A",
+          "value": "1.0–1.2 -> 0.73–0.87 A",
+          "limit": "about 1.5 A",
+          "status": "pass"
+        },
+        {
+          "label": "Resistance, switch to connector",
+          "value": "0.57–0.62 -> 0.52–0.58 mΩ (about −7.5 %)",
+          "limit": "",
+          "status": "pass"
+        },
+        {
+          "label": "DRC",
+          "value": "0 errors, 0 unconnected; warnings as today",
+          "limit": "0",
+          "status": "pass"
+        },
+        {
+          "label": "Inner planes",
+          "value": "no plane splits; In1 and In4 GND −74 mm² each, In3 VBAT_PROT −50 mm²",
+          "limit": "no new pieces",
+          "status": "pass"
+        },
+        {
+          "label": "VBAT_PROT, 3 × 20 A",
+          "value": "0.648 -> 0.668 W (+3 %); drops +0.3–0.4 mV",
+          "limit": "",
+          "status": "warn"
+        }
+      ],
+      "gains": [
+        "Hardly more than A"
+      ],
+      "costs": [
+        "More than twice A's vias for almost no further gain",
+        "The same VBAT_PROT cost as A, slightly more"
+      ]
+    },
+    {
+      "key": "C",
+      "name": "As it is",
+      "summary": "Keep the 1.5 mm grid alone.",
+      "measures": [
+        {
+          "label": "Board work",
+          "value": "none",
+          "limit": "",
+          "status": "info"
+        }
+      ],
+      "gains": [
+        "The grid stays perfectly even"
+      ],
+      "costs": [
+        "The pin vias stay at 1.0–1.2 A"
+      ]
+    }
+  ],
+  "recommendation": {
+    "option": "C",
+    "why": "The patch does what it was meant to: every via falls under 0.9 A. But the vias it adds stand over In3's VBAT_PROT copper, which feeds each switch's tab from below, and their antipads cost almost as much loss there as the outputs gain. Net, the board loses about 9 mW less at full load, which is nothing.\n\nThe pin vias at 1.0–1.2 A are within the usual figure for a 0.25 mm via, so nothing needs fixing. I'd keep the even 1.5 mm grid (C).\n\nIf you'd rather have the margin at the pins, A is the one to take. B only adds vias."
+  },
+  "answer": "Reply A, B or C. With A or B I put the board in place with the diff and wait for your OK in KiCad.",
+  "sources": [
+    "node60.kicad_pcb at 32710c5 (Q01 A)",
+    "placement/2026-12-06-out-vias: grid.py --keep --near (the patches, 0.75 mm half-grid), out_r.py (10 A, per-via current), work/pins/zoom.py (pictures); trials work/pins/near2.5, near4.0",
+    "placement/2026-11-02-bars/power/copper_r.py (VBAT_PROT, all six layers, 85 °C)",
+    "placement/2026-12-04-fixups/judge.sh; placement/2026-11-13-kicad-happy-fixes/plane_pieces.py",
+    "node60.kicad_dru: \"High-current pads solid to their pours\""
+  ]
+}

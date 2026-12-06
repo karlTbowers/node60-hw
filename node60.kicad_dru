@@ -9,9 +9,11 @@
 # (2026-11-04, D20: either terminal may be the source).
 # Parts are kept out by the busbar footprints' courtyards (BB901, BB902), not here.
 
+# Except the shunt's sense lines (decision F12): R201's sense pads sit under the bar, so RS_SENSE_P and
+# RS_SENSE_N leave them on F.Cu under solder mask; the bar rests on the REDCUBE spigots 0.6 mm above the board.
 (rule "F.Cu under the VBAT_IN busbar: VBAT_IN only"
 	(layer "F.Cu")
-	(condition "A.intersectsArea('BUSBAR_VBAT_IN') && A.NetName != '/VBAT_IN'")
+	(condition "A.intersectsArea('BUSBAR_VBAT_IN') && A.NetName != '/VBAT_IN' && A.NetName != '/Power entry/RS_SENSE_P' && A.NetName != '/Power entry/RS_SENSE_N'")
 	(constraint disallow track zone))
 
 # Under the GND bar (placement decision D33 B, user, 2026-11-12): signal tracks of other nets may run on
@@ -65,9 +67,11 @@
 	(condition "A.NetName == '/Regulators/3V3_MAIN_SW' || A.NetName == '/Regulators/1V5_CORE_SW'")
 	(constraint disallow via))
 
-# U303's own FB (pin 5) and SW (pin 7) pads are 0.7 mm apart, so the package itself is exempt.
+# U303's own FB (pin 5) and SW (pin 7) pads are 0.7 mm apart, so the package itself is exempt, and so is
+# the short switch-node track that leaves pin 7 inside U303's courtyard to reach the 1V5_CORE_SW_BOTTOM pour
+# (fix-up O5: any copper on pin 7 is within 1 mm of the FB track on pin 5). Pour and other tracks still count.
 (rule "1V5_CORE_FB 1 mm from the switch nodes"
-	(condition "A.NetName == '/Regulators/1V5_CORE_FB' && (B.NetName == '/Regulators/1V5_CORE_SW' || B.NetName == '/Regulators/3V3_MAIN_SW') && !(A.Type == 'Pad' && A.memberOfFootprint('U303')) && !(B.Type == 'Pad' && B.memberOfFootprint('U303'))")
+	(condition "A.NetName == '/Regulators/1V5_CORE_FB' && (B.NetName == '/Regulators/1V5_CORE_SW' || B.NetName == '/Regulators/3V3_MAIN_SW') && !(A.Type == 'Pad' && A.memberOfFootprint('U303')) && !(B.Type == 'Pad' && B.memberOfFootprint('U303')) && !(B.Type == 'Track' && B.intersectsCourtyard('U303'))")
 	(constraint clearance (min 1mm)))
 
 # Crystal and oscillator: only their own nets and GND under them, on their layer (B.Cu) and the
@@ -87,6 +91,10 @@
 
 # High-current pads join their pours solid, not through thermal spokes. Scoped by footprint and
 # net so small parts' pads (0402 decaps, U201/U202 pins on VBAT_PROT) keep their reliefs.
+# The output connectors J904-J909 are left out on purpose (decision F03b C, user, 2026-12-05): they are
+# AT13 through-hole headers, hand soldered with a JBC iron, and a solid join would tie each pin to two
+# 2 oz GND planes or three OUT pours. Their four 0.5 mm spokes cost about 0.07 mOhm per output (about
+# 7 mW at 10 A). The parts listed here are press-fit (J901, J902, J910, J911) or reflowed SMD.
 (rule "High-current pads solid to their pours"
 	(condition "A.Type == 'Pad' && (A.memberOfFootprint('Q201') || A.memberOfFootprint('Q202') || A.memberOfFootprint('Q203') || A.memberOfFootprint('Q204') || A.memberOfFootprint('R201') || A.memberOfFootprint('U601') || A.memberOfFootprint('U701') || A.memberOfFootprint('U801') || A.memberOfFootprint('J901') || A.memberOfFootprint('J902') || A.memberOfFootprint('J910') || A.memberOfFootprint('J911') || A.memberOfFootprint('BB901') || A.memberOfFootprint('BB902')) && (A.NetClass == 'PWR_BATT' || A.NetName == 'GND')")
 	(constraint zone_connection solid))
@@ -98,6 +106,11 @@
 
 # T1S last, so it wins over the escape relaxation at U501. The line nets are the T1S_100R class
 # (node60.kicad_pro), the K501 legs (T1S_*_DROP, T1S_*_END) included.
+# Decision F04b B (user, 2026-12-05): the trunk is a coupled pair again, about 100 ohm by IPC-2141's
+# formulas (0.165 mm lines, 0.15 mm gap, 0.1375 mm to In1). Two T1S_COUPLED_F areas cover its straight
+# runs on F.Cu, west of the DC-block caps (x 141.4..151.2, with the diagonal from J912 since F04c) and
+# east of them (x 158.0..171.0); the caps, the relay tap vias and the connector pins (4.2 mm apart)
+# leave the rest uncoupled. No T1S copper on In2 since the hand route, so T1S_COUPLED_IN2 isn't drawn.
 (rule "T1S pairs coupled"
 	(condition "A.inDiffPair('/T1S*') && (A.intersectsArea('T1S_COUPLED_F') || A.intersectsArea('T1S_COUPLED_IN2'))")
 	(constraint diff_pair_gap (min 0.14mm) (opt 0.15mm) (max 0.16mm)))
@@ -128,9 +141,12 @@
 	(condition "A.NetClass == 'T1S_100R' && A.Type != 'Pad' && B.NetClass != 'T1S_100R' && B.Type != 'Pad' && B.Type != 'Zone' && !A.intersectsArea('T1S_PINS_U501')")
 	(constraint clearance (min 0.75mm)))
 
+# Pours are exempt only on U501's line pins themselves (T1S_PINS_U501_POUR, B.Cu, the pads plus 0.07 mm),
+# so the GND pour keeps 0.75 mm from the PHY pair below the pins; tracks keep the longer T1S_PINS_U501,
+# which lets pin 29's 3V3 track out past pin 30. Decision F02 C (user, 2026-12-04).
 (rule "T1S 0.75 mm from other nets' pours on the outer layers"
 	(layer outer)
-	(condition "A.NetClass == 'T1S_100R' && A.Type != 'Pad' && B.NetClass != 'T1S_100R' && B.Type != 'Pad' && B.Type == 'Zone' && !A.intersectsArea('T1S_PINS_U501')")
+	(condition "A.NetClass == 'T1S_100R' && A.Type != 'Pad' && B.NetClass != 'T1S_100R' && B.Type != 'Pad' && B.Type == 'Zone' && !A.intersectsArea('T1S_PINS_U501_POUR')")
 	(constraint clearance (min 0.75mm)))
 
 (rule "Buck switch nodes 10 mm from the T1S line"

@@ -1,0 +1,67 @@
+{
+ "id": "F12",
+ "name": "Sense lines under the bar",
+ "question": "May R201's sense lines run on F.Cu under the VBAT_IN busbar, or must they go elsewhere?",
+ "board": "node60",
+ "stage": "Fix-ups, step 13",
+ "date": "2026-12-05",
+ "why_now": "Three DRC errors: the rule 'F.Cu under the VBAT_IN busbar: VBAT_IN only' (D02, 2026-11-02) keeps every other net's tracks and pours off F.Cu under BB901. The hand route moved the shunt R201 about 7.5 mm south, so both its sense pads now sit under the bar: S1 (RS_SENSE_P) at y 90.03, on the area's north edge, and S2 (RS_SENSE_N) at y 98.08, 8 mm inside it. Each sense line leaves its pad through a via and runs north on F.Cu to U202 and U201. RS_SENSE_N runs 7.5 mm under the bar; RS_SENSE_P only touches the edge.\n\nUnder the GND bar, D33 B allowed signal tracks but still not battery-class nets (RS_SENSE_P/N included). The reason for both rules is the same: a nick in the solder mask under a bar would join that track to the bar.",
+ "facts": [
+  {"label": "Bar position", "value": "BB901, 1/8\" × 3/4\" copper, rests on the REDCUBE spigots 0.6 mm above the board's top face (DEC-023, DEC-025). It doesn't touch the board", "source": "CLAUDE.md, enclosure and busbar"},
+  {"label": "Copper under the bar today", "value": "The F.Cu VBAT_IN pour, with RS_SENSE_N in a channel through it, 0.2 mm wide, cleared about 0.2 mm each side", "source": "node60.kicad_pcb at 2fdb0d7"},
+  {"label": "What the sense nets are", "value": "RS_SENSE_P is the shunt's VBAT_D-side sense pad, RS_SENSE_N its VBAT_Q2D side: both within millivolts of the battery, downstream of the ideal diodes. They feed U201's CS− (current limit and fast trip) and the INA228", "source": "DEC-001 rev. B, DEC-002 rev. B"},
+  {"label": "If one shorted to the bar", "value": "VBAT_IN would join VBAT_D or VBAT_Q2D through the 0.2 mm track, bypassing the ideal-diode FET on that side: no reverse-battery protection through that path until the track fuses, and the INA228 and U201 would read a wrong current", "source": "a judgement from the schematic"},
+  {"label": "B.Cu beside the shunt", "value": "VBAT_D pour (y 87–93) and VBAT_Q2D pour (y 95–99) with via fields, GND and a track between. A B.Cu route from S2 to U202 crosses both pours for about 10 mm", "source": "survey of B.Cu at x 158–163"},
+  {"label": "Before the hand route", "value": "R201's sense pads were at y 82.5 and 90.5, north of or on the bar's edge, and both lines ran on B.Cu", "source": "node60.kicad_pcb at 1a2274b"}
+ ],
+ "options": [
+  {
+   "key": "A",
+   "name": "Allow the sense lines there",
+   "summary": "One rule change: 'F.Cu under the VBAT_IN busbar' also lets RS_SENSE_P and RS_SENSE_N through, with a comment giving the reason. No copper changes. The lines stay under solder mask, 0.6 mm below the bar.",
+   "images": [{"path": "img/F12_0.png", "caption": "F.Cu at R201: S1 and S2 are the sense pads, N is RS_SENSE_N running north in its channel through the VBAT_IN pour. The bar's area starts at S1's level."}],
+   "measures": [
+    {"label": "DRC errors", "value": "60 (from 63): the three bar errors clear, none new", "limit": "no new", "status": "pass"},
+    {"label": "Board work", "value": "none", "limit": "", "status": "pass"},
+    {"label": "Track under the bar", "value": "RS_SENSE_N 7.5 mm, 0.6 mm below the bar under mask", "limit": "", "status": "warn"}
+   ],
+   "gains": ["No re-route next to the shunt", "Sense lines stay short and straight"],
+   "costs": ["A battery-class track under the bar, against D02's intent; relies on the mask and the 0.6 mm gap"]
+  },
+  {
+   "key": "B",
+   "name": "Re-route on B.Cu",
+   "summary": "Take RS_SENSE_N (and RS_SENSE_P's last mm) off F.Cu: from S2 on B.Cu north beside the shunt to U202, as before the hand route. Not built: if you choose it, I'll route it on a copy and measure the VBAT_D and VBAT_Q2D pour resistance it costs before anything goes in.",
+   "images": [],
+   "measures": [
+    {"label": "DRC", "value": "not measured", "limit": "", "status": "info"},
+    {"label": "Pour cost", "value": "cuts both shunt-side B.Cu pours for about 10 mm; in the 2026-11-12 routing the B.Cu sense lines and their vias raised VBAT_D from 0.268 to 0.298 mΩ", "limit": "", "status": "warn"}
+   ],
+   "gains": ["D02 holds: nothing but VBAT_IN under the bar on F.Cu"],
+   "costs": ["Higher resistance in the main current path", "A re-route through via fields beside the shunt"]
+  },
+  {
+   "key": "C",
+   "name": "A, plus insulation under the bar",
+   "summary": "As A, and add a polyimide (Kapton) film or a heat-shrunk bar to the assembly notes, so the mask isn't the only barrier.",
+   "images": [],
+   "measures": [
+    {"label": "DRC errors", "value": "60", "limit": "", "status": "pass"},
+    {"label": "Assembly", "value": "one more step per board", "limit": "", "status": "warn"}
+   ],
+   "gains": ["Two barriers between the bar and the track"],
+   "costs": ["An assembly step and a part to specify"]
+  }
+ ],
+ "recommendation": {
+  "option": "A",
+  "why": "The bar stands 0.6 mm off the board on the spigots, so the track is under mask and air, not under a clamped bar. The F.Cu VBAT_IN pour already lies about 0.2 mm from the same track under the same mask, so the bar adds little to the risk already there. B costs resistance in the 60 A path to keep a rule whose reason the spigots mostly remove. Choose C if the bar's height on the spigots isn't certain (Würth's OK for the proud spigot is still open)."
+ },
+ "answer": "Reply A, B or C.",
+ "sources": [
+  "node60.kicad_pcb at 2fdb0d7; at 1a2274b for the earlier routing",
+  "node60.kicad_dru: 'F.Cu under the VBAT_IN busbar: VBAT_IN only'",
+  "CLAUDE.md: D02, D33 B, DEC-023, DEC-025, DEC-001/002 rev. B, D36",
+  "placement/2026-12-04-fixups/judge.sh with work/s13a.kicad_dru"
+ ]
+}
