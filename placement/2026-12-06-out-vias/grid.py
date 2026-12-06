@@ -16,6 +16,7 @@ import sys, math, pcbnew
 from collections import defaultdict
 mm = pcbnew.ToMM; MM = pcbnew.FromMM
 src, out, P = sys.argv[1], sys.argv[2], float(sys.argv[3]); keep = '--keep' in sys.argv
+NEAR = float(sys.argv[sys.argv.index('--near') + 1]) if '--near' in sys.argv else None   # only grid points within NEAR mm of the switch's OUT pins
 b = pcbnew.LoadBoard(src); CU = list(b.GetEnabledLayers().CuStack())
 D, DR = 0.45, 0.25; R = D / 2
 SW = {1: ('U601', '9,10,11', 'J904'), 2: ('U601', '6,7,8', 'J905'), 3: ('U701', '9,10,11', 'J906'),
@@ -56,6 +57,7 @@ for k, (ref, nums, jref) in SW.items():
             if not all(any(fp.Contains(q) for fp in fF) for q in ring + [pt]): continue
             if not all(any(fp.Contains(q) for fp in fB) for q in ring + [pt]): continue
             if math.hypot(x - jx, y - jy) < jr + 1.5: continue
+            if NEAR is not None and min(math.hypot(x - mm(p.GetPosition().x), y - mm(p.GetPosition().y)) for p in pinpads) > NEAR: continue
             circ = pcbnew.SHAPE_CIRCLE(pt, MM(R)); ok = True
             for it in bk[(int(x // 2), int(y // 2))] + [q for di in (-1, 0, 1) for dj in (-1, 0, 1) if (di or dj) for q in bk[(int(x // 2) + di, int(y // 2) + dj)]]:
                 if any(it.IsOnLayer(l) and it.GetEffectiveShape(l).Collide(circ, MM(0.20)) for l in CU): ok = False; break
