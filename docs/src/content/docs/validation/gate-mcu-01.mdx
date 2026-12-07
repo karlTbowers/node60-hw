@@ -1,9 +1,22 @@
 ---
 title: GATE-MCU-01 result
-description: S32K344EHT1MMMST package map audit, all 257 balls, passed 2026-10-28; re-run for DEC-018 passed 2026-10-30; open since 2026-11-19 for DEC-028's three balls, DEC-029's two, since 2026-11-30 A1 for FLASH_HOLD_L, since 2026-12-03 R4 for T1S_IRQ_L and, since 2026-12-04, F8 for JTAG_TDI.
+description: S32K344EHT1MMMST package map audit, all 257 balls, passed 2026-10-28; re-run for DEC-018 passed 2026-10-30; open since 2026-11-19 for DEC-028's three balls, DEC-029's two, since 2026-11-30 A1 for FLASH_HOLD_L, since 2026-12-04 F8 for JTAG_TDI and, since 2026-12-07, P3, F2, R2 and R1 for DEC-031 (T1S_IRQ_L left R4).
 ---
 
-**Open since 2026-11-19** for the three balls DEC-028 added (A12, B12, C12) and, since 2026-11-25, the two DEC-029 added (U1, T17) , since 2026-11-30 A1 for `FLASH_HOLD_L`, since 2026-12-03 R4 for `T1S_IRQ_L` and, since 2026-12-04, F8 for `JTAG_TDI`; see the re-runs below. The machine checks passed for all eight; the user's sign-off is outstanding. **Passed on 2026-10-28; re-run passed on 2026-10-30.** The user signed off the audit of all 257 balls of U401 (S32K344EHT1MMMST, 257MAPBGA), after a machine cross-check that found no differences, and signed off the re-run for DEC-018's eight added balls on 2026-10-30.
+**Open since 2026-11-19** for the three balls DEC-028 added (A12, B12, C12) and, since 2026-11-25, the two DEC-029 added (U1, T17) , since 2026-11-30 A1 for `FLASH_HOLD_L`, since 2026-12-04 F8 for `JTAG_TDI` and, since 2026-12-07, the four DEC-031 uses (P3, F2, R2, R1; `T1S_IRQ_L` left R4, which had been open since 2026-12-03); see the re-runs below. The machine checks passed for all eleven; the user's sign-off is outstanding. **Passed on 2026-10-28; re-run passed on 2026-10-30.** The user signed off the audit of all 257 balls of U401 (S32K344EHT1MMMST, 257MAPBGA), after a machine cross-check that found no differences, and signed off the re-run for DEC-018's eight added balls on 2026-10-30.
+
+## Re-run for DEC-031: open since 2026-12-07
+
+<a href="../../decisions/dec-031/">DEC-031</a> wires the PHY's WAKE_IN, WAKE_OUT and GPIO0 (link status) pins to the MCU and moves the PHY interrupt to a ball with a wake-up input. It uses four balls that were unconnected, and R4 goes back to unconnected with a no-connect flag. **The gate is open until the user signs this re-run off.**
+
+| Ball | Port | Net | Function | IBIS port | BSDL cell | Pad state through reset |
+|---|---|---|---|---|---|---|
+| P3 | PTA30 | `T1S_IRQ_L` | EIRQ[7]; WKPU[37] available | PTA30 | GPIO_30 | Hi-Z |
+| F2 | PTE5 | `T1S_LINK_MCU` | GPIO input; EIRQ[5] and WKPU[32] available | PTE5 | GPIO_133 | Hi-Z |
+| R2 | PTB19 | `T1S_WAKE_OUT_MCU` | GPIO input; WKPU[38] available | PTB19 | GPIO_51 | Hi-Z |
+| R1 | PTB18 | `T1S_WAKE_IN_MCU` | GPIO output, initially low | PTB18 | GPIO_50 | Hi-Z |
+
+Machine check, 2026-12-07: the library pin table (from NXP's IOMUX table), the IBIS model and the BSDL file (Hardware Design Package Rev. E2) give the same port for each ball, and every function above is in that ball's alternate list. `T1S_IRQ_L` keeps EIRQ 7, which PTA30 and PTE8 share; with R4 unconnected only one pin uses it, and the interrupt lines stay 0, 1, 2, 4, 6, 7 and 23. Zephyr's `nxp_s32k344_m7.dtsi` (main, read 2026-12-07) maps PTA30 to EIRQ 7 and wake-up source 41, PTE5 to EIRQ 5 and wake-up source 36, and PTB19 to wake-up source 42; Zephyr numbers the wake-up sources four higher than NXP's WKPU[n]. The IBIS model gives P3, R2 and R1 the pad type `c40esf3_p_io_super_slow_mv_nodse` and F2 `c40esf3_p_io_super_slow_short_mv_nodse`, the slowest types, which suit static lines. The pad state through reset was taken from the pattern of the earlier re-runs (plain GPIO pads are high impedance) and was not looked up for these four. The pads' supplies were not looked up; VDD_HV_A and VDD_HV_B are both on 3V3_MAIN. The tables of 2026-10-28 below still show the four balls as unused.
 
 ## Re-run for JTAG_TDI on F8: open since 2026-12-04
 
@@ -15,7 +28,9 @@ On 2026-12-04 the user had JTAG_TDI wired from ball F8 to pin 8 of the debug hea
 
 Machine check, 2026-12-04: the library pin table (from NXP's IOMUX table), the IBIS model and the BSDL file (Hardware Design Package Rev. E2) give the same port for the ball, and JTAG_TDI is in the ball's alternate list. The BSDL file names the four TAP pins as the board now wires them: TCK on GPIO_68 (F7, `SWD_CLK`), TMS on GPIO_4 (F6, `SWD_DIO`), TDO on GPIO_10 (G8, `SWD_SWO`) and TDI on GPIO_69 (F8), with TCK up to 10 MHz. The line has a pull-up footprint, R421 (10 kΩ to 3V3_MAIN, 0402), which is not fitted (user, 2026-12-04): NXP's Hardware Design Guidelines Rev. E2 (Table 26, section 4.2) recommend 4.7 to 10 kΩ on the JTAG signals but call it optional, since the pad has an internal weak pull-up. The tables of 2026-10-28 below still show F8 as unused.
 
-## Re-run for T1S_IRQ_L on R4: open since 2026-12-03
+## Re-run for T1S_IRQ_L on R4: replaced on 2026-12-07
+
+`T1S_IRQ_L` moved on to P3 on 2026-12-07 (DEC-031, above), so R4 is unconnected again and this re-run no longer needs a sign-off. It stays here as the record.
 
 On 2026-12-03 the user moved the PHY's interrupt line from ball B3 to R4, on the side of U401 that faces the PHY. B3 goes back to unconnected with a no-connect flag. **The gate is open until the user signs this re-run off.**
 

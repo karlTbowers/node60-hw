@@ -10933,7 +10933,7 @@
 		)
 		(uuid "34f25409-e724-52dd-8924-d900feed909d")
 	)
-	(text "DESIGN NOTES (S32K3xx data sheet; S32K3 Hardware Design Guidelines Rev E2; Node60 compute page)\nGATE-MCU-01 PASSED 2026-10-28: all 257 balls and every planned function checked against NXP IOMUX (Nov 2025), IBIS and\n  BSDL (257BGA); signed off by the user. Re-run for DEC-018 (8 balls) passed 2026-10-30. Re-run it if the pin plan changes. The pin table above each unit is the plan.\nSupplies: VDD_HV_A = VDD_HV_B = VREFH = 3V3_MAIN, V15 = 1V5_CORE (U303), V11/V25 internal (decoupling only).\n  NTC dividers are ratiometric to 3V3_MAIN = VREFH. Check the S32K3 supply ramp-rate limits against the LMQ66430\n  soft start (HDG 2.10.1) during bring-up.\nClock: 16 MHz crystal on FXOSC (DEC-015), core and peripherals via PLL; CMU monitors FXOSC. Unused GPIOs\n  unconnected (disabled), as NXP HDG Rev E2 Table 33 requires. RESET_B pulled up to VDD_HV_A (4.7k on p3), as Table 33 requires.\nWatchdog: internal SWT, hard-locked after start-up (DEC-005). Clock monitor CMU -> reset.\nRESET_B (PTA5) on RESET_L: TPS3702 window supervisor (p3) wired-OR, PHY RESET_N, debug header pin 10.\nFlash IS25LP032D-JNLA3 on LPSPI2, mode 0 or 3, own CS with 10k pull-up so it is deselected through reset;\n  WP and HOLD pulled up (single-IO SPI). Powered from switched 3V3_MAIN; log flush before PHY sleep (DEC-007).\nDebug: Cortex 10-pin (project default). Pin 7 is the key, pin 8 unused. SWDIO 10k up, SWCLK 10k down.\nDefault states: all port pins are disabled inputs out of reset; LPSPI3/4/5 PCS0 and LPSPI2 PCS0 are held high by\n  each switch's internal pull-up and R4xx respectively; FLT and IRQ lines idle high via their pull-ups.\nPower good (DEC-029): 3V3_MAIN_PG on PTB21 (U1) and 1V5_CORE_PG on PTC10 (T17), plain GPIO inputs, high = good; 10k pull-ups to 3V3_MAIN on p3.\n  Both balls are on free EIRQ lines (8 and 18) if firmware wants an edge. GATE-MCU-01 is open for U1 and T17 (and A12, B12, C12, DEC-028).\n"
+	(text "DESIGN NOTES (S32K3xx data sheet; S32K3 Hardware Design Guidelines Rev E2; Node60 compute page)\nGATE-MCU-01 PASSED 2026-10-28: all 257 balls and every planned function checked against NXP IOMUX (Nov 2025), IBIS and\n  BSDL (257BGA); signed off by the user. Re-run for DEC-018 (8 balls) passed 2026-10-30. Re-run it if the pin plan changes. The pin table above each unit is the plan.\nSupplies: VDD_HV_A = VDD_HV_B = VREFH = 3V3_MAIN, V15 = 1V5_CORE (U303), V11/V25 internal (decoupling only).\n  NTC dividers are ratiometric to 3V3_MAIN = VREFH. Check the S32K3 supply ramp-rate limits against the LMQ66430\n  soft start (HDG 2.10.1) during bring-up.\nClock: 16 MHz crystal on FXOSC (DEC-015), core and peripherals via PLL; CMU monitors FXOSC. Unused GPIOs\n  unconnected (disabled), as NXP HDG Rev E2 Table 33 requires. RESET_B pulled up to VDD_HV_A (4.7k on p3), as Table 33 requires.\nWatchdog: internal SWT, hard-locked after start-up (DEC-005). Clock monitor CMU -> reset.\nRESET_B (PTA5) on RESET_L: TPS3702 window supervisor (p3) wired-OR, PHY RESET_N, debug header pin 10.\nFlash IS25LP032D-JNLA3 on LPSPI2, mode 0 or 3, own CS with 10k pull-up so it is deselected through reset;\n  WP and HOLD pulled up (single-IO SPI). Powered from switched 3V3_MAIN; log flush before PHY sleep (DEC-007).\nDebug: Cortex 10-pin (project default). Pin 7 is the key, pin 8 unused. SWDIO 10k up, SWCLK 10k down.\nDefault states: all port pins are disabled inputs out of reset; LPSPI3/4/5 PCS0 and LPSPI2 PCS0 are held high by\n  each switch's internal pull-up and R4xx respectively; FLT and IRQ lines idle high via their pull-ups.\nPower good (DEC-029): 3V3_MAIN_PG on PTB21 (U1) and 1V5_CORE_PG on PTC10 (T17), plain GPIO inputs, high = good; 10k pull-ups to 3V3_MAIN on p3.\n  Both balls are on free EIRQ lines (8 and 18) if firmware wants an edge. GATE-MCU-01 is open for U1 and T17 (and A12, B12, C12, DEC-028).\nPHY status and wake (DEC-031): T1S_IRQ_L on PTA30 (P3; EIRQ7 as before, plus WKPU37), T1S_LINK_MCU on PTE5 (F2; EIRQ5, WKPU32),\n  T1S_WAKE_OUT_MCU on PTB19 (R2; WKPU38), T1S_WAKE_IN_MCU from PTB18 (R1; output, init low). R4 is free again. They give the option of\n  MCU standby with the PHY awake; standby itself is not designed or validated. GATE-MCU-01 is open for P3, F2, R2 and R1.\n"
 		(exclude_from_sim no)
 		(at 236.22 398.78 0)
 		(effects
@@ -10979,7 +10979,7 @@
 		)
 		(uuid "68963973-4289-54c3-8b6c-d1c016e021d0")
 	)
-	(text "PTB (U401C): LPSPI4: TPS2HCS08 U601 (outputs 1-2), 3V3_MAIN power good"
+	(text "PTB (U401C): LPSPI4: TPS2HCS08 U601 (outputs 1-2), 3V3_MAIN power good, PHY WAKE_IN and WAKE_OUT"
 		(exclude_from_sim no)
 		(at 538.48 77.47 0)
 		(effects
@@ -11064,7 +11064,7 @@
 		)
 		(uuid "b060eb35-104c-58a3-992f-ec19f43d406f")
 	)
-	(text "ADC: SW1..3_SNS on ADC1_P0/P1/P4; BATT_MON ADC2_P0; NTC_RSENSE ADC2_P1; NTC_SW1 ADC2_P2.\nEIRQ17 = PHY IRQ (falling edge), EIRQ23 = TMP175 ALERT, EIRQ4 = INA228 ALERT. PTA5 stays RESET_B (default function)."
+	(text "ADC: SW1..3_SNS on ADC1_P0/P1/P4; BATT_MON ADC2_P0; NTC_RSENSE ADC2_P1; NTC_SW1 ADC2_P2.\nEIRQ7 = PHY IRQ on PTA30 (P3, falling edge; also WKPU37, DEC-031), EIRQ23 = TMP175 ALERT,\nEIRQ4 = INA228 ALERT. PTA5 stays RESET_B (default function)."
 		(exclude_from_sim no)
 		(at 391.16 137.16 0)
 		(effects
@@ -11112,7 +11112,7 @@
 		)
 		(uuid "f1a0e930-bba2-5c68-be77-686cdb266d79")
 	)
-	(text "PTE (U401F): Fault inputs (EIRQ), LPSPI2 flash, ADC2 temperatures"
+	(text "PTE (U401F): Fault inputs (EIRQ), LPSPI2 flash, ADC2 temperatures, PHY LINK status"
 		(exclude_from_sim no)
 		(at 538.48 189.23 0)
 		(effects
@@ -11562,10 +11562,6 @@
 		(uuid "1eae63bc-fb25-513e-94ab-7d031f409319")
 	)
 	(no_connect
-		(at 619.76 93.98)
-		(uuid "23d9b257-12fe-55b5-aeae-ff9f95e835e5")
-	)
-	(no_connect
 		(at 469.9 236.22)
 		(uuid "24f65953-ca05-5f86-9358-010540519144")
 	)
@@ -11620,10 +11616,6 @@
 	(no_connect
 		(at 619.76 99.06)
 		(uuid "3b10b7fb-6c72-5c1f-ac8f-66e65dc5e4f6")
-	)
-	(no_connect
-		(at 589.28 213.36)
-		(uuid "3b4a5304-a619-5678-b470-0a6ff7557f63")
 	)
 	(no_connect
 		(at 439.42 220.98)
@@ -11958,6 +11950,10 @@
 		(uuid "b9813a88-6603-57bb-b9ad-fef7863451c8")
 	)
 	(no_connect
+		(at 589.28 220.98)
+		(uuid "bba61bd6-221e-4f24-83ca-17c15753d4a5")
+	)
+	(no_connect
 		(at 713.74 127)
 		(uuid "bd199ca8-f8f3-56df-adc5-bf1e93d9da2f")
 	)
@@ -12048,14 +12044,6 @@
 	(no_connect
 		(at 723.9 228.6)
 		(uuid "ddd6b623-e161-5c51-ae6d-9ca70bd5a416")
-	)
-	(no_connect
-		(at 619.76 96.52)
-		(uuid "de63cfa1-2dba-5b81-ad11-9e171fbacc99")
-	)
-	(no_connect
-		(at 485.14 124.46)
-		(uuid "df2181b8-526a-5da7-a008-e1434ecba1d8")
 	)
 	(no_connect
 		(at 685.8 332.74)
@@ -12313,6 +12301,16 @@
 	)
 	(wire
 		(pts
+			(xy 619.76 96.52) (xy 622.3 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0da8222e-e381-41f1-a3ab-50d354c6942e")
+	)
+	(wire
+		(pts
 			(xy 210.82 96.52) (xy 210.82 99.06)
 		)
 		(stroke
@@ -12523,6 +12521,16 @@
 	)
 	(wire
 		(pts
+			(xy 619.76 93.98) (xy 622.3 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "30059146-01dc-4efb-b793-a162f412a5dc")
+	)
+	(wire
+		(pts
 			(xy 154.94 157.48) (xy 154.94 162.56)
 		)
 		(stroke
@@ -12630,16 +12638,6 @@
 			(type default)
 		)
 		(uuid "3ba38f2d-5b4b-59c1-9205-a6620ae5ec57")
-	)
-	(wire
-		(pts
-			(xy 589.28 220.98) (xy 586.74 220.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3cd4697b-573e-5c75-8c5e-2723aa9c3122")
 	)
 	(wire
 		(pts
@@ -13490,6 +13488,16 @@
 			(type default)
 		)
 		(uuid "8723e439-2bfb-5567-958a-831e9ebf7507")
+	)
+	(wire
+		(pts
+			(xy 589.28 213.36) (xy 586.74 213.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "87ee000a-d5dd-40bb-8162-fd90e2722e43")
 	)
 	(wire
 		(pts
@@ -14633,6 +14641,16 @@
 	)
 	(wire
 		(pts
+			(xy 485.14 124.46) (xy 487.68 124.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fb19730e-1442-482c-b379-5bcaa15904de")
+	)
+	(wire
+		(pts
 			(xy 43.18 127) (xy 43.18 142.24)
 		)
 		(stroke
@@ -15432,17 +15450,6 @@
 		)
 		(uuid "23674259-2b6d-4427-bc78-2f5dc1aaf60b")
 	)
-	(hierarchical_label "T1S_IRQ_L"
-		(shape input)
-		(at 586.74 220.98 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "275877b4-1472-565c-8a4a-59f4703b73f0")
-	)
 	(hierarchical_label "T1S_TERM_DROP"
 		(shape output)
 		(at 436.88 203.2 180)
@@ -15640,6 +15647,17 @@
 			(justify right)
 		)
 		(uuid "59db90c9-9c81-564e-9c68-d50a9ac13c14")
+	)
+	(hierarchical_label "T1S_LINK_MCU"
+		(shape input)
+		(at 586.74 213.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6232dc88-1b57-4093-80bd-3541d3f27f06")
 	)
 	(hierarchical_label "NTC_SW2"
 		(shape input)
@@ -15861,6 +15879,17 @@
 		)
 		(uuid "a0fa9735-6048-5dda-8b0e-d1ba7729f129")
 	)
+	(hierarchical_label "T1S_WAKE_IN_MCU"
+		(shape output)
+		(at 622.3 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ae3ec308-8b96-47c9-bd86-8266960f0bbc")
+	)
 	(hierarchical_label "SPI4_SWITCH1_CS_L"
 		(shape output)
 		(at 482.6 486.41 270)
@@ -15982,6 +16011,17 @@
 		)
 		(uuid "e2ae222b-30c2-580d-9a26-f04b2dee2ca9")
 	)
+	(hierarchical_label "T1S_WAKE_OUT_MCU"
+		(shape input)
+		(at 622.3 96.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "e44cb350-4ec6-4350-bdf3-7038000235bd")
+	)
 	(hierarchical_label "SW_LHI"
 		(shape output)
 		(at 586.74 210.82 180)
@@ -16036,6 +16076,17 @@
 			(justify right)
 		)
 		(uuid "f6bfdde2-7b46-514a-b88c-f5ed187ee701")
+	)
+	(hierarchical_label "T1S_IRQ_L"
+		(shape input)
+		(at 487.68 124.46 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fcb3ebef-42aa-4194-bf34-f362e90d2961")
 	)
 	(hierarchical_label "I2C0_TELEMETRY_SDA"
 		(shape bidirectional)

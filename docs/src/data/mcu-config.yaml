@@ -83,7 +83,7 @@ T1S_IRQ_L:
   dir: in
   pull: none
   edge: falling
-  note: PHY IRQ_N (open-drain, level); re-read the PHY status after the edge. On ball R4 (PTE8) since 2026-12-03 (user), on the BGA's side facing the PHY; B3 (PTA9, EIRQ[17]) until then
+  note: PHY IRQ_N (open-drain, level); re-read the PHY status after the edge. On ball P3 (PTA30) since 2026-12-07 (DEC-031), which also has WKPU[37], so the PHY interrupt can wake the MCU from standby; R4 (PTE8, same EIRQ line) from 2026-12-03 and B3 (PTA9, EIRQ[17]) before that
 T1S_TERM_END:
   function: GPIO
   group: gpio
@@ -98,6 +98,27 @@ T1S_TERM_DROP:
   pull: none
   init: low
   note: termination relay RESET pulse, ≥ 10 ms high (DEC-017); never high together with T1S_TERM_END
+# PHY wake and link-status pins (DEC-031), each through a removable link on the T1S sheet (0 Ω; 2.2 kΩ on WAKE_IN). Plain GPIO for now; the two inputs are on
+# wake-up balls for a later standby mode.
+T1S_LINK_MCU:
+  function: GPIO
+  group: gpio
+  dir: in
+  pull: none
+  note: PHY GPIO0 as link status (revision D0, DEC-030; enable it with LSCTL.LSPSEL = 010b), high = link up; through R527 0 Ω, TP510 on the PHY side. On F2 (PTE5); EIRQ[5] and WKPU[32] are free on this ball
+T1S_WAKE_OUT_MCU:
+  function: GPIO
+  group: gpio
+  dir: in
+  pull: none
+  note: PHY WAKE_OUT (pulses when the PHY wakes from sleep; VDDP domain), R526 10 kΩ pull-down, through R525 0 Ω, TP509. On R2 (PTB19), WKPU[38]; no EIRQ on this ball. No use while INH gates the MCU's supply (DEC-004)
+T1S_WAKE_IN_MCU:
+  function: GPIO
+  group: gpio
+  dir: out
+  pull: none
+  init: low
+  note: PHY WAKE_IN (VDDAU domain; active-high only, R524 10 kΩ pull-down), through R523 2.2 kΩ, TP508. On R1 (PTB18). Keep low unless waking the PHY; 2.7 V at the PHY pin when driven high
 
 # Output switches (3 × TPS2HCS08A-Q1, sheets E-G): one LPSPI bus per switch (DEC-018).
 # Channel map (D31, 2026-11-06: the switches are turned 180° on the board, so each switch's

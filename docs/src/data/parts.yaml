@@ -15,7 +15,7 @@
   decision_note: Locked; ball map and pin functions verified 2026-10-28, re-run for the DEC-018 SPI balls 2026-10-30 (GATE-MCU-01)
   observations:
     - { date: 2026-10-13, source: DigiKey, prices: [{ qty: "1", usd: 23.17 }], stock: 760 }
-  decisions: [DEC-018, DEC-019]
+  decisions: [DEC-018, DEC-019, DEC-031]
 
 - id: LAN8670D0-E/LMXVAO
   mpn: LAN8670D0-E/LMXVAO
@@ -28,7 +28,7 @@
   supply_note: 11–20 week leads
   observations:
     - { date: 2026-10-13, source: distributors, prices: [{ qty: tray class, usd: 2.80 }], stock: 0 }
-  decisions: [DEC-007]
+  decisions: [DEC-007, DEC-030, DEC-031]
 
 - id: LAN8670D0T-E/LMX
   mpn: LAN8670D0T-E/LMX
@@ -40,7 +40,7 @@
   decision_note: Prototype stand-in for LAN8670D0-E/LMXVAO; Microchip designates only the Vxx code automotive (datasheet DS60001573K ordering guide)
   observations:
     - { date: 2026-10-22, source: Microchip Direct, stock: 1549 }
-  decisions: [DEC-007]
+  decisions: [DEC-007, DEC-030]
 
 - id: ACT1210E-241-2P-TL00
   mpn: ACT1210E-241-2P-TL00

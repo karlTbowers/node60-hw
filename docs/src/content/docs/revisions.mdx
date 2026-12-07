@@ -34,6 +34,8 @@ Changes accepted since Rev A. Rev B is tagged when the user closes it.
 - The PCB is 6 layers, 2.0 mm, made by JLCPCB on its stackup JLC062012-1080 (1 oz outer, 2 oz inner copper), after instant quotes in 6 and 8 layers at 1.6 and 2.0 mm ([DEC-027](../decisions/dec-027/)). Outer copper weight and the via option stay open.
 - Each sensor has its own I²C bus: the INA228 stays on LPI2C0 and the TMP175 moves to LPI2C1 (PTC6 / PTC7), and the INA228's ALERT goes to the MCU on `INA228_ALERT_L` (PTA16, EIRQ 4); GATE-MCU-01 is open again for the three added balls ([DEC-028](../decisions/dec-028/)).
 - Both bucks' power-good outputs go to the MCU: `3V3_MAIN_PG` on PTB21 and `1V5_CORE_PG` on PTC10, each with a 10 kΩ pull-up to 3V3_MAIN and a test point. The 3.3 V buck's VOUT/FB pin reaches the output through a 0 Ω link, R309, so its control loop can be measured with 10 Ω fitted; GATE-MCU-01 is open for the two added balls as well ([DEC-029](../decisions/dec-029/)).
+- Only revision D0 of the LAN8670 is fitted ([DEC-030](../decisions/dec-030/)).
+- The PHY's WAKE_IN, WAKE_OUT and GPIO0 pins go to the MCU, each through a removable link (0 Ω; 2.2 kΩ on WAKE_IN) with a 10 kΩ pull-down position and a test point; GPIO0 carries the link status. `T1S_IRQ_L` moves from PTE8 to PTA30, which has a wake-up input, so the MCU could later sit in standby with the PHY awake. GPIO0, WAKE_OUT and WAKE_IN use PTE5, PTB19 and PTB18; GATE-MCU-01 is open for the four balls ([DEC-031](../decisions/dec-031/)).
 
 ## Rev A
 

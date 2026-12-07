@@ -554,6 +554,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -593,7 +596,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -1035,6 +1037,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -1074,7 +1079,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -1646,6 +1650,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -1685,7 +1692,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -1903,6 +1909,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -1942,7 +1951,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -2414,10 +2422,12 @@
     "ADC2_S8",
     "WKPU[32]"
    ],
-   "net": null,
-   "connects": [],
+   "net": "T1S_LINK_MCU",
+   "connects": [
+    "R527 0R to T1S_LINK"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "GPIO"
   },
   {
    "ball": "F3",
@@ -2931,6 +2941,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -2970,7 +2983,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -3239,6 +3251,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -3278,7 +3293,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -3948,6 +3962,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -3987,7 +4004,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -4169,6 +4185,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -4208,7 +4227,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -4356,6 +4374,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -4395,7 +4416,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -4578,6 +4598,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -4617,7 +4640,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -4822,6 +4844,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -4861,7 +4886,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -5531,6 +5555,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -5570,7 +5597,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -5841,6 +5867,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -5880,7 +5909,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -6586,10 +6614,14 @@
     "EIRQ[7]",
     "WKPU[37]"
    ],
-   "net": null,
-   "connects": [],
-   "externalPull": null,
-   "function": null
+   "net": "T1S_IRQ_L",
+   "connects": [
+    "R508 10k to 3V3_MAIN",
+    "TP502 test point",
+    "U501 IRQ_L"
+   ],
+   "externalPull": "10k up to 3V3_MAIN (R508)",
+   "function": "EIRQ[7]"
   },
   {
    "ball": "P4",
@@ -6727,6 +6759,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -6766,7 +6801,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -7107,6 +7141,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -7146,7 +7183,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -7244,10 +7280,12 @@
     "eMIOS_2_CH[14]_H",
     "TRGMUX_OUT9"
    ],
-   "net": null,
-   "connects": [],
+   "net": "T1S_WAKE_IN_MCU",
+   "connects": [
+    "R523 2.2k to T1S_WAKE_IN"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "GPIO"
   },
   {
    "ball": "R2",
@@ -7264,10 +7302,12 @@
     "LPUART13_RX",
     "WKPU[38]"
    ],
-   "net": null,
-   "connects": [],
+   "net": "T1S_WAKE_OUT_MCU",
+   "connects": [
+    "R525 0R to T1S_WAKE_OUT"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "GPIO"
   },
   {
    "ball": "R3",
@@ -7311,14 +7351,10 @@
     "EIRQ[7]",
     "CMP0_IN3"
    ],
-   "net": "T1S_IRQ_L",
-   "connects": [
-    "R508 10k to 3V3_MAIN",
-    "TP502 test point",
-    "U501 IRQ_L"
-   ],
-   "externalPull": "10k up to 3V3_MAIN (R508)",
-   "function": "EIRQ[7]"
+   "net": null,
+   "connects": [],
+   "externalPull": null,
+   "function": null
   },
   {
    "ball": "R5",
@@ -7889,6 +7925,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -7928,7 +7967,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -8169,6 +8207,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -8208,7 +8249,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -8407,6 +8447,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -8446,7 +8489,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -8701,6 +8743,9 @@
     "R520 100k to T1S_TERM_CT",
     "R521 100k to T1S_TERM_DROP",
     "R522 100k to T1S_TERM_END",
+    "R524 10k to T1S_WAKE_IN",
+    "R526 10k to T1S_WAKE_OUT",
+    "R528 10k to T1S_LINK, not fitted",
     "R602 10k to SW_DI",
     "R603 10k to SW_LHI",
     "R605 698R to SW_SNS",
@@ -8740,7 +8785,6 @@
     "U304 SET",
     "U402 GND",
     "U501 TXER/ACMA/LINK",
-    "U501 WAKE_IN/WAKE_IO",
     "U501 VSS",
     "U601 GND",
     "U701 GND",
@@ -9303,7 +9347,6 @@
      ],
      "free": [
       "A2",
-      "P3",
       "T5"
      ]
     },
@@ -9690,7 +9733,7 @@
    ],
    "example": {
     "TX": "R15",
-    "RX": "F2"
+    "RX": "G14"
    },
    "blockedBy": {},
    "signals": {
@@ -9699,7 +9742,6 @@
       "LPUART12_RX"
      ],
      "free": [
-      "F2",
       "G14",
       "R14"
      ]
@@ -9739,7 +9781,6 @@
      ],
      "free": [
       "H2",
-      "R2",
       "R16"
      ]
     },
@@ -9749,8 +9790,7 @@
      ],
      "free": [
       "J2",
-      "P15",
-      "R1"
+      "P15"
      ]
     }
    }
@@ -9848,7 +9888,7 @@
    "example": {
     "SCK": "L4",
     "SIN": "N14",
-    "SOUT": "P3",
+    "SOUT": "R17",
     "PCS": "A13"
    },
    "blockedBy": {},
@@ -9900,7 +9940,6 @@
       "LPSPI0_SOUT"
      ],
      "free": [
-      "P3",
       "R17",
       "U3"
      ]
@@ -9945,8 +9984,7 @@
       "K15",
       "K16",
       "L2",
-      "M15",
-      "R1"
+      "M15"
      ]
     },
     "SCK": {
@@ -9973,8 +10011,7 @@
      ],
      "free": [
       "F16",
-      "K17",
-      "P3"
+      "K17"
      ]
     }
    }
@@ -10100,7 +10137,8 @@
       "K16",
       "M6",
       "M14",
-      "M15"
+      "M15",
+      "R4"
      ]
     },
     "SCK": {
@@ -10233,7 +10271,8 @@
      ],
      "free": [
       "C14",
-      "D13"
+      "D13",
+      "R4"
      ]
     },
     "SCK": {
@@ -10797,9 +10836,6 @@
    ],
    "example": {},
    "blockedBy": {
-    "BCLK": [
-     "T1S_IRQ_L"
-    ],
     "D0": [
      "I2C0_TELEMETRY_SDA"
     ]
@@ -10809,7 +10845,9 @@
      "signals": [
       "SAI1_BCLK"
      ],
-     "free": []
+     "free": [
+      "R4"
+     ]
     },
     "D0": {
      "signals": [
@@ -10990,7 +11028,6 @@
     "D12",
     "D13",
     "E17",
-    "F2",
     "G17",
     "H16",
     "J17",
@@ -11033,7 +11070,6 @@
     "B14",
     "C11",
     "E2",
-    "F2",
     "H16",
     "H17",
     "J16",
@@ -11048,6 +11084,7 @@
     "P11",
     "P16",
     "R3",
+    "R4",
     "R8",
     "R11",
     "R17",
@@ -11110,7 +11147,6 @@
     "D16",
     "E17",
     "F1",
-    "F2",
     "F16",
     "F17",
     "G1",
@@ -11157,7 +11193,6 @@
     "N16",
     "N17",
     "P1",
-    "P3",
     "P7",
     "P8",
     "P9",
@@ -11167,8 +11202,6 @@
     "P15",
     "P16",
     "P17",
-    "R1",
-    "R2",
     "R3",
     "R9",
     "R11",
@@ -11270,14 +11303,11 @@
     "N2",
     "N16",
     "N17",
-    "P3",
     "P7",
     "P8",
     "P9",
     "P10",
     "P15",
-    "R1",
-    "R2",
     "R9",
     "R13",
     "R14",
@@ -11347,7 +11377,6 @@
     "E2",
     "E17",
     "F1",
-    "F2",
     "F4",
     "F10",
     "F11",
@@ -11413,9 +11442,8 @@
     "P15",
     "P16",
     "P17",
-    "R1",
-    "R2",
     "R3",
+    "R4",
     "R8",
     "R9",
     "R11",
@@ -11500,7 +11528,6 @@
     "E2",
     "E17",
     "F1",
-    "F2",
     "F4",
     "F15",
     "F16",
@@ -11540,7 +11567,6 @@
     "N14",
     "N15",
     "N16",
-    "P3",
     "P7",
     "P8",
     "P10",
@@ -11548,6 +11574,7 @@
     "P15",
     "P16",
     "R3",
+    "R4",
     "R8",
     "R9",
     "R11",
@@ -11594,13 +11621,10 @@
     "WKPU[21]",
     "WKPU[23]",
     "WKPU[30]",
-    "WKPU[32]",
     "WKPU[33]",
     "WKPU[34]",
     "WKPU[35]",
     "WKPU[36]",
-    "WKPU[37]",
-    "WKPU[38]",
     "WKPU[40]",
     "WKPU[41]",
     "WKPU[42]",
@@ -11629,7 +11653,6 @@
     "D8",
     "D11",
     "E17",
-    "F2",
     "F16",
     "F17",
     "H1",
@@ -11646,11 +11669,9 @@
     "M15",
     "N14",
     "N16",
-    "P3",
     "P10",
     "P15",
     "P16",
-    "R2",
     "R9",
     "R14",
     "R15",
@@ -11668,6 +11689,7 @@
    "free": [
     "CMP0_IN0",
     "CMP0_IN1",
+    "CMP0_IN3",
     "CMP0_IN4",
     "CMP0_IN7",
     "CMP0_OUT",
@@ -11679,6 +11701,7 @@
     "L4",
     "N1",
     "R3",
+    "R4",
     "T3",
     "T5"
    ]
@@ -11813,8 +11836,6 @@
     "TRGMUX_OUT3",
     "TRGMUX_OUT4",
     "TRGMUX_OUT8",
-    "TRGMUX_OUT9",
-    "TRGMUX_OUT10",
     "TRGMUX_OUT11",
     "TRGMUX_OUT13",
     "TRGMUX_OUT14",
@@ -11831,8 +11852,6 @@
     "M7",
     "N1",
     "P1",
-    "R1",
-    "R2",
     "R15",
     "T1",
     "T9",

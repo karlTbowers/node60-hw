@@ -233,6 +233,16 @@
 	)
 	(wire
 		(pts
+			(xy 370.84 88.9) (xy 373.38 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "287a8d64-81ac-46bd-9ffc-64b18a2b6fbc")
+	)
+	(wire
+		(pts
 			(xy 101.6 170.18) (xy 104.14 170.18)
 		)
 		(stroke
@@ -330,6 +340,16 @@
 			(type default)
 		)
 		(uuid "42c41516-e0b8-55db-9fe2-5214ef1f3be5")
+	)
+	(wire
+		(pts
+			(xy 309.88 119.38) (xy 307.34 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "43212aa2-fe4b-4bcb-a806-0499dfcb8b56")
 	)
 	(wire
 		(pts
@@ -470,6 +490,16 @@
 			(type default)
 		)
 		(uuid "58ba0de4-d208-41f6-9ab8-5b3ada571a69")
+	)
+	(wire
+		(pts
+			(xy 309.88 121.92) (xy 307.34 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5b87e63b-79ee-43b5-b2d3-c7ef912b73fc")
 	)
 	(wire
 		(pts
@@ -883,6 +913,16 @@
 	)
 	(wire
 		(pts
+			(xy 175.26 180.34) (xy 172.72 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba38ad83-0b5a-487b-bb56-2c0b4814917c")
+	)
+	(wire
+		(pts
 			(xy 175.26 170.18) (xy 172.72 170.18)
 		)
 		(stroke
@@ -950,6 +990,16 @@
 			(type default)
 		)
 		(uuid "c5afe29d-f6e7-53df-9084-0fb315b7df4b")
+	)
+	(wire
+		(pts
+			(xy 236.22 187.96) (xy 238.76 187.96)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c7ce8735-4a52-44bf-8c86-31d74bf4ccad")
 	)
 	(wire
 		(pts
@@ -1120,6 +1170,16 @@
 			(type default)
 		)
 		(uuid "f17c22eb-96e2-5a7a-a311-0b979bd49571")
+	)
+	(wire
+		(pts
+			(xy 236.22 190.5) (xy 238.76 190.5)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1ba53ff-e6cf-4ff2-8932-23c63cd1ae5c")
 	)
 	(wire
 		(pts
@@ -1351,6 +1411,16 @@
 		)
 		(uuid "24c6704b-5db8-52c0-89bf-58334baaca82")
 	)
+	(label "T1S_LINK_MCU"
+		(at 238.76 190.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "25068ea8-5803-4612-ae52-1d83e0ab560b")
+	)
 	(label "OUT1"
 		(at 508 63.5 0)
 		(effects
@@ -1481,6 +1551,16 @@
 		)
 		(uuid "36ab6f7e-e6cd-5894-857b-1c1bb0499efb")
 	)
+	(label "T1S_WAKE_IN_MCU"
+		(at 373.38 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "36da7cf6-bff6-4e8a-b81c-49535e52b07e")
+	)
 	(label "OUT4"
 		(at 508 175.26 0)
 		(effects
@@ -1610,6 +1690,16 @@
 			(justify left bottom)
 		)
 		(uuid "6208f401-789f-5065-8aa8-c09ba78147f9")
+	)
+	(label "T1S_WAKE_OUT_MCU"
+		(at 238.76 187.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "653619c3-a5cc-4354-ac64-24731d8c0fc0")
 	)
 	(label "I2C1_TEMP_SDA"
 		(at 373.38 114.3 0)
@@ -1900,6 +1990,16 @@
 			(justify left bottom)
 		)
 		(uuid "9e83046a-6a9a-59ea-8b07-21445d9720ca")
+	)
+	(label "T1S_LINK_MCU"
+		(at 307.34 121.92 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a253cf3c-a53e-40dc-a17d-7a06c4bc5bd4")
 	)
 	(label "RMII0_T1S_CRS_DV"
 		(at 238.76 167.64 0)
@@ -2211,6 +2311,16 @@
 		)
 		(uuid "dcb35bd7-c6d8-4503-b476-cc7c7b421378")
 	)
+	(label "T1S_WAKE_IN_MCU"
+		(at 172.72 180.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e07af114-7830-4e20-8e09-b58b486ddf15")
+	)
 	(label "OUT5"
 		(at 508 281.94 0)
 		(effects
@@ -2240,6 +2350,16 @@
 			(justify left bottom)
 		)
 		(uuid "e56784a2-185a-5c84-b37c-d98cefa85988")
+	)
+	(label "T1S_WAKE_OUT_MCU"
+		(at 307.34 119.38 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "e5f424aa-4e78-4306-bc35-547a9da28257")
 	)
 	(label "RESET_L"
 		(at 238.76 53.34 0)
@@ -2383,7 +2503,7 @@
 	)
 	(sheet
 		(at 309.88 50.8)
-		(size 60.96 68.58)
+		(size 60.96 73.66)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -2409,7 +2529,7 @@
 			)
 		)
 		(property "Sheetfile" "sheets/mcu-nvm.kicad_sch"
-			(at 309.88 119.98 0)
+			(at 309.88 125.06 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2417,6 +2537,36 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
+			)
+		)
+		(pin "T1S_WAKE_IN_MCU" output
+			(at 370.84 88.9 0)
+			(uuid "d3f6f4b7-ecc8-4b8a-be7c-3e96bd211f7d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "T1S_LINK_MCU" input
+			(at 309.88 121.92 180)
+			(uuid "c3429ce7-4720-4f4d-bf36-8626bd454478")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "T1S_WAKE_OUT_MCU" input
+			(at 309.88 119.38 180)
+			(uuid "eef3a5a2-5381-43bb-89f1-bba18358cb0e")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "BATT_MON" input
@@ -2985,7 +3135,7 @@
 	)
 	(sheet
 		(at 175.26 160.02)
-		(size 60.96 30.48)
+		(size 60.96 35.56)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
@@ -3011,7 +3161,7 @@
 			)
 		)
 		(property "Sheetfile" "sheets/t1s.kicad_sch"
-			(at 175.26 191.1 0)
+			(at 175.26 196.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -3019,6 +3169,36 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
+			)
+		)
+		(pin "T1S_LINK_MCU" output
+			(at 236.22 190.5 0)
+			(uuid "ae2d1d7d-d28d-478d-8fb1-05518ac6553d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "T1S_WAKE_OUT_MCU" output
+			(at 236.22 187.96 0)
+			(uuid "b969d46e-de11-4251-964f-3fdfd089899f")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "T1S_WAKE_IN_MCU" input
+			(at 175.26 180.34 180)
+			(uuid "7da94ee5-fdc4-4568-9d64-82c21c4efb52")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(pin "RMII0_T1S_TXD0" input
@@ -3934,5 +4114,4 @@
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )
