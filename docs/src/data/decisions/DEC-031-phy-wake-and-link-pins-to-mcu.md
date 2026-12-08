@@ -69,7 +69,7 @@ Zephyr numbers the wake-up sources four higher than NXP's WKPU[n], so 41, 38 and
 - **The MCU's links to WAKE_IN and WAKE_OUT have no use in normal operation.** While the PHY sleeps, INH is low and the MCU has no power ([DEC-004](../dec-004/)), so it can neither drive WAKE_IN nor see WAKE_OUT. They can be exercised on the bench with INH held high at TP501, and they are there for firmware work and for a later power tree. WAKE_OUT is in the VDDP domain and pulses only once that supply is up.
 - **Bus wake remains the only wake source** ([DEC-007](../dec-007/)). TP508 lets a parked node be woken on the bench by touching it to `VDDAU_AON`, if firmware enabled WAKE_IN as a wake source before sleeping.
 - **WAKE_IO mode is not checked.** R523 keeps the pad current inside NXP's limit, but whether a wake pulse into the unpowered MCU disturbs its start-up was not looked at.
-- **COL, TXD2 and TXD3 (pins 2, 3, 4) are still unconnected.** The data sheet says COL should be tied to VSS in RMII mode, and Microchip's reference schematic grounds all three. Not part of this decision.
+- **COL (pin 2) is tied to GND through R529, a 0 Ω link (user, 2026-12-07; on the board 2026-12-08).** The data sheet says COL should be tied to VSS in RMII mode, where it is unused and floating. TXD2 and TXD3 (pins 3, 4) are still unconnected: the data sheet says they are pulled down inside the chip in RMII mode, though Microchip's reference schematic grounds them. Not part of this decision.
 
 ## Consequences
 

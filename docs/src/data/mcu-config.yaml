@@ -465,13 +465,13 @@ BOARD_ID1:
   group: gpio
   dir: in
   pull: up
-  note: bit 1, on ball B17 (PTF10); R424 to 3V3_MAIN and R425 to GND, not fitted. The ball's other functions are eMIOS_2_CH[10], ADC0_MA[1] and EIRQ[18]
+  note: bit 1, on ball A17 (PTG11) since 2026-12-08 (was B17); R424 to 3V3_MAIN and R425 to GND, not fitted. The ball's only other function is EIRQ[27]
 BOARD_ID2:
   function: GPIO
   group: gpio
   dir: in
   pull: up
-  note: bit 2, on ball A17 (PTG11); R426 to 3V3_MAIN and R427 to GND, not fitted. The ball's only other function is EIRQ[27]
+  note: bit 2, on ball B17 (PTF10) since 2026-12-08 (was A17); R426 to 3V3_MAIN and R427 to GND, not fitted. The ball's other functions are eMIOS_2_CH[10], ADC0_MA[1] and EIRQ[18]
 BOARD_ID3:
   function: GPIO
   group: gpio

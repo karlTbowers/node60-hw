@@ -44,7 +44,7 @@ The schematic and this site follow the naming rules adopted on 2026-10-22 (handb
 | S32K344 RESET_b, TPS3702 RESET, PHY RESET_N | `RESET_L` |
 | PHY IRQ_N | `T1S_IRQ_L` |
 | PHY GPIO0 as link status, WAKE_OUT, WAKE_IN (DEC-031) | `T1S_LINK`, `T1S_WAKE_OUT`, `T1S_WAKE_IN` at the PHY; `T1S_LINK_MCU`, `T1S_WAKE_OUT_MCU`, `T1S_WAKE_IN_MCU` at the MCU, past the links (0 Ω; 2.2 kΩ on WAKE_IN) |
-| S32K344 balls B15, B17, A17, C16: board revision and identification straps, 2.2 kΩ positions to 3V3_MAIN and GND, none fitted (2026-12-07) | `BOARD_ID0`, `BOARD_ID1`, `BOARD_ID2`, `BOARD_ID3` |
+| S32K344 balls B15, A17, B17, C16 (in bit order; B17 and A17 swapped on 2026-12-08): board revision and identification straps, 2.2 kΩ positions to 3V3_MAIN and GND, none fitted (2026-12-07) | `BOARD_ID0`, `BOARD_ID1`, `BOARD_ID2`, `BOARD_ID3` |
 | S32K344 spare balls T1, U2, K17, M17, each to a test pad for bring-up (2026-12-07) | `DEBUG_TRIG`, `DEBUG_CLKOUT`, `UART4_SPARE_TX`, `UART4_SPARE_RX` |
 | Output-switch FLT/WAKE (×3) | `SW1_FLT_L`, `SW2_FLT_L`, `SW3_FLT_L` |
 | LM74910H FLT | `LM_FLT_L` |
