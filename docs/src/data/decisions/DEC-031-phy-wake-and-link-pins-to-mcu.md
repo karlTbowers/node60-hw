@@ -17,6 +17,8 @@ rejected:
     reason: "R4 (PTE8) has no wake-up function, so the PHY interrupt could not wake the MCU from standby. P3 (PTA30) is next to it, has WKPU[37] and uses the same interrupt line, EIRQ 7."
   - option: 0 Ω on WAKE_IN, like the other two links
     reason: "The user's first choice. With 0 Ω nothing limits the current into U401's pad if the WAKE_IN node is driven high while 3V3_MAIN is off. 2.2 kΩ in the same footprint is just as removable and holds that current near 1.4 mA, inside NXP's 3 mA limit (user, 2026-12-07)."
+  - option: Link status on ball F2 (PTE5)
+    reason: "The first choice, and the gate was signed off with it. On the board F2 cannot be reached: T1S_TERM_END and T1S_TERM_DROP fill the channels on both sides of it, a via beside it does not fit, and vias on balls were ruled out (fix-up F11). H1 has the same interrupt line and a wake-up input (user, 2026-12-07)."
   - option: Link status on pin 11 (TXER/ACMA/LINK)
     reason: "Pin 11 stays tied to VSS, as the data sheet asks for an unused ACMA input. GPIO0 was unused."
 ---
@@ -33,7 +35,7 @@ Rev A strapped the PHY's wake pins as unused, since the node wakes from the T1S 
 |---|---|---|---|---|---|---|---|
 | 32 WAKE_IN/WAKE_IO | `T1S_WAKE_IN` | R523 2.2 kΩ | `T1S_WAKE_IN_MCU` | R1 (PTB18) | GPIO output, initially low | R524 10 kΩ, fitted | TP508 |
 | 17 WAKE_OUT | `T1S_WAKE_OUT` | R525 0 Ω | `T1S_WAKE_OUT_MCU` | R2 (PTB19) | GPIO input; WKPU[38] | R526 10 kΩ, fitted | TP509 |
-| 9 GPIO0 (LINK) | `T1S_LINK` | R527 0 Ω | `T1S_LINK_MCU` | F2 (PTE5) | GPIO input; EIRQ[5], WKPU[32] | R528 10 kΩ, not fitted | TP510 |
+| 9 GPIO0 (LINK) | `T1S_LINK` | R527 0 Ω | `T1S_LINK_MCU` | H1 (PTA25), first F2 | GPIO input; EIRQ[5], WKPU[34] | R528 10 kΩ, not fitted | TP510 |
 | 22 IRQ_N | `T1S_IRQ_L` | | | P3 (PTA30), was R4 | EIRQ[7] as before; WKPU[37] | R508 pull-up, unchanged | TP502 |
 
 To take a pin off the MCU, remove its link; the 10 kΩ then holds the pin low, which is how it was strapped before (WAKE_IN) or harmless (WAKE_OUT and GPIO0, which were open). R528 has to be fitted for that on GPIO0.
@@ -48,18 +50,18 @@ To take a pin off the MCU, remove its link; the 10 kΩ then holds the pin low, w
 
 **Link status on GPIO0.** On the LAN8670 the link status can go to pin 9 (GPIO0) or pin 11 only (LSCTL register, LSPSEL field); revision D0 is required ([DEC-030](../dec-030/)). A multidrop segment has no real link, so the PHY builds a substitute indication whose rule is chosen in the same register (data sheet 4.21). With GPIO0 on the link status the pin cannot also be the transmit packet indication used for time synchronisation; RXPI on pin 12 stays unconnected.
 
-**Ball choice.** All four balls were unconnected and are on the side of U401 that faces the PHY.
+**Ball choice.** All four balls were unconnected and are on the west side of U401, towards the PHY.
 
 | Ball | Port | IBIS port | BSDL cell | Zephyr `nxp_s32k344_m7.dtsi` (main, read 2026-12-07) |
 |---|---|---|---|---|
 | P3 | PTA30 | PTA30 | GPIO_30 | `gpioa_h` pin 14: EIRQ 7, wake-up source 41 |
-| F2 | PTE5 | PTE5 | GPIO_133 | `gpioe_l` pin 5: EIRQ 5, wake-up source 36 |
+| H1 | PTA25 | PTA25 | GPIO_25 | `gpioa_h` pin 9: EIRQ 5, wake-up source 38 |
 | R2 | PTB19 | PTB19 | GPIO_51 | `gpiob_h` pin 3: wake-up source 42, no EIRQ |
 | R1 | PTB18 | PTB18 | GPIO_50 | plain GPIO |
 
-Zephyr numbers the wake-up sources four higher than NXP's WKPU[n], so 41, 36 and 42 are WKPU[37], [32] and [38]. EIRQ 5 is not used by any other interrupt line; the lines in use are 0, 1, 2, 4, 6, 7 and 23, and 5 is available for the link status if firmware wants an edge.
+Zephyr numbers the wake-up sources four higher than NXP's WKPU[n], so 41, 38 and 42 are WKPU[37], [34] and [38]. H1 is an input-only pad (it is also OSC32K_EXTAL), which suits a status input. The link status was first put on F2 (PTE5: EIRQ 5, WKPU[32]); the PCB work the same day showed that F2 cannot be reached, and the user moved it to H1 (`placement/2026-12-07-phy-wake-pins/REPORT.md`). EIRQ 5 is not used by any other interrupt line; the lines in use are 0, 1, 2, 4, 6, 7 and 23, and 5 is available for the link status if firmware wants an edge.
 
-**Standby with the PHY awake.** With the PHY awake INH stays high and both bucks stay on, so the MCU keeps its supply and can enter its standby mode. The PHY interrupt (P3), the link status (F2) and WAKE_OUT (R2) are then all on wake-up inputs. None of the RMII receive balls has a wake-up function, so bus traffic itself cannot wake the MCU; a PHY event has to. NXP gives the S32K344's standby current on VDD_HV_A as 50 µA typical at 25 °C and 315 µA typical at 85 °C with all clocks off, with no current through V15 (S32K3xx data sheet Rev. 14, Table 15).
+**Standby with the PHY awake.** With the PHY awake INH stays high and both bucks stay on, so the MCU keeps its supply and can enter its standby mode. The PHY interrupt (P3), the link status (H1) and WAKE_OUT (R2) are then all on wake-up inputs. None of the RMII receive balls has a wake-up function, so bus traffic itself cannot wake the MCU; a PHY event has to. NXP gives the S32K344's standby current on VDD_HV_A as 50 µA typical at 25 °C and 315 µA typical at 85 °C with all clocks off, with no current through V15 (S32K3xx data sheet Rev. 14, Table 15).
 
 ## Limits
 
@@ -72,6 +74,6 @@ Zephyr numbers the wake-up sources four higher than NXP's WKPU[n], so 41, 36 and
 ## Consequences
 
 - Nine parts are added on page 5: R523 (2.2 kΩ 0402, as R419), R525, R527 (0 Ω 0402, as R309), R524, R526, R528 (10 kΩ 0402, as R513; R528 not fitted) and the pad test points TP508 to TP510.
-- The PCB must be updated from the schematic: nine footprints, three new lines of about 45 mm from U501 to U401, pin 32's escape beside the T1S pins (inside the 0.75 mm T1S clearance area), and `T1S_IRQ_L` re-routed from R4 to P3.
-- GATE-MCU-01 is open for P3, F2, R2 and R1; R4 leaves the list. The IOMUX, IBIS, BSDL and Zephyr map checks passed on 2026-12-07; the user's sign-off is outstanding.
+- The PCB was updated the same day (`placement/2026-12-07-phy-wake-pins/`): nine footprints, three lines of 31 to 42 mm from the parts to U401, and U401's north-west corner re-laid so that R1, R2 and P3 can be reached (`T1S_IRQ_L` hops 6.6 mm on the top layer to a via between the balls).
+- GATE-MCU-01 was re-run for P3, F2, R2 and R1; R4 leaves the list. The IOMUX, IBIS, BSDL and Zephyr map checks passed on 2026-12-07 and the user signed the gate off the same day. H1 then took the place of F2: its checks passed too, and the user signed the gate off for H1 that day as well.
 - Firmware: `T1S_WAKE_IN_MCU` is driven low from start-up; `T1S_LINK_MCU` is read as a GPIO once the PHY's link-status output is enabled on GPIO0; `T1S_WAKE_OUT_MCU` is an input.

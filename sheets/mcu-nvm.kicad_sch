@@ -10682,6 +10682,19 @@
 		(uuid "1ebeb3fc-5d27-5359-a56c-9eeaa7aa0d61")
 	)
 	(rectangle
+		(start 673.1 386.08)
+		(end 820.42 449.58)
+		(stroke
+			(width 0.254)
+			(type dash)
+			(color 132 132 132 1)
+		)
+		(fill
+			(type none)
+		)
+		(uuid "26b63b23-1ebb-4304-be11-03f52923eb1d")
+	)
+	(rectangle
 		(start 538.48 78.74)
 		(end 670.56 147.32)
 		(stroke
@@ -10722,7 +10735,7 @@
 	)
 	(rectangle
 		(start 231.14 322.58)
-		(end 552.45 373.38)
+		(end 588.01 373.38)
 		(stroke
 			(width 0.254)
 			(type dash)
@@ -10824,7 +10837,7 @@
 		)
 		(uuid "e0f814c0-7db2-50ae-920c-d573f6ae6348")
 	)
-	(text "PTF (U401G): LPSPI2 flash MOSI, LPSPI3 U801 (outputs 5-6)"
+	(text "PTF (U401G): LPSPI2 flash MOSI, LPSPI3 U801 (outputs 5-6), board ID 0-1"
 		(exclude_from_sim no)
 		(at 673.1 189.23 0)
 		(effects
@@ -10861,7 +10874,7 @@
 		)
 		(uuid "04f9d922-322f-57bd-a396-7852c89bdc84")
 	)
-	(text "PTD (U401E): EMAC RMII transmit, MDIO, LPI2C0 telemetry, LPSPI5 U701 (outputs 3-4)"
+	(text "PTD (U401E): EMAC RMII transmit, MDIO, LPI2C0 telemetry, LPSPI5 U701 (outputs 3-4), board ID 3"
 		(exclude_from_sim no)
 		(at 388.62 189.23 0)
 		(effects
@@ -10933,7 +10946,20 @@
 		)
 		(uuid "34f25409-e724-52dd-8924-d900feed909d")
 	)
-	(text "DESIGN NOTES (S32K3xx data sheet; S32K3 Hardware Design Guidelines Rev E2; Node60 compute page)\nGATE-MCU-01 PASSED 2026-10-28: all 257 balls and every planned function checked against NXP IOMUX (Nov 2025), IBIS and\n  BSDL (257BGA); signed off by the user. Re-run for DEC-018 (8 balls) passed 2026-10-30. Re-run it if the pin plan changes. The pin table above each unit is the plan.\nSupplies: VDD_HV_A = VDD_HV_B = VREFH = 3V3_MAIN, V15 = 1V5_CORE (U303), V11/V25 internal (decoupling only).\n  NTC dividers are ratiometric to 3V3_MAIN = VREFH. Check the S32K3 supply ramp-rate limits against the LMQ66430\n  soft start (HDG 2.10.1) during bring-up.\nClock: 16 MHz crystal on FXOSC (DEC-015), core and peripherals via PLL; CMU monitors FXOSC. Unused GPIOs\n  unconnected (disabled), as NXP HDG Rev E2 Table 33 requires. RESET_B pulled up to VDD_HV_A (4.7k on p3), as Table 33 requires.\nWatchdog: internal SWT, hard-locked after start-up (DEC-005). Clock monitor CMU -> reset.\nRESET_B (PTA5) on RESET_L: TPS3702 window supervisor (p3) wired-OR, PHY RESET_N, debug header pin 10.\nFlash IS25LP032D-JNLA3 on LPSPI2, mode 0 or 3, own CS with 10k pull-up so it is deselected through reset;\n  WP and HOLD pulled up (single-IO SPI). Powered from switched 3V3_MAIN; log flush before PHY sleep (DEC-007).\nDebug: Cortex 10-pin (project default). Pin 7 is the key, pin 8 unused. SWDIO 10k up, SWCLK 10k down.\nDefault states: all port pins are disabled inputs out of reset; LPSPI3/4/5 PCS0 and LPSPI2 PCS0 are held high by\n  each switch's internal pull-up and R4xx respectively; FLT and IRQ lines idle high via their pull-ups.\nPower good (DEC-029): 3V3_MAIN_PG on PTB21 (U1) and 1V5_CORE_PG on PTC10 (T17), plain GPIO inputs, high = good; 10k pull-ups to 3V3_MAIN on p3.\n  Both balls are on free EIRQ lines (8 and 18) if firmware wants an edge. GATE-MCU-01 is open for U1 and T17 (and A12, B12, C12, DEC-028).\nPHY status and wake (DEC-031): T1S_IRQ_L on PTA30 (P3; EIRQ7 as before, plus WKPU37), T1S_LINK_MCU on PTE5 (F2; EIRQ5, WKPU32),\n  T1S_WAKE_OUT_MCU on PTB19 (R2; WKPU38), T1S_WAKE_IN_MCU from PTB18 (R1; output, init low). R4 is free again. They give the option of\n  MCU standby with the PHY awake; standby itself is not designed or validated. GATE-MCU-01 is open for P3, F2, R2 and R1.\n"
+	(text "Board ID straps (R422-R429, none fitted)"
+		(exclude_from_sim no)
+		(at 673.1 384.81 0)
+		(effects
+			(font
+				(size 1.778 1.778)
+				(thickness 0.3)
+				(bold yes)
+			)
+			(justify left bottom)
+		)
+		(uuid "3b22d69c-f883-401b-90cc-1388cfd5af49")
+	)
+	(text "DESIGN NOTES (S32K3xx data sheet; S32K3 Hardware Design Guidelines Rev E2; Node60 compute page)\nGATE-MCU-01 PASSED 2026-10-28: all 257 balls and every planned function checked against NXP IOMUX (Nov 2025), IBIS and\n  BSDL (257BGA); signed off by the user. Re-run for DEC-018 (8 balls) passed 2026-10-30. Re-run it if the pin plan changes. The pin table above each unit is the plan.\nSupplies: VDD_HV_A = VDD_HV_B = VREFH = 3V3_MAIN, V15 = 1V5_CORE (U303), V11/V25 internal (decoupling only).\n  NTC dividers are ratiometric to 3V3_MAIN = VREFH. Check the S32K3 supply ramp-rate limits against the LMQ66430\n  soft start (HDG 2.10.1) during bring-up.\nClock: 16 MHz crystal on FXOSC (DEC-015), core and peripherals via PLL; CMU monitors FXOSC. Unused GPIOs\n  unconnected (disabled), as NXP HDG Rev E2 Table 33 requires. RESET_B pulled up to VDD_HV_A (4.7k on p3), as Table 33 requires.\nWatchdog: internal SWT, hard-locked after start-up (DEC-005). Clock monitor CMU -> reset.\nRESET_B (PTA5) on RESET_L: TPS3702 window supervisor (p3) wired-OR, PHY RESET_N, debug header pin 10.\nFlash IS25LP032D-JNLA3 on LPSPI2, mode 0 or 3, own CS with 10k pull-up so it is deselected through reset;\n  WP and HOLD pulled up (single-IO SPI). Powered from switched 3V3_MAIN; log flush before PHY sleep (DEC-007).\nDebug: Cortex 10-pin (project default). Pin 7 is the key, pin 8 unused. SWDIO 10k up, SWCLK 10k down.\nDefault states: all port pins are disabled inputs out of reset; LPSPI3/4/5 PCS0 and LPSPI2 PCS0 are held high by\n  each switch's internal pull-up and R4xx respectively; FLT and IRQ lines idle high via their pull-ups.\nPower good (DEC-029): 3V3_MAIN_PG on PTB21 (U1) and 1V5_CORE_PG on PTC10 (T17), plain GPIO inputs, high = good; 10k pull-ups to 3V3_MAIN on p3.\n  Both balls are on free EIRQ lines (8 and 18) if firmware wants an edge. GATE-MCU-01 re-run for U1 and T17 (and A12, B12, C12, DEC-028): signed off 2026-12-07.\nPHY status and wake (DEC-031): T1S_IRQ_L on PTA30 (P3; EIRQ7 as before, plus WKPU37), T1S_LINK_MCU on PTA25 (H1; EIRQ5, WKPU34; F2 cannot be routed),\n  T1S_WAKE_OUT_MCU on PTB19 (R2; WKPU38), T1S_WAKE_IN_MCU from PTB18 (R1; output, init low). R4 is free again. They give the option of\n  MCU standby with the PHY awake; standby itself is not designed or validated. GATE-MCU-01 re-run for P3, F2, R2 and R1: signed off 2026-12-07; H1 took the place of F2 the same day, signed off too.\nBring-up test points (user, 2026-12-07): four spare balls, each on a test point and nothing else. DEBUG_TRIG on PTB20 (T1; TRGMUX_OUT11,\n  also eMIOS, FlexIO, LPUART14_TX), DEBUG_CLKOUT on PTB5 (U2; CLKOUT_RUN), UART4_SPARE_TX on PTB16 (K17; LPUART4_TX), UART4_SPARE_RX on\n  PTE7 (M17; LPUART4_RX). TP426-TP429. Firmware leaves the four pads disabled unless a bring-up build uses them (HDG Table 33).\n  GATE-MCU-01 re-run for T1, U2, K17 and M17: signed off 2026-12-07.\nBoard ID (user, 2026-12-07): BOARD_ID0..3 on PTF9 (B15), PTF10 (B17), PTG11 (A17) and PTD25 (C16), plain GPIO inputs, each with a 2.2k position\n  to 3V3_MAIN and one to GND (R422-R429, none fitted; box at the lower right). Read with the internal pull-up, then the pull-down: three states per bit.\n  GATE-MCU-01 re-run for B15, B17, A17 and C16: signed off 2026-12-07.\n"
 		(exclude_from_sim no)
 		(at 236.22 398.78 0)
 		(effects
@@ -10979,7 +11005,7 @@
 		)
 		(uuid "68963973-4289-54c3-8b6c-d1c016e021d0")
 	)
-	(text "PTB (U401C): LPSPI4: TPS2HCS08 U601 (outputs 1-2), 3V3_MAIN power good, PHY WAKE_IN and WAKE_OUT"
+	(text "PTB (U401C): LPSPI4 U601 (outputs 1-2), 3V3_MAIN PG, PHY WAKE_IN/WAKE_OUT, debug TPs"
 		(exclude_from_sim no)
 		(at 538.48 77.47 0)
 		(effects
@@ -10992,7 +11018,7 @@
 		)
 		(uuid "6f303533-44d5-5f95-aa24-2420756f2da9")
 	)
-	(text "PTG (U401H): Unused"
+	(text "PTG (U401H): FLASH_HOLD_L, board ID 2"
 		(exclude_from_sim no)
 		(at 604.52 300.99 0)
 		(effects
@@ -11075,7 +11101,7 @@
 		)
 		(uuid "b43ac3c3-96f1-52a1-a0c1-e3a4dd95d52f")
 	)
-	(text "PTA (U401B): ADC1 output-current SNS, ADC2 temperatures and BATT_MON, SWD, RESET_B, LPUART0 debug, EIRQ"
+	(text "PTA (U401B): ADC1 SNS, ADC2 temperatures and BATT_MON, SWD, RESET_B, LPUART0 debug, EIRQ, PHY LINK"
 		(exclude_from_sim no)
 		(at 388.62 77.47 0)
 		(effects
@@ -11088,7 +11114,18 @@
 		)
 		(uuid "b857cd51-965e-555d-9139-924cdaf5e3df")
 	)
-	(text "All PTG pins unused: no-connect."
+	(text "BOARD_ID0..3 on PTF9 (B15), PTF10 (B17), PTG11 (A17), PTD25 (C16): plain GPIO inputs, read once at start-up.\nEach bit has a 2.2k position to 3V3_MAIN and one to GND; none is fitted. Fit at most one per bit.\nFirmware reads each pad with the internal pull-up, then with the pull-down: high both times = strapped high,\nlow both times = strapped low, following the pull = open. Three states per bit, 81 codes; all open = this board.\nWhy 2.2k: the internal pull is 20-60k and VIL is 0.3 x VDD (S32K3xx data sheet Rev. 14, Table 27), so a strap to GND\nmust be 8.5k or less to read low against the pull-up. 10k is not enough."
+		(exclude_from_sim no)
+		(at 675.64 431.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "bbf7c02e-200e-487a-90fa-0d03888358e7")
+	)
+	(text "Other PTG pins unused: no-connect."
 		(exclude_from_sim no)
 		(at 607.06 360.68 0)
 		(effects
@@ -11112,7 +11149,7 @@
 		)
 		(uuid "f1a0e930-bba2-5c68-be77-686cdb266d79")
 	)
-	(text "PTE (U401F): Fault inputs (EIRQ), LPSPI2 flash, ADC2 temperatures, PHY LINK status"
+	(text "PTE (U401F): Fault inputs (EIRQ), LPSPI2 flash, ADC2 temperatures, UART4 RX"
 		(exclude_from_sim no)
 		(at 538.48 189.23 0)
 		(effects
@@ -11150,10 +11187,22 @@
 		(uuid "083431c8-4651-5cb6-a5e7-8b70bc47dfe8")
 	)
 	(junction
+		(at 726.44 411.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "0ffee95d-a751-4d3b-83c7-1f2ed9053d08")
+	)
+	(junction
 		(at 50.8 365.76)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "11f052fb-b4cd-5030-b9c6-5ddbe7340db1")
+	)
+	(junction
+		(at 759.46 411.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "12f73cdc-206b-4198-879a-d44d3647ed1f")
 	)
 	(junction
 		(at 160.02 254)
@@ -11318,6 +11367,12 @@
 		(uuid "7aa22bd1-4951-573d-8eaf-125eddff70dd")
 	)
 	(junction
+		(at 792.48 411.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7bc4b929-5d5d-4b6f-a878-1ee777e577a2")
+	)
+	(junction
 		(at 62.23 96.52)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -11352,6 +11407,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9ce9ccc1-ed62-43aa-8bd9-298c076ad38a")
+	)
+	(junction
+		(at 693.42 411.48)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9fd4bfc6-ba36-42f9-9787-402799f2017d")
 	)
 	(junction
 		(at 149.86 162.56)
@@ -11594,16 +11655,8 @@
 		(uuid "34697b70-5fd5-58d7-897a-ce60997ed584")
 	)
 	(no_connect
-		(at 655.32 340.36)
-		(uuid "34da746c-f1c0-5975-918f-afa8c7ae57de")
-	)
-	(no_connect
 		(at 713.74 116.84)
 		(uuid "351825dd-0af3-505e-8efe-1e5be02f5ba0")
-	)
-	(no_connect
-		(at 723.9 223.52)
-		(uuid "379b4189-8928-5eeb-8e32-811322b2f4e2")
 	)
 	(no_connect
 		(at 589.28 223.52)
@@ -11612,10 +11665,6 @@
 	(no_connect
 		(at 469.9 213.36)
 		(uuid "39b0323f-b43e-52ae-925f-db5825c1cbac")
-	)
-	(no_connect
-		(at 619.76 99.06)
-		(uuid "3b10b7fb-6c72-5c1f-ac8f-66e65dc5e4f6")
 	)
 	(no_connect
 		(at 439.42 220.98)
@@ -11680,10 +11729,6 @@
 	(no_connect
 		(at 754.38 213.36)
 		(uuid "5193ddc6-b28f-5688-a14c-99c78c52f0e9")
-	)
-	(no_connect
-		(at 589.28 218.44)
-		(uuid "571963cf-3ff4-5c40-a913-7dac35076b28")
 	)
 	(no_connect
 		(at 469.9 233.68)
@@ -11826,10 +11871,6 @@
 		(uuid "8e68ab46-333c-501c-bb72-49fd003ed21f")
 	)
 	(no_connect
-		(at 723.9 226.06)
-		(uuid "967e54d3-63ca-57a1-9a51-707813f46f83")
-	)
-	(no_connect
 		(at 439.42 226.06)
 		(uuid "969f5f8d-0bc4-5eb9-8d36-eb5be69c0b90")
 	)
@@ -11906,16 +11947,16 @@
 		(uuid "aa87bb23-4d1d-5471-a6fb-76b90ff50f90")
 	)
 	(no_connect
-		(at 469.9 223.52)
-		(uuid "aac0ed5b-ba16-59de-a798-6665a7c2b7ad")
-	)
-	(no_connect
 		(at 589.28 124.46)
 		(uuid "ace580be-9d00-510f-9edd-75a68ee728f9")
 	)
 	(no_connect
 		(at 589.28 127)
 		(uuid "ae5a746c-86bc-5480-8d74-1d5ade055e44")
+	)
+	(no_connect
+		(at 589.28 213.36)
+		(uuid "aee02992-fddc-43cc-95b8-749ec9d7ed1e")
 	)
 	(no_connect
 		(at 754.38 210.82)
@@ -12066,10 +12107,6 @@
 		(uuid "e550d958-fe54-5500-a24f-134c9d614d50")
 	)
 	(no_connect
-		(at 619.76 88.9)
-		(uuid "e55fdc99-fee5-57ad-a5ef-0d161896f794")
-	)
-	(no_connect
 		(at 469.9 215.9)
 		(uuid "e70f8274-f3d0-5636-8766-43b86e587c64")
 	)
@@ -12084,10 +12121,6 @@
 	(no_connect
 		(at 685.8 327.66)
 		(uuid "eb06f044-e9a2-596a-a70b-65fbfb0bb11f")
-	)
-	(no_connect
-		(at 485.14 111.76)
-		(uuid "ebf50fd3-f3aa-58b7-8dd6-f493e23d14a8")
 	)
 	(no_connect
 		(at 485.14 114.3)
@@ -12112,10 +12145,6 @@
 	(no_connect
 		(at 439.42 205.74)
 		(uuid "f624ff72-0e65-57a9-a80d-f5247d5c5262")
-	)
-	(no_connect
-		(at 589.28 101.6)
-		(uuid "f68f3d15-0163-5743-9db1-fe53d8283a79")
 	)
 	(no_connect
 		(at 764.54 101.6)
@@ -12158,6 +12187,16 @@
 			(type default)
 		)
 		(uuid "00f120a4-da78-586b-9a58-82d57eedfb5f")
+	)
+	(wire
+		(pts
+			(xy 619.76 88.9) (xy 622.3 88.9)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0173c0a7-b154-4b40-9304-36abf7d2b07b")
 	)
 	(wire
 		(pts
@@ -12248,6 +12287,36 @@
 			(type default)
 		)
 		(uuid "04ec59f0-a01a-58cb-b058-a65941e3c45b")
+	)
+	(wire
+		(pts
+			(xy 561.34 330.2) (xy 561.34 332.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "05aceb70-2b23-408d-ab48-7ace7fab8ce0")
+	)
+	(wire
+		(pts
+			(xy 535.94 330.2) (xy 535.94 332.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "084fcde8-09ee-480e-af98-c781723aa1b3")
+	)
+	(wire
+		(pts
+			(xy 792.48 408.94) (xy 792.48 411.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0949377c-e235-424e-b3bb-68939deb8ffe")
 	)
 	(wire
 		(pts
@@ -12401,6 +12470,16 @@
 	)
 	(wire
 		(pts
+			(xy 589.28 101.6) (xy 586.74 101.6)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1e5dcee9-8640-4b7e-8272-ddcf7331f21b")
+	)
+	(wire
+		(pts
 			(xy 142.24 106.68) (xy 142.24 96.52)
 		)
 		(stroke
@@ -12461,6 +12540,16 @@
 	)
 	(wire
 		(pts
+			(xy 561.34 360.68) (xy 561.34 363.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "24fb4ec2-ed38-4ed3-b678-2f3d92805a87")
+	)
+	(wire
+		(pts
 			(xy 88.9 142.24) (xy 66.04 142.24)
 		)
 		(stroke
@@ -12468,6 +12557,26 @@
 			(type default)
 		)
 		(uuid "24fcd4ee-f3a4-4824-9081-ee7279cb749c")
+	)
+	(wire
+		(pts
+			(xy 759.46 411.48) (xy 759.46 414.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "26102179-60ce-4993-b9d8-ab85fb1a8729")
+	)
+	(wire
+		(pts
+			(xy 723.9 226.06) (xy 721.36 226.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "28d828df-dc61-492a-907e-77a566834bf3")
 	)
 	(wire
 		(pts
@@ -12541,6 +12650,16 @@
 	)
 	(wire
 		(pts
+			(xy 726.44 408.94) (xy 726.44 411.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "31056d51-f1ac-49c5-a213-4c115f7cdc37")
+	)
+	(wire
+		(pts
 			(xy 439.42 203.2) (xy 436.88 203.2)
 		)
 		(stroke
@@ -12578,6 +12697,16 @@
 			(type default)
 		)
 		(uuid "35f90ded-e9dc-5922-ba80-a2212dc8c7c6")
+	)
+	(wire
+		(pts
+			(xy 726.44 421.64) (xy 726.44 424.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "36fa5893-efde-46d7-b333-c77dbfdddf98")
 	)
 	(wire
 		(pts
@@ -12661,6 +12790,26 @@
 	)
 	(wire
 		(pts
+			(xy 792.48 421.64) (xy 792.48 424.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "401c193b-b12f-4e2e-abd3-b3928ed91a14")
+	)
+	(wire
+		(pts
+			(xy 792.48 398.78) (xy 792.48 401.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "401d8aad-8577-480c-86fa-21d9417954ed")
+	)
+	(wire
+		(pts
 			(xy 134.62 157.48) (xy 134.62 162.56)
 		)
 		(stroke
@@ -12718,6 +12867,16 @@
 			(type default)
 		)
 		(uuid "44693828-8375-53d5-acc0-8638fc135ea0")
+	)
+	(wire
+		(pts
+			(xy 759.46 421.64) (xy 759.46 424.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "44b3e556-3929-4d68-ab8f-22d8f95d01fd")
 	)
 	(wire
 		(pts
@@ -12801,6 +12960,16 @@
 	)
 	(wire
 		(pts
+			(xy 726.44 411.48) (xy 726.44 414.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4a0ee50e-a1d7-4687-b98f-f18de4fd2997")
+	)
+	(wire
+		(pts
 			(xy 88.9 142.24) (xy 88.9 146.05)
 		)
 		(stroke
@@ -12841,6 +13010,16 @@
 	)
 	(wire
 		(pts
+			(xy 693.42 421.64) (xy 693.42 424.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4df3c28c-1281-4a48-b86a-b9f66ffcac5e")
+	)
+	(wire
+		(pts
 			(xy 119.38 269.24) (xy 121.92 269.24)
 		)
 		(stroke
@@ -12868,6 +13047,16 @@
 			(type default)
 		)
 		(uuid "51ee52c0-ec59-588b-b5d5-ca6e158b3b65")
+	)
+	(wire
+		(pts
+			(xy 723.9 223.52) (xy 721.36 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "52393389-98d0-4f28-adb1-7150a1e55da2")
 	)
 	(wire
 		(pts
@@ -12978,6 +13167,16 @@
 			(type default)
 		)
 		(uuid "5b8d180e-4f77-5047-9ed6-b77ede949dd9")
+	)
+	(wire
+		(pts
+			(xy 589.28 218.44) (xy 574.04 218.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5bb6806b-8d5e-4a8c-a604-70479dd6bfe9")
 	)
 	(wire
 		(pts
@@ -13111,6 +13310,16 @@
 	)
 	(wire
 		(pts
+			(xy 485.14 111.76) (xy 487.68 111.76)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "66ff2e14-d3b2-42b2-8a47-ea3dd833faaa")
+	)
+	(wire
+		(pts
 			(xy 523.24 473.71) (xy 523.24 476.25)
 		)
 		(stroke
@@ -13221,6 +13430,16 @@
 	)
 	(wire
 		(pts
+			(xy 693.42 411.48) (xy 693.42 414.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "71296d5b-b77f-4256-a458-3ccb5192a606")
+	)
+	(wire
+		(pts
 			(xy 86.36 360.68) (xy 88.9 360.68)
 		)
 		(stroke
@@ -13308,6 +13527,16 @@
 			(type default)
 		)
 		(uuid "7b747e2a-139f-59fc-9d08-9e278dcb2fe8")
+	)
+	(wire
+		(pts
+			(xy 469.9 223.52) (xy 472.44 223.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e35085d-b71e-4f79-a904-aee538e75a67")
 	)
 	(wire
 		(pts
@@ -13491,16 +13720,6 @@
 	)
 	(wire
 		(pts
-			(xy 589.28 213.36) (xy 586.74 213.36)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "87ee000a-d5dd-40bb-8162-fd90e2722e43")
-	)
-	(wire
-		(pts
 			(xy 317.5 86.36) (xy 317.5 88.9)
 		)
 		(stroke
@@ -13528,6 +13747,16 @@
 			(type default)
 		)
 		(uuid "8f032266-fda0-4a7e-a413-224e8c6d8d71")
+	)
+	(wire
+		(pts
+			(xy 759.46 398.78) (xy 759.46 401.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f8958c1-1cc6-4285-b715-7367e0db4be2")
 	)
 	(wire
 		(pts
@@ -13681,6 +13910,16 @@
 	)
 	(wire
 		(pts
+			(xy 759.46 408.94) (xy 759.46 411.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a22daafb-afa9-411c-a654-323ccd2ca9c6")
+	)
+	(wire
+		(pts
 			(xy 424.18 93.98) (xy 421.64 93.98)
 		)
 		(stroke
@@ -13701,6 +13940,16 @@
 	)
 	(wire
 		(pts
+			(xy 756.92 411.48) (xy 759.46 411.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a43d5f9f-83e7-4585-b7fe-cfb149d77758")
+	)
+	(wire
+		(pts
 			(xy 317.5 96.52) (xy 317.5 99.06)
 		)
 		(stroke
@@ -13708,6 +13957,16 @@
 			(type default)
 		)
 		(uuid "a5e56210-71dd-5e7b-b8dd-625ba8b82f01")
+	)
+	(wire
+		(pts
+			(xy 619.76 99.06) (xy 645.16 99.06)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a7bbf441-9a78-42f9-8002-8fb505547ee8")
 	)
 	(wire
 		(pts
@@ -13788,6 +14047,16 @@
 			(type default)
 		)
 		(uuid "ac78e315-c912-5569-9ff4-992dd9249bdb")
+	)
+	(wire
+		(pts
+			(xy 723.9 411.48) (xy 726.44 411.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ac9cba13-ed98-4a02-a4b5-f9c91f78df46")
 	)
 	(wire
 		(pts
@@ -13901,6 +14170,16 @@
 	)
 	(wire
 		(pts
+			(xy 535.94 360.68) (xy 535.94 363.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6eea532-7f25-4ada-8f5a-965c9fda1ed4")
+	)
+	(wire
+		(pts
 			(xy 160.02 157.48) (xy 160.02 162.56)
 		)
 		(stroke
@@ -13938,6 +14217,26 @@
 			(type default)
 		)
 		(uuid "b99e1945-9021-54c2-8140-7e246540a531")
+	)
+	(wire
+		(pts
+			(xy 693.42 398.78) (xy 693.42 401.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba3e7966-57ce-4857-a087-9818ac229fe1")
+	)
+	(wire
+		(pts
+			(xy 726.44 398.78) (xy 726.44 401.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba5375f2-1f45-4e3b-a007-5ef0365f3f7e")
 	)
 	(wire
 		(pts
@@ -14071,6 +14370,16 @@
 	)
 	(wire
 		(pts
+			(xy 690.88 411.48) (xy 693.42 411.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c8a94c88-0b0e-4b57-ba4b-275c9dfa10c0")
+	)
+	(wire
+		(pts
 			(xy 52.07 96.52) (xy 62.23 96.52)
 		)
 		(stroke
@@ -14151,6 +14460,16 @@
 	)
 	(wire
 		(pts
+			(xy 792.48 411.48) (xy 792.48 414.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ccd7c01b-1dec-4635-991d-f0b3d0c9effe")
+	)
+	(wire
+		(pts
 			(xy 462.28 483.87) (xy 462.28 486.41)
 		)
 		(stroke
@@ -14218,6 +14537,16 @@
 			(type default)
 		)
 		(uuid "d29a9972-14c2-4e2a-a9de-8dda03eb9462")
+	)
+	(wire
+		(pts
+			(xy 789.94 411.48) (xy 792.48 411.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d379d26b-c8ab-4572-b0aa-0dc5ccc85a7e")
 	)
 	(wire
 		(pts
@@ -14621,6 +14950,16 @@
 	)
 	(wire
 		(pts
+			(xy 693.42 408.94) (xy 693.42 411.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f9ce366a-8fb9-44b3-a641-0eda3107263c")
+	)
+	(wire
+		(pts
 			(xy 363.22 360.68) (xy 363.22 363.22)
 		)
 		(stroke
@@ -14678,6 +15017,16 @@
 			(type default)
 		)
 		(uuid "fdbab9d5-b015-5a37-8622-3720ad0ca428")
+	)
+	(wire
+		(pts
+			(xy 655.32 340.36) (xy 652.78 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fdcaba92-0906-4590-93da-16c526682718")
 	)
 	(wire
 		(pts
@@ -14759,6 +15108,16 @@
 		)
 		(uuid "07738881-fc3c-4d5f-bab0-1ba693db5856")
 	)
+	(label "DEBUG_CLKOUT"
+		(at 561.34 332.74 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "07a2b159-e380-4c76-92aa-8cf458d66e18")
+	)
 	(label "SPI5_SWITCH2_CS_L_MCU"
 		(at 543.56 473.71 90)
 		(effects
@@ -14769,6 +15128,16 @@
 		)
 		(uuid "0c4e45b5-207c-502d-85be-2d8234be2913")
 	)
+	(label "BOARD_ID3"
+		(at 472.44 223.52 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1372a710-a113-442c-9238-279a1392a452")
+	)
 	(label "SPI4_SWITCH1_MOSI_MCU"
 		(at 462.28 473.71 90)
 		(effects
@@ -14778,6 +15147,26 @@
 			(justify left bottom)
 		)
 		(uuid "1495f84a-8cef-58df-92c4-a2025a680a84")
+	)
+	(label "UART4_SPARE_TX"
+		(at 622.3 88.9 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "15963369-d0fc-408b-b24e-ff15b822d467")
+	)
+	(label "UART4_SPARE_RX"
+		(at 574.04 218.44 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1944959e-a406-473e-8ec1-89eb5dcfa79a")
 	)
 	(label "SPI3_SWITCH3_CS_L_MCU"
 		(at 604.52 473.71 90)
@@ -14818,6 +15207,26 @@
 			(justify right bottom)
 		)
 		(uuid "2469c8e5-4359-5ea3-b20c-36dbf700bcdd")
+	)
+	(label "UART4_SPARE_TX"
+		(at 535.94 363.22 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2ac8c384-5e1a-4674-8880-7d962feea5ef")
+	)
+	(label "BOARD_ID0"
+		(at 690.88 411.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "2f1febaa-93bb-45e8-90d6-b5e72489b77f")
 	)
 	(label "FLASH_HOLD_L"
 		(at 195.58 266.7 270)
@@ -14899,6 +15308,16 @@
 		)
 		(uuid "3e73a82c-c167-4261-88e0-5586fb6e69eb")
 	)
+	(label "BOARD_ID3"
+		(at 789.94 411.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "47f7f96e-f05a-4802-ab63-8761333fd0e0")
+	)
 	(label "SWD_SWO"
 		(at 421.64 114.3 180)
 		(effects
@@ -14938,6 +15357,26 @@
 			(justify right bottom)
 		)
 		(uuid "6c9b253a-5164-5cd1-9ee8-1187825e45ed")
+	)
+	(label "BOARD_ID2"
+		(at 652.78 340.36 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "6dfe853f-37b9-402a-80a1-b3ef293c2146")
+	)
+	(label "DEBUG_TRIG"
+		(at 535.94 332.74 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "71974a06-e0cd-44fe-b42b-3e45c3d627ea")
 	)
 	(label "FXOSC_XTAL_X"
 		(at 67.31 142.24 0)
@@ -15149,6 +15588,16 @@
 		)
 		(uuid "c7c8af4f-89ee-5291-a001-d38c8d60cdbc")
 	)
+	(label "DEBUG_TRIG"
+		(at 645.16 99.06 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c8958ec2-0ffb-40c1-ad10-b5e4908f2013")
+	)
 	(label "SWD_DIO"
 		(at 421.64 99.06 180)
 		(effects
@@ -15188,6 +15637,16 @@
 			(justify left bottom)
 		)
 		(uuid "cc239913-163e-442b-9668-9f00c366be90")
+	)
+	(label "DEBUG_CLKOUT"
+		(at 586.74 101.6 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "cc5c9a59-eafb-4f7d-b10e-bbee7bbf4556")
 	)
 	(label "SWD_DIO"
 		(at 88.9 360.68 0)
@@ -15249,6 +15708,16 @@
 		)
 		(uuid "de17bc0c-993a-543d-aed7-32e215670b5e")
 	)
+	(label "BOARD_ID2"
+		(at 756.92 411.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "eb7462ed-3070-4abd-9613-675e8d3749cb")
+	)
 	(label "SPI2_FLASH_SCK"
 		(at 624.84 486.41 270)
 		(effects
@@ -15259,6 +15728,16 @@
 		)
 		(uuid "ebb104aa-bdb9-53c2-8174-7a2fc86e5890")
 	)
+	(label "BOARD_ID1"
+		(at 721.36 226.06 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "eccaa39b-ce30-497f-a42b-5bb943dd5ed8")
+	)
 	(label "SPI2_FLASH_CS_L"
 		(at 363.22 332.74 270)
 		(effects
@@ -15268,6 +15747,16 @@
 			(justify right bottom)
 		)
 		(uuid "ee1d2fd3-e28b-52c3-a787-582c89050c96")
+	)
+	(label "UART4_SPARE_RX"
+		(at 561.34 363.22 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ef7f837b-8a6a-4a66-87d3-7cce8302d443")
 	)
 	(label "SPI2_FLASH_SCK_MCU"
 		(at 586.74 238.76 180)
@@ -15299,6 +15788,16 @@
 		)
 		(uuid "f4d81cb6-2f68-40e6-9955-6e4d40885d4e")
 	)
+	(label "BOARD_ID1"
+		(at 723.9 411.48 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f65d8926-59ce-4a24-880f-66cd2aa1579f")
+	)
 	(label "1V1_MCU_V11"
 		(at 485.14 332.74 270)
 		(effects
@@ -15318,6 +15817,16 @@
 			(justify right bottom)
 		)
 		(uuid "f862364d-8f2b-5cc1-8ed4-32d137585788")
+	)
+	(label "BOARD_ID0"
+		(at 721.36 223.52 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fbbf7402-9455-4eca-893f-a64b01f7475b")
 	)
 	(label "SPI4_SWITCH1_SCK_MCU"
 		(at 441.96 473.71 90)
@@ -15648,17 +16157,6 @@
 		)
 		(uuid "59db90c9-9c81-564e-9c68-d50a9ac13c14")
 	)
-	(hierarchical_label "T1S_LINK_MCU"
-		(shape input)
-		(at 586.74 213.36 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "6232dc88-1b57-4093-80bd-3541d3f27f06")
-	)
 	(hierarchical_label "NTC_SW2"
 		(shape input)
 		(at 622.3 213.36 0)
@@ -15988,6 +16486,17 @@
 			(justify right)
 		)
 		(uuid "cc769a5c-2aba-5ebd-aa17-8549a91fe982")
+	)
+	(hierarchical_label "T1S_LINK_MCU"
+		(shape input)
+		(at 487.68 111.76 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "ceec5f6d-ab6d-4e2a-a136-474e625ec06a")
 	)
 	(hierarchical_label "I2C0_TELEMETRY_SDA"
 		(shape bidirectional)
@@ -16813,6 +17322,186 @@
 		)
 	)
 	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-072K2L")
+		(at 792.48 405.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "093b89ce-8048-482a-a5ad-17a5838eb140")
+		(property "Reference" "R428"
+			(at 795.02 401.903 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 795.02 403.681 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 792.48 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 792.48 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip resistor, 2.2 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 792.48 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 792.48 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-072K2L"
+			(at 795.02 409.015 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey_PN" "YAG3536CT-ND"
+			(at 792.48 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-072K2L"
+			(at 792.48 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 792.48 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "±5%"
+			(at 795.02 405.459 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" "1/16W"
+			(at 792.48 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 799.846 405.459 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Case" "0402"
+			(at 795.02 407.237 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "5029a896-44f6-466a-898c-363b1cdc3f8b")
+		)
+		(pin "2"
+			(uuid "cf223a8f-f335-4d54-bb0a-d2697cbf1f68")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "R428")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DropOut_Connector:S1751-46R")
 		(at 510.54 330.2 0)
 		(unit 1)
@@ -17318,6 +18007,82 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 693.42 424.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1028d691-2147-46a9-be4f-64c255f2877f")
+		(property "Reference" "#PWR04042"
+			(at 693.42 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 693.42 429.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 693.42 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 693.42 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 693.42 424.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "766ff313-0f1b-4ad7-8200-9627576ae119")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "#PWR04042")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DropOut_Capacitor:GCM155R71C104KA55D")
 		(at 210.82 92.71 0)
 		(unit 1)
@@ -17701,6 +18466,319 @@
 			(project "node60"
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
 					(reference "TP408")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-072K2L")
+		(at 693.42 405.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "1695f1a2-ba05-41de-97a0-dfeadeea6212")
+		(property "Reference" "R422"
+			(at 695.96 401.903 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 695.96 403.681 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 693.42 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 693.42 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip resistor, 2.2 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 693.42 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 693.42 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-072K2L"
+			(at 695.96 409.015 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey_PN" "YAG3536CT-ND"
+			(at 693.42 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-072K2L"
+			(at 693.42 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 693.42 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "±5%"
+			(at 695.96 405.459 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" "1/16W"
+			(at 693.42 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 700.786 405.459 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Case" "0402"
+			(at 695.96 407.237 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "1edd0ba5-3dee-4079-ac20-2443c1f64a8e")
+		)
+		(pin "2"
+			(uuid "f9b67d2a-955b-4672-a017-03f9746b6c25")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "R422")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
+		(at 535.94 330.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "18c5df1e-b8a6-402f-b656-474756c4e3ab")
+		(property "Reference" "TP426"
+			(at 537.972 328.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint_Pad_D1.0mm"
+			(at 537.972 331.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
+			(at 535.94 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
+			(at 535.94 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
+			(at 535.94 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DropOut"
+			(at 535.94 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TestPoint_Pad_D1.0mm"
+			(at 535.94 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey_PN" "-"
+			(at 535.94 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "-"
+			(at 535.94 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
+			(at 535.94 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "20d9972e-aa23-473f-be5e-9ba2be1201a4")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "TP426")
 					(unit 1)
 				)
 			)
@@ -18887,6 +19965,186 @@
 	)
 	(symbol
 		(lib_id "DropOut_Resistor:AC0402JR-072K2L")
+		(at 693.42 417.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "1f856cdf-1844-4097-9026-be72b9c025e8")
+		(property "Reference" "R423"
+			(at 695.96 414.603 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 695.96 416.381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 693.42 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 693.42 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip resistor, 2.2 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 693.42 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 693.42 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-072K2L"
+			(at 695.96 421.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey_PN" "YAG3536CT-ND"
+			(at 693.42 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-072K2L"
+			(at 693.42 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 693.42 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "±5%"
+			(at 695.96 418.159 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" "1/16W"
+			(at 693.42 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 700.786 418.159 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Case" "0402"
+			(at 695.96 419.937 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "fc763a43-831c-457a-a4fd-adc0b1b7dc4f")
+		)
+		(pin "2"
+			(uuid "c4acce49-6b88-4d99-ba3c-3dcc7c441b7d")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "R423")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-072K2L")
 		(at 264.16 260.35 0)
 		(unit 1)
 		(body_style 1)
@@ -19980,6 +21238,82 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 726.44 424.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "2b82185f-5643-43be-96e8-431846e6fce8")
+		(property "Reference" "#PWR04044"
+			(at 726.44 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 726.44 429.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 726.44 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 726.44 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 726.44 424.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7c1f7336-7981-44d7-b1cd-1d7152980475")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "#PWR04044")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
 		(at 459.74 330.2 0)
 		(unit 1)
@@ -20554,6 +21888,186 @@
 			(project "node60"
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
 					(reference "#PWR04025")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-072K2L")
+		(at 759.46 417.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "31a64fa4-aa49-474a-8f69-3eaf477564de")
+		(property "Reference" "R427"
+			(at 762 414.603 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 762 416.381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 759.46 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 759.46 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip resistor, 2.2 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 759.46 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 759.46 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-072K2L"
+			(at 762 421.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey_PN" "YAG3536CT-ND"
+			(at 759.46 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-072K2L"
+			(at 759.46 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 759.46 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "±5%"
+			(at 762 418.159 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" "1/16W"
+			(at 759.46 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 766.826 418.159 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Case" "0402"
+			(at 762 419.937 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "a034c30a-5d97-48b7-87ed-04e5cca287c5")
+		)
+		(pin "2"
+			(uuid "259d8f32-bdb5-4c4e-977b-bea26a100c27")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "R427")
 					(unit 1)
 				)
 			)
@@ -23362,6 +24876,139 @@
 		)
 	)
 	(symbol
+		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
+		(at 561.34 330.2 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3c291698-6d82-41e8-8025-a50f662f69a6")
+		(property "Reference" "TP427"
+			(at 563.372 328.93 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint_Pad_D1.0mm"
+			(at 563.372 331.47 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
+			(at 561.34 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
+			(at 561.34 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
+			(at 561.34 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DropOut"
+			(at 561.34 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TestPoint_Pad_D1.0mm"
+			(at 561.34 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey_PN" "-"
+			(at 561.34 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "-"
+			(at 561.34 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
+			(at 561.34 330.2 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "84682630-0571-488e-8d47-8125ac38202d")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "TP427")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 154.94 251.46 0)
 		(unit 1)
@@ -23508,6 +25155,82 @@
 			(project "node60"
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
 					(reference "#PWR04038")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 759.46 424.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3df925ac-1586-4892-a9d9-b1ee5172cb5c")
+		(property "Reference" "#PWR04046"
+			(at 759.46 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 759.46 429.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 759.46 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 759.46 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 759.46 424.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7b1ae7ac-65c5-4316-92f1-ec5ad0690734")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "#PWR04046")
 					(unit 1)
 				)
 			)
@@ -24617,6 +26340,186 @@
 		)
 	)
 	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-072K2L")
+		(at 759.46 405.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "51f9be5f-4e78-4b92-96ed-265990a6ae36")
+		(property "Reference" "R426"
+			(at 762 401.903 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 762 403.681 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 759.46 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 759.46 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip resistor, 2.2 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 759.46 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 759.46 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-072K2L"
+			(at 762 409.015 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey_PN" "YAG3536CT-ND"
+			(at 759.46 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-072K2L"
+			(at 759.46 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 759.46 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "±5%"
+			(at 762 405.459 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" "1/16W"
+			(at 759.46 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 766.826 405.459 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Case" "0402"
+			(at 762 407.237 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "2a822caf-851b-41de-a667-c90729b39409")
+		)
+		(pin "2"
+			(uuid "ac4daa22-0022-4a4f-aa8f-5cdabfd2b8d2")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "R426")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
 		(at 434.34 330.2 0)
 		(unit 1)
@@ -24924,6 +26827,82 @@
 			(project "node60"
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
 					(reference "R411")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 792.48 398.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5584be25-2cc6-4da6-9c03-af0898d5ce14")
+		(property "Reference" "#PWR04047"
+			(at 792.48 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3_MAIN"
+			(at 792.48 394.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 792.48 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 792.48 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 792.48 398.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5639fe91-2ae4-442a-bbbb-e2ad5b2155d6")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "#PWR04047")
 					(unit 1)
 				)
 			)
@@ -25557,6 +27536,82 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 726.44 398.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "59c18eed-31aa-4fcf-aedc-c5e4d45c8c5c")
+		(property "Reference" "#PWR04043"
+			(at 726.44 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3_MAIN"
+			(at 726.44 394.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 726.44 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 726.44 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 726.44 398.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "fa8a2dc0-e96e-4496-ae3a-ca5d840809b1")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "#PWR04043")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 317.5 99.06 0)
 		(unit 1)
@@ -25703,6 +27758,139 @@
 			(project "node60"
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
 					(reference "#PWR04022")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
+		(at 535.94 360.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "60cc37ee-8ac3-4643-b7c3-7061e60c6c9d")
+		(property "Reference" "TP428"
+			(at 537.972 359.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint_Pad_D1.0mm"
+			(at 537.972 361.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
+			(at 535.94 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
+			(at 535.94 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
+			(at 535.94 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DropOut"
+			(at 535.94 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TestPoint_Pad_D1.0mm"
+			(at 535.94 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey_PN" "-"
+			(at 535.94 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "-"
+			(at 535.94 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
+			(at 535.94 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e43edd44-d683-40aa-aaee-ed2f6d4c3102")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "TP428")
 					(unit 1)
 				)
 			)
@@ -26912,6 +29100,82 @@
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
 					(reference "U401")
 					(unit 5)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 759.46 398.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7271363f-1e9b-45a8-b611-9f7d1c4e6a25")
+		(property "Reference" "#PWR04045"
+			(at 759.46 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3_MAIN"
+			(at 759.46 394.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 759.46 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 759.46 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 759.46 398.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ea17599f-5c3d-4797-902b-6b1c9c3504a5")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "#PWR04045")
+					(unit 1)
 				)
 			)
 		)
@@ -30138,6 +32402,82 @@
 		)
 	)
 	(symbol
+		(lib_id "power:+3V3")
+		(at 693.42 398.78 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "88e1cf63-0d86-43e0-8612-8452246cc878")
+		(property "Reference" "#PWR04041"
+			(at 693.42 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3_MAIN"
+			(at 693.42 394.38 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 693.42 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 693.42 398.78 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 693.42 398.78 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5827dcf7-633e-492d-a6e3-7c03ceed3b1d")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "#PWR04041")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DropOut_Capacitor:GCM155R71C104KA55D")
 		(at 266.7 120.65 0)
 		(unit 1)
@@ -31971,6 +34311,139 @@
 	)
 	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
+		(at 561.34 360.68 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a7342118-c1ce-4914-a823-b6f2cd12d755")
+		(property "Reference" "TP429"
+			(at 563.372 359.41 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "TestPoint_Pad_D1.0mm"
+			(at 563.372 361.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_TestPoint:TestPoint_Pad_D1.0mm"
+			(at 561.34 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/TestPoint.py"
+			(at 561.34 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Test point, exposed copper pad, diameter 1.0mm, solder mask opening only; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
+			(at 561.34 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DropOut"
+			(at 561.34 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "TestPoint_Pad_D1.0mm"
+			(at 561.34 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey_PN" "-"
+			(at 561.34 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "-"
+			(at 561.34 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "PCB copper only; nothing to order. Excluded from BOM and position files."
+			(at 561.34 360.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "5520389b-f884-40b6-9c84-f99ab3ac98d3")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "TP429")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
 		(at 287.02 360.68 0)
 		(unit 1)
 		(body_style 1)
@@ -33470,6 +35943,186 @@
 		)
 	)
 	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-072K2L")
+		(at 726.44 405.13 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "c3d0279f-bd02-4dec-adf0-6fd8ce3ea201")
+		(property "Reference" "R424"
+			(at 728.98 401.903 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 728.98 403.681 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 726.44 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 726.44 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip resistor, 2.2 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 726.44 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 726.44 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-072K2L"
+			(at 728.98 409.015 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey_PN" "YAG3536CT-ND"
+			(at 726.44 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-072K2L"
+			(at 726.44 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 726.44 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "±5%"
+			(at 728.98 405.459 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" "1/16W"
+			(at 726.44 405.13 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 733.806 405.459 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Case" "0402"
+			(at 728.98 407.237 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "08a5e512-0034-4298-9e2f-175c4ca6d2c0")
+		)
+		(pin "2"
+			(uuid "bf2fbe80-504d-4e18-8e82-f620ac030eea")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "R424")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DropOut_Connector:TestPoint_Pad_D1.0mm")
 		(at 312.42 360.68 0)
 		(unit 1)
@@ -34630,6 +37283,186 @@
 		)
 	)
 	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-072K2L")
+		(at 792.48 417.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "cf706962-4223-47fd-b9c3-b40dcc67d349")
+		(property "Reference" "R429"
+			(at 795.02 414.603 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 795.02 416.381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 792.48 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 792.48 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip resistor, 2.2 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 792.48 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 792.48 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-072K2L"
+			(at 795.02 421.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey_PN" "YAG3536CT-ND"
+			(at 792.48 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-072K2L"
+			(at 792.48 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 792.48 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "±5%"
+			(at 795.02 418.159 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" "1/16W"
+			(at 792.48 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 799.846 418.159 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Case" "0402"
+			(at 795.02 419.937 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "a9c969f3-4777-42f2-9909-21870d7800f4")
+		)
+		(pin "2"
+			(uuid "49304aae-c18b-4f11-9345-e925c84d7a6d")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "R429")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:GND")
 		(at 193.04 99.06 0)
 		(unit 1)
@@ -35640,6 +38473,82 @@
 			(project "node60"
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
 					(reference "TP421")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 792.48 424.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "e3614a54-d080-4227-97dd-dcd28f3211ee")
+		(property "Reference" "#PWR04048"
+			(at 792.48 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 792.48 429.08 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 792.48 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 792.48 424.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 792.48 424.18 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "63b24e19-f98c-4e46-9eb7-e9913df4f93f")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "#PWR04048")
 					(unit 1)
 				)
 			)
@@ -37341,6 +40250,186 @@
 			(project "node60"
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
 					(reference "#PWR04032")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-072K2L")
+		(at 726.44 417.83 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "f6a7b3b6-0bfc-4a0b-9eec-3d9235ad8b5c")
+		(property "Reference" "R425"
+			(at 728.98 414.603 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 728.98 416.381 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 726.44 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 726.44 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip resistor, 2.2 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 726.44 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 726.44 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-072K2L"
+			(at 728.98 421.715 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey_PN" "YAG3536CT-ND"
+			(at 726.44 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-072K2L"
+			(at 726.44 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 726.44 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "±5%"
+			(at 728.98 418.159 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Power" "1/16W"
+			(at 726.44 417.83 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 733.806 418.159 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Case" "0402"
+			(at 728.98 419.937 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "f0f521f8-7131-4117-a0c7-8010cc97b243")
+		)
+		(pin "2"
+			(uuid "e5bfa2fe-c2dd-4c01-ada0-124bcfaab82f")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0ad74954-de59-42a0-82d0-e554fbd19453"
+					(reference "R425")
 					(unit 1)
 				)
 			)

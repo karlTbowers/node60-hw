@@ -1,0 +1,264 @@
+{
+ "about": "DEC-031 on the PCB, the hand part: U401's north-west corner re-laid so R1, R2 and P3 can be reached. MDIO's and MDC's vias slide south along their In2 tracks and both lines run straight into their channels (MDIO's diagonal passed in front of R1). T1S_IRQ_L leaves B.Cu at its via (189.7, 45.75) and runs on F.Cu to a 0.35/0.20 via at the cell centre between R2, R3, P2 and P3, with a 0.57 mm B.Cu stub into P3; its old B.Cu path to R4 goes (T1S_WAKE_OUT_MCU takes that way to R2). The link-status group (R527, R528, TP510) moves 2.8 mm east of where it was first set down, so R527's MCU-side pad faces open ground. The last 2.4 mm into R2 (along y 46.29) and 1.2 mm into R1 are drawn here too, so the way west of ball T1 at y 45.89 stays free for the bring-up test point planned on it.",
+ "moves": {
+  "R527": {
+   "x": 171.0,
+   "y": 35.7,
+   "p1": "W",
+   "side": "B"
+  },
+  "R528": {
+   "x": 171.0,
+   "y": 34.4,
+   "p1": "W",
+   "side": "B"
+  },
+  "TP510": {
+   "x": 169.0,
+   "y": 35.0,
+   "rot": 0,
+   "side": "B"
+  },
+  "TP508": {
+   "x": 150.0,
+   "y": 41.2,
+   "rot": 0,
+   "side": "B"
+  }
+ },
+ "delete": [
+  {
+   "seg": [
+    189.7,
+    45.75,
+    193.1,
+    45.75
+   ]
+  },
+  {
+   "seg": [
+    193.1,
+    45.75,
+    193.5598,
+    46.2098
+   ]
+  },
+  {
+   "seg": [
+    193.5598,
+    46.2098,
+    196.4491,
+    46.2098
+   ]
+  },
+  {
+   "seg": [
+    196.4491,
+    46.2098,
+    196.9291,
+    46.6898
+   ]
+  },
+  {
+   "seg": [
+    193.4,
+    46.35,
+    192.7,
+    46.35
+   ]
+  },
+  {
+   "seg": [
+    194.15,
+    47.1,
+    193.4,
+    46.35
+   ]
+  },
+  {
+   "seg": [
+    194.9393,
+    47.1,
+    194.15,
+    47.1
+   ]
+  },
+  {
+   "seg": [
+    193.3,
+    46.95,
+    194.25,
+    47.9
+   ]
+  },
+  {
+   "via": [
+    192.7,
+    46.35
+   ]
+  },
+  {
+   "via": [
+    193.3,
+    46.95
+   ]
+  }
+ ],
+ "tracks": [
+  {
+   "net": "/MDIO0_T1S_MDIO",
+   "layer": "In2.Cu",
+   "w": 0.15,
+   "pts": [
+    [
+     192.7,
+     46.35
+    ],
+    [
+     192.7,
+     47.1
+    ]
+   ]
+  },
+  {
+   "net": "/MDIO0_T1S_MDIO",
+   "layer": "B.Cu",
+   "w": 0.1,
+   "pts": [
+    [
+     192.7,
+     47.1
+    ],
+    [
+     194.9393,
+     47.1
+    ]
+   ]
+  },
+  {
+   "net": "/MDIO0_T1S_MDC",
+   "layer": "In2.Cu",
+   "w": 0.15,
+   "pts": [
+    [
+     193.3,
+     46.95
+    ],
+    [
+     193.3,
+     47.9
+    ]
+   ]
+  },
+  {
+   "net": "/MDIO0_T1S_MDC",
+   "layer": "B.Cu",
+   "w": 0.1,
+   "pts": [
+    [
+     193.3,
+     47.9
+    ],
+    [
+     194.25,
+     47.9
+    ]
+   ]
+  },
+  {
+   "net": "/T1S_IRQ_L",
+   "layer": "F.Cu",
+   "w": 0.15,
+   "pts": [
+    [
+     189.7,
+     45.75
+    ],
+    [
+     190.24,
+     46.29
+    ],
+    [
+     194.9291,
+     46.29
+    ],
+    [
+     195.7291,
+     47.0898
+    ]
+   ]
+  },
+  {
+   "net": "/T1S_IRQ_L",
+   "layer": "B.Cu",
+   "w": 0.1,
+   "pts": [
+    [
+     195.7291,
+     47.0898
+    ],
+    [
+     196.1291,
+     47.4898
+    ]
+   ]
+  },
+  {
+   "net": "/T1S_WAKE_OUT_MCU",
+   "layer": "B.Cu",
+   "w": 0.1,
+   "pts": [
+    [
+     193.0,
+     46.29
+    ],
+    [
+     194.9291,
+     46.29
+    ],
+    [
+     195.3291,
+     46.6898
+    ]
+   ]
+  },
+  {
+   "net": "/T1S_WAKE_IN_MCU",
+   "layer": "B.Cu",
+   "w": 0.1,
+   "pts": [
+    [
+     193.3,
+     46.6898
+    ],
+    [
+     194.5291,
+     46.6898
+    ]
+   ]
+  }
+ ],
+ "vias": [
+  {
+   "net": "/MDIO0_T1S_MDIO",
+   "x": 192.7,
+   "y": 47.1,
+   "d": 0.45,
+   "drill": 0.25
+  },
+  {
+   "net": "/MDIO0_T1S_MDC",
+   "x": 193.3,
+   "y": 47.9,
+   "d": 0.45,
+   "drill": 0.25
+  },
+  {
+   "net": "/T1S_IRQ_L",
+   "x": 195.7291,
+   "y": 47.0898,
+   "d": 0.35,
+   "drill": 0.2
+  }
+ ]
+}

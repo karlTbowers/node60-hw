@@ -1,26 +1,64 @@
 ---
 title: GATE-MCU-01 result
-description: S32K344EHT1MMMST package map audit, all 257 balls, passed 2026-10-28; re-run for DEC-018 passed 2026-10-30; open since 2026-11-19 for DEC-028's three balls, DEC-029's two, since 2026-11-30 A1 for FLASH_HOLD_L, since 2026-12-04 F8 for JTAG_TDI and, since 2026-12-07, P3, F2, R2 and R1 for DEC-031 (T1S_IRQ_L left R4).
+description: S32K344EHT1MMMST package map audit, all 257 balls, passed 2026-10-28; re-run for DEC-018 passed 2026-10-30; re-runs for the eleven balls added between 2026-11-19 and 2026-12-07 signed off on 2026-12-07; re-run for T1, U2, K17 and M17 (bring-up test points) signed off the same day; re-run for B15, B17, A17 and C16 (board ID) signed off the same day too; re-run for H1, which takes the place of F2 for T1S_LINK_MCU, signed off the same day as well.
 ---
 
-**Open since 2026-11-19** for the three balls DEC-028 added (A12, B12, C12) and, since 2026-11-25, the two DEC-029 added (U1, T17) , since 2026-11-30 A1 for `FLASH_HOLD_L`, since 2026-12-04 F8 for `JTAG_TDI` and, since 2026-12-07, the four DEC-031 uses (P3, F2, R2, R1; `T1S_IRQ_L` left R4, which had been open since 2026-12-03); see the re-runs below. The machine checks passed for all eleven; the user's sign-off is outstanding. **Passed on 2026-10-28; re-run passed on 2026-10-30.** The user signed off the audit of all 257 balls of U401 (S32K344EHT1MMMST, 257MAPBGA), after a machine cross-check that found no differences, and signed off the re-run for DEC-018's eight added balls on 2026-10-30.
+**Passed.** On 2026-12-07 the user signed off the re-run for H1, which takes the place of F2 for `T1S_LINK_MCU` because F2 cannot be routed on the board (the first re-run below); its machine checks had passed. Before that, the same day, the user signed off the re-run for the four board-ID balls (B15, B17, A17, C16; the second re-run below), whose machine checks had passed. Before that, the same day, the user signed off the re-run for the four balls of the bring-up test points (T1, U2, K17, M17; the third re-run below), whose machine checks had passed. Earlier the same day the user had signed off every re-run open until then ("GATE-MCU-01 is approved"): the three balls DEC-028 added (A12, B12, C12), the two DEC-029 added (U1, T17), A1 for `FLASH_HOLD_L`, F8 for `JTAG_TDI` and the four DEC-031 uses (P3, F2, R2, R1; `T1S_IRQ_L` left R4). The machine checks had passed for all eleven; see the re-runs below. **First passed on 2026-10-28; re-run passed on 2026-10-30.** The user signed off the audit of all 257 balls of U401 (S32K344EHT1MMMST, 257MAPBGA), after a machine cross-check that found no differences, and signed off the re-run for DEC-018's eight added balls on 2026-10-30.
 
-## Re-run for DEC-031: open since 2026-12-07
+## Re-run for T1S_LINK_MCU on H1: opened 2026-12-07, signed off 2026-12-07
 
-<a href="../../decisions/dec-031/">DEC-031</a> wires the PHY's WAKE_IN, WAKE_OUT and GPIO0 (link status) pins to the MCU and moves the PHY interrupt to a ball with a wake-up input. It uses four balls that were unconnected, and R4 goes back to unconnected with a no-connect flag. **The gate is open until the user signs this re-run off.**
+<a href="../../decisions/dec-031/">DEC-031</a> first put the PHY's link status on F2, and the gate was signed off with it. Updating the PCB the same day showed that F2 cannot be reached: `T1S_TERM_END` and `T1S_TERM_DROP` fill the channels on both sides of the ball, a via beside it does not fit, and vias on balls were ruled out earlier. The user moved the line to H1 ("Yes, use H1"). F2 goes back to unconnected with a no-connect flag. **Signed off by the user on 2026-12-07.**
+
+| Ball | Port | Net | Function | IBIS port | BSDL cell | IBIS pad type |
+|---|---|---|---|---|---|---|
+| H1 | PTA25 | `T1S_LINK_MCU` | GPIO input; EIRQ[5] and WKPU[34] available | PTA25 | GPIO_25 | `c40esf3_p_io_slow_mv_dse1` |
+
+Machine check, 2026-12-07: the library pin table (from NXP's IOMUX table), the IBIS model and the BSDL file (Hardware Design Package Rev. E2) give the same port for the ball, and EIRQ[5] and WKPU[34] are in its alternate list. The pin table lists PTA25 as an input-only pad; its other functions are eMIOS and FlexIO inputs and OSC32K_EXTAL, the 32 kHz oscillator input, which Node60 does not use. Zephyr's `nxp_s32k344_m7.dtsi` (main, read 2026-12-07) maps PTA25 to EIRQ 5 and wake-up source 38, which is WKPU[34]. No other interrupt line uses EIRQ 5. The pad's state through reset and its supply were not looked up.
+
+## Re-run for the board ID: opened 2026-12-07, signed off 2026-12-07
+
+On 2026-12-07 the user asked for four pins that identify the board (its revision and other identification), each with an unfitted pull-up and pull-down position. They use four balls in U401's south-east corner that were unconnected with no-connect flags. **Signed off by the user on 2026-12-07.**
+
+| Ball | Port | Net | Function | IBIS port | BSDL cell | IBIS pad type |
+|---|---|---|---|---|---|---|
+| B15 | PTF9 | `BOARD_ID0` | GPIO input | PTF9 | GPIO_169 | `c40esf3_p_io_super_slow_mv_nodse` |
+| B17 | PTF10 | `BOARD_ID1` | GPIO input | PTF10 | GPIO_170 | `c40esf3_p_io_super_slow_mv_nodse` |
+| A17 | PTG11 | `BOARD_ID2` | GPIO input | PTG11 | GPIO_203 | `c40esf3_p_io_super_slow_mv_nodse` |
+| C16 | PTD25 | `BOARD_ID3` | GPIO input | PTD25 | GPIO_121 | `c40esf3_p_io_super_slow_mv_nodse` |
+
+Machine check, 2026-12-07: the library pin table (from NXP's IOMUX table), the IBIS model and the BSDL file (Hardware Design Package Rev. E2) give the same port for each ball. All four are plain GPIO inputs on the slowest pad type, which suits a static level. The balls were chosen for how little else they offer (A17 only EIRQ[27], C16 only eMIOS_1_CH[22], B15 and B17 an eMIOS 2 channel, an ADC multiplexer address and an EIRQ line each) and because they sit at the corner next to the largest free area on the bottom side. Zephyr's `nxp_s32k344_m7.dtsi` (main, read 2026-12-07) has a GPIO node for each: `gpiof_l` (PTF9, PTF10), `gpiog_l` (PTG11) and `gpiod_h` (PTD25).
+
+Each net has a 2.2 kΩ position to 3V3_MAIN and one to GND (R422 to R429), none fitted. Firmware reads each pad with the internal pull-up and then with the pull-down: a pad that reads high both times is strapped high, low both times strapped low, and one that follows the pull is open. The S32K3xx data sheet (Rev. 14, Table 27) gives the internal pull as 20 to 60 kΩ and the input thresholds as 0.30 and 0.70 × VDD_HV, so a strap must be 8.5 kΩ or less to win against the strongest pull; 2.2 kΩ leaves the pad at 0.10 or 0.90 × VDD_HV in the worst case, and 10 kΩ would not be enough. Not checked: whether Zephyr's `nxp,siul2-gpio` driver switches the internal pull at run time as this read needs, the pads' state through reset (plain GPIO pads were high impedance in the earlier re-runs) and their supplies (VDD_HV_A and VDD_HV_B are both on 3V3_MAIN). The tables of 2026-10-28 below still show the four balls as unused.
+
+## Re-run for the bring-up test points: opened 2026-12-07, signed off 2026-12-07
+
+On 2026-12-07 the user had four spare balls brought out to 1 mm test pads for bring-up, after a review of U401's unused eMIOS, FlexIO, WKPU, LCU and TRGMUX resources. Each net is the ball and its test pad (TP426 to TP429), nothing else. The four balls were unconnected with no-connect flags. **Signed off by the user on 2026-12-07.**
+
+| Ball | Port | Net | Function | IBIS port | BSDL cell | IBIS pad type |
+|---|---|---|---|---|---|---|
+| T1 | PTB20 | `DEBUG_TRIG` | TRGMUX_OUT11 | PTB20 | GPIO_52 | `c40esf3_p_io_super_slow_mv_nodse` |
+| U2 | PTB5 | `DEBUG_CLKOUT` | CLKOUT_RUN | PTB5 | GPIO_37 | `c40esf3_p_io_slow_mv_dse0` |
+| K17 | PTB16 | `UART4_SPARE_TX` | LPUART4_TX | PTB16 | GPIO_48 | `c40esf3_p_io_super_slow_short_mv_nodse` |
+| M17 | PTE7 | `UART4_SPARE_RX` | LPUART4_RX | PTE7 | GPIO_135 | `c40esf3_p_io_super_slow_short_mv_nodse` |
+
+Machine check, 2026-12-07: the library pin table (from NXP's IOMUX table), the IBIS model and the BSDL file (Hardware Design Package Rev. E2) give the same port for each ball, and every function above is in that ball's alternate list (the docs build checks this). LPUART4 was unused, and no other pin uses TRGMUX output 11 or CLKOUT_RUN. Zephyr's pin header `S32K344_K324_K314_257BGA-pinctrl.h` (hal_nxp, master, read 2026-12-07) defines `PTB20_TRGMUX_OUT11`, `PTB5_CLKOUT_RUN`, `PTB16_LPUART4_TX_O` and `PTE7_LPUART4_RX`. The IBIS model gives U2 a faster pad type with a drive-strength setting, which suits a clock output; T1, K17 and M17 have the slowest types. Not looked up: the edge rate of T1's pad (it sets how sharp the trigger edge is), the highest clock CLKOUT_RUN may put on U2, the pads' state through reset (plain GPIO pads were high impedance in the earlier re-runs) and their supplies (VDD_HV_A and VDD_HV_B are both on 3V3_MAIN). Firmware leaves the four pads disabled in normal operation, as the Hardware Design Guidelines Rev. E2 (Table 33) ask for unused pins. The tables of 2026-10-28 below still show the four balls as unused.
+
+## Re-run for DEC-031: opened 2026-12-07, signed off 2026-12-07
+
+<a href="../../decisions/dec-031/">DEC-031</a> wires the PHY's WAKE_IN, WAKE_OUT and GPIO0 (link status) pins to the MCU and moves the PHY interrupt to a ball with a wake-up input. It uses four balls that were unconnected, and R4 goes back to unconnected with a no-connect flag. **Signed off by the user on 2026-12-07.**
 
 | Ball | Port | Net | Function | IBIS port | BSDL cell | Pad state through reset |
 |---|---|---|---|---|---|---|
 | P3 | PTA30 | `T1S_IRQ_L` | EIRQ[7]; WKPU[37] available | PTA30 | GPIO_30 | Hi-Z |
-| F2 | PTE5 | `T1S_LINK_MCU` | GPIO input; EIRQ[5] and WKPU[32] available | PTE5 | GPIO_133 | Hi-Z |
+| F2 | PTE5 | `T1S_LINK_MCU` until the same day, then unconnected: H1 took its place (re-run above) | GPIO input; EIRQ[5] and WKPU[32] available | PTE5 | GPIO_133 | Hi-Z |
 | R2 | PTB19 | `T1S_WAKE_OUT_MCU` | GPIO input; WKPU[38] available | PTB19 | GPIO_51 | Hi-Z |
 | R1 | PTB18 | `T1S_WAKE_IN_MCU` | GPIO output, initially low | PTB18 | GPIO_50 | Hi-Z |
 
 Machine check, 2026-12-07: the library pin table (from NXP's IOMUX table), the IBIS model and the BSDL file (Hardware Design Package Rev. E2) give the same port for each ball, and every function above is in that ball's alternate list. `T1S_IRQ_L` keeps EIRQ 7, which PTA30 and PTE8 share; with R4 unconnected only one pin uses it, and the interrupt lines stay 0, 1, 2, 4, 6, 7 and 23. Zephyr's `nxp_s32k344_m7.dtsi` (main, read 2026-12-07) maps PTA30 to EIRQ 7 and wake-up source 41, PTE5 to EIRQ 5 and wake-up source 36, and PTB19 to wake-up source 42; Zephyr numbers the wake-up sources four higher than NXP's WKPU[n]. The IBIS model gives P3, R2 and R1 the pad type `c40esf3_p_io_super_slow_mv_nodse` and F2 `c40esf3_p_io_super_slow_short_mv_nodse`, the slowest types, which suit static lines. The pad state through reset was taken from the pattern of the earlier re-runs (plain GPIO pads are high impedance) and was not looked up for these four. The pads' supplies were not looked up; VDD_HV_A and VDD_HV_B are both on 3V3_MAIN. The tables of 2026-10-28 below still show the four balls as unused.
 
-## Re-run for JTAG_TDI on F8: open since 2026-12-04
+## Re-run for JTAG_TDI on F8: opened 2026-12-04, signed off 2026-12-07
 
-On 2026-12-04 the user had JTAG_TDI wired from ball F8 to pin 8 of the debug header J401, so the header carries full JTAG as well as SWD and the BGA can be boundary-scanned. Until then F8 was unconnected and debug was SWD only. **The gate is open until the user signs this re-run off.**
+On 2026-12-04 the user had JTAG_TDI wired from ball F8 to pin 8 of the debug header J401, so the header carries full JTAG as well as SWD and the BGA can be boundary-scanned. Until then F8 was unconnected and debug was SWD only. **Signed off by the user on 2026-12-07.**
 
 | Ball | Port | Net | Function | IBIS port | BSDL cell | Pad state through reset |
 |---|---|---|---|---|---|---|
@@ -32,7 +70,7 @@ Machine check, 2026-12-04: the library pin table (from NXP's IOMUX table), the I
 
 `T1S_IRQ_L` moved on to P3 on 2026-12-07 (DEC-031, above), so R4 is unconnected again and this re-run no longer needs a sign-off. It stays here as the record.
 
-On 2026-12-03 the user moved the PHY's interrupt line from ball B3 to R4, on the side of U401 that faces the PHY. B3 goes back to unconnected with a no-connect flag. **The gate is open until the user signs this re-run off.**
+On 2026-12-03 the user moved the PHY's interrupt line from ball B3 to R4, on the side of U401 that faces the PHY. B3 goes back to unconnected with a no-connect flag. **Signed off by the user on 2026-12-07.**
 
 | Ball | Port | Net | Function | IBIS port | BSDL cell | Pad state through reset |
 |---|---|---|---|---|---|---|
@@ -40,9 +78,9 @@ On 2026-12-03 the user moved the PHY's interrupt line from ball B3 to R4, on the
 
 Machine check, 2026-12-03: the library pin table (from NXP's IOMUX table), the IBIS model and the BSDL file (Hardware Design Package Rev. E2) give the same port for the ball, and EIRQ[7] is in the ball's alternate list. No other interrupt line uses EIRQ 7; the lines are now 0, 1, 2, 4, 6, 7 and 23, and line 17 is free again. Zephyr's `nxp_s32k344_m7.dtsi` (main, read 2026-12-03) maps PTE8 to EIRQ 7. R508 (10 kΩ to 3V3_MAIN) and TP502 stay on the line. The tables of 2026-10-28 below still show B3.
 
-## Re-run for FLASH_HOLD_L: open since 2026-11-30
+## Re-run for FLASH_HOLD_L: opened 2026-11-30, signed off 2026-12-07
 
-On 2026-11-30 the user put the log flash's HOLD#/RESET# pin (U402 pin 7, <a href="../../decisions/dec-011/">DEC-011</a>) on the MCU, which uses one more ball. **The gate is open until the user signs this re-run off.**
+On 2026-11-30 the user put the log flash's HOLD#/RESET# pin (U402 pin 7, <a href="../../decisions/dec-011/">DEC-011</a>) on the MCU, which uses one more ball. **Signed off by the user on 2026-12-07.**
 
 | Ball | Port | Net | Function | IBIS port | BSDL cell | Pad state through reset |
 |---|---|---|---|---|---|---|
@@ -50,9 +88,9 @@ On 2026-11-30 the user put the log flash's HOLD#/RESET# pin (U402 pin 7, <a href
 
 Machine check, 2026-11-30: the library pin table (from NXP's IOMUX table), the IBIS model and the BSDL file (Hardware Design Package Rev. E2) give the same port for the ball. It is a plain GPIO output; the ball's only other function is EIRQ[26]. The IBIS model gives it the slowest pad type with no drive-strength setting (`c40esf3_p_io_super_slow_mv_nodse`), which suits a static control line. R403 (10 kΩ to 3V3_MAIN) holds the line high while the pad is Hi-Z, and TP425 is its test point. The pad's supply (VDD_HV_A or VDD_HV_B) was not looked up; both are on 3V3_MAIN. The ball was unconnected with a no-connect flag in the earlier audits.
 
-## Re-run for DEC-029: open since 2026-11-25
+## Re-run for DEC-029: opened 2026-11-25, signed off 2026-12-07
 
-<a href="../../decisions/dec-029/">DEC-029</a> wires the two regulators' power-good outputs to the MCU, which uses two more balls. **The gate is open until the user signs this re-run off.**
+<a href="../../decisions/dec-029/">DEC-029</a> wires the two regulators' power-good outputs to the MCU, which uses two more balls. **Signed off by the user on 2026-12-07.**
 
 | Ball | Port | Net | Function | IBIS port | BSDL cell | Pad supply | Pad state through reset |
 |---|---|---|---|---|---|---|---|
@@ -61,9 +99,9 @@ Machine check, 2026-11-30: the library pin table (from NXP's IOMUX table), the I
 
 Machine check, 2026-11-25: the IOMUX table (Nov 2025 build), the IBIS model and the BSDL file (Hardware Design Package Rev. E2) give the same port for each ball. Both are plain GPIO inputs; EIRQ[8] and EIRQ[18] are in the balls' alternate lists and unused elsewhere. The two balls were unconnected with no-connect flags in the earlier audits.
 
-## Re-run for DEC-028: open since 2026-11-19
+## Re-run for DEC-028: opened 2026-11-19, signed off 2026-12-07
 
-<a href="../../decisions/dec-028/">DEC-028</a> gives each sensor its own I²C bus and wires the INA228's ALERT, which uses three more balls. **The gate is open until the user signs this re-run off.**
+<a href="../../decisions/dec-028/">DEC-028</a> gives each sensor its own I²C bus and wires the INA228's ALERT, which uses three more balls. **Signed off by the user on 2026-12-07.**
 
 | Ball | Port | Net | Function |
 |---|---|---|---|
@@ -71,7 +109,7 @@ Machine check, 2026-11-25: the IOMUX table (Nov 2025 build), the IBIS model and 
 | B12 | PTC7 | `I2C1_TEMP_SCL` | LPI2C1_SCL |
 | A12 | PTA16 | `INA228_ALERT_L` | EIRQ[4] |
 
-Machine check so far: every function above is in that ball's IOMUX alternate list (library pin table; the docs build checks it), and EIRQ 4 is not used by any other interrupt line. The IBIS and BSDL port check was done on 2026-11-25: the IBIS model gives A12 = PTA16, B12 = PTC7, C12 = PTC6, and the BSDL file GPIO_16, GPIO_71 and GPIO_70 on the same balls. The user's sign-off is outstanding. The three balls were unconnected with no-connect flags in the earlier audits.
+Machine check so far: every function above is in that ball's IOMUX alternate list (library pin table; the docs build checks it), and EIRQ 4 is not used by any other interrupt line. The IBIS and BSDL port check was done on 2026-11-25: the IBIS model gives A12 = PTA16, B12 = PTC7, C12 = PTC6, and the BSDL file GPIO_16, GPIO_71 and GPIO_70 on the same balls. The three balls were unconnected with no-connect flags in the earlier audits.
 
 ## Re-run for DEC-018: passed 2026-10-30
 

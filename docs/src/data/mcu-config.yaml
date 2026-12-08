@@ -105,7 +105,7 @@ T1S_LINK_MCU:
   group: gpio
   dir: in
   pull: none
-  note: PHY GPIO0 as link status (revision D0, DEC-030; enable it with LSCTL.LSPSEL = 010b), high = link up; through R527 0 Ω, TP510 on the PHY side. On F2 (PTE5); EIRQ[5] and WKPU[32] are free on this ball
+  note: PHY GPIO0 as link status (revision D0, DEC-030; enable it with LSCTL.LSPSEL = 010b), high = link up; through R527 0 Ω, TP510 on the PHY side. On H1 (PTA25, an input-only pad) since the PCB work of 2026-12-07 showed F2 (PTE5) cannot be routed; EIRQ[5] and WKPU[34] are free on this ball
 T1S_WAKE_OUT_MCU:
   function: GPIO
   group: gpio
@@ -417,6 +417,67 @@ UART0_DEBUG_RX:
   dir: in
   pull: up
   note: test pad TP402; the pull-up keeps an unprobed line idle
+# Bring-up test points on four spare balls (user, 2026-12-07): each net is the ball and a 1 mm
+# test pad, nothing else. `function` is the use the ball was chosen for; firmware leaves all
+# four pads disabled (NXP HDG Rev. E2, Table 33) unless a bring-up build turns one on.
+DEBUG_TRIG:
+  function: TRGMUX_OUT11
+  group: debug
+  dir: out
+  pull: none
+  init: low
+  note: test pad TP426, on ball T1 (PTB20). TRGMUX output 11 puts an internal event (an ADC conversion start, a timer edge) on the pad as a scope trigger. The ball also offers eMIOS_1_CH[16], eMIOS_2_CH[16], FXIO_D3 and LPUART14_TX, or use it as a GPIO timing marker. Disabled in normal firmware
+DEBUG_CLKOUT:
+  function: CLKOUT_RUN
+  group: debug
+  dir: out
+  pull: none
+  init: low
+  note: test pad TP427, on ball U2 (PTB5). CLKOUT_RUN brings a divided FXOSC or PLL clock out, to measure the 16 MHz crystal and the PLL without probing Y401. The ball also offers TRGMUX_IN0, eMIOS_0_CH[5] and eMIOS_1_CH[11]. Disabled in normal firmware; U2 is beside the RMII balls U4 and U6, so switch the clock off again after the measurement
+UART4_SPARE_TX:
+  function: LPUART4_TX
+  group: debug
+  dir: out
+  pull: none
+  init: high
+  note: test pad TP428, on ball K17 (PTB16). A second UART for bring-up (with UART4_SPARE_RX), so the console on LPUART0 stays free. The ball also offers eMIOS_0_CH[4], FXIO_D21, LPSPI1_SOUT, EIRQ[30] and WKPU[13]. Disabled in normal firmware
+UART4_SPARE_RX:
+  function: LPUART4_RX
+  group: debug
+  dir: in
+  pull: up
+  note: test pad TP429, on ball M17 (PTE7). The ball also offers eMIOS_0_CH[7], FXIO_D11 and LPSPI3_SCK. Disabled in normal firmware; when enabled, the pull-up keeps an unprobed line idle
+
+# Board ID (user, 2026-12-07): four plain GPIO inputs for the board revision and other identification,
+# read once at start-up. Each has a 2.2 kΩ position to 3V3_MAIN and one to GND (R422-R429), none
+# fitted on this board. Read each pad twice, with the internal pull-up and then the pull-down
+# (20-60 kΩ, S32K3xx data sheet Rev. 14, Table 27): high both times = strapped high, low both
+# times = strapped low, following the pull = open. Three states per bit, 81 codes; all four open
+# is this board. `pull` below is the first of the two reads.
+BOARD_ID0:
+  function: GPIO
+  group: gpio
+  dir: in
+  pull: up
+  note: bit 0, on ball B15 (PTF9); R422 to 3V3_MAIN and R423 to GND, 2.2 kΩ positions, not fitted. The ball's other functions are eMIOS_2_CH[9], ADC0_MA[0] and EIRQ[17]
+BOARD_ID1:
+  function: GPIO
+  group: gpio
+  dir: in
+  pull: up
+  note: bit 1, on ball B17 (PTF10); R424 to 3V3_MAIN and R425 to GND, not fitted. The ball's other functions are eMIOS_2_CH[10], ADC0_MA[1] and EIRQ[18]
+BOARD_ID2:
+  function: GPIO
+  group: gpio
+  dir: in
+  pull: up
+  note: bit 2, on ball A17 (PTG11); R426 to 3V3_MAIN and R427 to GND, not fitted. The ball's only other function is EIRQ[27]
+BOARD_ID3:
+  function: GPIO
+  group: gpio
+  dir: in
+  pull: up
+  note: bit 3, on ball C16 (PTD25); R428 to 3V3_MAIN and R429 to GND, not fitted. The ball's only other function is eMIOS_1_CH[22]
 
 # System
 RESET_L:

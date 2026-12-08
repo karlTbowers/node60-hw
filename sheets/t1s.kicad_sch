@@ -7155,7 +7155,7 @@
 		)
 		(uuid "0ef31df1-6959-5a56-a168-858cef54a93c")
 	)
-	(text "DEC-031. Each pin reaches the MCU through a removable link (0R; 2.2k on WAKE_IN): WAKE_IN from R1 (output), WAKE_OUT to R2 (WKPU38),\nGPIO0 as LINK status (rev. D0, DEC-030) to F2 (EIRQ5, WKPU32). To isolate a pin from the MCU, remove its link;\nthe 10k then holds it low, as it was strapped before (R528 is not fitted: fit it then).\nWAKE_IN is in the VDDAU domain and must stay active-high with a pull-down only (a pull-up would feed the\nunpowered MCU pad while parked). Bus wake remains the only wake source in normal operation (DEC-007).\nR523 is 2.2k, not 0R: if the pin is driven high while the MCU is unpowered, it limits the current into the MCU pad to about 1.4 mA (NXP limit 3 mA)."
+	(text "DEC-031. Each pin reaches the MCU through a removable link (0R; 2.2k on WAKE_IN): WAKE_IN from R1 (output), WAKE_OUT to R2 (WKPU38),\nGPIO0 as LINK status (rev. D0, DEC-030) to H1 (EIRQ5, WKPU34). To isolate a pin from the MCU, remove its link;\nthe 10k then holds it low, as it was strapped before (R528 is not fitted: fit it then).\nWAKE_IN is in the VDDAU domain and must stay active-high with a pull-down only (a pull-up would feed the\nunpowered MCU pad while parked). Bus wake remains the only wake source in normal operation (DEC-007).\nR523 is 2.2k, not 0R: if the pin is driven high while the MCU is unpowered, it limits the current into the MCU pad to about 1.4 mA (NXP limit 3 mA)."
 		(exclude_from_sim no)
 		(at 307.34 314.96 0)
 		(effects

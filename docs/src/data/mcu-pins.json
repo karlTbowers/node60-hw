@@ -386,10 +386,13 @@
    "alternates": [
     "EIRQ[27]"
    ],
-   "net": null,
-   "connects": [],
+   "net": "BOARD_ID2",
+   "connects": [
+    "R426 2.2k to 3V3_MAIN, not fitted",
+    "R427 2.2k to GND, not fitted"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "GPIO"
   },
   {
    "ball": "B1",
@@ -543,6 +546,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -896,10 +903,13 @@
     "ADC0_MA[0]",
     "EIRQ[17]"
    ],
-   "net": null,
-   "connects": [],
+   "net": "BOARD_ID0",
+   "connects": [
+    "R422 2.2k to 3V3_MAIN, not fitted",
+    "R423 2.2k to GND, not fitted"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "GPIO"
   },
   {
    "ball": "B16",
@@ -1026,6 +1036,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -1102,10 +1116,13 @@
     "ADC0_MA[1]",
     "EIRQ[18]"
    ],
-   "net": null,
-   "connects": [],
+   "net": "BOARD_ID1",
+   "connects": [
+    "R424 2.2k to 3V3_MAIN, not fitted",
+    "R425 2.2k to GND, not fitted"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "GPIO"
   },
   {
    "ball": "C1",
@@ -1416,10 +1433,13 @@
    "alternates": [
     "eMIOS_1_CH[22]_X"
    ],
-   "net": null,
-   "connects": [],
+   "net": "BOARD_ID3",
+   "connects": [
+    "R428 2.2k to 3V3_MAIN, not fitted",
+    "R429 2.2k to GND, not fitted"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "GPIO"
   },
   {
    "ball": "C17",
@@ -1639,6 +1659,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -1898,6 +1922,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -2092,6 +2120,10 @@
     "R419 2.2k to I2C1_TEMP_SCL",
     "R420 2.2k to I2C1_TEMP_SDA",
     "R421 10k to JTAG_TDI, not fitted",
+    "R422 2.2k to BOARD_ID0, not fitted",
+    "R424 2.2k to BOARD_ID1, not fitted",
+    "R426 2.2k to BOARD_ID2, not fitted",
+    "R428 2.2k to BOARD_ID3, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -2422,12 +2454,10 @@
     "ADC2_S8",
     "WKPU[32]"
    ],
-   "net": "T1S_LINK_MCU",
-   "connects": [
-    "R527 0R to T1S_LINK"
-   ],
+   "net": null,
+   "connects": [],
    "externalPull": null,
-   "function": "GPIO"
+   "function": null
   },
   {
    "ball": "F3",
@@ -2930,6 +2960,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -3087,6 +3121,10 @@
     "R419 2.2k to I2C1_TEMP_SCL",
     "R420 2.2k to I2C1_TEMP_SDA",
     "R421 10k to JTAG_TDI, not fitted",
+    "R422 2.2k to BOARD_ID0, not fitted",
+    "R424 2.2k to BOARD_ID1, not fitted",
+    "R426 2.2k to BOARD_ID2, not fitted",
+    "R428 2.2k to BOARD_ID3, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -3240,6 +3278,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -3417,10 +3459,12 @@
     "OSC32K_EXTAL",
     "WKPU[34]"
    ],
-   "net": null,
-   "connects": [],
+   "net": "T1S_LINK_MCU",
+   "connects": [
+    "R527 0R to T1S_LINK"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "GPIO"
   },
   {
    "ball": "H2",
@@ -3530,6 +3574,10 @@
     "R419 2.2k to I2C1_TEMP_SCL",
     "R420 2.2k to I2C1_TEMP_SDA",
     "R421 10k to JTAG_TDI, not fitted",
+    "R422 2.2k to BOARD_ID0, not fitted",
+    "R424 2.2k to BOARD_ID1, not fitted",
+    "R426 2.2k to BOARD_ID2, not fitted",
+    "R428 2.2k to BOARD_ID3, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -3615,6 +3663,10 @@
     "R419 2.2k to I2C1_TEMP_SCL",
     "R420 2.2k to I2C1_TEMP_SDA",
     "R421 10k to JTAG_TDI, not fitted",
+    "R422 2.2k to BOARD_ID0, not fitted",
+    "R424 2.2k to BOARD_ID1, not fitted",
+    "R426 2.2k to BOARD_ID2, not fitted",
+    "R428 2.2k to BOARD_ID3, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -3951,6 +4003,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -4174,6 +4230,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -4363,6 +4423,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -4587,6 +4651,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -4833,6 +4901,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -5186,6 +5258,10 @@
     "R419 2.2k to I2C1_TEMP_SCL",
     "R420 2.2k to I2C1_TEMP_SDA",
     "R421 10k to JTAG_TDI, not fitted",
+    "R422 2.2k to BOARD_ID0, not fitted",
+    "R424 2.2k to BOARD_ID1, not fitted",
+    "R426 2.2k to BOARD_ID2, not fitted",
+    "R428 2.2k to BOARD_ID3, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -5313,10 +5389,12 @@
     "WKPU[13]",
     "ADC1_S12"
    ],
-   "net": null,
-   "connects": [],
+   "net": "UART4_SPARE_TX",
+   "connects": [
+    "TP428 test point"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "LPUART4_TX"
   },
   {
    "ball": "L1",
@@ -5544,6 +5622,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -5665,6 +5747,10 @@
     "R419 2.2k to I2C1_TEMP_SCL",
     "R420 2.2k to I2C1_TEMP_SDA",
     "R421 10k to JTAG_TDI, not fitted",
+    "R422 2.2k to BOARD_ID0, not fitted",
+    "R424 2.2k to BOARD_ID1, not fitted",
+    "R426 2.2k to BOARD_ID2, not fitted",
+    "R428 2.2k to BOARD_ID3, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -5856,6 +5942,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -6306,10 +6396,12 @@
     "LPUART4_RX",
     "ADC2_S20"
    ],
-   "net": null,
-   "connects": [],
+   "net": "UART4_SPARE_RX",
+   "connects": [
+    "TP429 test point"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "LPUART4_RX"
   },
   {
    "ball": "N1",
@@ -6437,6 +6529,10 @@
     "R419 2.2k to I2C1_TEMP_SCL",
     "R420 2.2k to I2C1_TEMP_SDA",
     "R421 10k to JTAG_TDI, not fitted",
+    "R422 2.2k to BOARD_ID0, not fitted",
+    "R424 2.2k to BOARD_ID1, not fitted",
+    "R426 2.2k to BOARD_ID2, not fitted",
+    "R428 2.2k to BOARD_ID3, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -6748,6 +6844,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -7130,6 +7230,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -7461,6 +7565,10 @@
     "R419 2.2k to I2C1_TEMP_SCL",
     "R420 2.2k to I2C1_TEMP_SDA",
     "R421 10k to JTAG_TDI, not fitted",
+    "R422 2.2k to BOARD_ID0, not fitted",
+    "R424 2.2k to BOARD_ID1, not fitted",
+    "R426 2.2k to BOARD_ID2, not fitted",
+    "R428 2.2k to BOARD_ID3, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -7589,6 +7697,10 @@
     "R419 2.2k to I2C1_TEMP_SCL",
     "R420 2.2k to I2C1_TEMP_SDA",
     "R421 10k to JTAG_TDI, not fitted",
+    "R422 2.2k to BOARD_ID0, not fitted",
+    "R424 2.2k to BOARD_ID1, not fitted",
+    "R426 2.2k to BOARD_ID2, not fitted",
+    "R428 2.2k to BOARD_ID3, not fitted",
     "R505 10k to RMII0_T1S_RX_ER",
     "R506 10k to T1S_MODE1",
     "R507 10k to MDIO0_T1S_MDIO",
@@ -7784,10 +7896,12 @@
     "eMIOS_2_CH[16]_X",
     "TRGMUX_OUT11"
    ],
-   "net": null,
-   "connects": [],
+   "net": "DEBUG_TRIG",
+   "connects": [
+    "TP426 test point"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "TRGMUX_OUT11"
   },
   {
    "ball": "T2",
@@ -7914,6 +8028,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -8196,6 +8314,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -8436,6 +8558,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -8732,6 +8858,10 @@
     "R305 51k to 1V5_CORE_FB",
     "R307 100k to 1V5_EN",
     "R405 10k to SWD_CLK",
+    "R423 2.2k to BOARD_ID0, not fitted",
+    "R425 2.2k to BOARD_ID1, not fitted",
+    "R427 2.2k to BOARD_ID2, not fitted",
+    "R429 2.2k to BOARD_ID3, not fitted",
     "R501 12.4k to T1S_RBIAS",
     "R509 10k to RMII0_T1S_CRS_DV",
     "R510 10k to RMII0_T1S_RXD0",
@@ -8867,10 +8997,12 @@
     "EIRQ[13]",
     "TRGMUX_IN0"
    ],
-   "net": null,
-   "connects": [],
+   "net": "DEBUG_CLKOUT",
+   "connects": [
+    "TP427 test point"
+   ],
    "externalPull": null,
-   "function": null
+   "function": "CLKOUT_RUN"
   },
   {
    "ball": "U3",
@@ -9405,8 +9537,11 @@
   {
    "kind": "LPUART",
    "name": "LPUART4",
-   "status": "available",
-   "used": {},
+   "status": "used",
+   "used": {
+    "LPUART4_TX": "K17",
+    "LPUART4_RX": "M17"
+   },
    "required": [
     "TX",
     "RX"
@@ -9416,7 +9551,7 @@
     "RTS"
    ],
    "example": {
-    "TX": "K17",
+    "TX": "L17",
     "RX": "E2"
    },
    "blockedBy": {},
@@ -9427,8 +9562,7 @@
      ],
      "free": [
       "E2",
-      "K16",
-      "M17"
+      "K16"
      ]
     },
     "TX": {
@@ -9436,7 +9570,6 @@
       "LPUART4_TX"
      ],
      "free": [
-      "K17",
       "L17"
      ]
     }
@@ -9733,7 +9866,7 @@
    ],
    "example": {
     "TX": "R15",
-    "RX": "G14"
+    "RX": "F2"
    },
    "blockedBy": {},
    "signals": {
@@ -9742,6 +9875,7 @@
       "LPUART12_RX"
      ],
      "free": [
+      "F2",
       "G14",
       "R14"
      ]
@@ -9827,8 +9961,7 @@
       "LPUART14_TX"
      ],
      "free": [
-      "J3",
-      "T1"
+      "J3"
      ]
     }
    }
@@ -9913,7 +10046,6 @@
       "P1",
       "P16",
       "T5",
-      "U2",
       "U5"
      ]
     },
@@ -10010,8 +10142,7 @@
       "LPSPI1_SOUT"
      ],
      "free": [
-      "F16",
-      "K17"
+      "F16"
      ]
     }
    }
@@ -10111,12 +10242,7 @@
     "PCS"
    ],
    "optional": [],
-   "example": {
-    "SCK": "M17",
-    "SIN": "E2",
-    "SOUT": "L17",
-    "PCS": "B3"
-   },
+   "example": {},
    "blockedBy": {},
    "signals": {
     "PCS": {
@@ -10145,9 +10271,7 @@
      "signals": [
       "LPSPI3_SCK"
      ],
-     "free": [
-      "M17"
-     ]
+     "free": []
     },
     "SIN": {
      "signals": [
@@ -10905,8 +11029,6 @@
     "A13",
     "B3",
     "B14",
-    "B15",
-    "B17",
     "E2",
     "F16",
     "F17",
@@ -10946,7 +11068,6 @@
     "ADC1_S9",
     "ADC1_S10",
     "ADC1_S11",
-    "ADC1_S12",
     "ADC1_S14",
     "ADC1_S15",
     "ADC1_S19",
@@ -10972,7 +11093,6 @@
     "K3",
     "K4",
     "K16",
-    "K17",
     "L9",
     "M7",
     "P7",
@@ -11012,7 +11132,6 @@
     "ADC2_S17",
     "ADC2_S18",
     "ADC2_S19",
-    "ADC2_S20",
     "ADC2_S21",
     "ADC2_S22",
     "ADC2_S23"
@@ -11028,12 +11147,12 @@
     "D12",
     "D13",
     "E17",
+    "F2",
     "G17",
     "H16",
     "J17",
     "L14",
     "L17",
-    "M17",
     "R15",
     "U14"
    ]
@@ -11070,16 +11189,15 @@
     "B14",
     "C11",
     "E2",
+    "F2",
     "H16",
     "H17",
     "J16",
     "J17",
     "K16",
-    "K17",
     "L3",
     "L4",
     "L17",
-    "M17",
     "N1",
     "P11",
     "P16",
@@ -11092,7 +11210,6 @@
     "T6",
     "T9",
     "T11",
-    "U2",
     "U3",
     "U5",
     "U8",
@@ -11139,7 +11256,6 @@
     "B8",
     "C3",
     "C10",
-    "C16",
     "D1",
     "D3",
     "D5",
@@ -11147,6 +11263,7 @@
     "D16",
     "E17",
     "F1",
+    "F2",
     "F16",
     "F17",
     "G1",
@@ -11154,7 +11271,6 @@
     "G9",
     "G14",
     "G17",
-    "H1",
     "H2",
     "H4",
     "H14",
@@ -11210,12 +11326,10 @@
     "R15",
     "R16",
     "R17",
-    "T1",
     "T5",
     "T6",
     "T9",
     "T15",
-    "U2",
     "U3",
     "U16"
    ]
@@ -11256,8 +11370,6 @@
     "A8",
     "B6",
     "B8",
-    "B15",
-    "B17",
     "C7",
     "C8",
     "C9",
@@ -11276,7 +11388,6 @@
     "F15",
     "G14",
     "G17",
-    "H1",
     "H11",
     "H12",
     "H14",
@@ -11313,7 +11424,6 @@
     "R14",
     "R15",
     "R16",
-    "T1",
     "T12",
     "T13",
     "U11",
@@ -11377,6 +11487,7 @@
     "E2",
     "E17",
     "F1",
+    "F2",
     "F4",
     "F10",
     "F11",
@@ -11388,7 +11499,6 @@
     "G3",
     "G12",
     "G17",
-    "H1",
     "H12",
     "H15",
     "H16",
@@ -11404,7 +11514,6 @@
     "K14",
     "K15",
     "K16",
-    "K17",
     "L2",
     "L3",
     "L4",
@@ -11426,7 +11535,6 @@
     "M11",
     "M15",
     "M16",
-    "M17",
     "N1",
     "N14",
     "N15",
@@ -11451,7 +11559,6 @@
     "R14",
     "R15",
     "R16",
-    "T1",
     "T5",
     "T9",
     "T11",
@@ -11510,13 +11617,10 @@
     "A2",
     "A6",
     "A13",
-    "A17",
     "B3",
     "B6",
     "B7",
     "B14",
-    "B15",
-    "B17",
     "C7",
     "C8",
     "C9",
@@ -11528,6 +11632,7 @@
     "E2",
     "E17",
     "F1",
+    "F2",
     "F4",
     "F15",
     "F16",
@@ -11536,7 +11641,6 @@
     "G3",
     "G4",
     "G17",
-    "H1",
     "H2",
     "H3",
     "H4",
@@ -11553,7 +11657,6 @@
     "K7",
     "K15",
     "K16",
-    "K17",
     "L3",
     "L4",
     "L6",
@@ -11591,7 +11694,6 @@
     "T13",
     "T14",
     "T15",
-    "U2",
     "U3",
     "U5",
     "U8",
@@ -11614,15 +11716,14 @@
     "WKPU[10]",
     "WKPU[11]",
     "WKPU[12]",
-    "WKPU[13]",
     "WKPU[14]",
     "WKPU[15]",
     "WKPU[18]",
     "WKPU[21]",
     "WKPU[23]",
     "WKPU[30]",
+    "WKPU[32]",
     "WKPU[33]",
-    "WKPU[34]",
     "WKPU[35]",
     "WKPU[36]",
     "WKPU[40]",
@@ -11653,15 +11754,14 @@
     "D8",
     "D11",
     "E17",
+    "F2",
     "F16",
     "F17",
-    "H1",
     "H16",
     "H17",
     "J16",
     "K15",
     "K16",
-    "K17",
     "L2",
     "L3",
     "L14",
@@ -11818,9 +11918,10 @@
   {
    "kind": "TRGMUX",
    "name": "TRGMUX",
-   "used": [],
+   "used": [
+    "TRGMUX_OUT11"
+   ],
    "free": [
-    "TRGMUX_IN0",
     "TRGMUX_IN1",
     "TRGMUX_IN2",
     "TRGMUX_IN3",
@@ -11836,7 +11937,6 @@
     "TRGMUX_OUT3",
     "TRGMUX_OUT4",
     "TRGMUX_OUT8",
-    "TRGMUX_OUT11",
     "TRGMUX_OUT13",
     "TRGMUX_OUT14",
     "TRGMUX_OUT15"
@@ -11853,11 +11953,9 @@
     "N1",
     "P1",
     "R15",
-    "T1",
     "T9",
     "T11",
     "T15",
-    "U2",
     "U3",
     "U5",
     "U9",
