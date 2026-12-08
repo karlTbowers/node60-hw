@@ -1,0 +1,7 @@
+{
+ "about": "U501 COL (pin 2) to GND through R529 (0R), user 2026-12-07. R529 stands south of R514, pad 1 (T1S_COL) east toward U501. The line leaves pin 2 west, steps 0.3 mm north between TXD1's via and R515's INH pad, and runs into R529; R529's ground pad joins R514's ground pad and its via, 1.7 mm north.",
+ "tracks": [
+  {"net": "/T1S/T1S_COL", "layer": "B.Cu", "w": 0.15, "pts": [[153.55, 39.75], [152.95, 39.75], [152.65, 39.45], [151.275, 39.45]]},
+  {"net": "GND", "layer": "B.Cu", "w": 0.2, "pts": [[150.365, 39.45], [150.365, 37.725]]}
+ ]
+}
