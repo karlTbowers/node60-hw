@@ -66,8 +66,13 @@ What moves the price:
 
 The 250 × 160 mm quotes of 2026-11-01 (6 layers, 1/2 oz, 2.0 mm, 0.2 mm vias, about $289) are in <Ref id="DEC-023" />. They aren't directly comparable with these: the selections were not all recorded.
 
-<Aside type="caution" title="Open: outer copper weight">
-These quotes use 1 oz outer copper, the board's current KiCad stackup. Handbook chapter 05 asks for 2 oz outer copper on high-current paths. JLCPCB offers 2 oz outer on multilayer boards, but its minimum track and space at 2 oz is 0.15 / 0.15 mm (<Ref id="S35" />), against the 0.10 mm the board's rules allow for the 0.8 mm BGA escape. Not decided here.
+<Aside type="note" title="Copper weight per layer, and why">
+Handbook v0.13.0 (2026-12-09) asks for copper weight to be chosen per layer and recorded with its reason; until then it asked for 2 oz outer copper on high-current paths.
+
+- **Outer layers (F.Cu, B.Cu): 1 oz.** They carry the finest copper on the board: the 0.8 mm BGA escape under U401 needs 0.10 mm track and space (300 mm of 0.10 mm track on B.Cu), and JLCPCB's minimum at 2 oz is 0.15 / 0.15 mm (<Ref id="S35" />). The outer layers still carry current, the six outputs above all (0.84 to 0.94 mΩ each from switch to connector at 85 °C), as wide pours.
+- **Inner layers (In1 to In4): 2 oz.** In1 and In4 are the ground planes; In2 and In3 hold the battery pours, which is where the supply current runs (VBAT_PROT loses 0.667 W in the copper with all three switches at 20 A, 85 °C). Nothing on them is finer than 0.15 mm.
+
+Figures from `placement/2026-11-12-route/measure_paths.sh` on the board of 2026-12-08.
 </Aside>
 
 ## Quote form selections

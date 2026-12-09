@@ -3,7 +3,7 @@ id: DEC-018
 title: One LPSPI bus per TPS2HCS08A-Q1 output switch
 status: accepted
 date: 2026-10-30
-revision: B
+revision: C
 page: subsystems/outputs
 requirements: [REQ-OUT-001, REQ-OUT-002, REQ-SAF-001, REQ-FW-001]
 parts: [TPS2HCS08AQPWPRQ1, S32K344EHT1MMMST]
@@ -31,7 +31,7 @@ Rev A drove all three TPS2HCS08A-Q1 switches from one LPSPI4 daisy chain (DEC-00
 
 - U601 keeps the Rev A LPSPI4 balls. LPSPI5 and LPSPI3 were chosen because their balls cluster near LPSPI4 at the top-right of the package, and each has PCS0 on a free ball.
 - Net names follow the bus, instance and switch: `SPI4_SWITCH1_*`, `SPI5_SWITCH2_*`, `SPI3_SWITCH3_*`. The output-switch sheet, which is placed three times, now exposes generic `SDI`, `SDO`, `SCK` and `CS_L` ports.
-- **SPI settings** (data sheet §8.3.3 and §6.6 SPI Timing Requirements): SDI is latched on the falling SCLK edge and SDO shifts on the rising edge, which is mode 1 (CPOL 0, CPHA 1). SCLK is 8 MHz maximum. With CRC on, every frame is 32 bits. CS setup and hold are 45 ns minimum each.
+- **SPI settings** (data sheet §8.3.3 and §6.6 SPI Timing Requirements): SDI is latched on the falling SCLK edge and SDO shifts on the rising edge, which is mode 1 (CPOL 0, CPHA 1). **SCLK is 5 MHz, and 6 MHz at most (rev. C, user, 2026-12-09).** The switch itself takes 8 MHz, but a read cannot: half a clock period has to cover the switch's SDO delay (30 ns), the MCU's input setup (36 ns: these pins take the "Controller_10Mbps" rows of the S32K3xx data sheet's LPSPI table, Rev. 14) and 3 ns of clock duty error, 69 ns before any copper, against 62.5 ns at 8 MHz. With the routed lengths (166 to 362 mm one way) the highest clock with every worst-case margin positive is 6.3 MHz on LPSPI4, 6.5 MHz on LPSPI5 and 6.8 MHz on LPSPI3; at 5 MHz every bus has 21 ns or more (`reviews/2026-12-09-pre-order/`). With CRC on, every frame is 32 bits. CS setup and hold are 45 ns minimum each, and CS stays high for 500 ns at least between frames.
 - **SPI watchdog on, limp-home to off.** Firmware sets WD_EN = 1 and WD_TO = 400 ms, and sets the CHx_LH_IN bits so that both channels are off in LIMP_HOME (version A, §8.3.7). If a bus or the firmware stops talking to a switch, that switch turns both of its outputs off and pulls FLT low. The other two switches keep running.
 
 ## Failure behaviour compared
@@ -46,6 +46,6 @@ Rev A drove all three TPS2HCS08A-Q1 switches from one LPSPI4 daisy chain (DEC-00
 
 - **Schematic:** 8 more U401 balls are used (A15, A16, B13, G16 on PTD; E14, E15, F14, G15 on PTF). The nets `SPI4_SWITCH_CHAIN1` and `SPI4_SWITCH_CHAIN2` are gone. The CS lines rely on each switch's internal pull-up to VDD through reset, as in Rev A. Every line of all three buses has an MCU-side test point: TP403–TP406 (SPI4), TP413–TP416 (SPI5) and TP417–TP420 (SPI3). Each switch's SDO also has one on its own page (TP603, TP703, TP803).
 - **Pin audit:** U401's pin plan changed, so GATE-MCU-01 was re-run for the eight new balls (IBIS and BSDL cross-check). The user signed it off on 2026-10-30.
-- **Firmware (Zephyr):** one `nxp,lpspi` node per bus, each with the switch as its child at `reg = <0>` (native PCS0, no `cs-gpios`), `spi-max-frequency` ≤ 8 MHz, and `pcs-sck-delay` / `sck-pcs-delay` ≥ 45 ns. One out-of-tree TPS2HCS08A driver with three instances. Each instance owns its FLT/WAKE interrupt, SNS ADC channel and NTC. A periodic task services every switch well inside the 400 ms watchdog window.
-- **Verification:** GATE-OUT-02 now injects faults per bus (open SDO, stuck SDO, missing CS, firmware stall → watchdog limp-home off) and checks that the other two switches are unaffected.
+- **Firmware (Zephyr):** one `nxp,lpspi` node per bus, each with the switch as its child at `reg = <0>` (native PCS0, no `cs-gpios`), `spi-max-frequency` 5 MHz (6 MHz at most, rev. C), `pcs-sck-delay` / `sck-pcs-delay` ≥ 45 ns, and 500 ns at least between frames. One out-of-tree TPS2HCS08A driver with three instances. Each instance owns its FLT/WAKE interrupt, SNS ADC channel and NTC. A periodic task services every switch well inside the 400 ms watchdog window.
+- **Verification:** GATE-OUT-02 measures the read margin per bus at the working clock (SDO at the MCU's ball against the 36 ns setup; rev. C) and injects faults per bus (open SDO, stuck SDO, missing CS, firmware stall → watchdog limp-home off) and checks that the other two switches are unaffected.
 - **Cost:** no added parts. Two more LPSPI instances and their balls, which were free.

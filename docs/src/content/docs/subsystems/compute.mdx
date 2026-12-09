@@ -13,7 +13,7 @@ The 257-ball S32K344 owns commands, telemetry, diagnostics, network policy, even
 | Interface | Allocation | Design note |
 |---|---|---|
 | RMII + MDIO | LAN8670D0-E/LMXVAO | 50 MHz reference; MDC/MDIO management; T1S_IRQ_L interrupt |
-| LPSPI4 / LPSPI5 / LPSPI3 | One TPS2HCS08A each: U601 / U701 / U801 | Separate buses, native PCS0 chip selects; mode 1, ≤ 8 MHz, CRC enabled (<Ref id="DEC-018" />) |
+| LPSPI4 / LPSPI5 / LPSPI3 | One TPS2HCS08A each: U601 / U701 / U801 | Separate buses, native PCS0 chip selects; mode 1, 5 MHz (6 MHz at most), CRC enabled (<Ref id="DEC-018" />) |
 | LPSPI2 | IS25LP032D-JNLA3 diagnostic flash | Standard SPI mode 0 or 3; dedicated chip select; switched 3.3 V rail |
 | ADC | 3 × shared SNS + VBAT_RAW + 4 × NTC | Eight ADC inputs baseline; INA228 current and TMP175 temperature need no MCU ADC channels |
 | LPI2C | INA228A-Q1 total-rail monitor on LPI2C0; TMP175-Q1 temperature sensor on LPI2C1 | One bus per sensor (DEC-028); standard or fast mode is sufficient |
@@ -34,7 +34,7 @@ The whole U401 pin plan was checked against upstream Zephyr's S32K344 devicetree
 | Interrupt inputs | `nxp,siul2-gpio` routes pin interrupts through a fixed pin-to-EIRQ table; two pins on the same EIRQ line can't both interrupt | All seven interrupt pins are in the table, on separate lines: PTE0/1/2 → EIRQ 0/1/2, PTA16 → 4, PTE6 → 6, PTA30 → 7, PTA15 → 23 (`T1S_IRQ_L` was on PTA9, EIRQ 17, until 2026-12-03 and on PTE8, EIRQ 7, until 2026-12-07; PTA30 also has a wake-up input, DEC-031) |
 | ADC | `nxp,s32-adc-sar` serves one channel group (precision, standard or external) per ADC instance | ADC1 (3 × SNS) and ADC2 (BATT_MON, 4 × NTC) use precision channels only; ADC0 is free |
 | SPI chip selects | `nxp,lpspi` drives a native PCS when the device's `reg` matches it; otherwise it needs `cs-gpios` | Switches and flash each on PCS0 of their own LPSPI |
-| SPI timing | Frame size and CS delays are per device in devicetree | TPS2HCS08A: mode 1, 32-bit frames, ≤ 8 MHz, `pcs-sck-delay` / `sck-pcs-delay` ≥ 45 ns |
+| SPI timing | Frame size and CS delays are per device in devicetree | TPS2HCS08A: mode 1, 32-bit frames, 5 MHz (6 MHz at most; the MCU's read setup sets it, not the switch's 8 MHz), `pcs-sck-delay` / `sck-pcs-delay` ≥ 45 ns |
 | T1S | `nxp,s32-gmac` + `microchip,t1s-phy` (LAN8670 rev. D0 supported, PLCA) | RMII and MDIO on the EMAC balls; the PHY reset is shared with RESET_L, so no `reset-gpios` |
 | Console and debug | `nxp,lpuart`; west's `jlink` runner (`--device=S32K344`), the default on Zephyr's own S32K344 board | LPUART0 on TP401/TP402; SWD, SWO and `RESET_L` on J401 for the J-Link (SEGGER asks for the reset pin to be connected). A spare LPUART4 is on TP428/TP429 for bring-up, off by default. Both UARTs are also on the top-side header J402, LPUART0 with `hw-flow-control` available (RTS on B14, CTS on A13) |
 | Parked state | No S32K3 standby support in Zephyr | Not needed: the MCU is unpowered when parked |

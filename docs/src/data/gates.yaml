@@ -128,7 +128,7 @@
 - id: GATE-OUT-02
   title: SPI robustness
   group: freeze
-  evidence: Per bus (LPSPI4/5/3, DEC-018) — CRC, reset, timeout, stuck or open SDO, missing CS, readback, and SPI-watchdog limp-home (firmware stall turns that switch's outputs off); the other two switches stay controllable throughout
+  evidence: Per bus (LPSPI4/5/3, DEC-018) — read margin at the working clock (SDO at the MCU ball against the 36 ns input setup; 5 MHz, 6 MHz at most), CRC, reset, timeout, stuck or open SDO, missing CS, readback, and SPI-watchdog limp-home (firmware stall turns that switch's outputs off); the other two switches stay controllable throughout
   blocks: Control
   status: open
   page: subsystems/outputs

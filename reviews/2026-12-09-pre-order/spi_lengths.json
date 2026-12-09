@@ -1,0 +1,620 @@
+{
+ "SPI4 -> U601 (outputs 1-2)": {
+  "SCK": {
+   "mm": 362.2,
+   "ps": 2461,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 74.41,
+    "via": 2.42,
+    "In2.Cu": 285.32
+   },
+   "driver_to_resistor_mm": 4.17,
+   "other_copper_mm": 0.0,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI4_SWITCH1_SCK_MCU",
+     "from": "U401.D15",
+     "to": "R409.1",
+     "mm": 4.17,
+     "ps": 25.0,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 4.17
+     },
+     "net_copper_mm": 4.17
+    },
+    {
+     "net": "/SPI4_SWITCH1_SCK",
+     "from": "R409.2",
+     "to": "U601.16",
+     "mm": 357.98,
+     "ps": 2435.7,
+     "vias": 2,
+     "layers": {
+      "via": 2.42,
+      "In2.Cu": 285.32,
+      "B.Cu": 70.24
+     },
+     "net_copper_mm": 355.56
+    }
+   ]
+  },
+  "MOSI": {
+   "mm": 377.3,
+   "ps": 2550,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 90.91,
+    "via": 2.42,
+    "In2.Cu": 283.99
+   },
+   "driver_to_resistor_mm": 4.32,
+   "other_copper_mm": 0.0,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI4_SWITCH1_MOSI_MCU",
+     "from": "U401.C15",
+     "to": "R410.1",
+     "mm": 4.32,
+     "ps": 25.9,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 4.32
+     },
+     "net_copper_mm": 4.32
+    },
+    {
+     "net": "/SPI4_SWITCH1_MOSI",
+     "from": "R410.2",
+     "to": "U601.13",
+     "mm": 373.0,
+     "ps": 2524.4,
+     "vias": 2,
+     "layers": {
+      "via": 2.42,
+      "In2.Cu": 283.99,
+      "B.Cu": 86.59
+     },
+     "net_copper_mm": 370.58
+    }
+   ]
+  },
+  "CS": {
+   "mm": 363.5,
+   "ps": 2469,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 75.39,
+    "via": 2.42,
+    "In2.Cu": 285.69
+   },
+   "driver_to_resistor_mm": 2.18,
+   "other_copper_mm": 0.8,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI4_SWITCH1_CS_L_MCU",
+     "from": "U401.A14",
+     "to": "R411.1",
+     "mm": 2.18,
+     "ps": 13.1,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 2.18
+     },
+     "net_copper_mm": 2.21
+    },
+    {
+     "net": "/SPI4_SWITCH1_CS_L",
+     "from": "R411.2",
+     "to": "U601.15",
+     "mm": 361.32,
+     "ps": 2456.0,
+     "vias": 2,
+     "layers": {
+      "via": 2.42,
+      "In2.Cu": 285.69,
+      "B.Cu": 73.21
+     },
+     "net_copper_mm": 359.65
+    }
+   ]
+  },
+  "MISO": {
+   "mm": 369.1,
+   "ps": 2499,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 84.14,
+    "via": 2.42,
+    "In2.Cu": 282.52
+   },
+   "driver_to_resistor_mm": 1.52,
+   "other_copper_mm": 0.1,
+   "parts": [
+    {
+     "net": "/Outputs 1-2/SW_SDO",
+     "from": "U601.14",
+     "to": "R608.1",
+     "mm": 1.52,
+     "ps": 9.1,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 1.52
+     },
+     "net_copper_mm": 1.61
+    },
+    {
+     "net": "/SPI4_SWITCH1_MISO",
+     "from": "R608.2",
+     "to": "U401.C17",
+     "mm": 367.56,
+     "ps": 2490.3,
+     "vias": 2,
+     "layers": {
+      "B.Cu": 82.62,
+      "via": 2.42,
+      "In2.Cu": 282.52
+     },
+     "net_copper_mm": 365.14
+    }
+   ]
+  },
+  "round_trip_ps": 4960,
+  "sck_minus_mosi_ps": -89
+ },
+ "SPI5 -> U701 (outputs 3-4)": {
+  "SCK": {
+   "mm": 286.8,
+   "ps": 1938,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 69.72,
+    "via": 2.42,
+    "In2.Cu": 214.65,
+    "join": 0.0
+   },
+   "driver_to_resistor_mm": 2.8,
+   "other_copper_mm": 0.0,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI5_SWITCH2_SCK_MCU",
+     "from": "U401.A16",
+     "to": "R412.1",
+     "mm": 2.8,
+     "ps": 16.8,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 2.8
+     },
+     "net_copper_mm": 2.8
+    },
+    {
+     "net": "/SPI5_SWITCH2_SCK",
+     "from": "R412.2",
+     "to": "U701.16",
+     "mm": 283.99,
+     "ps": 1921.0,
+     "vias": 2,
+     "layers": {
+      "via": 2.42,
+      "In2.Cu": 214.65,
+      "B.Cu": 66.92,
+      "join": 0.0
+     },
+     "net_copper_mm": 281.57
+    }
+   ]
+  },
+  "MOSI": {
+   "mm": 297.2,
+   "ps": 1997,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 84.02,
+    "via": 2.42,
+    "In2.Cu": 210.81,
+    "join": 0.0
+   },
+   "driver_to_resistor_mm": 1.95,
+   "other_copper_mm": 0.9,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI5_SWITCH2_MOSI_MCU",
+     "from": "U401.A15",
+     "to": "R413.1",
+     "mm": 1.95,
+     "ps": 11.7,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 1.95
+     },
+     "net_copper_mm": 2.34
+    },
+    {
+     "net": "/SPI5_SWITCH2_MOSI",
+     "from": "R413.2",
+     "to": "U701.13",
+     "mm": 295.3,
+     "ps": 1985.0,
+     "vias": 2,
+     "layers": {
+      "via": 2.42,
+      "In2.Cu": 210.81,
+      "B.Cu": 82.07,
+      "join": 0.0
+     },
+     "net_copper_mm": 293.38
+    }
+   ]
+  },
+  "CS": {
+   "mm": 297.6,
+   "ps": 2005,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 77.59,
+    "via": 2.42,
+    "join": 0.1,
+    "In2.Cu": 217.45
+   },
+   "driver_to_resistor_mm": 3.15,
+   "other_copper_mm": 0.9,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI5_SWITCH2_CS_L_MCU",
+     "from": "U401.G16",
+     "to": "R414.1",
+     "mm": 3.15,
+     "ps": 18.9,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 3.15
+     },
+     "net_copper_mm": 3.24
+    },
+    {
+     "net": "/SPI5_SWITCH2_CS_L",
+     "from": "R414.2",
+     "to": "U701.15",
+     "mm": 294.41,
+     "ps": 1986.4,
+     "vias": 2,
+     "layers": {
+      "via": 2.42,
+      "join": 0.1,
+      "In2.Cu": 217.45,
+      "B.Cu": 74.44
+     },
+     "net_copper_mm": 292.74
+    }
+   ]
+  },
+  "MISO": {
+   "mm": 293.8,
+   "ps": 1974,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 81.91,
+    "via": 2.42,
+    "In2.Cu": 209.43,
+    "join": 0.0
+   },
+   "driver_to_resistor_mm": 1.47,
+   "other_copper_mm": 0.5,
+   "parts": [
+    {
+     "net": "/Outputs 3-4/SW_SDO",
+     "from": "U701.14",
+     "to": "R708.1",
+     "mm": 1.47,
+     "ps": 8.8,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 1.47
+     },
+     "net_copper_mm": 1.86
+    },
+    {
+     "net": "/SPI5_SWITCH2_MISO",
+     "from": "R708.2",
+     "to": "U401.B13",
+     "mm": 292.3,
+     "ps": 1965.6,
+     "vias": 2,
+     "layers": {
+      "B.Cu": 80.44,
+      "via": 2.42,
+      "In2.Cu": 209.43,
+      "join": 0.0
+     },
+     "net_copper_mm": 289.96
+    }
+   ]
+  },
+  "round_trip_ps": 3912,
+  "sck_minus_mosi_ps": -59
+ },
+ "SPI3 -> U801 (outputs 5-6)": {
+  "SCK": {
+   "mm": 165.7,
+   "ps": 1111,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 49.01,
+    "via": 2.42,
+    "In2.Cu": 114.25
+   },
+   "driver_to_resistor_mm": 6.92,
+   "other_copper_mm": 0.2,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI3_SWITCH3_SCK_MCU",
+     "from": "U401.E14",
+     "to": "R415.1",
+     "mm": 6.92,
+     "ps": 41.5,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 6.92
+     },
+     "net_copper_mm": 7.16
+    },
+    {
+     "net": "/SPI3_SWITCH3_SCK",
+     "from": "R415.2",
+     "to": "U801.16",
+     "mm": 158.76,
+     "ps": 1069.3,
+     "vias": 2,
+     "layers": {
+      "via": 2.42,
+      "In2.Cu": 114.25,
+      "B.Cu": 42.09
+     },
+     "net_copper_mm": 156.34
+    }
+   ]
+  },
+  "MOSI": {
+   "mm": 178.1,
+   "ps": 1182,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 65.08,
+    "via": 2.42,
+    "In2.Cu": 110.61
+   },
+   "driver_to_resistor_mm": 4.69,
+   "other_copper_mm": 0.1,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI3_SWITCH3_MOSI_MCU",
+     "from": "U401.F14",
+     "to": "R416.1",
+     "mm": 4.69,
+     "ps": 28.1,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 4.69
+     },
+     "net_copper_mm": 4.83
+    },
+    {
+     "net": "/SPI3_SWITCH3_MOSI",
+     "from": "R416.2",
+     "to": "U801.13",
+     "mm": 173.42,
+     "ps": 1153.6,
+     "vias": 2,
+     "layers": {
+      "via": 2.42,
+      "In2.Cu": 110.61,
+      "B.Cu": 60.39
+     },
+     "net_copper_mm": 171.0
+    }
+   ]
+  },
+  "CS": {
+   "mm": 174.4,
+   "ps": 1163,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 58.21,
+    "via": 2.42,
+    "join": 0.1,
+    "In2.Cu": 113.72
+   },
+   "driver_to_resistor_mm": 4.65,
+   "other_copper_mm": 0.1,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI3_SWITCH3_CS_L_MCU",
+     "from": "U401.G15",
+     "to": "R417.1",
+     "mm": 4.65,
+     "ps": 27.9,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 4.65
+     },
+     "net_copper_mm": 4.65
+    },
+    {
+     "net": "/SPI3_SWITCH3_CS_L",
+     "from": "R417.2",
+     "to": "U801.15",
+     "mm": 169.79,
+     "ps": 1135.0,
+     "vias": 2,
+     "layers": {
+      "via": 2.42,
+      "join": 0.1,
+      "In2.Cu": 113.72,
+      "B.Cu": 53.56
+     },
+     "net_copper_mm": 167.37
+    }
+   ]
+  },
+  "MISO": {
+   "mm": 171.8,
+   "ps": 1140,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 62.73,
+    "via": 2.42,
+    "In2.Cu": 106.64,
+    "join": 0.0
+   },
+   "driver_to_resistor_mm": 1.67,
+   "other_copper_mm": 0.2,
+   "parts": [
+    {
+     "net": "/Outputs 5-6/SW_SDO",
+     "from": "U801.14",
+     "to": "R808.1",
+     "mm": 1.67,
+     "ps": 10.0,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 1.67
+     },
+     "net_copper_mm": 1.78
+    },
+    {
+     "net": "/SPI3_SWITCH3_MISO",
+     "from": "R808.2",
+     "to": "U401.E15",
+     "mm": 170.13,
+     "ps": 1129.8,
+     "vias": 2,
+     "layers": {
+      "B.Cu": 61.06,
+      "via": 2.42,
+      "In2.Cu": 106.64,
+      "join": 0.0
+     },
+     "net_copper_mm": 167.81
+    }
+   ]
+  },
+  "round_trip_ps": 2251,
+  "sck_minus_mosi_ps": -71
+ },
+ "SPI2 -> U402 (flash)": {
+  "SCK": {
+   "mm": 7.6,
+   "ps": 45,
+   "vias": 0,
+   "layers": {
+    "B.Cu": 7.56
+   },
+   "driver_to_resistor_mm": 4.68,
+   "other_copper_mm": 3.4,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI2_FLASH_SCK_MCU",
+     "from": "U401.D2",
+     "to": "R418.1",
+     "mm": 4.68,
+     "ps": 28.1,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 4.68
+     },
+     "net_copper_mm": 4.75
+    },
+    {
+     "net": "/MCU and NVM/SPI2_FLASH_SCK",
+     "from": "R418.2",
+     "to": "U402.6",
+     "mm": 2.88,
+     "ps": 17.3,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 2.88
+     },
+     "net_copper_mm": 6.24
+    }
+   ]
+  },
+  "MOSI": {
+   "mm": 6.3,
+   "ps": 38,
+   "vias": 0,
+   "layers": {
+    "B.Cu": 6.32
+   },
+   "driver_to_resistor_mm": null,
+   "other_copper_mm": 3.3,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI2_FLASH_MOSI",
+     "from": "U401.C6",
+     "to": "U402.5",
+     "mm": 6.32,
+     "ps": 37.9,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 6.32
+     },
+     "net_copper_mm": 9.64
+    }
+   ]
+  },
+  "CS": {
+   "mm": 17.6,
+   "ps": 105,
+   "vias": 0,
+   "layers": {
+    "B.Cu": 17.55,
+    "join": 0.0
+   },
+   "driver_to_resistor_mm": null,
+   "other_copper_mm": 1.8,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI2_FLASH_CS_L",
+     "from": "U401.E1",
+     "to": "U402.1",
+     "mm": 17.55,
+     "ps": 105.3,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 17.55,
+      "join": 0.0
+     },
+     "net_copper_mm": 19.35
+    }
+   ]
+  },
+  "MISO": {
+   "mm": 13.7,
+   "ps": 82,
+   "vias": 0,
+   "layers": {
+    "B.Cu": 13.74
+   },
+   "driver_to_resistor_mm": null,
+   "other_copper_mm": 0.2,
+   "parts": [
+    {
+     "net": "/MCU and NVM/SPI2_FLASH_MISO",
+     "from": "U402.2",
+     "to": "U401.C2",
+     "mm": 13.74,
+     "ps": 82.4,
+     "vias": 0,
+     "layers": {
+      "B.Cu": 13.74
+     },
+     "net_copper_mm": 13.9
+    }
+   ]
+  },
+  "round_trip_ps": 127,
+  "sck_minus_mosi_ps": 7
+ }
+}

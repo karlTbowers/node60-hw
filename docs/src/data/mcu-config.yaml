@@ -124,7 +124,8 @@ T1S_WAKE_IN_MCU:
 # Channel map (D31, 2026-11-06: the switches are turned 180° on the board, so each switch's
 # channels swap outputs): OUT1/OUT3/OUT5 are channel 2 of U601/U701/U801, OUT2/OUT4/OUT6 channel 1.
 # Connectors are unchanged (OUT1 = J904 ... OUT6 = J909).
-# SPI mode 1 (CPOL 0, CPHA 1), 8 MHz maximum, 32-bit frames with CRC. Zephyr: one
+# SPI mode 1 (CPOL 0, CPHA 1), 5 MHz working clock and 6 MHz at most (DEC-018 rev. C, 2026-12-09: the switch
+# takes 8 MHz, a read back to these LPSPI pins does not), 32-bit frames with CRC. Zephyr: one
 # `nxp,lpspi` node per bus, the switch as its child at reg = <0> (native PCS0).
 # Series resistors (2026-11-13): SCK, MOSI and CS_L leave U401 through 33 Ω (R409-R417), so the ball's net is
 # <line>_MCU; MISO comes through 33 Ω at the switch (R608/R708/R808). Pad drive is not set here yet: NXP gives its
