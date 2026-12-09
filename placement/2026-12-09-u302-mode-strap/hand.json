@@ -1,0 +1,19 @@
+{
+ "about": "U302 MODE/SYNC (pin 13) on a strap, user 2026-12-09. R313 (2.2k to 3V3_MAIN, fitted: forced PWM) and R314 (2.2k to GND, not fitted: auto mode) stand side by side north-east of U302 on B.Cu, 1.2 mm apart, east of U302's reference text (the user's silkscreen, x 106.45 to 108.15, not moved) and north of the GND via at (109.95, 44.95). Their MODE pads are south and joined; each north pad has a via in it (GND, and 3V3_MAIN into the In3 plane). Pin 13's old track to its GND via and that via at (107.5, 47.45) go; the line leaves the pin east, runs north at x 107.55 between U302 and R310 (under the reference text, under solder mask), then north-east to R314: 5.9 mm.",
+ "moves": {
+  "R314": {"x": 108.75, "y": 43.7, "p1": "S", "side": "B"},
+  "R313": {"x": 109.95, "y": 43.7, "p1": "N", "side": "B"}
+ },
+ "delete": [
+  {"seg": [106.55, 47.5, 107.45, 47.5]},
+  {"seg": [107.45, 47.5, 107.5, 47.45]},
+  {"via": [107.5, 47.45]}
+ ],
+ "tracks": [
+  {"net": "3V3_MAIN_MODE", "layer": "B.Cu", "w": 0.2, "pts": [[106.55, 47.5], [107.3, 47.5], [107.55, 47.25], [107.55, 46.4], [108.75, 45.2], [108.75, 44.155], [109.95, 44.155]]}
+ ],
+ "vias": [
+  {"net": "GND", "x": 108.75, "y": 43.245, "d": 0.45, "drill": 0.25},
+  {"net": "3V3_MAIN", "x": 109.95, "y": 43.245, "d": 0.45, "drill": 0.25}
+ ]
+}

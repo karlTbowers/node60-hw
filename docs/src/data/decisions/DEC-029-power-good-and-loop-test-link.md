@@ -50,7 +50,7 @@ High means the rail is in regulation.
 - **`3V3_MAIN_PG` is not a brown-out warning.** U302 pulls PG low below 89 to 94.2 % of 3.3 V (2.94 to 3.11 V); the TPS3702 resets the MCU at 3.10 V, at or before that point. Firmware can see this line low only on overvoltage (PG trips at 104 to 111 %, the supervisor at 3.50 V) or at start-up. Its main use is on the bench, at TP309.
 - **`1V5_CORE_PG` is informative.** U303 pulls PG low below 87 to 93 % or above 107 to 113 % of 1.5 V, during soft start and in thermal shutdown. With its input under 2 V the pin is undefined and may read high through the pull-up.
 - **The 10 Ω resistor shifts the output.** On the fixed variant VOUT/FB also feeds the internal LDO that powers the control circuits once the output is above 3.15 V (7.3.4). The data sheet gives that current only when not switching (4.2 µA typical), so the shift at 2.2 MHz is unknown until measured: every 1 mA through 10 Ω raises `3V3_MAIN` by 10 mV. Check the rail against the supervisor's 3.50 V limit before trusting a measurement, and fit 0 Ω again afterwards.
-- **Measure in PWM.** MODE/SYNC is grounded (auto mode), so at light load the part runs in PFM and a Bode plot means nothing there. Load the rail above the PFM range.
+- **Measure in PWM.** Since 2026-12-09 MODE/SYNC is strapped high through R313 (forced PWM), so the part is in PWM at any load. Until then it was grounded (auto mode); with the strap moved to R314 it is again, and at light load the part then runs in PFM, where a Bode plot means nothing: load the rail above the PFM range.
 
 ## Consequences
 

@@ -6652,6 +6652,243 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "DropOut_Resistor:AC0402JR-072K2L"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "R"
+				(at 2.54 2.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Value" "2.2k"
+				(at 2.54 0.953 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Yageo AC thick film chip resistor, 2.2 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "Yageo"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "MPN" "AC0402JR-072K2L"
+				(at 2.54 -2.794 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1 1)
+					)
+					(justify left)
+				)
+			)
+			(property "DigiKey_PN" "YAG3536CT-ND"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Mouser_PN" "603-AC0402JR-072K2L"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Tolerance" "±5%"
+				(at 2.54 -0.953 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Power" "1/16W"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Voltage" "50V"
+				(at 7.62 -0.953 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "Case" "0402"
+				(at 12.7 -0.953 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(justify left)
+				)
+			)
+			(property "ki_keywords" "resistor thick film automotive"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "R?0402?1005Metric*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "AC0402JR-072K2L_1_1"
+				(rectangle
+					(start -1.016 -2.54)
+					(end 1.016 2.54)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(pin passive line
+					(at 0 3.81 270)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -3.81 90)
+					(length 1.27)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(rectangle
 		(start 342.9 266.7)
@@ -6768,7 +7005,7 @@
 		)
 		(uuid "112f8e9b-588e-42c8-a84c-3ed03da6c3c5")
 	)
-	(text "DESIGN VALUES (LMQ66430-Q1 SNVSBV1F; TPS62850x-Q1 SLUSDM0N; TPS3702-Q1 SBVS261C; Node60 DEC-004, DEC-006, DEC-026). Values per D-45.\nPower-up order (DEC-004): VDDAU_AON always on -> LAN8670 INH high -> U302 3V3_MAIN -> 3V3_MAIN > 2.45-2.7 V\n  -> U303 1V5_CORE (U303 runs from 3V3_MAIN since DEC-026). VDDA <= VDDAU + 0.5 V holds because VDDAU is up first. No FS26, latch or MCU gate.\n0R debug links (project default: every regulator output): R on each *_REG -> rail, 0603 rated 2 A.\n  Feedback senses the regulator side, so opening the link leaves the regulator in regulation.\nU302 3V3_MAIN: LMQ66430MC3 fixed 3.3 V (VOUT/FB on the output), 2.2 MHz, MODE/SYNC = GND (auto PFM/PWM).\n  TI Table 8-4: L 2.2uH, COUT >= 40 uF effective -> 2 x 22uF 10V 1210 + 100nF; CIN 2 x 4.7uF 100V + 100nF 100V\n  (100 V = >= 2x the 34 V OV cut-off). CVCC 1uF. BOOT: internal 0.1 uF (TI: CBOOT DNP), so no-connect.\n  Loop test link R309 (0R) between the output and VOUT/FB, the top of the internal divider: fit 10R and inject across it for a Bode\n  plot (TI 8.2.1.2.4: always check with one). On the fixed variant VOUT/FB also feeds the internal LDO (7.3.4), so with 10R fitted the\n  output sits high by 10R x that supply current. Measure in PWM: MODE/SYNC = GND is auto mode, so load it above the PFM range. Refit 0R.\nU303 1V5_CORE (DEC-026): TPS628502QDRLRQ1 on 3V3_MAIN. At 3.3 V in the duty is ~45 %, far above tON,min (50 ns max).\n  COMP/FSET = VIN: internal 2.25 MHz, compensation setting 2, spread spectrum on (Table 8-1; COUT >= 18 uF eff.).\n  MODE/SYNC = VIN: forced PWM, so no light-load PFM pulses fall into the AM band.\n  VOUT = 0.6 V x (1 + 76.8k / 51k) = 1.504 V, CFF 10 pF C0G (TI Table 9-2). L 0.56 uH (Table 9-1 lists 0.56 uH):\n  dIL = 1.5 x (1 - 1.5/3.3) / (0.45 uH x 2.25 MHz) = 0.81 A pp at L -20 %. CIN 10uF 16V 1206 + 100nF (TI: 10 uF).\n  COUT 3 x 22uF + 100nF (max 200 uF). Until DEC-026 an LMQ66430 on VBAT_FILT: it folded back into the AM band.\nEN chain: 3V3_MAIN - 100k - 1V5_EN - 100k - GND. EN rises at 1.1 V (1.05-1.15 V), falls at 0.96-1.05 V, so EN is\n  high above 2.10-2.30 V; U303's own UVLO (2.45-2.7 V rising, 2.1-2.6 V falling) sets the start and stop.\nWake timing (GATE-NET-01, accepted 2026-10-23, to be measured): OPEN Alliance limit is supply ramp + PHY init\n  <= 15 ms (Sleep/Wake-Up Electrical Interface Spec v1.0 sec. 5.2); the LAN8670 \"1 ms\" is Microchip's allocation.\n  3V3_MAIN ~2.5 ms EN delay + 2-4.6 ms soft start, LAN8670 D0 ~2 ms POR + 0.9 ms init: ~10 ms expected.\nU304 TPS3702AX33, SET = GND: UV 3.10 V / OV 3.50 V (+/-6 % window, 0.55 % hysteresis, +/-0.9 %).\n  The SET-high +/-2 % window (3.23 / 3.37 V) is too tight for buck transients. UV and OV open drains are\n  wired-OR onto RESET_L through the 0R link R312, with 4.7k to 3V3_MAIN. No internal reset delay: release timing comes from\n  the S32K344 reset sequence (GATE-SUP-02).\nU301 TPS7B8133QWDRVRQ1: 40 V, Iq 3.5 uA (above the 1-2 uA Rev A target). EN tied to IN (always on); DNC open;\n  thermal pad to GND. COUT 2.2uF 10V 0603 (datasheet: 1-200 uF effective, ESR 1 mOhm-5 Ohm), CIN 1uF 100V.\nInductors (user choice 2026-10-23): Wurth 74438356022HT 2.2 uH (Isat 7.6 A) and 744383560056HT 0.56 uH (Isat 9.55 A; DEC-026),\n  -55..+150 C. Check the 2.2 MHz core loss in Wurth REDEXPERT before release.\nPower good (DEC-029): U302 PG -> 3V3_MAIN_PG (U401 U1), U303 PG -> 1V5_CORE_PG (U401 T17). Open drain, high = good, low = fault or off.\n  R310/R311 10k to 3V3_MAIN, the MCU pad supply and U303's VIN, so neither line can sit above its pad's supply or U303's PG limit (VIN + 0.3 V)\n  and nothing flows while parked (3V3_MAIN off). Low sinks 0.33 mA (U302 limit 4 mA, U303 2 mA). MCU pads are Hi-Z through reset.\n  U302: low under 89-94.2 % or over 104-111 %, high 2.5 ms after regulation. U303: low under 87-93 % or over 107-113 %, undefined at VIN < 2 V.\n  U304 resets the MCU at 3.10 V, at or before U302's PG falls: 3V3_MAIN_PG is a bring-up and overvoltage signal, not a brown-out warning.\n"
+	(text "DESIGN VALUES (LMQ66430-Q1 SNVSBV1F; TPS62850x-Q1 SLUSDM0N; TPS3702-Q1 SBVS261C; Node60 DEC-004, DEC-006, DEC-026). Values per D-45.\nPower-up order (DEC-004): VDDAU_AON always on -> LAN8670 INH high -> U302 3V3_MAIN -> 3V3_MAIN > 2.45-2.7 V\n  -> U303 1V5_CORE (U303 runs from 3V3_MAIN since DEC-026). VDDA <= VDDAU + 0.5 V holds because VDDAU is up first. No FS26, latch or MCU gate.\n0R debug links (project default: every regulator output): R on each *_REG -> rail, 0603 rated 2 A.\n  Feedback senses the regulator side, so opening the link leaves the regulator in regulation.\nU302 3V3_MAIN: LMQ66430MC3 fixed 3.3 V (VOUT/FB on the output), 2.2 MHz, MODE/SYNC on a strap (user, 2026-12-09): R313 2.2k to 3V3_MAIN, fitted = forced PWM (> 1.6 V; 5.5 V abs max);\n  R314 2.2k to GND, not fitted = auto PFM/PWM (< 1 V). Fit one, never none (TI: do not float). In auto mode the\n  frequency folds back at light load with spread spectrum off (7.3.7, 7.4.3.2); forced PWM holds 2.2 MHz. TI allows no FPWM in soft start,\n  so the strap following the output changes nothing at start-up. With R302 out 3V3_MAIN is unpowered: R313 then gives auto mode.\n  A clock on the pin (0.2-2.5 MHz) synchronizes it: inject at R314 pad 1.\n  TI Table 8-4: L 2.2uH, COUT >= 40 uF effective -> 2 x 22uF 10V 1210 + 100nF; CIN 2 x 4.7uF 100V + 100nF 100V\n  (100 V = >= 2x the 34 V OV cut-off). CVCC 1uF. BOOT: internal 0.1 uF (TI: CBOOT DNP), so no-connect.\n  Loop test link R309 (0R) between the output and VOUT/FB, the top of the internal divider: fit 10R and inject across it for a Bode\n  plot (TI 8.2.1.2.4: always check with one). On the fixed variant VOUT/FB also feeds the internal LDO (7.3.4), so with 10R fitted the\n  output sits high by 10R x that supply current. Measure in PWM: R313 fitted (forced PWM) is PWM at any load; with the strap on R314 (auto mode) load it above the PFM range. Refit 0R.\nU303 1V5_CORE (DEC-026): TPS628502QDRLRQ1 on 3V3_MAIN. At 3.3 V in the duty is ~45 %, far above tON,min (50 ns max).\n  COMP/FSET = VIN: internal 2.25 MHz, compensation setting 2, spread spectrum on (Table 8-1; COUT >= 18 uF eff.).\n  MODE/SYNC = VIN: forced PWM, so no light-load PFM pulses fall into the AM band.\n  VOUT = 0.6 V x (1 + 76.8k / 51k) = 1.504 V, CFF 10 pF C0G (TI Table 9-2). L 0.56 uH (Table 9-1 lists 0.56 uH):\n  dIL = 1.5 x (1 - 1.5/3.3) / (0.45 uH x 2.25 MHz) = 0.81 A pp at L -20 %. CIN 10uF 16V 1206 + 100nF (TI: 10 uF).\n  COUT 3 x 22uF + 100nF (max 200 uF). Until DEC-026 an LMQ66430 on VBAT_FILT: it folded back into the AM band.\nEN chain: 3V3_MAIN - 100k - 1V5_EN - 100k - GND. EN rises at 1.1 V (1.05-1.15 V), falls at 0.96-1.05 V, so EN is\n  high above 2.10-2.30 V; U303's own UVLO (2.45-2.7 V rising, 2.1-2.6 V falling) sets the start and stop.\nWake timing (GATE-NET-01, accepted 2026-10-23, to be measured): OPEN Alliance limit is supply ramp + PHY init\n  <= 15 ms (Sleep/Wake-Up Electrical Interface Spec v1.0 sec. 5.2); the LAN8670 \"1 ms\" is Microchip's allocation.\n  3V3_MAIN ~2.5 ms EN delay + 2-4.6 ms soft start, LAN8670 D0 ~2 ms POR + 0.9 ms init: ~10 ms expected.\nU304 TPS3702AX33, SET = GND: UV 3.10 V / OV 3.50 V (+/-6 % window, 0.55 % hysteresis, +/-0.9 %).\n  The SET-high +/-2 % window (3.23 / 3.37 V) is too tight for buck transients. UV and OV open drains are\n  wired-OR onto RESET_L through the 0R link R312, with 4.7k to 3V3_MAIN. No internal reset delay: release timing comes from\n  the S32K344 reset sequence (GATE-SUP-02).\nU301 TPS7B8133QWDRVRQ1: 40 V, Iq 3.5 uA (above the 1-2 uA Rev A target). EN tied to IN (always on); DNC open;\n  thermal pad to GND. COUT 2.2uF 10V 0603 (datasheet: 1-200 uF effective, ESR 1 mOhm-5 Ohm), CIN 1uF 100V.\nInductors (user choice 2026-10-23): Wurth 74438356022HT 2.2 uH (Isat 7.6 A) and 744383560056HT 0.56 uH (Isat 9.55 A; DEC-026),\n  -55..+150 C. Check the 2.2 MHz core loss in Wurth REDEXPERT before release.\nPower good (DEC-029): U302 PG -> 3V3_MAIN_PG (U401 U1), U303 PG -> 1V5_CORE_PG (U401 T17). Open drain, high = good, low = fault or off.\n  R310/R311 10k to 3V3_MAIN, the MCU pad supply and U303's VIN, so neither line can sit above its pad's supply or U303's PG limit (VIN + 0.3 V)\n  and nothing flows while parked (3V3_MAIN off). Low sinks 0.33 mA (U302 limit 4 mA, U303 2 mA). MCU pads are Hi-Z through reset.\n  U302: low under 89-94.2 % or over 104-111 %, high 2.5 ms after regulation. U303: low under 87-93 % or over 107-113 %, undefined at VIN < 2 V.\n  U304 resets the MCU at 3.10 V, at or before U302's PG falls: 3V3_MAIN_PG is a bring-up and overvoltage signal, not a brown-out warning.\n"
 		(exclude_from_sim no)
 		(at 330.2 40.64 0)
 		(effects
@@ -8401,16 +8638,6 @@
 		)
 		(uuid "f87853c2-066b-5d87-82c4-e58e66d58f14")
 	)
-	(wire
-		(pts
-			(xy 118.11 177.8) (xy 118.11 180.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fc60f3c5-d2d8-508b-b1b5-8a94b3dbc8d9")
-	)
 	(label "3V3_MAIN_REG"
 		(at 181.61 167.64 0)
 		(effects
@@ -8618,6 +8845,529 @@
 			(justify right)
 		)
 		(uuid "e732201b-4d7d-54a8-b561-0478a751f1e9")
+	)
+	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-072K2L")
+		(at 102.87 191.77 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4fa31ce1-314c-56c7-ad2d-b153548958be")
+		(property "Reference" "R313"
+			(at 100.33 188.543 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 100.33 190.321 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 102.87 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 102.87 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip resistor, 2.2 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 102.87 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 102.87 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-072K2L"
+			(at 100.33 195.655 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify right)
+			)
+		)
+		(property "DigiKey_PN" "YAG3536CT-ND"
+			(at 102.87 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-072K2L"
+			(at 102.87 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 102.87 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "±5%"
+			(at 95.504 192.099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Power" "1/16W"
+			(at 102.87 191.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 100.33 192.099 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Case" "0402"
+			(at 100.33 193.877 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "1"
+			(uuid "8c4a9687-bf25-506d-9a19-f42a4a50b221")
+		)
+		(pin "2"
+			(uuid "3bc5e8e3-4548-5ee1-a383-9ec93a4c9123")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0b1fdde0-4dcf-41c8-a0be-e22a76779263"
+					(reference "R313")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-072K2L")
+		(at 102.87 204.47 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp yes)
+		(uuid "0de95d8b-14b9-525f-9b00-ea80fc4d310f")
+		(property "Reference" "R314"
+			(at 100.33 201.243 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "2.2k"
+			(at 100.33 203.021 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 102.87 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 102.87 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip resistor, 2.2 kΩ ±5%, 1/16 W, 50 V, ±200 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 102.87 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 102.87 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-072K2L"
+			(at 100.33 208.355 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify right)
+			)
+		)
+		(property "DigiKey_PN" "YAG3536CT-ND"
+			(at 102.87 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-072K2L"
+			(at 102.87 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 102.87 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Tolerance" "±5%"
+			(at 95.504 204.799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Power" "1/16W"
+			(at 102.87 204.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Voltage" "50V"
+			(at 100.33 204.799 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Case" "0402"
+			(at 100.33 206.577 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(pin "1"
+			(uuid "234c6c14-5f2c-54e4-89c9-ad1e56edb019")
+		)
+		(pin "2"
+			(uuid "504ce0d4-02ed-50e9-8adb-e0db35a7b9b2")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0b1fdde0-4dcf-41c8-a0be-e22a76779263"
+					(reference "R314")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 102.87 187.96 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "736ae5fc-058e-5243-b50b-15dd92209915")
+		(property "Reference" "#PWR03053"
+			(at 102.87 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "3V3_MAIN"
+			(at 102.87 183.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 102.87 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 102.87 187.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 102.87 187.96 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "89f69098-6054-5341-9796-eeca4abadceb")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0b1fdde0-4dcf-41c8-a0be-e22a76779263"
+					(reference "#PWR03053")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 118.11 177.8) (xy 113.03 177.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f350ec78-1662-59d1-8a92-ee116fbaffb4")
+	)
+	(wire
+		(pts
+			(xy 113.03 177.8) (xy 113.03 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "34aac0b5-a6ce-5e5f-9031-fd72b3502593")
+	)
+	(wire
+		(pts
+			(xy 113.03 198.12) (xy 102.87 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ecb14485-1430-526c-9a66-1e173f6cda97")
+	)
+	(wire
+		(pts
+			(xy 102.87 195.58) (xy 102.87 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e352a60a-1cec-5d6f-865f-933d275f7ae8")
+	)
+	(wire
+		(pts
+			(xy 102.87 198.12) (xy 102.87 200.66)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55fb2007-5802-5625-b177-f73761285a93")
+	)
+	(wire
+		(pts
+			(xy 102.87 208.28) (xy 102.87 210.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0624c3ce-0c05-5bcd-84d4-3998c2fa8c55")
+	)
+	(junction
+		(at 102.87 198.12)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c4a06998-d7a5-59cf-bace-149f35adc835")
+	)
+	(label "3V3_MAIN_MODE"
+		(at 113.03 196.85 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a1b3b663-3104-54ff-b9ce-12804b61aa3f")
+	)
+	(text "MODE strap: fit one, never none.\nR313 = forced PWM (fitted)\nR314 = auto mode (NOSTUFF)"
+		(exclude_from_sim no)
+		(at 60.96 195.58 0)
+		(effects
+			(font
+				(size 1.0 1.0)
+			)
+			(justify left top)
+		)
+		(uuid "158e23c3-5f91-508c-b634-e8c6cc6cc147")
 	)
 	(symbol
 		(lib_id "power:GND")
@@ -15172,7 +15922,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 118.11 180.34 0)
+		(at 102.87 210.82 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -15182,7 +15932,7 @@
 		(dnp no)
 		(uuid "93a14172-e933-5682-af4f-cd42bf26f2a8")
 		(property "Reference" "#PWR03006"
-			(at 118.11 180.34 0)
+			(at 102.87 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15193,7 +15943,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 118.11 185.24 0)
+			(at 102.87 215.72 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15203,7 +15953,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 118.11 180.34 0)
+			(at 102.87 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15214,7 +15964,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 118.11 180.34 0)
+			(at 102.87 210.82 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15225,7 +15975,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 118.11 180.34 0)
+			(at 102.87 210.82 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects

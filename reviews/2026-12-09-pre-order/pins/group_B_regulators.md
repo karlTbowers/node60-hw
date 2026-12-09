@@ -101,6 +101,9 @@ Package: `Texas_DDC0006A_TSOT-23-6` matches DDC0006A (text).
    to 0.86 A, section 6.5) and lowers its frequency below the load that needs it (7.4.3.2); spread spectrum is
    off while the clock is slowed (7.3.7). DEC-026 chose forced PWM for U303 for this reason. Forced PWM here
    means MODE/SYNC high (over 1.6 V, 5.5 V absolute maximum): a schematic and layout change.
+   *Added later on 2026-12-09:* the user had two strap positions put on the pin, so the table above shows pin 13
+   as it was. It is now the net `3V3_MAIN_MODE`: R313 (2.2 kΩ) to 3V3_MAIN, fitted (forced PWM, the user's choice),
+   and R314 (2.2 kΩ) to GND, not fitted (`placement/2026-12-09-u302-mode-strap/`).
 2. **U302's capacitance at the regulator is TI's nominal, not its "minimum effective".** Table 8-4 asks 2 × 22 µF
    nominal and 40 µF minimum effective; two 22 µF 10 V parts at 3.3 V are a little under 40 µF. The four 10 µF
    on the rail make it up while R302 is fitted; with R302 out for bring-up the regulator runs on the two alone.

@@ -198,6 +198,10 @@ found are data sheet conditions around the pins. None was changed; each is the u
    frequency ends at about 0.3 to 0.6 A; below that the frequency falls with the load, through 0.53 to 1.7 MHz.
    DEC-026 chose forced PWM for U303 for exactly this. **This is the one finding that would need copper**: pin 13
    to a level above 1.6 V, or two resistor positions to choose. Decide before ordering.
+   **Done the same day (user: "add strapping resistors so that this pin can be set to either auto mode or not"):**
+   pin 13 is the net `3V3_MAIN_MODE` with R313 (2.2 kΩ to 3V3_MAIN: forced PWM) and R314 (2.2 kΩ to GND: auto
+   mode). On the schematic and the board; run `placement/2026-12-09-u302-mode-strap/`. **The user chose forced
+   PWM** ("Forced PWM (R313)"): R313 is fitted and R314 is not, so this finding is closed.
 5. **The switches' SNS pins are not steady analog outputs.** TI, sections 8.4.2.1 and 8.4.2.2: the sense
    current of both channels is multiplexed onto SNS by the internal ADC's scheduler, and the sense circuit is on
    only during the two current conversions of a nine-step round robin. The MCU's three ADC taps (`SW1_SNS` to

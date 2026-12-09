@@ -49,6 +49,7 @@ Changes accepted since Rev A. Rev B is tagged when the user closes it.
   - **LEDs:** D401 (green, Vishay TLMG1100-GS15) lights when 3V3_MAIN is up; D402 (yellow, TLMY1100-GS15) is driven by `LED_STATUS` on ball N17 (PTC30). Each has 383 Ω, about 3 mA. They are AEC-Q102 parts rated to +105 °C, below the board's +125 °C rule, accepted by the user as bring-up parts.
   - **Bench use only (user, 2026-12-08):** J402 stands 9.65 mm above the board (9.91 mm with the shunt) and the low lid leaves 9.0 mm, so a board with the header fitted cannot take the lid; a board that goes into the enclosure is built without it. A lower through-hole header was the alternative and was not taken.
   - GATE-MCU-01 was re-run for A13, B14 and N17 and signed off the same day (user, 2026-12-08).
+- The 3.3 V buck U302 runs in forced PWM instead of auto mode (user, 2026-12-09). Its MODE/SYNC pin (pin 13, net `3V3_MAIN_MODE`) is on a strap instead of a direct tie to GND: R313, 2.2 kΩ to 3V3_MAIN, fitted, selects forced PWM; R314, 2.2 kΩ to GND, not fitted, selects auto mode. Fit one, never none. The pin-level datasheet check of that day found that in auto mode the buck lowers its frequency below about 0.3 to 0.6 A of load, through the AM band, with spread spectrum off; forced PWM holds 2.2 MHz, as chosen for the 1.5 V buck in DEC-026.
 
 ## Rev A
 
