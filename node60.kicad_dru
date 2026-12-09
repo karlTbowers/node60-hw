@@ -111,9 +111,24 @@
 # runs on F.Cu, west of the DC-block caps (x 141.4..151.2, with the diagonal from J912 since F04c) and
 # east of them (x 158.0..171.0); the caps, the relay tap vias and the connector pins (4.2 mm apart)
 # leave the rest uncoupled. No T1S copper on In2 since the hand route, so T1S_COUPLED_IN2 isn't drawn.
+#
+# Two rules since 2026-12-08, and the pair of them is the area limit. KiCad 10 puts every segment of a
+# pair into one group and judges the group by the gap constraint of the first segment it visits; only
+# the pairs that fail it are asked again one by one. With the areas in the first rule's condition the
+# trunk was checked only while its first segment in the file lay inside an area (true on 2026-11-13,
+# false since the hand route of December 2026: nothing was checked). So the first rule gives every
+# trunk segment the range, and the second, which wins where it applies, lifts it when either segment
+# of the pair is outside the areas. The second names B, so it applies only when a pair is asked
+# again, never to the group. The trunk pair only ('/T1S'): with '/T1S*' the PHY pair's fan-in to
+# U501 counted as uncoupled under this range and its 2 mm rule fired. prove_rules.py tightens the
+# range on a copy and expects every T1S_COUPLED area to report.
 (rule "T1S pairs coupled"
-	(condition "A.inDiffPair('/T1S*') && (A.intersectsArea('T1S_COUPLED_F') || A.intersectsArea('T1S_COUPLED_IN2'))")
+	(condition "A.inDiffPair('/T1S')")
 	(constraint diff_pair_gap (min 0.14mm) (opt 0.15mm) (max 0.16mm)))
+
+(rule "T1S pairs outside the coupled areas"
+	(condition "A.inDiffPair('/T1S') && B.inDiffPair('/T1S') && !(A.intersectsArea('T1S_COUPLED_F') || A.intersectsArea('T1S_COUPLED_IN2'))")
+	(constraint diff_pair_gap (min 0mm) (max 100mm)))
 
 # Uncoupled length and skew only on the PHY side's two-pin pairs (cap to choke, choke to PHY). The
 # trunk (/T1S_P, /T1S_N) is a branching net: its total length is no skew, and the AT13 pins (P and N

@@ -140,7 +140,12 @@ def phy_pair(b, detour=0.0, split=0.0):
 
 SDA = "/I2C0_TELEMETRY_SDA"
 SCL = "/I2C0_TELEMETRY_SCL"
-FREE = (95.0, 36.0)        # checked free of parts on B.Cu and In2/In3 (see the "free spot" case)
+FREE = (95.0, 36.0)        # checked free of parts on B.Cu and In2/In3 (see the "free spot" case); clear ground is
+                           # y 34.5 to 40 only since the hand route of December 2026 (3V3_MAIN_FB on B.Cu along y 41.0)
+# The track rule by its whole name as DRC prints it: "T1S 0.75 mm" alone is also the start of the pour rule's
+# name, which fires on the stale B.Cu ground fill round any T1S track planted here (its exemption is the
+# T1S_PINS_U501_POUR area since F02 C, 2026-12-04, so the control inside a T1S_PINS_U501 area failed on it).
+T1S_TRACKS = "T1S 0.75 mm from other nets' clearance"
 
 
 def free_strip(b, layer, x0, y0, x1, y1, length=6.5, margin=0.6):
@@ -225,9 +230,9 @@ CASES = [
     ("other-net track on In2.Cu 0.32 mm from J904 pin 1's hole, its unused inner copper removed", "Plated holes 0.35 mm", True, None,
      lambda b: (pad_of(b, "J904", "1").SetRemoveUnconnected(True), b.BuildConnectivity(),
                 track(b, SDA, "In2.Cu", TM(pad_of(b, "J904", "1").GetPosition().x) + 0.925 + 0.32 + 0.1,
-                     TM(pad_of(b, "J904", "1").GetPosition().y) - 3,
-                     TM(pad_of(b, "J904", "1").GetPosition().x) + 0.925 + 0.32 + 0.1,
-                     TM(pad_of(b, "J904", "1").GetPosition().y) + 3, 0.2))),
+                     TM(pad_of(b, "J904", "1").GetPosition().y) - 2,      # 4 mm long, not 6: OUT1 vias stand at y - 3 and y + 3 since
+                     TM(pad_of(b, "J904", "1").GetPosition().x) + 0.925 + 0.32 + 0.1,     # 2026-12-06, and a track touching them swapped nets
+                     TM(pad_of(b, "J904", "1").GetPosition().y) + 2, 0.2))),              # with them on load (the case failed one run in four)
     ("0.8 mm text on F.Silkscreen", "Silk text 1.0 mm", True, FREE,
      lambda b: text(b, "F.Silkscreen", FREE[0] + 3, FREE[1], 0.8)),
     ("1.0 mm text on F.Silkscreen (control)", "Silk text 1.0 mm", False, FREE,
@@ -260,19 +265,22 @@ CASES = [
                 track(b, "/T1S_P", "F.Cu", 174.0, 45.85, 176.6, 46, 0.165),
                 track(b, "/T1S_N", "F.Cu", 133.4, 46, 136.0, 46.165, 0.165), track(b, "/T1S_N", "F.Cu", 136.0, 46.165, 169.8, 46.165, 0.165),
                 track(b, "/T1S_N", "F.Cu", 169.8, 46.165, 172.4, 46, 0.165))),
-    ("T1S_P track 0.4 mm from an SDA track", "T1S 0.75 mm", True, FREE,
+    ("T1S_P track 0.4 mm from an SDA track", T1S_TRACKS, True, FREE,
      lambda b: (track(b, "/T1S_P", "B.Cu", FREE[0], FREE[1], FREE[0] + 6, FREE[1], 0.165),
                 track(b, SDA, "B.Cu", FREE[0], FREE[1] + 0.6, FREE[0] + 6, FREE[1] + 0.6, 0.2))),
-    ("T1S_P track 0.4 mm from an SDA track inside a T1S_PINS_U501 area (control, D28: VDDA beside TRXP)", "T1S 0.75 mm", False, FREE,
+    ("T1S_P track 0.4 mm from an SDA track inside a T1S_PINS_U501 area (control, D28: VDDA beside TRXP)", T1S_TRACKS, False, FREE,
      lambda b: (area(b, "T1S_PINS_U501", "B.Cu", FREE[0] - 1, FREE[1] - 1, FREE[0] + 7, FREE[1] + 1.5),
                 track(b, "/T1S_P", "B.Cu", FREE[0], FREE[1], FREE[0] + 6, FREE[1], 0.165),
                 track(b, SDA, "B.Cu", FREE[0], FREE[1] + 0.6, FREE[0] + 6, FREE[1] + 0.6, 0.2))),
-    ("T1S_P_DROP track 0.4 mm from an SDA track (relay leg in the class)", "T1S 0.75 mm", True, FREE,
+    ("T1S_P_DROP track 0.4 mm from an SDA track (relay leg in the class)", T1S_TRACKS, True, FREE,
      lambda b: (track(b, "/T1S/T1S_P_DROP", "B.Cu", FREE[0], FREE[1], FREE[0] + 6, FREE[1], 0.165),
                 track(b, SDA, "B.Cu", FREE[0], FREE[1] + 0.6, FREE[0] + 6, FREE[1] + 0.6, 0.2))),
-    ("3V3_MAIN_SW track 5 mm from a T1S_N track", "Buck switch nodes 10 mm", True, FREE,
+    # 2 mm, not 5: since the hand route of December 2026 the board's 3V3_MAIN_FB track runs along y 41.0 across the
+    # test ground, and a track planted on it at FREE + 5 took its net on load; the case then passed only because U302's
+    # own switch node is 7 mm from here. The violation must name the planted track (the tuple).
+    ("3V3_MAIN_SW track 2 mm from a T1S_N track", ("Buck switch nodes 10 mm", "Track [/Regulators/3V3_MAIN_SW]"), True, FREE,
      lambda b: (track(b, "/T1S_N", "B.Cu", FREE[0], FREE[1], FREE[0] + 6, FREE[1], 0.165),
-                track(b, "/Regulators/3V3_MAIN_SW", "B.Cu", FREE[0], FREE[1] + 5, FREE[0] + 6, FREE[1] + 5, 0.6))),
+                track(b, "/Regulators/3V3_MAIN_SW", "B.Cu", FREE[0], FREE[1] + 2, FREE[0] + 6, FREE[1] + 2, 0.6))),
 ]
 
 
@@ -295,7 +303,8 @@ def drc(path, refill=False):
     """refill: the case adds a via, which since the power shapes (2026-11-04) lands on plane copper;
     without a refill DRC reports the short and not the rule under test"""
     out = path + ".drc.json"
-    subprocess.run([KICAD_CLI, "pcb", "drc", "--format", "json", "--units", "mm", "-o", out]
+    # --all-track-errors: without it KiCad stops at a track's first violation, which can hide the rule under test
+    subprocess.run([KICAD_CLI, "pcb", "drc", "--all-track-errors", "--format", "json", "--units", "mm", "-o", out]
                    + (["--refill-zones"] if refill else []) + [path], capture_output=True)
     return json.load(open(out))
 
@@ -360,6 +369,33 @@ def t1s_pour_case(src):
     return results
 
 
+def trunk_gap_case(src):
+    """The board's own trunk against "T1S pairs coupled" with its range tightened below the trunk's gap on a copy:
+    every T1S_COUPLED area must report a pair. The planted pair alone proved nothing about the trunk: KiCad judges
+    a pair's segments as one group by the first segment's constraint, and from the hand route of December 2026
+    until the rule was split in two (2026-12-08) the trunk was not checked at all."""
+    d = tempfile.mkdtemp(prefix="rule_trunk_")
+    shutil.copy(os.path.join(ROOT, "node60.kicad_pro"), os.path.join(d, "node60.kicad_pro"))
+    dru = open(os.path.join(ROOT, "node60.kicad_dru")).read()
+    old = "(constraint diff_pair_gap (min 0.14mm) (opt 0.15mm) (max 0.16mm))"
+    if dru.count(old) != 1:
+        return [("trunk gap: the range of 'T1S pairs coupled' not found in node60.kicad_dru", "T1S pairs coupled", True, False)]
+    open(os.path.join(d, "node60.kicad_dru"), "w").write(dru.replace(old, "(constraint diff_pair_gap (min 0.10mm) (opt 0.12mm) (max 0.13mm))"))
+    path = os.path.join(d, "node60.kicad_pcb"); shutil.copy(src, path)
+    b = pcbnew.LoadBoard(path)
+    tracks = {t.m_Uuid.AsString(): t for t in b.GetTracks()}
+    hit = [[tracks[it["uuid"]] for it in v.get("items", []) if it.get("uuid") in tracks]
+           for v in drc(path).get("violations", []) if "T1S pairs coupled" in v["description"]]
+    results = []
+    for z in b.Zones():
+        if not (z.GetIsRuleArea() and z.GetZoneName().startswith("T1S_COUPLED")): continue
+        bb = z.GetBoundingBox()
+        n = sum(1 for ts in hit if ts and all(z.IsOnLayer(t.GetLayer()) and z.Outline().Collide(t.GetEffectiveShape(t.GetLayer())) for t in ts))
+        results.append((f"the board's trunk in {z.GetZoneName()} (x {TM(bb.GetLeft()):.1f}..{TM(bb.GetRight()):.1f}) with the range "
+                        f"tightened to 0.13 mm at most: {n} pair(s) reported", "T1S pairs coupled", True, n > 0))
+    return results or [("no T1S_COUPLED area on the board", "T1S pairs coupled", True, False)]
+
+
 def main():
     src = os.path.join(ROOT, BOARD)
     prepared = [run_case(i, c, src) for i, c in enumerate(CASES)]
@@ -367,12 +403,14 @@ def main():
         reports = list(ex.map(lambda p: drc(p[4], refill=" via " in f" {p[0]} " or "refilled" in p[0]), prepared))
     failed = 0
     for (name, rule, fires, where, path), rep in zip(prepared, reports):
-        hits = [v for v in rep.get("violations", []) if rule in v["description"] and near(v, where)]
+        rule, item = rule if isinstance(rule, tuple) else (rule, "")     # (name, item): the violation must name that item too
+        hits = [v for v in rep.get("violations", []) if rule in v["description"] and near(v, where)
+                and any(item in it["description"] for it in v.get("items", []))]
         ok = bool(hits) == fires
         failed += not ok
         print(f"{'PASS' if ok else 'FAIL'}  {'fires' if fires else 'quiet'}  {name}  "
               f"[{hits[0]['description'][:90] if hits else 'no ' + repr(rule)}]")
-    extra = zone_case(src) + t1s_pour_case(src)
+    extra = zone_case(src) + t1s_pour_case(src) + trunk_gap_case(src)
     for name, rule, fires, ok in extra:
         failed += not ok
         print(f"{'PASS' if ok else 'FAIL'}  {'fires' if fires else 'quiet'}  {name}  [{rule}]")

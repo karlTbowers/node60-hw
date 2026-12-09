@@ -201,7 +201,7 @@ Every class has 0.3 / 0.1 mm microvia values (KiCad's defaults, unused) and no t
 
 KiCad's syntax check reports no errors. Until D28 it noted that "T1S pairs matched within 0.5 mm" and "T1S PHY-side pairs: 2 mm uncoupled at most" shared a condition; that was deliberate (KiCad 10 never reported skew from the same rule as the coupling constraints). The screenshot is from before D28.
 
-`node60.kicad_dru`, in file order; later rules win. Each one was shown to fire on a copy of the board carrying one deliberate violation (`placement/2026-11-02-bars/rules/prove_rules.py`, 32 of 32 cases on 2026-11-05; each scoped T1S rule is also shown quiet outside its area, and a fill check shows the pour rule holding 0.75 mm on B.Cu but not on In1).
+`node60.kicad_dru`, in file order; later rules win. Each one was shown to fire on a copy of the board carrying one deliberate violation (`placement/2026-11-02-bars/rules/prove_rules.py`, 32 of 32 cases on 2026-11-05, 41 of 41 on 2026-12-08; each scoped T1S rule is also shown quiet outside its area, and a fill check shows the pour rule holding 0.75 mm on B.Cu but not on In1).
 
 | Rule | What it does | Why |
 |---|---|---|
@@ -217,7 +217,8 @@ KiCad's syntax check reports no errors. Until D28 it noted that "T1S pairs match
 | Plated holes 0.35 mm from other copper | Through-hole pads 0.35 mm from other nets on every layer | JLCPCB: PTH to track 0.28 mm minimum, **0.35 mm recommended** (raised from 0.30 mm on 2026-11-04) |
 | High-current pads solid to their pours | No thermal spokes on the power stage's pads | Spokes would add resistance at 10–60 A |
 | Silk text 1.0 mm high, 0.15 mm stroke | JLCPCB's silk minimum | Legible silk |
-| T1S pairs coupled | Gap 0.14–0.16 mm, inside T1S_COUPLED_F (the trunk's middle) and T1S_COUPLED_IN2 (the taps' pair) only: KiCad checks every parallel stretch of P and N however far apart | D16, D28 |
+| T1S pairs coupled | Gap 0.14–0.16 mm for the trunk pair (`/T1S_P`, `/T1S_N`). On its own it would apply to every parallel stretch of P and N however far apart; the next rule limits it to the coupled areas | D16, D28 |
+| T1S pairs outside the coupled areas | Lifts the gap range when either segment of a pair lies outside the T1S_COUPLED_F areas (the trunk's straight runs on F.Cu; T1S_COUPLED_IN2 is named too but not drawn since the hand route). Two rules since 2026-12-08 because KiCad 10 judges all of a pair's segments by the gap constraint of the first segment it visits and asks again only for the pairs that fail: with the areas in the first rule's condition the trunk went unchecked from the hand route of December 2026 until then, since its first segment lay outside an area | D28; found 2026-12-08 |
 | T1S PHY-side pairs: 2 mm uncoupled at most | | D16 |
 | T1S pairs matched within 0.5 mm | The CMC pair; skew rule of its own (KiCad 10 never reported skew in the coupling rule) | D16, D28 |
 | T1S PHY pair matched within 0.5 mm | The PHY pair FL501 to U501; a rule of its own, as the CMC pair's. 4.5 mm from D28 until D31 (FL501/K501 swapped, 2026-11-06) removed the pair's crossing | D28, D31 |
@@ -250,7 +251,7 @@ CI runs DRC with errors and schematic parity:
 kicad-cli pcb drc --severity-error --schematic-parity --exit-code-violations node60.kicad_pcb
 ```
 
-To show that every custom rule still fires, run `placement/2026-11-02-bars/rules/prove_rules.py` with KiCad's Python from the repo root.
+To show that every custom rule still fires, run `placement/2026-11-02-bars/rules/prove_rules.py` with KiCad's Python from the repo root. Besides the planted violations it tightens the T1S gap range on a copy and expects the board's own trunk to report in every T1S_COUPLED area, since a planted pair says nothing about the trunk (see "T1S pairs outside the coupled areas" above).
 
 ## Open with JLCPCB
 
