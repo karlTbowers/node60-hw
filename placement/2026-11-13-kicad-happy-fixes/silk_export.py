@@ -12,10 +12,12 @@ def poly(ps):
 fps = []
 for f in b.GetFootprints():
     back = f.IsFlipped(); cu, silk, crt = (pcbnew.B_Cu, pcbnew.B_SilkS, pcbnew.B_CrtYd) if back else (pcbnew.F_Cu, pcbnew.F_SilkS, pcbnew.F_CrtYd)
-    r = f.Reference(); a0 = r.GetTextAngle(); r.SetTextAngle(pcbnew.EDA_ANGLE(0, pcbnew.DEGREES_T)); bb = r.GetEffectiveTextShape().BBox(); r.SetTextAngle(a0)   # the glyphs; GetBoundingBox adds the line spacing
+    r = f.Reference(); q = r.GetEffectiveTextShape().BBox(); tbox = [M(q.GetLeft()), M(q.GetTop()), M(q.GetRight()), M(q.GetBottom())]   # where the text is now
+    a0 = r.GetTextAngle(); r.SetTextAngle(pcbnew.EDA_ANGLE(0, pcbnew.DEGREES_T)); bb = r.GetEffectiveTextShape().BBox(); r.SetTextAngle(a0)   # the glyphs; GetBoundingBox adds the line spacing
     e = {"ref": f.GetReference(), "side": "B" if back else "F", "x": M(f.GetPosition().x), "y": M(f.GetPosition().y),
          "tw": M(bb.GetWidth()) + 0.05, "th": 1.3, "visible": r.IsVisible(), "on_silk": r.GetLayer() == silk,
          "tx": M(r.GetPosition().x), "ty": M(r.GetPosition().y), "tangle": r.GetTextAngleDegrees(),
+         "tbox": tbox,
          "courtyard": poly(f.GetCourtyard(crt)), "pads": {"F": [], "B": []}, "silk": {"F": [], "B": []}}
     for p in f.Pads():
         for side, l, ml in (("F", pcbnew.F_Cu, pcbnew.F_Mask), ("B", pcbnew.B_Cu, pcbnew.B_Mask)):

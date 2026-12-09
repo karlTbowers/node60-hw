@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""silk_place.py SILK.json OUT.json [RMAX] -- N4: a place for every reference designator (needs numpy and PIL).
+"""silk_place.py SILK.json OUT.json [RMAX] [keep] -- N4: a place for every reference designator (needs numpy, scipy
+and PIL: run it with KiCad's Python). With "keep" (2026-12-08) a reference whose text is clear where it stands
+stays there and counts as an obstacle; only the others are placed and written to OUT.json.
 
 Per board side a 0.05 mm bitmap of what a reference may not touch: solder-mask openings (pads) + 0.15 mm,
 footprint silkscreen graphics + 0.15 mm, every courtyard (text under a part can't be read after assembly:
@@ -57,9 +59,18 @@ def cands_(f, I):
         best.append((cost[ok], X[ok], Y[ok], np.full(ok.sum(), ang), gap[ok]))
     if not best: return None
     return [np.concatenate([b[i] for b in best]) for i in range(5)]
-out, fail = {}, []
+out, fail, kept = {}, [], set()
+if len(sys.argv) > 4 and sys.argv[4] == "keep":
+    g = int(round(0.15 / PX))
+    for f in D["fps"]:
+        if not f["visible"] or "tbox" not in f: continue
+        l, t, r, b = f["tbox"]; a = [int((l - X0) / PX), int((t - Y0) / PX), int((r - X0) / PX) + 1, int((b - Y0) / PX) + 1]
+        s = 2 if a[2] - a[0] > 6 and a[3] - a[1] > 6 else 0      # test 0.1 mm inside the box: a placed text may touch its own courtyard
+        if a[0] < 0 or a[1] < 0 or a[2] > W or a[3] > H or occ[f["side"]][a[1] + s:a[3] - s, a[0] + s:a[2] - s].any(): continue
+        kept.add(f["ref"]); occ[f["side"]][max(a[1] - g, 0):a[3] + g, max(a[0] - g, 0):a[2] + g] = True
+    print(len(kept), "references kept where they stand")
 for side in "FB":
-    fl = [f for f in D["fps"] if f["side"] == side and f["visible"]]
+    fl = [f for f in D["fps"] if f["side"] == side and f["visible"] and f["ref"] not in kept]
     I = integral(occ[side]); n = {}
     for f in fl:
         c = cands(f, I); n[f["ref"]] = 0 if c is None else len(c[0])
