@@ -1,0 +1,2 @@
+In3.Cu  PWR_3V3_MAIN_In3               15271.3 ->   15269.4 mm2 (-1.9), pieces 2 -> 2
+pieces in all: 114 -> 114
