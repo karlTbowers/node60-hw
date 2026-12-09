@@ -6757,7 +6757,18 @@
 		)
 		(uuid "05003afa-56ff-5d8b-8ace-d484203f281c")
 	)
-	(text "DESIGN VALUES (LMQ66430-Q1 SNVSBV1F; TPS62850x-Q1 SLUSDM0N; TPS3702-Q1 SBVS261C; Node60 DEC-004, DEC-006, DEC-026). Values per D-45.\nPower-up order (DEC-004): VDDAU_AON always on -> LAN8670 INH high -> U302 3V3_MAIN -> 3V3_MAIN > 2.45-2.7 V\n  -> U303 1V5_CORE (U303 runs from 3V3_MAIN since DEC-026). VDDA <= VDDAU + 0.5 V holds because VDDAU is up first. No FS26, latch or MCU gate.\n0R debug links (project default: every regulator output): R on each *_REG -> rail, 0603 rated 2 A.\n  Feedback senses the regulator side, so opening the link leaves the regulator in regulation.\nU302 3V3_MAIN: LMQ66430MC3 fixed 3.3 V (VOUT/FB on the output), 2.2 MHz, MODE/SYNC = GND (auto PFM/PWM).\n  TI Table 8-4: L 2.2uH, COUT >= 40 uF effective -> 2 x 22uF 10V 1210 + 100nF; CIN 2 x 4.7uF 100V + 100nF 100V\n  (100 V = >= 2x the 34 V OV cut-off). CVCC 1uF. BOOT: internal 0.1 uF (TI: CBOOT DNP), so no-connect.\n  Loop test link R309 (0R) between the output and VOUT/FB, the top of the internal divider: fit 10R and inject across it for a Bode\n  plot (TI 8.2.1.2.4: always check with one). On the fixed variant VOUT/FB also feeds the internal LDO (7.3.4), so with 10R fitted the\n  output sits high by 10R x that supply current. Measure in PWM: MODE/SYNC = GND is auto mode, so load it above the PFM range. Refit 0R.\nU303 1V5_CORE (DEC-026): TPS628502QDRLRQ1 on 3V3_MAIN. At 3.3 V in the duty is ~45 %, far above tON,min (50 ns max).\n  COMP/FSET = VIN: internal 2.25 MHz, compensation setting 2, spread spectrum on (Table 8-1; COUT >= 18 uF eff.).\n  MODE/SYNC = VIN: forced PWM, so no light-load PFM pulses fall into the AM band.\n  VOUT = 0.6 V x (1 + 76.8k / 51k) = 1.504 V, CFF 10 pF C0G (TI Table 9-2). L 0.56 uH (Table 9-1 lists 0.56 uH):\n  dIL = 1.5 x (1 - 1.5/3.3) / (0.45 uH x 2.25 MHz) = 0.81 A pp at L -20 %. CIN 10uF 16V 1206 + 100nF (TI: 10 uF).\n  COUT 3 x 22uF + 100nF (max 200 uF). Until DEC-026 an LMQ66430 on VBAT_FILT: it folded back into the AM band.\nEN chain: 3V3_MAIN - 100k - 1V5_EN - 100k - GND. EN rises at 1.1 V (1.05-1.15 V), falls at 0.96-1.05 V, so EN is\n  high above 2.10-2.30 V; U303's own UVLO (2.45-2.7 V rising, 2.1-2.6 V falling) sets the start and stop.\nWake timing (GATE-NET-01, accepted 2026-10-23, to be measured): OPEN Alliance limit is supply ramp + PHY init\n  <= 15 ms (Sleep/Wake-Up Electrical Interface Spec v1.0 sec. 5.2); the LAN8670 \"1 ms\" is Microchip's allocation.\n  3V3_MAIN ~2.5 ms EN delay + 2-4.6 ms soft start, LAN8670 D0 ~2 ms POR + 0.9 ms init: ~10 ms expected.\nU304 TPS3702AX33, SET = GND: UV 3.10 V / OV 3.50 V (+/-6 % window, 0.55 % hysteresis, +/-0.9 %).\n  The SET-high +/-2 % window (3.23 / 3.37 V) is too tight for buck transients. UV and OV open drains are\n  wired-OR onto RESET_L with 4.7k to 3V3_MAIN. No internal reset delay: release timing comes from\n  the S32K344 reset sequence (GATE-SUP-02).\nU301 TPS7B8133QWDRVRQ1: 40 V, Iq 3.5 uA (above the 1-2 uA Rev A target). EN tied to IN (always on); DNC open;\n  thermal pad to GND. COUT 2.2uF 10V 0603 (datasheet: 1-200 uF effective, ESR 1 mOhm-5 Ohm), CIN 1uF 100V.\nInductors (user choice 2026-10-23): Wurth 74438356022HT 2.2 uH (Isat 7.6 A) and 744383560056HT 0.56 uH (Isat 9.55 A; DEC-026),\n  -55..+150 C. Check the 2.2 MHz core loss in Wurth REDEXPERT before release.\nPower good (DEC-029): U302 PG -> 3V3_MAIN_PG (U401 U1), U303 PG -> 1V5_CORE_PG (U401 T17). Open drain, high = good, low = fault or off.\n  R310/R311 10k to 3V3_MAIN, the MCU pad supply and U303's VIN, so neither line can sit above its pad's supply or U303's PG limit (VIN + 0.3 V)\n  and nothing flows while parked (3V3_MAIN off). Low sinks 0.33 mA (U302 limit 4 mA, U303 2 mA). MCU pads are Hi-Z through reset.\n  U302: low under 89-94.2 % or over 104-111 %, high 2.5 ms after regulation. U303: low under 87-93 % or over 107-113 %, undefined at VIN < 2 V.\n  U304 resets the MCU at 3.10 V, at or before U302's PG falls: 3V3_MAIN_PG is a bring-up and overvoltage signal, not a brown-out warning.\n"
+	(text "R312 (0R): link from U304's UV and OV outputs\n(SUP_RESET_L) to RESET_L. Remove it to take the\nsupervisor off the reset line while 3V3_MAIN is\nmargined or a reset source is traced. R308 stays\non RESET_L."
+		(exclude_from_sim no)
+		(at 391.16 205.74 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "112f8e9b-588e-42c8-a84c-3ed03da6c3c5")
+	)
+	(text "DESIGN VALUES (LMQ66430-Q1 SNVSBV1F; TPS62850x-Q1 SLUSDM0N; TPS3702-Q1 SBVS261C; Node60 DEC-004, DEC-006, DEC-026). Values per D-45.\nPower-up order (DEC-004): VDDAU_AON always on -> LAN8670 INH high -> U302 3V3_MAIN -> 3V3_MAIN > 2.45-2.7 V\n  -> U303 1V5_CORE (U303 runs from 3V3_MAIN since DEC-026). VDDA <= VDDAU + 0.5 V holds because VDDAU is up first. No FS26, latch or MCU gate.\n0R debug links (project default: every regulator output): R on each *_REG -> rail, 0603 rated 2 A.\n  Feedback senses the regulator side, so opening the link leaves the regulator in regulation.\nU302 3V3_MAIN: LMQ66430MC3 fixed 3.3 V (VOUT/FB on the output), 2.2 MHz, MODE/SYNC = GND (auto PFM/PWM).\n  TI Table 8-4: L 2.2uH, COUT >= 40 uF effective -> 2 x 22uF 10V 1210 + 100nF; CIN 2 x 4.7uF 100V + 100nF 100V\n  (100 V = >= 2x the 34 V OV cut-off). CVCC 1uF. BOOT: internal 0.1 uF (TI: CBOOT DNP), so no-connect.\n  Loop test link R309 (0R) between the output and VOUT/FB, the top of the internal divider: fit 10R and inject across it for a Bode\n  plot (TI 8.2.1.2.4: always check with one). On the fixed variant VOUT/FB also feeds the internal LDO (7.3.4), so with 10R fitted the\n  output sits high by 10R x that supply current. Measure in PWM: MODE/SYNC = GND is auto mode, so load it above the PFM range. Refit 0R.\nU303 1V5_CORE (DEC-026): TPS628502QDRLRQ1 on 3V3_MAIN. At 3.3 V in the duty is ~45 %, far above tON,min (50 ns max).\n  COMP/FSET = VIN: internal 2.25 MHz, compensation setting 2, spread spectrum on (Table 8-1; COUT >= 18 uF eff.).\n  MODE/SYNC = VIN: forced PWM, so no light-load PFM pulses fall into the AM band.\n  VOUT = 0.6 V x (1 + 76.8k / 51k) = 1.504 V, CFF 10 pF C0G (TI Table 9-2). L 0.56 uH (Table 9-1 lists 0.56 uH):\n  dIL = 1.5 x (1 - 1.5/3.3) / (0.45 uH x 2.25 MHz) = 0.81 A pp at L -20 %. CIN 10uF 16V 1206 + 100nF (TI: 10 uF).\n  COUT 3 x 22uF + 100nF (max 200 uF). Until DEC-026 an LMQ66430 on VBAT_FILT: it folded back into the AM band.\nEN chain: 3V3_MAIN - 100k - 1V5_EN - 100k - GND. EN rises at 1.1 V (1.05-1.15 V), falls at 0.96-1.05 V, so EN is\n  high above 2.10-2.30 V; U303's own UVLO (2.45-2.7 V rising, 2.1-2.6 V falling) sets the start and stop.\nWake timing (GATE-NET-01, accepted 2026-10-23, to be measured): OPEN Alliance limit is supply ramp + PHY init\n  <= 15 ms (Sleep/Wake-Up Electrical Interface Spec v1.0 sec. 5.2); the LAN8670 \"1 ms\" is Microchip's allocation.\n  3V3_MAIN ~2.5 ms EN delay + 2-4.6 ms soft start, LAN8670 D0 ~2 ms POR + 0.9 ms init: ~10 ms expected.\nU304 TPS3702AX33, SET = GND: UV 3.10 V / OV 3.50 V (+/-6 % window, 0.55 % hysteresis, +/-0.9 %).\n  The SET-high +/-2 % window (3.23 / 3.37 V) is too tight for buck transients. UV and OV open drains are\n  wired-OR onto RESET_L through the 0R link R312, with 4.7k to 3V3_MAIN. No internal reset delay: release timing comes from\n  the S32K344 reset sequence (GATE-SUP-02).\nU301 TPS7B8133QWDRVRQ1: 40 V, Iq 3.5 uA (above the 1-2 uA Rev A target). EN tied to IN (always on); DNC open;\n  thermal pad to GND. COUT 2.2uF 10V 0603 (datasheet: 1-200 uF effective, ESR 1 mOhm-5 Ohm), CIN 1uF 100V.\nInductors (user choice 2026-10-23): Wurth 74438356022HT 2.2 uH (Isat 7.6 A) and 744383560056HT 0.56 uH (Isat 9.55 A; DEC-026),\n  -55..+150 C. Check the 2.2 MHz core loss in Wurth REDEXPERT before release.\nPower good (DEC-029): U302 PG -> 3V3_MAIN_PG (U401 U1), U303 PG -> 1V5_CORE_PG (U401 T17). Open drain, high = good, low = fault or off.\n  R310/R311 10k to 3V3_MAIN, the MCU pad supply and U303's VIN, so neither line can sit above its pad's supply or U303's PG limit (VIN + 0.3 V)\n  and nothing flows while parked (3V3_MAIN off). Low sinks 0.33 mA (U302 limit 4 mA, U303 2 mA). MCU pads are Hi-Z through reset.\n  U302: low under 89-94.2 % or over 104-111 %, high 2.5 ms after regulation. U303: low under 87-93 % or over 107-113 %, undefined at VIN < 2 V.\n  U304 resets the MCU at 3.10 V, at or before U302's PG falls: 3V3_MAIN_PG is a bring-up and overvoltage signal, not a brown-out warning.\n"
 		(exclude_from_sim no)
 		(at 330.2 40.64 0)
 		(effects
@@ -7652,6 +7663,16 @@
 	)
 	(wire
 		(pts
+			(xy 386.08 195.58) (xy 389.89 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82666cd8-3d86-4ce8-a2d0-f18d1eb8d992")
+	)
+	(wire
+		(pts
 			(xy 234.95 167.64) (xy 234.95 170.18)
 		)
 		(stroke
@@ -7829,6 +7850,16 @@
 			(type default)
 		)
 		(uuid "a47d0b66-19bf-5d06-8787-aa02de4146f5")
+	)
+	(wire
+		(pts
+			(xy 397.51 195.58) (xy 411.48 195.58)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a493d191-1987-4473-85c7-19d9699cfe71")
 	)
 	(wire
 		(pts
@@ -8282,16 +8313,6 @@
 	)
 	(wire
 		(pts
-			(xy 386.08 195.58) (xy 411.48 195.58)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dfb3ea72-47b3-5095-973c-918531c0978c")
-	)
-	(wire
-		(pts
 			(xy 120.65 177.8) (xy 118.11 177.8)
 		)
 		(stroke
@@ -8429,6 +8450,16 @@
 			(justify left bottom)
 		)
 		(uuid "48dc7cd8-43cf-5feb-b38b-600a0a61450a")
+	)
+	(label "SUP_RESET_L"
+		(at 386.08 195.58 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4ce97278-60df-48ef-a0fc-5f49978a1b5f")
 	)
 	(label "1V5_EN"
 		(at 462.28 276.86 270)
@@ -17122,6 +17153,149 @@
 			(project "node60"
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/0b1fdde0-4dcf-41c8-a0be-e22a76779263"
 					(reference "TP306")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-070RL")
+		(at 393.7 195.58 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c862aa12-3e83-432a-9fd1-df019b16f9e4")
+		(property "Reference" "R312"
+			(at 393.7 190.627 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0R"
+			(at 393.7 192.405 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 393.7 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 393.7 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip jumper, 0 Ω, 1 A rated, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 393.7 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 393.7 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-070RL"
+			(at 393.7 200.787 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "DigiKey_PN" "311-0.0LBCT-ND"
+			(at 393.7 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-070RL"
+			(at 393.7 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 393.7 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Case" "0402"
+			(at 393.7 199.009 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9420e33d-da2b-42f3-ba2b-f3e425f7eb1c")
+		)
+		(pin "2"
+			(uuid "36bd671e-5237-4c61-a499-fff5aa93f933")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/0b1fdde0-4dcf-41c8-a0be-e22a76779263"
+					(reference "R312")
 					(unit 1)
 				)
 			)

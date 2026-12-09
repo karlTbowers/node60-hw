@@ -9213,6 +9213,16 @@
 	)
 	(wire
 		(pts
+			(xy 41.91 359.41) (xy 41.91 361.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dbd44f0c-63b1-51cb-806f-ac3ebbaa5ca1")
+	)
+	(wire
+		(pts
 			(xy 33.02 284.48) (xy 33.02 287.02)
 		)
 		(stroke
@@ -9473,6 +9483,16 @@
 	)
 	(wire
 		(pts
+			(xy 41.91 351.79) (xy 41.91 349.25)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc782531-618a-5818-afe5-7a13c4c892d9")
+	)
+	(wire
+		(pts
 			(xy 340.36 162.56) (xy 340.36 167.64)
 		)
 		(stroke
@@ -9480,6 +9500,16 @@
 			(type default)
 		)
 		(uuid "fce94b43-4126-47ae-9919-00d91d490f75")
+	)
+	(wire
+		(pts
+			(xy 198.12 205.74) (xy 195.58 205.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ff4bda59-d39d-5348-b959-9db05960b965")
 	)
 	(label "T1S_MODE1"
 		(at 58.42 297.18 270)
@@ -9540,6 +9570,16 @@
 			(justify right bottom)
 		)
 		(uuid "38b2f56b-e8f9-55c7-83f0-6de4dfec10d6")
+	)
+	(label "T1S_COL"
+		(at 195.58 205.74 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "51457282-29fe-5344-a424-b0f65586aa2c")
 	)
 	(label "T1S_PHY_P"
 		(at 265.43 165.1 0)
@@ -9710,6 +9750,16 @@
 			(justify left bottom)
 		)
 		(uuid "b1d5b567-88be-47d3-84b9-e5deda2cd9de")
+	)
+	(label "T1S_COL"
+		(at 41.91 349.25 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b9bce0c2-a7e5-5998-a03a-1d1c5d4a9c22")
 	)
 	(label "T1S_P_END"
 		(at 514.35 176.53 0)
@@ -10166,279 +10216,6 @@
 			(justify right)
 		)
 		(uuid "f5f7665f-d506-509e-9d16-de1a4f787034")
-	)
-	(wire
-		(pts
-			(xy 198.12 205.74) (xy 195.58 205.74)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ff4bda59-d39d-5348-b959-9db05960b965")
-	)
-	(label "T1S_COL"
-		(at 195.58 205.74 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "51457282-29fe-5344-a424-b0f65586aa2c")
-	)
-	(wire
-		(pts
-			(xy 41.91 351.79) (xy 41.91 349.25)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fc782531-618a-5818-afe5-7a13c4c892d9")
-	)
-	(label "T1S_COL"
-		(at 41.91 349.25 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b9bce0c2-a7e5-5998-a03a-1d1c5d4a9c22")
-	)
-	(wire
-		(pts
-			(xy 41.91 359.41) (xy 41.91 361.95)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dbd44f0c-63b1-51cb-806f-ac3ebbaa5ca1")
-	)
-	(symbol
-		(lib_id "DropOut_Resistor:AC0402JR-070RL")
-		(at 41.91 355.6 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "85dac244-637f-58ba-b3cb-a7a9aa6caab6")
-		(property "Reference" "R529"
-			(at 44.45 352.373 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "0R"
-			(at 44.45 354.151 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
-			(at 41.91 355.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
-			(at 41.91 355.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Yageo AC thick film chip jumper, 0 Ω, 1 A rated, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
-			(at 41.91 355.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Manufacturer" "Yageo"
-			(at 41.91 355.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "AC0402JR-070RL"
-			(at 44.45 357.707 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-				(justify left)
-			)
-		)
-		(property "DigiKey_PN" "311-0.0LBCT-ND"
-			(at 41.91 355.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Mouser_PN" "603-AC0402JR-070RL"
-			(at 41.91 355.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
-			(at 41.91 355.6 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Case" "0402"
-			(at 44.45 355.929 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(pin "1"
-			(uuid "a3c7766c-3c6a-587e-bb9e-88924fcac983")
-		)
-		(pin "2"
-			(uuid "4f6d503b-9d02-5245-9901-e9d38423cc5c")
-		)
-		(instances
-			(project "node60"
-				(path "/55f51841-30a3-4965-b848-b796f60054d0/3875e4cc-63e7-4387-b67f-49f6a7b34a4e"
-					(reference "R529")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 41.91 361.95 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ac704fc0-47e0-531d-b2d4-72c39483c6af")
-		(property "Reference" "#PWR05045"
-			(at 41.91 361.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 41.91 366.85 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 41.91 361.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 41.91 361.95 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 41.91 361.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "c4551682-0fca-54fc-a0e0-8bea2e674f0e")
-		)
-		(instances
-			(project "node60"
-				(path "/55f51841-30a3-4965-b848-b796f60054d0/3875e4cc-63e7-4387-b67f-49f6a7b34a4e"
-					(reference "#PWR05045")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "DropOut_Resistor:AC0402JR-0733RL")
@@ -17841,6 +17618,153 @@
 		)
 	)
 	(symbol
+		(lib_id "DropOut_Resistor:AC0402JR-070RL")
+		(at 41.91 355.6 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "85dac244-637f-58ba-b3cb-a7a9aa6caab6")
+		(property "Reference" "R529"
+			(at 44.45 352.373 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "0R"
+			(at 44.45 354.151 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "DropOut_Resistor_SMD:R_0402_1005Metric"
+			(at 41.91 355.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(at 41.91 355.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Yageo AC thick film chip jumper, 0 Ω, 1 A rated, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(at 41.91 355.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "Yageo"
+			(at 41.91 355.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "AC0402JR-070RL"
+			(at 44.45 357.707 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "DigiKey_PN" "311-0.0LBCT-ND"
+			(at 41.91 355.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "603-AC0402JR-070RL"
+			(at 41.91 355.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Temperature_Grade" "AEC-Q200, -55 to +155 °C"
+			(at 41.91 355.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Case" "0402"
+			(at 44.45 355.929 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "a3c7766c-3c6a-587e-bb9e-88924fcac983")
+		)
+		(pin "2"
+			(uuid "4f6d503b-9d02-5245-9901-e9d38423cc5c")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/3875e4cc-63e7-4387-b67f-49f6a7b34a4e"
+					(reference "R529")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "DropOut_Resistor:AC0402JR-0710KL")
 		(at 86.36 334.01 0)
 		(unit 1)
@@ -19953,6 +19877,82 @@
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/3875e4cc-63e7-4387-b67f-49f6a7b34a4e"
 					(reference "Q501")
 					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 41.91 361.95 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ac704fc0-47e0-531d-b2d4-72c39483c6af")
+		(property "Reference" "#PWR05045"
+			(at 41.91 361.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 41.91 366.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 41.91 361.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 41.91 361.95 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 41.91 361.95 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c4551682-0fca-54fc-a0e0-8bea2e674f0e")
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/3875e4cc-63e7-4387-b67f-49f6a7b34a4e"
+					(reference "#PWR05045")
+					(unit 1)
 				)
 			)
 		)

@@ -46,6 +46,8 @@ The schematic and this site follow the naming rules adopted on 2026-10-22 (handb
 | PHY GPIO0 as link status, WAKE_OUT, WAKE_IN (DEC-031) | `T1S_LINK`, `T1S_WAKE_OUT`, `T1S_WAKE_IN` at the PHY; `T1S_LINK_MCU`, `T1S_WAKE_OUT_MCU`, `T1S_WAKE_IN_MCU` at the MCU, past the links (0 Ω; 2.2 kΩ on WAKE_IN) |
 | S32K344 balls B15, A17, B17, C16 (in bit order; B17 and A17 swapped on 2026-12-08): board revision and identification straps, 2.2 kΩ positions to 3V3_MAIN and GND, none fitted (2026-12-07) | `BOARD_ID0`, `BOARD_ID1`, `BOARD_ID2`, `BOARD_ID3` |
 | S32K344 spare balls T1, U2, K17, M17, each to a test pad for bring-up (2026-12-07) | `DEBUG_TRIG`, `DEBUG_CLKOUT`, `UART4_SPARE_TX`, `UART4_SPARE_RX` |
+| Bring-up header J402 (2 × 6, 2.54 mm, top side; 2026-12-08): LPUART0 with flow control and LPUART4, each line through 2.2 kΩ, and the force-on pair | `UART0_DEBUG_TX`, `UART0_DEBUG_RX`, `UART0_DEBUG_RTS_L` (ball B14), `UART0_DEBUG_CTS_L` (ball A13), `UART4_SPARE_TX`, `UART4_SPARE_RX` at the MCU; the same names ending in `_HDR` at the header; `FORCE_ON` (VDDAU_AON through 2.2 kΩ) and `INH_HDR` (`INH` through 2.2 kΩ) |
+| S32K344 ball N17 to the yellow bring-up LED D402 (2026-12-08) | `LED_STATUS` |
 | Output-switch FLT/WAKE (×3) | `SW1_FLT_L`, `SW2_FLT_L`, `SW3_FLT_L` |
 | LM74910H FLT | `LM_FLT_L` |
 | TMP175 ALERT | `TMP175_ALERT_L` |

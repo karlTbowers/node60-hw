@@ -243,6 +243,16 @@
 	)
 	(wire
 		(pts
+			(xy 309.88 104.14) (xy 307.34 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d847c80-f110-4f8c-9d9a-8068c873ba45")
+	)
+	(wire
+		(pts
 			(xy 101.6 170.18) (xy 104.14 170.18)
 		)
 		(stroke
@@ -1440,6 +1450,16 @@
 			(justify left bottom)
 		)
 		(uuid "260ef418-e21c-552b-9ed6-a51b9900a967")
+	)
+	(label "INH"
+		(at 307.34 104.14 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "26eb38e2-1261-4640-9b29-72ebdae80fd9")
 	)
 	(label "SPI4_SWITCH1_MISO"
 		(at 307.34 88.9 180)
@@ -3039,6 +3059,16 @@
 				(justify left)
 			)
 		)
+		(pin "INH" passive
+			(at 309.88 104.14 180)
+			(uuid "fa17f204-2d27-49a6-9df4-0fa640a2cc5d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(instances
 			(project "node60"
 				(path "/55f51841-30a3-4965-b848-b796f60054d0"
@@ -4114,4 +4144,5 @@
 			(page "1")
 		)
 	)
+	(embedded_fonts no)
 )

@@ -410,13 +410,28 @@ UART0_DEBUG_TX:
   dir: out
   pull: none
   init: high
-  note: test pad TP401
+  note: test pad TP401; J402 pin 9 through R430 (2.2 kΩ), the FTDI cable's RXD
 UART0_DEBUG_RX:
   function: LPUART0_RX
   group: uart
   dir: in
   pull: up
-  note: test pad TP402; the pull-up keeps an unprobed line idle
+  note: test pad TP402; J402 pin 7 through R431 (2.2 kΩ), the FTDI cable's TXD; the pull-up keeps an unprobed line idle
+# LPUART0 flow control (user, 2026-12-08), to the bring-up header J402. Active low, as the FTDI
+# cable's CTS# and RTS#. Leave flow control off in firmware unless a build wants it.
+UART0_DEBUG_CTS_L:
+  function: LPUART0_CTS
+  group: uart
+  dir: in
+  pull: down
+  note: on ball A13 (PTA0), from J402 pin 11 (the FTDI cable's RTS# output) through R433 (2.2 kΩ). The pull-down reads as "clear to send" with no cable attached, so a console with flow control on still transmits
+UART0_DEBUG_RTS_L:
+  function: LPUART0_RTS
+  group: uart
+  dir: out
+  pull: none
+  init: high
+  note: on ball B14 (PTA1), to J402 pin 3 (the FTDI cable's CTS# input) through R432 (2.2 kΩ)
 # Bring-up test points on four spare balls (user, 2026-12-07): each net is the ball and a 1 mm
 # test pad, nothing else. `function` is the use the ball was chosen for; firmware leaves all
 # four pads disabled (NXP HDG Rev. E2, Table 33) unless a bring-up build turns one on.
@@ -440,13 +455,21 @@ UART4_SPARE_TX:
   dir: out
   pull: none
   init: high
-  note: test pad TP428, on ball K17 (PTB16). A second UART for bring-up (with UART4_SPARE_RX), so the console on LPUART0 stays free. The ball also offers eMIOS_0_CH[4], FXIO_D21, LPSPI1_SOUT, EIRQ[30] and WKPU[13]. Disabled in normal firmware
+  note: test pad TP428, on ball K17 (PTB16); J402 pin 6 through R434 (2.2 kΩ). A second UART for bring-up (with UART4_SPARE_RX), so the console on LPUART0 stays free. The ball also offers eMIOS_0_CH[4], FXIO_D21, LPSPI1_SOUT, EIRQ[30] and WKPU[13]. Disabled in normal firmware
 UART4_SPARE_RX:
   function: LPUART4_RX
   group: debug
   dir: in
   pull: up
-  note: test pad TP429, on ball M17 (PTE7). The ball also offers eMIOS_0_CH[7], FXIO_D11 and LPSPI3_SCK. Disabled in normal firmware; when enabled, the pull-up keeps an unprobed line idle
+  note: test pad TP429, on ball M17 (PTE7); J402 pin 4 through R435 (2.2 kΩ). The ball also offers eMIOS_0_CH[7], FXIO_D11 and LPSPI3_SCK. Disabled in normal firmware; when enabled, the pull-up keeps an unprobed line idle
+# Bring-up status LED (user, 2026-12-08): D402 (yellow) through R439 (383 Ω) to GND, lit when high.
+LED_STATUS:
+  function: GPIO
+  group: debug
+  dir: out
+  pull: none
+  init: low
+  note: on ball N17 (PTC30), a Standard Plus pad - set DSE = 1, which NXP rates for 3 mA (1.5 mA at DSE = 0; S32K3xx data sheet Rev. 14). The ball also offers eMIOS_1_CH[12]_H and eMIOS_2_CH[5]_H to dim or blink the LED from a timer. G17 was looked at first and dropped - a Standard pad, rated for 1 mA
 
 # Board ID (user, 2026-12-07): four plain GPIO inputs for the board revision and other identification,
 # read once at start-up. Each has a 2.2 kΩ position to 3V3_MAIN and one to GND (R422-R429), none
@@ -485,7 +508,7 @@ RESET_L:
   group: system
   dir: io
   pull: none
-  note: shared with the TPS3702 supervisor (U304) and the PHY RESET_N; R308 pull-up
+  note: shared with the TPS3702 supervisor (U304, through the 0 Ω link R312 since 2026-12-08) and the PHY RESET_N; R308 pull-up (4.7 kΩ); C426, 10 nF to GND against noise (user, 2026-12-08), which slows only the release, by 47 µs
 FXOSC_EXTAL:
   function: EXTAL
   group: system
