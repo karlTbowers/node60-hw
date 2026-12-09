@@ -162,3 +162,62 @@ page expects and are put to the user below.**
 Put to the user: sign the gate off as it stands, with the page's accuracy figure corrected; or first change the
 divider (a value change on the same 0603 pads, possible after bring-up too: a lower pull-up gives more counts
 per degree at the hot end and more self-heating) or add a series resistor at each ADC ball (new footprints).
+
+## Pin-level datasheet check (added 2026-12-09)
+
+Every IC, transistor, diode, relay, choke, crystal, oscillator, the shunt and the two headers: 23 part types,
+279 pins, each against the pin table of its local data sheet, with the net it is on. U401's 257 balls were
+audited under GATE-MCU-01 and are not repeated. Four reviewing agents did one sheet group each from KiCad's own
+netlist export; their reports, with every pin's table, are in `pins/`. Claude then read the data sheet text or
+figure behind every item below, and behind the highest-risk pinouts (the power FETs, the relay coil, the dual
+MOSFET, the debug header against NXP's MR-CANHUBK344 schematic).
+
+**Result: no pin is wrong. No pin number, pin name, net or package disagrees with a data sheet.** What the check
+found are data sheet conditions around the pins. None was changed; each is the user's call.
+
+### Not met, or met only if a condition holds
+
+1. **U501's bias resistor R501 is not within 1 % over temperature.** Microchip (DS60001573K, pin table, RBIAS):
+   12.4 kΩ, "within ± 1% tolerance across the entire expected operating temperature range". R501 is
+   AC0402FR-0712K4L, ±1 % and ±100 ppm/K: about ±2 % from -40 to +125 °C. A 0.1 %, 25 ppm/K part fits the same
+   0402 pads; the library has no such 12.4 kΩ part yet. **No layout change; a library part and a schematic field.**
+2. **VDDAU_AON very likely rises faster than the PHY allows.** Table 7-2 gives a power supply ramp rate of
+   300 µs/V at least. VBAT_PROT rises at 3.9 to 7.5 V/ms (133 to 256 µs/V, from the HGATE current and C202),
+   and U301 has no soft start, so the rail first jumps to its input through the current limit. Inferred, not
+   measured. A resistor in R301's place with capacitance after it would slow it; to measure at bring-up.
+3. **The switches' supply can exceed its 28 V continuous rating.** TPS2HCS08-Q1, section 6.1: maximum
+   continuous VBB 28 V, load dump 36 V. Table 9-4: from 24 to 35 V the device passes the pulse "but does not
+   protect against short circuits". The LM74910H cuts off at 34.0 V, so a steady 28 to 34 V input reaches VBB.
+   A 12 V system's standard tests (18 V, 24 V jump start) stay under 28 V. Not recorded with the 34 V decision.
+
+### Works as wired, but changes what the design can claim
+
+4. **U302 runs in auto mode and will switch inside the AM band at this board's load.** MODE/SYNC (pin 13) is
+   on GND. TI (SNVSBV1F): in auto mode the part holds a minimum peak current (0.55 to 0.86 A) and lowers its
+   frequency at light load, and spread spectrum is off while the clock is slowed. With 2.2 µH at 13.5 V, full
+   frequency ends at about 0.3 to 0.6 A; below that the frequency falls with the load, through 0.53 to 1.7 MHz.
+   DEC-026 chose forced PWM for U303 for exactly this. **This is the one finding that would need copper**: pin 13
+   to a level above 1.6 V, or two resistor positions to choose. Decide before ordering.
+5. **The switches' SNS pins are not steady analog outputs.** TI, sections 8.4.2.1 and 8.4.2.2: the sense
+   current of both channels is multiplexed onto SNS by the internal ADC's scheduler, and the sense circuit is on
+   only during the two current conversions of a nine-step round robin. The MCU's three ADC taps (`SW1_SNS` to
+   `SW3_SNS`) therefore see alternating pulses; per-output current comes from the 10-bit SPI registers.
+   REQ-MON-003 ("3 × SPI-selected SNS ADC inputs") and GATE-MON-02 describe an analog-SNS part. Harmless as wired.
+6. **C511/C512 are 1206; AN1718 lists 0805** for the DC-block capacitors, under "do not deviate from these sizes".
+7. **K501 may not set at +125 °C in the worst case:** must-set is 75 % of 3 V at 23 °C, about 3.15 V hot,
+   against about 3.2 V at the coil. Switch the termination when the board is not hot, or retry.
+
+### Minor
+
+- No 10 µF bulk capacitor on VDDAU and no ferrite-bead positions at the PHY (both recommendations).
+- Y501's 45/55 % duty cycle equals the PHY's limit, with no margin on paper.
+- U302's two 22 µF are under TI's 40 µF "minimum effective" when R302 is out for bring-up.
+- No 10 kΩ in the switches' FLT lines (TI's figure draws one; it matters with a ground network).
+- R209 is 49.9 Ω against TI's 50 to 100 Ω; U202's VBUS current while parked is not in its data sheet.
+- K501's data sheet link names the revision without the -T1 model. `CLAUDE.md`'s note that `TMP175_ALERT_L`
+  has no test point is out of date (TP211 is on it).
+
+### Not checked
+
+FTDI's cable pin order and Arm's own debug pinout document are not in
+the local library. Bench items: the VDDAU ramp, the relay hot, the clock duty cycle, U302's frequency under load.
