@@ -1,0 +1,33 @@
+enclosure v15: floor to board 6.175 mm; board top to low lid 9.025 mm; to the bosses 5.025 mm; to the raised sections 29.480 mm
+
+Bottom side against the floor:
+  K501    5.20 mm  clear  0.97 mm
+  R201    3.80 mm  clear  2.37 mm
+  J910    3.00 mm  clear  3.17 mm
+  J901    3.00 mm  clear  3.17 mm
+  J911    3.00 mm  clear  3.17 mm
+  J902    3.00 mm  clear  3.17 mm
+  over the limit: none
+
+Top side against what is over each part (parts over 1.5 mm):
+  J903    28.48 mm at (176.6, 46.0)  under the T1S hood (tall part 2.97 mm inside its edge): limit 29.48, clear  +1.01 mm
+  J912    28.48 mm at (137.6, 46.0)  under the T1S hood (tall part 3.02 mm inside its edge): limit 29.48, clear  +1.01 mm
+  J906    27.84 mm at (133.7, 125.0)  under the raised front (tall part 8.78 mm inside its edge): limit 29.48, clear  +1.64 mm
+  J909    27.84 mm at (245.6, 125.0)  under the raised front (tall part 8.78 mm inside its edge): limit 29.48, clear  +1.64 mm
+  J905    27.84 mm at (96.3, 125.0)  under the raised front (tall part 8.78 mm inside its edge): limit 29.48, clear  +1.64 mm
+  J904    27.84 mm at (59.0, 125.0)  under the raised front (tall part 8.78 mm inside its edge): limit 29.48, clear  +1.64 mm
+  J907    27.84 mm at (170.9, 125.0)  under the raised front (tall part 8.78 mm inside its edge): limit 29.48, clear  +1.64 mm
+  J908    27.84 mm at (208.2, 125.0)  under the raised front (tall part 8.78 mm inside its edge): limit 29.48, clear  +1.64 mm
+  J402     9.65 mm at (237.7, 44.9)  under the low lid: limit  9.03, clear  -0.62 mm
+  C217     8.01 mm at (112.3, 56.0)  under the low lid (straddles the edge of the T1S hood); outline reaches 6.51 mm out of it: limit  9.03, clear  +1.02 mm
+  C207     8.01 mm at (100.1, 56.0)  under the low lid: limit  9.03, clear  +1.02 mm
+  J401     5.56 mm at (218.1, 55.1)  under the low lid: limit  9.03, clear  +3.47 mm
+  D201     4.85 mm at (81.0, 94.0)  under the low lid: limit  9.03, clear  +4.18 mm
+  C512     1.80 mm at (153.8, 47.5)  under the T1S hood (tall part 10.08 mm inside its edge): limit 29.48, clear +27.68 mm
+  C511     1.80 mm at (156.2, 47.5)  under the T1S hood (tall part 10.08 mm inside its edge): limit 29.48, clear +27.68 mm
+  C416     1.80 mm at (205.8, 48.6)  under the low lid: limit  9.03, clear  +7.23 mm
+
+Lid bosses (diameter 8.0 mm, reaching to 5.025 mm above the board): top-side parts within 3 mm of one
+  J401    5.56 mm: +1.74 mm in plan from the boss of J902 at KiCad (224.5, 61.6); vertical room -0.53 mm
+  D201    4.85 mm: +2.33 mm in plan from the boss of J910 at KiCad (93.0, 90.6); vertical room +0.18 mm
+  D201    4.85 mm: +2.33 mm in plan from the boss of J911 at KiCad (85.5, 79.6); vertical room +0.18 mm

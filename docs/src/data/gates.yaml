@@ -39,9 +39,10 @@
 - id: GATE-TMP-01
   title: NTC layout review
   group: temperature
-  evidence: Confirm thermal coupling, copper isolation, divider tolerance, ADC range, and routing for shared RSENSE and all three switch-package sensors
+  evidence: Confirm thermal coupling, copper isolation, divider tolerance, ADC range, and routing for shared RSENSE and all three switch-package sensors. Reviewed and signed off by the user on 2026-12-09, no layout change; worst-case accuracy ±3.4 °C at 125 °C
   blocks: PCB release
-  status: open
+  status: passed
+  result: /node60-hw/validation/gate-tmp-01/
   page: subsystems/temperature
 
 - id: GATE-TMP-02

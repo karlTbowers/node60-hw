@@ -1,0 +1,16 @@
+    T     R ntc    node  code  LSB/C |  NTC tol  pull-up    ADC   leak   self |    sum   I mA  limit
+  -40   235.83k  3.166V  3928    9.9 |    0.67C    0.04C  0.60C  1.80C  0.04C |  3.15C  0.013  0.021
+  -20    75.02k  2.912V  3613   22.4 |    0.57C    0.04C  0.27C  0.73C  0.11C |  1.73C  0.039  0.037  over
+    0    28.22k  2.437V  3024   35.8 |    0.45C    0.04C  0.17C  0.38C  0.21C |  1.25C  0.086  0.060  over
+   25    10.00k  1.650V  2048   38.9 |    0.26C    0.03C  0.15C  0.24C  0.27C |  0.95C  0.165  0.100  over
+   50     4.16k  0.970V  1203   27.7 |    0.58C    0.05C  0.22C  0.20C  0.23C |  1.27C  0.233  0.155  over
+   85     1.45k  0.418V   519   12.5 |    1.06C    0.09C  0.48C  0.19C  0.12C |  1.94C  0.288  0.262  over
+  105     0.86k  0.261V   323    7.5 |    1.37C    0.12C  0.80C  0.20C  0.08C |  2.56C  0.304  0.342
+  125     0.53k  0.166V   206    4.5 |    1.70C    0.15C  1.32C  0.21C  0.05C |  3.43C  0.313  0.435
+  150     0.30k  0.097V   121    2.5 |    2.13C    0.20C  2.43C  0.22C  0.03C |  5.01C  0.320  0.573
+
+sum = every term at its limit, added straight (the worst case, not a likely one); leak = 1.5 uA bound, which is the hot-end figure
+node stays between 0.097 V and 3.166 V of 3.3 V: 3.0 % to 95.9 % of full scale
+sampling at   100 Hz: up to   4.6 nA drawn; through 5 k that is  0.0 LSB (worst case: the sample capacitor starts at the other rail each time)
+sampling at  1000 Hz: up to  45.5 nA drawn; through 5 k that is  0.3 LSB (worst case: the sample capacitor starts at the other rail each time)
+sampling at 10000 Hz: up to 455.4 nA drawn; through 5 k that is  2.8 LSB (worst case: the sample capacitor starts at the other rail each time)

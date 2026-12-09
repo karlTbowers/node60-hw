@@ -16,6 +16,7 @@ Five added sensors close the input-stage and overload blind spots: one digital s
   ['5', 'added temperature sensors'],
   ['±2 °C', 'TMP175-Q1 maximum error'],
   ['4 × NTC', 'RSENSE plus three switch packages'],
+  ['±3.4 °C', 'NTC channels, worst case at 125 °C'],
   ['≈$1.50–2.50', 'total added BOM estimate'],
 ]} />
 
@@ -24,8 +25,8 @@ Five added sensors close the input-stage and overload blind spots: one digital s
 | Sensor / quantity | Placement and interface | Accuracy and role |
 |---|---|---|
 | 1 × TMP175-Q1 | Place adjacent to the LM74910H-controlled DGATE/HGATE NFET bank on the 60 A path. On its own I²C bus, LPI2C1 (DEC-028; Rev A shared the INA228 bus). Route ALERT to the S32K344 as a hardware overtemperature interrupt. | ±1 °C typical / ±2 °C maximum from −40…+125 °C; 12-bit, 0.0625 °C resolution. Measures the NFET-bank neighborhood and doubles as the power-input board-ambient reference. |
-| 1 × 10 kΩ NTC | AEC-Q200, 0603, ±1% R25 / ±1% B; place tight to the 0.3 mΩ shared-RSENSE body. Read through a resistor divider on a dedicated S32K344 ADC channel. | About ±0.5–1 °C mid-range and about ±1.5 °C at +125 °C after lookup-table or Steinhart–Hart linearization. These are tolerance-derived planning estimates, not guaranteed datasheet maxima. |
-| 3 × 10 kΩ NTC | One AEC-Q200 0603 thermistor beside each TPS2HCS08A-Q1 package; each gets its own resistor divider and S32K344 ADC channel. | Same tolerance-derived estimate as the shunt NTC. Preserves package-temperature visibility when switch FET telemetry is unavailable during an I²t event. |
+| 1 × 10 kΩ NTC | AEC-Q200, 0603, ±1% R25 / ±1% B; place tight to the 0.3 mΩ shared-RSENSE body. Read through a resistor divider on a dedicated S32K344 ADC channel. | Worst case from the part tolerances and the ADC (GATE-TMP-01, 2026-12-09): ±0.95 °C at 25 °C, ±1.9 °C at 85 °C and ±3.4 °C at +125 °C, about ±2.2 °C there as a root-sum-square; after lookup-table linearization from Murata's resistance table. The Rev A planning estimate was about ±1.5 °C at +125 °C. |
+| 3 × 10 kΩ NTC | One AEC-Q200 0603 thermistor beside each TPS2HCS08A-Q1 package; each gets its own resistor divider and S32K344 ADC channel. | Same circuit and the same figures as the shunt NTC. Preserves package-temperature visibility when switch FET telemetry is unavailable during an I²t event. |
 
 <Aside type="tip" title="Digital sensor baseline">
 **TMP175-Q1 remains the plan-of-record choice.** It is AEC-Q100 Grade 1 with a 2.7–5.5 V supply, SOIC-8 or VSSOP-8 package, I²C/SMBus interface, and up to 27 devices per bus. It adds no address conflict to the INA228 bus. Budget approximately $0.60–1.00 at 1,000 pieces and verify at BOM lock.

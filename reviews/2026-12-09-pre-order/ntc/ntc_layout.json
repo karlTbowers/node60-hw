@@ -1,0 +1,81 @@
+{
+ "RT201": {
+  "sense": "/NTC_RSENSE",
+  "hot": "R201",
+  "body_gap_mm": 1.05,
+  "hot_clear_mm": 0.15,
+  "hot_clear_at": "VBAT_PROT pour on In2.Cu.PWR",
+  "line": {
+   "mm": 81.88,
+   "ps": 524.1,
+   "vias": 3,
+   "layers": {
+    "B.Cu": 39.34,
+    "via": 4.0,
+    "F.Cu": 9.74,
+    "In2.Cu": 28.8
+   }
+  },
+  "pullup_mm": 16.4,
+  "filter_mm": 34.0
+ },
+ "RT601": {
+  "sense": "/NTC_SW1",
+  "hot": "U601",
+  "body_gap_mm": 2.15,
+  "hot_clear_mm": 0.15,
+  "hot_clear_at": "VBAT_PROT pour on In2.Cu.PWR",
+  "line": {
+   "mm": 348.91,
+   "ps": 2430.8,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 11.52,
+    "via": 2.42,
+    "In2.Cu": 334.94,
+    "join": 0.03
+   }
+  },
+  "pullup_mm": 138.4,
+  "filter_mm": 140.1
+ },
+ "RT701": {
+  "sense": "/NTC_SW2",
+  "hot": "U701",
+  "body_gap_mm": 1.7,
+  "hot_clear_mm": 0.45,
+  "hot_clear_at": "VBAT_PROT on B.Cu",
+  "line": {
+   "mm": 282.43,
+   "ps": 1959.4,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 17.57,
+    "via": 2.42,
+    "In2.Cu": 262.44
+   }
+  },
+  "pullup_mm": 85.3,
+  "filter_mm": 88.2
+ },
+ "RT801": {
+  "sense": "/NTC_SW3",
+  "hot": "U801",
+  "body_gap_mm": 1.7,
+  "hot_clear_mm": 0.5,
+  "hot_clear_at": "VBAT_PROT pour on B.Cu",
+  "line": {
+   "mm": 193.12,
+   "ps": 1328.6,
+   "vias": 2,
+   "layers": {
+    "B.Cu": 23.12,
+    "join": 0.14,
+    "via": 2.42,
+    "In2.Cu": 167.44
+   }
+  },
+  "pullup_mm": 71.6,
+  "filter_mm": 75.1
+ }
+}

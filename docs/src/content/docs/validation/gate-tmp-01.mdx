@@ -1,0 +1,51 @@
+---
+title: GATE-TMP-01 result
+description: NTC layout review of the shunt NTC and the three switch-package NTCs, signed off 2026-12-09 with the hot-end accuracy corrected to ±3.4 °C worst case at 125 °C.
+---
+
+**Passed.** The user signed the gate off on 2026-12-09 ("Yes, signed off") as the board stands, with the accuracy figure on the temperature page corrected. The review is in the repository at `reviews/2026-12-09-pre-order/` (`REPORT.md`; scripts and output in `ntc/`), on the board of commit `f8d5ef6`. No layout change came out of it.
+
+The gate asks to confirm thermal coupling, copper isolation, divider tolerance, ADC range and routing for the shunt's NTC and the three switch-package NTCs.
+
+## The circuit
+
+All four channels are alike: 3V3_MAIN, a 10 kΩ ±0.1 % pull-up (R212, R607, R707, R807), the node, the NTC (NCU18XH103F6SRB: 10 kΩ ±1 %, B25/50 3380 K ±1 %) to GND, 100 nF C0G on the node, and the node straight to a precision channel of ADC2 (P1 to P4). VREFH is 3V3_MAIN, so the reading is a ratio of the rail and the rail's tolerance drops out.
+
+## Layout
+
+| | RT201 at R201 | RT601 at U601 | RT701 at U701 | RT801 at U801 |
+|---|---|---|---|---|
+| Body to body, same side (B.Cu) | 1.05 mm | 2.15 mm | 1.70 mm | 1.70 mm |
+| Pull-up / filter, along the copper from the NTC | 65 mm / 37 mm | 1.7 mm / 4.0 mm | 1.6 mm / 4.1 mm | 1.4 mm / 3.0 mm |
+| Line to the MCU ball | 82 mm | 349 mm | 282 mm | 193 mm |
+| Closest battery-potential copper, outer layers | 0.50 mm | 0.50 mm | 0.45 mm | 0.50 mm |
+| Closest battery-potential copper, inner layers | 0.15 mm (In2, In3) | 0.15 mm (In2, over 7 mm) | over 3 mm | over 3 mm |
+
+- **Thermal coupling.** Each NTC stands beside its part on the same side; the switch NTCs sit on the output-pin side. None shares copper with the hot copper of its part: the sense pad has only its track, and the GND pad goes to the ground pour and planes through a via. Each reads the board beside the part, not the part. How far the reading lags and sits below the part is measured at GATE-TMP-03 and GATE-TMP-04.
+- **Copper isolation.** No battery-potential copper comes closer than 0.45 mm to an NTC net on the outer layers. Inside, NTC_RSENSE's vias pass the VBAT_PROT pours at the 0.15 mm rule minimum and NTC_SW1 runs 7 mm beside the In2 pour at 0.15 mm. There is no series resistor between these lines and their ADC balls.
+- **Routing.** The lines run on In2 between the In1 ground plane and In3. Their only long neighbours are the switches' current-sense lines (24 and 34 mm); SPI lines run beside them for 3 mm at most. On the three switch channels the pull-up and filter stand at the NTC, and the 100 nF feeds the ADC through 190 to 350 mm of track.
+
+## Range and accuracy
+
+The node moves from 3.17 V at −40 °C to 0.17 V at +125 °C and 0.10 V at +150 °C: 96 % to 3 % of full scale.
+
+Worst case, every term at its limit and added straight:
+
+| Temperature | Counts per °C | NTC tolerance | ADC, ±6 LSB | Leakage, pull-up, self-heating | Sum |
+|---|---|---|---|---|---|
+| 25 °C | 38.9 | ±0.26 °C | ±0.15 °C | ±0.54 °C | ±0.95 °C |
+| 85 °C | 12.5 | ±1.06 °C | ±0.48 °C | ±0.40 °C | ±1.9 °C |
+| 105 °C | 7.5 | ±1.37 °C | ±0.80 °C | ±0.40 °C | ±2.6 °C |
+| 125 °C | 4.5 | ±1.70 °C | ±1.32 °C | ±0.41 °C | ±3.4 °C |
+| 150 °C | 2.5 | ±2.13 °C | ±2.43 °C | ±0.45 °C | ±5.0 °C |
+
+At 125 °C the root-sum-square is about ±2.2 °C. The planning figure of "about ±1.5 °C at +125 °C" is replaced by these on the temperature page. Resistance here comes from the data sheet's B values, an approximation; firmware uses Murata's resistance table for the part.
+
+- **Self-heating.** The divider carries 0.165 mA through the NTC at 25 °C. Murata's maximum operating current for the part, the current that warms it 0.1 °C, is 0.10 mA at 25 °C; the divider is above that curve from about −20 to +85 °C. The cost is up to 0.27 °C in still air, counted in the table.
+- **Sampling.** Each conversion takes up to 46 pC from the 100 nF, refilled through 5 to 10 kΩ: sample these channels at 1 kHz or less.
+
+## Accepted as it stands
+
+- The accuracy above, in place of the planning estimate.
+- The divider's self-heating above Murata's 0.1 °C curve. A different pull-up is a value change on the same 0603 pads and can follow bring-up.
+- No series resistor at the ADC balls.

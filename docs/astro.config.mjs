@@ -68,7 +68,7 @@ export default defineConfig({
 				{ label: 'PCB stackup & fab quotes', slug: 'pcb-fabrication' },
 				{ label: 'KiCad PCB settings', slug: 'pcb-settings' },
 				{ label: 'Verification gates', slug: 'verification' },
-				{ label: 'Gate results', items: [{ label: 'GATE-MCU-01 package map', slug: 'validation/gate-mcu-01' }] },
+				{ label: 'Gate results', items: [{ label: 'GATE-MCU-01 package map', slug: 'validation/gate-mcu-01' }, { label: 'GATE-TMP-01 NTC layout', slug: 'validation/gate-tmp-01' }] },
 				{ label: 'Source register', slug: 'sources' },
 				{ label: 'Revisions', slug: 'revisions' },
 			],

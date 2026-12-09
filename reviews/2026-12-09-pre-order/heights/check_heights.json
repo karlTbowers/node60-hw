@@ -1,0 +1,173 @@
+{
+ "limits": {
+  "floor": 6.174999999999999,
+  "low_lid": 9.025,
+  "boss": 5.025
+ },
+ "bottom": [
+  {
+   "ref": "K501",
+   "h": 5.2,
+   "clear": 0.97
+  },
+  {
+   "ref": "R201",
+   "h": 3.8,
+   "clear": 2.37
+  },
+  {
+   "ref": "J910",
+   "h": 3.0,
+   "clear": 3.17
+  },
+  {
+   "ref": "J901",
+   "h": 3.0,
+   "clear": 3.17
+  },
+  {
+   "ref": "J911",
+   "h": 3.0,
+   "clear": 3.17
+  },
+  {
+   "ref": "J902",
+   "h": 3.0,
+   "clear": 3.17
+  }
+ ],
+ "top": [
+  {
+   "ref": "J903",
+   "h": 28.475,
+   "under": "T1S hood (tall part 2.97 mm inside its edge)",
+   "limit": 29.48,
+   "clear": 1.01
+  },
+  {
+   "ref": "J912",
+   "h": 28.475,
+   "under": "T1S hood (tall part 3.02 mm inside its edge)",
+   "limit": 29.48,
+   "clear": 1.01
+  },
+  {
+   "ref": "J906",
+   "h": 27.843,
+   "under": "raised front (tall part 8.78 mm inside its edge)",
+   "limit": 29.48,
+   "clear": 1.64
+  },
+  {
+   "ref": "J909",
+   "h": 27.843,
+   "under": "raised front (tall part 8.78 mm inside its edge)",
+   "limit": 29.48,
+   "clear": 1.64
+  },
+  {
+   "ref": "J905",
+   "h": 27.843,
+   "under": "raised front (tall part 8.78 mm inside its edge)",
+   "limit": 29.48,
+   "clear": 1.64
+  },
+  {
+   "ref": "J904",
+   "h": 27.843,
+   "under": "raised front (tall part 8.78 mm inside its edge)",
+   "limit": 29.48,
+   "clear": 1.64
+  },
+  {
+   "ref": "J907",
+   "h": 27.843,
+   "under": "raised front (tall part 8.78 mm inside its edge)",
+   "limit": 29.48,
+   "clear": 1.64
+  },
+  {
+   "ref": "J908",
+   "h": 27.843,
+   "under": "raised front (tall part 8.78 mm inside its edge)",
+   "limit": 29.48,
+   "clear": 1.64
+  },
+  {
+   "ref": "J402",
+   "h": 9.65,
+   "under": "low lid",
+   "limit": 9.025,
+   "clear": -0.62
+  },
+  {
+   "ref": "C217",
+   "h": 8.01,
+   "under": "low lid (straddles the edge of the T1S hood)",
+   "limit": 9.025,
+   "clear": 1.02
+  },
+  {
+   "ref": "C207",
+   "h": 8.01,
+   "under": "low lid",
+   "limit": 9.025,
+   "clear": 1.02
+  },
+  {
+   "ref": "J401",
+   "h": 5.56,
+   "under": "low lid",
+   "limit": 9.025,
+   "clear": 3.47
+  },
+  {
+   "ref": "D201",
+   "h": 4.85,
+   "under": "low lid",
+   "limit": 9.025,
+   "clear": 4.18
+  },
+  {
+   "ref": "C512",
+   "h": 1.8,
+   "under": "T1S hood (tall part 10.08 mm inside its edge)",
+   "limit": 29.48,
+   "clear": 27.68
+  },
+  {
+   "ref": "C511",
+   "h": 1.8,
+   "under": "T1S hood (tall part 10.08 mm inside its edge)",
+   "limit": 29.48,
+   "clear": 27.68
+  },
+  {
+   "ref": "C416",
+   "h": 1.8,
+   "under": "low lid",
+   "limit": 9.025,
+   "clear": 7.23
+  }
+ ],
+ "bosses": [
+  {
+   "ref": "J401",
+   "boss_for": "J902",
+   "plan_gap": 1.74,
+   "vertical_room": -0.53
+  },
+  {
+   "ref": "D201",
+   "boss_for": "J910",
+   "plan_gap": 2.33,
+   "vertical_room": 0.18
+  },
+  {
+   "ref": "D201",
+   "boss_for": "J911",
+   "plan_gap": 2.33,
+   "vertical_room": 0.18
+  }
+ ]
+}
