@@ -1,0 +1,8 @@
+T1S line on 91a0547:node60.kicad_pcb (routed; lengths in mm, a via counted as 2.0 mm)
+                                                       P       N     P-N
+  trunk J912 to J903                               40.99   42.43   -1.44
+  PHY stub: trunk to U501 pin                      10.05    9.88    0.18
+    of which the tap (trunk to cap)                 0.00    0.00    0.00
+  relay leg: trunk to K501 pin                      3.86    3.87   -0.02
+  end node, J912 used: dangles past the relay      20.53   19.49    1.04
+  end node, J903 used: dangles past the relay      20.46   22.94   -2.47

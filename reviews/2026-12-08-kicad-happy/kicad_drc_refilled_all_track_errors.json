@@ -1,0 +1,1025 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T21:35:19",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "node60.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0605 mm)",
+            "items": [
+                {
+                    "description": "Track [/T1S/T1S_TERM_COIL_R] on B.Cu, length 0.4733 mm",
+                    "pos": {
+                        "x": 161.735,
+                        "y": 58.0
+                    },
+                    "uuid": "23355956-53a7-419f-be99-9912712e6fb1"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 161.1,
+                        "y": 58.35
+                    },
+                    "uuid": "6cef9d69-6b86-4123-a816-9905f0e84b30"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1605 mm)",
+            "items": [
+                {
+                    "description": "Track [/T1S/T1S_TERM_COIL_R] on B.Cu, length 0.4733 mm",
+                    "pos": {
+                        "x": 161.735,
+                        "y": 58.0
+                    },
+                    "uuid": "23355956-53a7-419f-be99-9912712e6fb1"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 161.1,
+                        "y": 58.35
+                    },
+                    "uuid": "6cef9d69-6b86-4123-a816-9905f0e84b30"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'Inner 2 oz layers: 0.15 mm track and clearance' clearance 0.1500 mm; actual 0.1384 mm)",
+            "items": [
+                {
+                    "description": "Track [/RMII0_T1S_RX_ER] on In2.Cu.PWR, length 4.3911 mm",
+                    "pos": {
+                        "x": 163.875,
+                        "y": 38.655
+                    },
+                    "uuid": "7078a581-e8e0-464d-8122-83dcb90e1265"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 166.0,
+                        "y": 37.15
+                    },
+                    "uuid": "791a7d18-232d-499d-887a-28c0b444f070"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'Inner 2 oz layers: 0.15 mm track and clearance' clearance 0.1500 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [/NTC_SW2] on In2.Cu.PWR, length 9.4000 mm",
+                    "pos": {
+                        "x": 201.9,
+                        "y": 54.85
+                    },
+                    "uuid": "bf9f0426-0536-4ce7-98cb-e0b9bdd75fa7"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 202.35,
+                        "y": 54.5
+                    },
+                    "uuid": "c085a55c-c794-44ec-a24c-048adb73d359"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Track [/NTC_SW2] on In2.Cu.PWR, length 9.4000 mm",
+                    "pos": {
+                        "x": 201.9,
+                        "y": 54.85
+                    },
+                    "uuid": "bf9f0426-0536-4ce7-98cb-e0b9bdd75fa7"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 202.35,
+                        "y": 54.5
+                    },
+                    "uuid": "c085a55c-c794-44ec-a24c-048adb73d359"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.7024 mm)",
+            "items": [
+                {
+                    "description": "Via [/T1S/T1S_CMC_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 155.525,
+                        "y": 46.0
+                    },
+                    "uuid": "f573c7d7-fb6b-463f-a66d-f9821c4032fa"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 155.6,
+                        "y": 44.85
+                    },
+                    "uuid": "f9c9db37-0be9-4509-b375-b084fce61380"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.7024 mm)",
+            "items": [
+                {
+                    "description": "Via [/T1S/T1S_CMC_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 155.525,
+                        "y": 46.0
+                    },
+                    "uuid": "f573c7d7-fb6b-463f-a66d-f9821c4032fa"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 155.6,
+                        "y": 44.85
+                    },
+                    "uuid": "f9c9db37-0be9-4509-b375-b084fce61380"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.7024 mm)",
+            "items": [
+                {
+                    "description": "Via [/T1S/T1S_CMC_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 155.525,
+                        "y": 46.0
+                    },
+                    "uuid": "f573c7d7-fb6b-463f-a66d-f9821c4032fa"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 155.6,
+                        "y": 44.85
+                    },
+                    "uuid": "f9c9db37-0be9-4509-b375-b084fce61380"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.7024 mm)",
+            "items": [
+                {
+                    "description": "Via [/T1S/T1S_CMC_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 155.525,
+                        "y": 46.0
+                    },
+                    "uuid": "f573c7d7-fb6b-463f-a66d-f9821c4032fa"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 155.6,
+                        "y": 44.85
+                    },
+                    "uuid": "f9c9db37-0be9-4509-b375-b084fce61380"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.7024 mm)",
+            "items": [
+                {
+                    "description": "Via [/T1S/T1S_CMC_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 155.525,
+                        "y": 46.0
+                    },
+                    "uuid": "f573c7d7-fb6b-463f-a66d-f9821c4032fa"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 155.6,
+                        "y": 44.85
+                    },
+                    "uuid": "f9c9db37-0be9-4509-b375-b084fce61380"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.7024 mm)",
+            "items": [
+                {
+                    "description": "Via [/T1S/T1S_CMC_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 155.525,
+                        "y": 46.0
+                    },
+                    "uuid": "f573c7d7-fb6b-463f-a66d-f9821c4032fa"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 155.6,
+                        "y": 44.85
+                    },
+                    "uuid": "f9c9db37-0be9-4509-b375-b084fce61380"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.7003 mm)",
+            "items": [
+                {
+                    "description": "Via [/T1S/T1S_CMC_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.475,
+                        "y": 46.0
+                    },
+                    "uuid": "0c3478b9-79fa-4edc-be68-0fc619c98df1"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.5,
+                        "y": 44.85
+                    },
+                    "uuid": "2e6efd2b-bc7e-4e24-8015-12ed55a46b6c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.7003 mm)",
+            "items": [
+                {
+                    "description": "Via [/T1S/T1S_CMC_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.475,
+                        "y": 46.0
+                    },
+                    "uuid": "0c3478b9-79fa-4edc-be68-0fc619c98df1"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.5,
+                        "y": 44.85
+                    },
+                    "uuid": "2e6efd2b-bc7e-4e24-8015-12ed55a46b6c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.5573 mm)",
+            "items": [
+                {
+                    "description": "Track [/T1S_P] on F.Cu, length 0.4066 mm",
+                    "pos": {
+                        "x": 156.8625,
+                        "y": 49.2375
+                    },
+                    "uuid": "053b1c77-e341-45ef-a720-d62950f31dc3"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8,
+                        "y": 50.1
+                    },
+                    "uuid": "2f00c39e-32b3-4d09-9345-96571f7dad0b"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.7003 mm)",
+            "items": [
+                {
+                    "description": "Via [/T1S/T1S_CMC_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.475,
+                        "y": 46.0
+                    },
+                    "uuid": "0c3478b9-79fa-4edc-be68-0fc619c98df1"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.5,
+                        "y": 44.85
+                    },
+                    "uuid": "2e6efd2b-bc7e-4e24-8015-12ed55a46b6c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.7003 mm)",
+            "items": [
+                {
+                    "description": "Via [/T1S/T1S_CMC_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.475,
+                        "y": 46.0
+                    },
+                    "uuid": "0c3478b9-79fa-4edc-be68-0fc619c98df1"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.5,
+                        "y": 44.85
+                    },
+                    "uuid": "2e6efd2b-bc7e-4e24-8015-12ed55a46b6c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.7003 mm)",
+            "items": [
+                {
+                    "description": "Via [/T1S/T1S_CMC_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.475,
+                        "y": 46.0
+                    },
+                    "uuid": "0c3478b9-79fa-4edc-be68-0fc619c98df1"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.5,
+                        "y": 44.85
+                    },
+                    "uuid": "2e6efd2b-bc7e-4e24-8015-12ed55a46b6c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.7003 mm)",
+            "items": [
+                {
+                    "description": "Via [/T1S/T1S_CMC_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.475,
+                        "y": 46.0
+                    },
+                    "uuid": "0c3478b9-79fa-4edc-be68-0fc619c98df1"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 154.5,
+                        "y": 44.85
+                    },
+                    "uuid": "2e6efd2b-bc7e-4e24-8015-12ed55a46b6c"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'Inner 2 oz layers: 0.15 mm track and clearance' clearance 0.1500 mm; actual 0.1000 mm)",
+            "items": [
+                {
+                    "description": "Track [/MCU and NVM/SWD_SWO] on In2.Cu.PWR, length 8.8282 mm",
+                    "pos": {
+                        "x": 210.7,
+                        "y": 54.15
+                    },
+                    "uuid": "20416848-beae-4c48-829b-17df6bdccdf0"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 202.35,
+                        "y": 54.5
+                    },
+                    "uuid": "c085a55c-c794-44ec-a24c-048adb73d359"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1750 mm)",
+            "items": [
+                {
+                    "description": "Track [/MCU and NVM/SWD_SWO] on In2.Cu.PWR, length 8.8282 mm",
+                    "pos": {
+                        "x": 210.7,
+                        "y": 54.15
+                    },
+                    "uuid": "20416848-beae-4c48-829b-17df6bdccdf0"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 202.35,
+                        "y": 54.5
+                    },
+                    "uuid": "c085a55c-c794-44ec-a24c-048adb73d359"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1831 mm)",
+            "items": [
+                {
+                    "description": "Pad C1 [/NTC_RSENSE] of U401 on B.Cu",
+                    "pos": {
+                        "x": 194.5291,
+                        "y": 56.2898
+                    },
+                    "uuid": "81ba69eb-f1f2-40c5-8e06-7dc31645ecef"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 194.9,
+                        "y": 56.55
+                    },
+                    "uuid": "a0aea90e-711f-4d5e-9908-1e2443d0935a"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (netclass 'Default' clearance 0.1500 mm; actual 0.0605 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 161.1,
+                        "y": 58.35
+                    },
+                    "uuid": "6cef9d69-6b86-4123-a816-9905f0e84b30"
+                },
+                {
+                    "description": "Track [/T1S/T1S_TERM_COIL_R] on B.Cu, length 0.2640 mm",
+                    "pos": {
+                        "x": 161.261698,
+                        "y": 58.0
+                    },
+                    "uuid": "751ba798-d64b-49ed-8d9f-1441e8b4bd75"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1605 mm)",
+            "items": [
+                {
+                    "description": "Track [/T1S/T1S_TERM_COIL_R] on B.Cu, length 0.2640 mm",
+                    "pos": {
+                        "x": 161.261698,
+                        "y": 58.0
+                    },
+                    "uuid": "751ba798-d64b-49ed-8d9f-1441e8b4bd75"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 161.1,
+                        "y": 58.35
+                    },
+                    "uuid": "6cef9d69-6b86-4123-a816-9905f0e84b30"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.5573 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8,
+                        "y": 50.1
+                    },
+                    "uuid": "2f00c39e-32b3-4d09-9345-96571f7dad0b"
+                },
+                {
+                    "description": "Track [/T1S_P] on F.Cu, length 0.3359 mm",
+                    "pos": {
+                        "x": 156.8625,
+                        "y": 49.2375
+                    },
+                    "uuid": "9ae57a27-ec9e-497a-b9fa-cfdae191d097"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.4148 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8,
+                        "y": 50.1
+                    },
+                    "uuid": "2f00c39e-32b3-4d09-9345-96571f7dad0b"
+                },
+                {
+                    "description": "Via [/T1S_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8625,
+                        "y": 49.2375
+                    },
+                    "uuid": "a1941e57-e0e8-4ed1-8e1c-8ff5b43512e6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.6824 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8,
+                        "y": 50.1
+                    },
+                    "uuid": "2f00c39e-32b3-4d09-9345-96571f7dad0b"
+                },
+                {
+                    "description": "Track [/T1S_P] on F.Cu, length 0.8485 mm",
+                    "pos": {
+                        "x": 155.6,
+                        "y": 49.9
+                    },
+                    "uuid": "9e604680-fee7-4def-902d-1eaad0604bac"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.4148 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8,
+                        "y": 50.1
+                    },
+                    "uuid": "2f00c39e-32b3-4d09-9345-96571f7dad0b"
+                },
+                {
+                    "description": "Via [/T1S_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8625,
+                        "y": 49.2375
+                    },
+                    "uuid": "a1941e57-e0e8-4ed1-8e1c-8ff5b43512e6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.3466 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8,
+                        "y": 50.1
+                    },
+                    "uuid": "2f00c39e-32b3-4d09-9345-96571f7dad0b"
+                },
+                {
+                    "description": "Track [/T1S_P] on B.Cu, length 1.8562 mm",
+                    "pos": {
+                        "x": 156.8625,
+                        "y": 49.2375
+                    },
+                    "uuid": "70758f54-ec19-4ad8-9dbc-a6d84007ede2"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.6911 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.1,
+                        "y": 50.3
+                    },
+                    "uuid": "2dd0c4da-68ab-4972-8e1a-d353cb6122a0"
+                },
+                {
+                    "description": "Track [/T1S_P] on F.Cu, length 0.9687 mm",
+                    "pos": {
+                        "x": 151.5,
+                        "y": 49.215
+                    },
+                    "uuid": "76c758a0-6046-4af5-bbbb-cb30d64f037d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.0925 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.1,
+                        "y": 50.3
+                    },
+                    "uuid": "2dd0c4da-68ab-4972-8e1a-d353cb6122a0"
+                },
+                {
+                    "description": "Track [/T1S_P] on F.Cu, length 3.4150 mm",
+                    "pos": {
+                        "x": 152.185,
+                        "y": 49.9
+                    },
+                    "uuid": "de6b2e7f-4190-4094-ae73-598fd1175ea0"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1925 mm)",
+            "items": [
+                {
+                    "description": "Track [/T1S_P] on F.Cu, length 3.4150 mm",
+                    "pos": {
+                        "x": 152.185,
+                        "y": 49.9
+                    },
+                    "uuid": "de6b2e7f-4190-4094-ae73-598fd1175ea0"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.1,
+                        "y": 50.3
+                    },
+                    "uuid": "2dd0c4da-68ab-4972-8e1a-d353cb6122a0"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.6253 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.1,
+                        "y": 50.3
+                    },
+                    "uuid": "2dd0c4da-68ab-4972-8e1a-d353cb6122a0"
+                },
+                {
+                    "description": "Via [/T1S_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.125,
+                        "y": 49.225
+                    },
+                    "uuid": "8cc0545f-7efc-4916-a74d-3182b80ba5e7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.6253 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.1,
+                        "y": 50.3
+                    },
+                    "uuid": "2dd0c4da-68ab-4972-8e1a-d353cb6122a0"
+                },
+                {
+                    "description": "Via [/T1S_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.125,
+                        "y": 49.225
+                    },
+                    "uuid": "8cc0545f-7efc-4916-a74d-3182b80ba5e7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.4350 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.1,
+                        "y": 50.3
+                    },
+                    "uuid": "2dd0c4da-68ab-4972-8e1a-d353cb6122a0"
+                },
+                {
+                    "description": "Track [/T1S_N] on B.Cu, length 1.8738 mm",
+                    "pos": {
+                        "x": 153.125,
+                        "y": 49.225
+                    },
+                    "uuid": "4d262fbd-49c9-450d-9c42-ee77dc81a05d"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.6253 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.1,
+                        "y": 50.3
+                    },
+                    "uuid": "2dd0c4da-68ab-4972-8e1a-d353cb6122a0"
+                },
+                {
+                    "description": "Via [/T1S_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.125,
+                        "y": 49.225
+                    },
+                    "uuid": "8cc0545f-7efc-4916-a74d-3182b80ba5e7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.6253 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.1,
+                        "y": 50.3
+                    },
+                    "uuid": "2dd0c4da-68ab-4972-8e1a-d353cb6122a0"
+                },
+                {
+                    "description": "Via [/T1S_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.125,
+                        "y": 49.225
+                    },
+                    "uuid": "8cc0545f-7efc-4916-a74d-3182b80ba5e7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.4148 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8,
+                        "y": 50.1
+                    },
+                    "uuid": "2f00c39e-32b3-4d09-9345-96571f7dad0b"
+                },
+                {
+                    "description": "Via [/T1S_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8625,
+                        "y": 49.2375
+                    },
+                    "uuid": "a1941e57-e0e8-4ed1-8e1c-8ff5b43512e6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.4148 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8,
+                        "y": 50.1
+                    },
+                    "uuid": "2f00c39e-32b3-4d09-9345-96571f7dad0b"
+                },
+                {
+                    "description": "Via [/T1S_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8625,
+                        "y": 49.2375
+                    },
+                    "uuid": "a1941e57-e0e8-4ed1-8e1c-8ff5b43512e6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.6253 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.1,
+                        "y": 50.3
+                    },
+                    "uuid": "2dd0c4da-68ab-4972-8e1a-d353cb6122a0"
+                },
+                {
+                    "description": "Via [/T1S_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.125,
+                        "y": 49.225
+                    },
+                    "uuid": "8cc0545f-7efc-4916-a74d-3182b80ba5e7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.4148 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8,
+                        "y": 50.1
+                    },
+                    "uuid": "2f00c39e-32b3-4d09-9345-96571f7dad0b"
+                },
+                {
+                    "description": "Via [/T1S_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8625,
+                        "y": 49.2375
+                    },
+                    "uuid": "a1941e57-e0e8-4ed1-8e1c-8ff5b43512e6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.6253 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.1,
+                        "y": 50.3
+                    },
+                    "uuid": "2dd0c4da-68ab-4972-8e1a-d353cb6122a0"
+                },
+                {
+                    "description": "Via [/T1S_N] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 153.125,
+                        "y": 49.225
+                    },
+                    "uuid": "8cc0545f-7efc-4916-a74d-3182b80ba5e7"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Clearance violation (rule 'T1S 0.75 mm from other nets' clearance 0.7500 mm; actual 0.4148 mm)",
+            "items": [
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8,
+                        "y": 50.1
+                    },
+                    "uuid": "2f00c39e-32b3-4d09-9345-96571f7dad0b"
+                },
+                {
+                    "description": "Via [/T1S_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.8625,
+                        "y": 49.2375
+                    },
+                    "uuid": "a1941e57-e0e8-4ed1-8e1c-8ff5b43512e6"
+                }
+            ],
+            "severity": "error",
+            "type": "clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2000 mm; actual 0.1831 mm)",
+            "items": [
+                {
+                    "description": "Pad C1 [/NTC_RSENSE] of U401 on B.Cu",
+                    "pos": {
+                        "x": 194.5291,
+                        "y": 56.2898
+                    },
+                    "uuid": "81ba69eb-f1f2-40c5-8e06-7dc31645ecef"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 194.9,
+                        "y": 56.55
+                    },
+                    "uuid": "a0aea90e-711f-4d5e-9908-1e2443d0935a"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        }
+    ]
+}

@@ -1,0 +1,106 @@
+[
+ {
+  "from": [
+   154.5,
+   44.85
+  ],
+  "to": [
+   154.5,
+   44.8
+  ],
+  "moved_mm": 0.05,
+  "pad": 0.45,
+  "drill": 0.25
+ },
+ {
+  "from": [
+   155.6,
+   44.85
+  ],
+  "to": [
+   155.6,
+   44.8
+  ],
+  "moved_mm": 0.05,
+  "pad": 0.45,
+  "drill": 0.25
+ },
+ {
+  "from": [
+   153.1,
+   50.3
+  ],
+  "to": [
+   153.1,
+   50.975
+  ],
+  "moved_mm": 0.675,
+  "pad": 0.45,
+  "drill": 0.25
+ },
+ {
+  "from": [
+   156.8,
+   50.1
+  ],
+  "to": [
+   156.575,
+   50.45
+  ],
+  "moved_mm": 0.416,
+  "pad": 0.45,
+  "drill": 0.25
+ },
+ {
+  "from": [
+   161.1,
+   58.35
+  ],
+  "to": [
+   161.075,
+   58.45
+  ],
+  "moved_mm": 0.103,
+  "pad": 0.45,
+  "drill": 0.25
+ },
+ {
+  "from": [
+   166.0,
+   37.15
+  ],
+  "to": [
+   166.0,
+   37.175
+  ],
+  "moved_mm": 0.025,
+  "pad": 0.45,
+  "drill": 0.25
+ },
+ {
+  "from": [
+   194.9,
+   56.55
+  ],
+  "to": [
+   194.925,
+   56.545
+  ],
+  "moved_mm": 0.025,
+  "pad": 0.35,
+  "drill": 0.2,
+  "note": "found on a 0.005 mm grid at the exact rule values (M=0.0005): hole to ball C1 and the In2 track of INA228_ALERT_L are at their limits"
+ },
+ {
+  "from": [
+   202.35,
+   54.5
+  ],
+  "to": null,
+  "moved_mm": null,
+  "pad": 0.35,
+  "drill": 0.2,
+  "delete": true,
+  "note": "between the In2 tracks of NTC_SW2 and SWD_SWO, 0.55 mm apart (0.65 needed); nearest clear spot 1.3 mm away at (201.05, 54.7), an empty ball site. Deleted (user, 2026-12-08: \"if there is not a good spot for the vias i added just delete them\")"
+ }
+]

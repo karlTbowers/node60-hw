@@ -1,0 +1,10 @@
+13c13
+< VBAT_PROT Q203:3,4,5,6,7,8+Q204:3,4,5,6,7,8 -> U601:17 at 20 A: drop  13.60 mV
+---
+> VBAT_PROT Q203:3,4,5,6,7,8+Q204:3,4,5,6,7,8 -> U601:17 at 20 A: drop  13.58 mV
+15,16c15,16
+< VBAT_PROT Q203:3,4,5,6,7,8+Q204:3,4,5,6,7,8 -> U801:17 at 20 A: drop  12.27 mV
+< VBAT_PROT all loads at once: 0.667 W in the copper  (571 vias joining layers, 323982 cells, 85 C)
+---
+> VBAT_PROT Q203:3,4,5,6,7,8+Q204:3,4,5,6,7,8 -> U801:17 at 20 A: drop  12.28 mV
+> VBAT_PROT all loads at once: 0.667 W in the copper  (570 vias joining layers, 323853 cells, 85 C)

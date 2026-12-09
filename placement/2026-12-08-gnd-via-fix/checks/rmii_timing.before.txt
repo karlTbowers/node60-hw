@@ -1,0 +1,11 @@
+TXD0       57.1 mm    389 ps  vias 2  {'B.Cu': 10.6, 'via': 2.42, 'In2.Cu': 44.1}
+TXD1       57.4 mm    390 ps  vias 2  {'B.Cu': 11.44, 'join': 0.03, 'via': 2.42, 'In2.Cu': 43.49}
+TX_EN      61.4 mm    417 ps  vias 2  {'B.Cu': 13.35, 'via': 2.42, 'In2.Cu': 45.67}
+RXD0       52.9 mm    348 ps  vias 2  {'B.Cu': 21.96, 'join': 0.0, 'via': 2.42, 'In2.Cu': 28.52}
+RXD1       50.1 mm    332 ps  vias 2  {'B.Cu': 18.51, 'join': 0.2, 'via': 2.42, 'In2.Cu': 28.93}
+CRS_DV     52.4 mm    352 ps  vias 2  {'B.Cu': 14.17, 'join': 0.0, 'via': 2.42, 'In2.Cu': 35.79}
+RX_ER      51.3 mm    337 ps  vias 2  {'B.Cu': 22.22, 'join': 0.0, 'via': 2.42, 'In2.Cu': 26.64}
+MDC        60.6 mm    419 ps  vias 2  {'B.Cu': 5.45, 'via': 2.42, 'In2.Cu': 52.74}
+MDIO       55.3 mm    381 ps  vias 2  {'B.Cu': 5.9, 'via': 2.42, 'In2.Cu': 46.95}
+clk to PHY 28.7 mm 192 ps; to MCU 22.2 mm 128 ps; mismatch -6.5 mm (Microchip: within 13); dclk flight -64 ps, with RC -62..29 ps
+slack ns {'tx_setup': 0.554, 'tx_hold': 0.827, 'rx_setup': 3.585, 'rx_hold': 1.303}

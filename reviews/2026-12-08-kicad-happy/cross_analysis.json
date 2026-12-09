@@ -1,0 +1,244 @@
+{
+  "analyzer_type": "cross_analysis",
+  "schema_version": "1.4.0",
+  "inputs": {
+    "source_files": [
+      "schematic.json",
+      "pcb.json"
+    ],
+    "source_hashes": {
+      "schematic.json": "68560161297d326952e1e7df4be306d42d57f004247f929ab68e496684a1fd97",
+      "pcb.json": "22abfb9117e610269589bda63745e1e3719ef31923984b9b75e103f114734e79"
+    },
+    "run_id": "20261209T053551Z-e6ca8b",
+    "config_hash": null,
+    "upstream_artifacts": {
+      "schematic": {
+        "path": "schematic.json",
+        "sha256": "68560161297d326952e1e7df4be306d42d57f004247f929ab68e496684a1fd97",
+        "schema_version": "1.4.0",
+        "run_id": "20261209T053551Z-e6ca8b"
+      },
+      "pcb": {
+        "path": "pcb.json",
+        "sha256": "22abfb9117e610269589bda63745e1e3719ef31923984b9b75e103f114734e79",
+        "schema_version": "1.4.0",
+        "run_id": "20261209T053551Z-e6ca8b"
+      }
+    }
+  },
+  "compat": {
+    "minimum_consumer_version": "1.4.0",
+    "deprecated_fields": [],
+    "experimental_fields": []
+  },
+  "diagnostics": [],
+  "elapsed_s": 0.104,
+  "summary": {
+    "total_findings": 1,
+    "by_severity": {
+      "error": 0,
+      "warning": 1,
+      "info": 0
+    }
+  },
+  "findings": [
+    {
+      "detector": "check_cross_validation",
+      "rule_id": "XV-001",
+      "category": "design_sync",
+      "summary": "1 component(s) in schematic but not PCB",
+      "description": "Missing from PCB: JP401.",
+      "components": [
+        "JP401"
+      ],
+      "nets": [],
+      "pins": [],
+      "severity": "warning",
+      "confidence": "deterministic",
+      "evidence_source": "topology",
+      "recommendation": "Update PCB from schematic (Tools > Update PCB from Schematic).",
+      "report_context": {
+        "section": "Design Sync",
+        "impact": "Missing components on manufactured board",
+        "standard_ref": ""
+      },
+      "schema_era": "v3.0",
+      "finding_id": "cross_analysis:XV-001:jp401",
+      "stages": [
+        "pre_fab"
+      ]
+    }
+  ],
+  "assessments": [],
+  "checks_run": [
+    {
+      "check": "CC-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 14,
+      "findings": 0
+    },
+    {
+      "check": "EG-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 14,
+      "findings": 0
+    },
+    {
+      "check": "DA-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 22,
+      "findings": 0
+    },
+    {
+      "check": "XV-001..003",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 351,
+      "findings": 1
+    },
+    {
+      "check": "XV-004",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 350,
+      "findings": 0
+    },
+    {
+      "check": "NR-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 1794,
+      "findings": 0
+    },
+    {
+      "check": "RP-002",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 1794,
+      "findings": 0
+    },
+    {
+      "check": "TW-001",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 2,
+      "findings": 0
+    },
+    {
+      "check": "PS-002",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 336,
+      "findings": 0
+    },
+    {
+      "check": "VS-002",
+      "ran": true,
+      "reason_skipped": null,
+      "items_examined": 3925,
+      "findings": 0
+    },
+    {
+      "check": "DP-005",
+      "ran": false,
+      "reason_skipped": "no differential pairs classified in schematic net_classifications",
+      "items_examined": 0,
+      "findings": 0
+    }
+  ],
+  "trust_summary": {
+    "total_findings": 1,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 1,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 1,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": 0.0
+  },
+  "audience_summary": {
+    "designer": {
+      "total_findings": 1,
+      "by_severity": {
+        "error": 0,
+        "warning": 1,
+        "info": 0
+      },
+      "by_category": {
+        "design_sync": 1
+      },
+      "top_issues": [
+        {
+          "detector": "check_cross_validation",
+          "rule_id": "XV-001",
+          "category": "design_sync",
+          "summary": "1 component(s) in schematic but not PCB",
+          "description": "Missing from PCB: JP401.",
+          "components": [
+            "JP401"
+          ],
+          "nets": [],
+          "pins": [],
+          "severity": "warning",
+          "confidence": "deterministic",
+          "evidence_source": "topology",
+          "recommendation": "Update PCB from schematic (Tools > Update PCB from Schematic).",
+          "report_context": {
+            "section": "Design Sync",
+            "impact": "Missing components on manufactured board",
+            "standard_ref": ""
+          },
+          "schema_era": "v3.0",
+          "finding_id": "cross_analysis:XV-001:jp401",
+          "stages": [
+            "pre_fab"
+          ]
+        }
+      ]
+    },
+    "reviewer": {
+      "total_findings": 1,
+      "by_category": {
+        "design_sync": 1
+      },
+      "top_issues": [
+        {
+          "rule_id": "XV-001",
+          "severity": "warning",
+          "summary": "1 component(s) in schematic but not PCB",
+          "recommendation": "Update PCB from schematic (Tools > Update PCB from Schematic).",
+          "category": "design_sync"
+        }
+      ]
+    },
+    "manager": {
+      "risk_level": "low",
+      "blocker_count": 0,
+      "warning_count": 1,
+      "stage_readiness": {
+        "schematic": "pass",
+        "layout": "pass",
+        "pre_fab": "needs_review",
+        "bring_up": "pass"
+      },
+      "one_liner": "1 warning across 1 category."
+    }
+  },
+  "capability_mode_ref": {
+    "source": "analysis/capability_mode.json",
+    "run_id": "20261209T053551Z-e6ca8b"
+  }
+}
