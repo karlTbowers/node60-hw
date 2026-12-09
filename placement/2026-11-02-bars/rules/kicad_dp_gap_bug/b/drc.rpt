@@ -1,0 +1,31 @@
+** Drc report for dp.kicad_pcb **
+** Created on 2026-12-08T23:29:40 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 3 DRC violations **
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(100.0000 mm, 120.0000 mm): Track [DP_P] on F.Cu, length 10.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(100.0000 mm, 100.0000 mm): Track [DP_P] on B.Cu, length 10.0000 mm
+[track_dangling]: Track has unconnected end
+    Local override; warning
+    @(100.0000 mm, 100.5000 mm): Track [DP_N] on B.Cu, length 10.0000 mm
+
+** Found 1 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(100.0000 mm, 100.0000 mm): Track [DP_P] on B.Cu, length 10.0000 mm
+    @(100.0000 mm, 120.0000 mm): Track [DP_P] on F.Cu, length 10.0000 mm
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

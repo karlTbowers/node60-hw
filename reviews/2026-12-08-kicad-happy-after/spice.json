@@ -1,0 +1,1179 @@
+{
+  "analyzer_type": "spice",
+  "schema_version": "1.4.0",
+  "summary": {
+    "total": 49,
+    "total_findings": 0,
+    "pass": 43,
+    "warn": 0,
+    "fail": 0,
+    "skip": 3,
+    "info": 3,
+    "by_severity": {
+      "error": 0,
+      "warning": 0,
+      "info": 49
+    }
+  },
+  "findings": [],
+  "simulation_results": [
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R202",
+        "C202"
+      ],
+      "filter_type": "low-pass",
+      "expected": {
+        "cutoff_hz": 1591549.43,
+        "type": "low-pass"
+      },
+      "simulated": {
+        "cutoff_hz": 1587770.0,
+        "phase_at_fc_deg": -44.93
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R202_C202.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R202_C202.log",
+      "elapsed_s": 0.171,
+      "reference": "R202/C202"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R205",
+        "C210"
+      ],
+      "filter_type": "low-pass",
+      "expected": {
+        "cutoff_hz": 7957.75,
+        "type": "low-pass"
+      },
+      "simulated": {
+        "cutoff_hz": 7938.87,
+        "phase_at_fc_deg": -44.93
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R205_C210.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R205_C210.log",
+      "elapsed_s": 0.018,
+      "reference": "R205/C210"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R209",
+        "C212"
+      ],
+      "filter_type": "RC-network",
+      "expected": {
+        "cutoff_hz": 318947.78,
+        "type": "RC-network"
+      },
+      "simulated": {
+        "cutoff_hz": 318191.0,
+        "phase_at_fc_deg": -44.93
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R209_C212.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R209_C212.log",
+      "elapsed_s": 0.018,
+      "reference": "R209/C212"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R210",
+        "C213"
+      ],
+      "filter_type": "RC-network",
+      "expected": {
+        "cutoff_hz": 41554.82,
+        "type": "RC-network"
+      },
+      "simulated": {
+        "cutoff_hz": 41456.2,
+        "phase_at_fc_deg": -44.93
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R210_C213.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R210_C213.log",
+      "elapsed_s": 0.017,
+      "reference": "R210/C213"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R212",
+        "C216"
+      ],
+      "filter_type": "low-pass",
+      "expected": {
+        "cutoff_hz": 159.15,
+        "type": "low-pass"
+      },
+      "simulated": {
+        "cutoff_hz": 158.778,
+        "phase_at_fc_deg": -44.93
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R212_C216.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R212_C216.log",
+      "elapsed_s": 0.021,
+      "reference": "R212/C216"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R517",
+        "C514"
+      ],
+      "filter_type": "low-pass",
+      "expected": {
+        "cutoff_hz": 31894.78,
+        "type": "low-pass"
+      },
+      "simulated": {
+        "cutoff_hz": 31819.1,
+        "phase_at_fc_deg": -44.93
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R517_C514.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R517_C514.log",
+      "elapsed_s": 0.018,
+      "reference": "R517/C514"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R519",
+        "C514"
+      ],
+      "filter_type": "low-pass",
+      "expected": {
+        "cutoff_hz": 31894.78,
+        "type": "low-pass"
+      },
+      "simulated": {
+        "cutoff_hz": 31819.1,
+        "phase_at_fc_deg": -44.93
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R519_C514.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R519_C514.log",
+      "elapsed_s": 0.018,
+      "reference": "R519/C514"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R607",
+        "C607"
+      ],
+      "filter_type": "low-pass",
+      "expected": {
+        "cutoff_hz": 159.15,
+        "type": "low-pass"
+      },
+      "simulated": {
+        "cutoff_hz": 158.778,
+        "phase_at_fc_deg": -44.93
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R607_C607.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R607_C607.log",
+      "elapsed_s": 0.017,
+      "reference": "R607/C607"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R707",
+        "C707"
+      ],
+      "filter_type": "low-pass",
+      "expected": {
+        "cutoff_hz": 159.15,
+        "type": "low-pass"
+      },
+      "simulated": {
+        "cutoff_hz": 158.778,
+        "phase_at_fc_deg": -44.93
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R707_C707.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R707_C707.log",
+      "elapsed_s": 0.017,
+      "reference": "R707/C707"
+    },
+    {
+      "subcircuit_type": "rc_filter",
+      "components": [
+        "R807",
+        "C807"
+      ],
+      "filter_type": "low-pass",
+      "expected": {
+        "cutoff_hz": 159.15,
+        "type": "low-pass"
+      },
+      "simulated": {
+        "cutoff_hz": 158.778,
+        "phase_at_fc_deg": -44.93
+      },
+      "delta": {
+        "fc_error_pct": 0.24
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R807_C807.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/rc-filter_R807_C807.log",
+      "elapsed_s": 0.017,
+      "reference": "R807/C807"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R206",
+        "R207"
+      ],
+      "expected": {
+        "ratio": 0.210632,
+        "vout_V": 0.6950856
+      },
+      "simulated": {
+        "vout_V": 0.695085
+      },
+      "delta": {
+        "vout_error_pct": 0.0
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R206_R207.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R206_R207.log",
+      "elapsed_s": 0.02,
+      "reference": "R206/R207"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R304",
+        "R305"
+      ],
+      "expected": {
+        "ratio": 0.399061,
+        "vout_V": 0.5985914999999999
+      },
+      "simulated": {
+        "vout_V": 0.598592
+      },
+      "delta": {
+        "vout_error_pct": 0.0
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R304_R305.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R304_R305.log",
+      "elapsed_s": 0.017,
+      "reference": "R304/R305"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R306",
+        "R307"
+      ],
+      "expected": {
+        "ratio": 0.5,
+        "vout_V": 1.65
+      },
+      "simulated": {
+        "vout_V": 1.65
+      },
+      "delta": {
+        "vout_error_pct": 0.0
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R306_R307.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R306_R307.log",
+      "elapsed_s": 0.016,
+      "reference": "R306/R307"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R422",
+        "R423"
+      ],
+      "expected": {
+        "ratio": 0.5,
+        "vout_V": 1.65
+      },
+      "simulated": {
+        "vout_V": 1.65
+      },
+      "delta": {
+        "vout_error_pct": 0.0
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R422_R423.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R422_R423.log",
+      "elapsed_s": 0.016,
+      "reference": "R422/R423"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R424",
+        "R425"
+      ],
+      "expected": {
+        "ratio": 0.5,
+        "vout_V": 1.65
+      },
+      "simulated": {
+        "vout_V": 1.65
+      },
+      "delta": {
+        "vout_error_pct": 0.0
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R424_R425.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R424_R425.log",
+      "elapsed_s": 0.016,
+      "reference": "R424/R425"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R426",
+        "R427"
+      ],
+      "expected": {
+        "ratio": 0.5,
+        "vout_V": 1.65
+      },
+      "simulated": {
+        "vout_V": 1.65
+      },
+      "delta": {
+        "vout_error_pct": 0.0
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R426_R427.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R426_R427.log",
+      "elapsed_s": 0.016,
+      "reference": "R426/R427"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R428",
+        "R429"
+      ],
+      "expected": {
+        "ratio": 0.5,
+        "vout_V": 1.65
+      },
+      "simulated": {
+        "vout_V": 1.65
+      },
+      "delta": {
+        "vout_error_pct": 0.0
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R428_R429.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R428_R429.log",
+      "elapsed_s": 0.016,
+      "reference": "R428/R429"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R437",
+        "R515"
+      ],
+      "expected": {
+        "ratio": 0.819672,
+        "vout_V": 2.7049176
+      },
+      "simulated": {
+        "vout_V": 2.70492
+      },
+      "delta": {
+        "vout_error_pct": 0.0
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R437_R515.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R437_R515.log",
+      "elapsed_s": 0.016,
+      "reference": "R437/R515"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R516",
+        "R520"
+      ],
+      "expected": {
+        "ratio": 0.985222,
+        "vout_V": 3.2512326
+      },
+      "simulated": {
+        "vout_V": 3.25123
+      },
+      "delta": {
+        "vout_error_pct": 0.0
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R516_R520.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R516_R520.log",
+      "elapsed_s": 0.016,
+      "reference": "R516/R520"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R518",
+        "R520"
+      ],
+      "expected": {
+        "ratio": 0.985222,
+        "vout_V": 3.2512326
+      },
+      "simulated": {
+        "vout_V": 3.25123
+      },
+      "delta": {
+        "vout_error_pct": 0.0
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R518_R520.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R518_R520.log",
+      "elapsed_s": 0.016,
+      "reference": "R518/R520"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R523",
+        "R524"
+      ],
+      "expected": {
+        "ratio": 0.819672,
+        "vout_V": 2.7049176
+      },
+      "simulated": {
+        "vout_V": 2.70492
+      },
+      "delta": {
+        "vout_error_pct": 0.0
+      },
+      "status": "pass",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R523_R524.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R523_R524.log",
+      "elapsed_s": 0.017,
+      "reference": "R523/R524"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R606",
+        "R605"
+      ],
+      "expected": {
+        "ratio": 0.065246,
+        "vout_V": 0.21531179999999997
+      },
+      "simulated": {},
+      "delta": {},
+      "status": "skip",
+      "note": "ngspice operating point failed",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R606_R605.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R606_R605.log",
+      "elapsed_s": 0.016,
+      "reference": "R606/R605"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R706",
+        "R705"
+      ],
+      "expected": {
+        "ratio": 0.065246,
+        "vout_V": 0.21531179999999997
+      },
+      "simulated": {},
+      "delta": {},
+      "status": "skip",
+      "note": "ngspice operating point failed",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R706_R705.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R706_R705.log",
+      "elapsed_s": 0.015,
+      "reference": "R706/R705"
+    },
+    {
+      "subcircuit_type": "voltage_divider",
+      "components": [
+        "R806",
+        "R805"
+      ],
+      "expected": {
+        "ratio": 0.065246,
+        "vout_V": 0.21531179999999997
+      },
+      "simulated": {},
+      "delta": {},
+      "status": "skip",
+      "note": "ngspice operating point failed",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R806_R805.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/voltage-divider_R806_R805.log",
+      "elapsed_s": 0.016,
+      "reference": "R806/R805"
+    },
+    {
+      "subcircuit_type": "crystal_circuit",
+      "components": [
+        "Y401"
+      ],
+      "expected": {
+        "frequency_hz": 16000000.0,
+        "load_capacitance_pF": 8.0
+      },
+      "simulated": {
+        "f_series_hz": 16000500.0,
+        "f_error_pct": 0.003,
+        "f_load_hz": 16016500.0,
+        "pulling_ppm": 1000.0,
+        "motional_resistance_ohm": 30.0
+      },
+      "delta": {},
+      "model_note": "generic crystal equivalent circuit \u2014 actual Rm may differ",
+      "status": "info",
+      "note": "Series resonance measured; load resonance 16016500 Hz (+1000.0 ppm) with load caps C424, C425",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/crystal-circuit_Y401.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/crystal-circuit_Y401.log",
+      "elapsed_s": 0.069,
+      "reference": "Y401"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C219",
+        "C201"
+      ],
+      "rail": "VBAT_IN",
+      "cap_count": 2,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.1581,
+        "f_at_zmin_hz": 19050700.0,
+        "z_at_1MHz_ohms": 0.8092,
+        "z_at_100kHz_ohms": 7.9591
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.809\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C219_C201.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C219_C201.log",
+      "elapsed_s": 0.018,
+      "reference": "C219/C201"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C301",
+        "C801",
+        "C802",
+        "C701",
+        "C702"
+      ],
+      "rail": "VBAT_PROT",
+      "cap_count": 11,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.0039,
+        "z_at_1MHz_ohms": 0.01,
+        "z_at_100kHz_ohms": 0.1143
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.010\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C301_C801_C802_C701_C702.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C301_C801_C802_C701_C702.log",
+      "elapsed_s": 0.02,
+      "reference": "C301/C801/C802/C701/C702"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C304",
+        "C305",
+        "C303",
+        "C207",
+        "C217"
+      ],
+      "rail": "VBAT_FILT",
+      "cap_count": 6,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.0027,
+        "z_at_1MHz_ohms": 0.0052,
+        "z_at_100kHz_ohms": 0.0231
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.005\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C304_C305_C303_C207_C217.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C304_C305_C303_C207_C217.log",
+      "elapsed_s": 0.018,
+      "reference": "C304/C305/C303/C207/C217"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C208"
+      ],
+      "rail": "VBAT_D",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.3162,
+        "z_at_1MHz_ohms": 1.6183,
+        "z_at_100kHz_ohms": 15.9182
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=1.618\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C208.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C208.log",
+      "elapsed_s": 0.018,
+      "reference": "C208"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C408",
+        "C411",
+        "C410",
+        "C414",
+        "C413"
+      ],
+      "rail": "3V3_MAIN",
+      "cap_count": 26,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.0023,
+        "z_at_1MHz_ohms": 0.0031,
+        "z_at_100kHz_ohms": 0.0371
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.003\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C408_C411_C410_C414_C413.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C408_C411_C410_C414_C413.log",
+      "elapsed_s": 0.022,
+      "reference": "C408/C411/C410/C414/C413"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C302"
+      ],
+      "rail": "VDDAU_AON_REG",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.0674,
+        "f_at_zmin_hz": 4073540.0,
+        "z_at_1MHz_ohms": 0.0957,
+        "z_at_100kHz_ohms": 0.7261
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.096\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C302.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C302.log",
+      "elapsed_s": 0.019,
+      "reference": "C302"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C306"
+      ],
+      "rail": "3V3_MAIN_VCC",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.1,
+        "z_at_1MHz_ohms": 0.1843,
+        "z_at_100kHz_ohms": 1.5942
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.184\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C306.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C306.log",
+      "elapsed_s": 0.021,
+      "reference": "C306"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C309",
+        "C307",
+        "C308"
+      ],
+      "rail": "3V3_MAIN_REG",
+      "cap_count": 3,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.0025,
+        "f_at_zmin_hz": 977236.0,
+        "z_at_1MHz_ohms": 0.0025,
+        "z_at_100kHz_ohms": 0.0358
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.003\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C309_C307_C308.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C309_C307_C308.log",
+      "elapsed_s": 0.018,
+      "reference": "C309/C307/C308"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C314",
+        "C315",
+        "C316",
+        "C317"
+      ],
+      "rail": "1V5_CORE_REG",
+      "cap_count": 4,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.0017,
+        "f_at_zmin_hz": 977235.0,
+        "z_at_1MHz_ohms": 0.0017,
+        "z_at_100kHz_ohms": 0.0239
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.002\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C314_C315_C316_C317.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C314_C315_C316_C317.log",
+      "elapsed_s": 0.02,
+      "reference": "C314/C315/C316/C317"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C403",
+        "C402",
+        "C405",
+        "C404",
+        "C401"
+      ],
+      "rail": "1V5_CORE",
+      "cap_count": 5,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.0216,
+        "f_at_zmin_hz": 2426600.0,
+        "z_at_1MHz_ohms": 0.0338,
+        "z_at_100kHz_ohms": 0.3123
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.034\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C403_C402_C405_C404_C401.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C403_C402_C405_C404_C401.log",
+      "elapsed_s": 0.018,
+      "reference": "C403/C402/C405/C404/C401"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C418",
+        "C417",
+        "C420",
+        "C421",
+        "C419"
+      ],
+      "rail": "1V1_MCU_V11",
+      "cap_count": 5,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.0539,
+        "f_at_zmin_hz": 4315080.0,
+        "z_at_1MHz_ohms": 0.0796,
+        "z_at_100kHz_ohms": 0.6143
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.080\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C418_C417_C420_C421_C419.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C418_C417_C420_C421_C419.log",
+      "elapsed_s": 0.018,
+      "reference": "C418/C417/C420/C421/C419"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C422"
+      ],
+      "rail": "2V5_MCU_V25",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.6396,
+        "z_at_1MHz_ohms": 0.9633,
+        "z_at_100kHz_ohms": 7.2622
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.963\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C422.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C422.log",
+      "elapsed_s": 0.017,
+      "reference": "C422"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C509",
+        "C510"
+      ],
+      "rail": "VDDAU_AON",
+      "cap_count": 2,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.7253,
+        "f_at_zmin_hz": 32731300.0,
+        "z_at_1MHz_ohms": 1.6699,
+        "z_at_100kHz_ohms": 14.4929
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=1.670\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C509_C510.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C509_C510.log",
+      "elapsed_s": 0.018,
+      "reference": "C509/C510"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C603"
+      ],
+      "rail": "/output-switch#3/SW_VDD",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.1459,
+        "z_at_1MHz_ohms": 0.3647,
+        "z_at_100kHz_ohms": 3.389
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.365\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C603.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C603.log",
+      "elapsed_s": 0.017,
+      "reference": "C603"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C605"
+      ],
+      "rail": "OUT2",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.3162,
+        "z_at_1MHz_ohms": 1.6183,
+        "z_at_100kHz_ohms": 15.9182
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=1.618\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C605.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C605.log",
+      "elapsed_s": 0.017,
+      "reference": "C605"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C606"
+      ],
+      "rail": "OUT1",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.3162,
+        "z_at_1MHz_ohms": 1.6183,
+        "z_at_100kHz_ohms": 15.9182
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=1.618\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C606.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C606.log",
+      "elapsed_s": 0.017,
+      "reference": "C606"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C703"
+      ],
+      "rail": "/output-switch#2/SW_VDD",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.1459,
+        "z_at_1MHz_ohms": 0.3647,
+        "z_at_100kHz_ohms": 3.389
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.365\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C703.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C703.log",
+      "elapsed_s": 0.019,
+      "reference": "C703"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C705"
+      ],
+      "rail": "OUT4",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.3162,
+        "z_at_1MHz_ohms": 1.6183,
+        "z_at_100kHz_ohms": 15.9182
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=1.618\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C705.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C705.log",
+      "elapsed_s": 0.017,
+      "reference": "C705"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C706"
+      ],
+      "rail": "OUT3",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.3162,
+        "z_at_1MHz_ohms": 1.6183,
+        "z_at_100kHz_ohms": 15.9182
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=1.618\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C706.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C706.log",
+      "elapsed_s": 0.017,
+      "reference": "C706"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C803"
+      ],
+      "rail": "/output-switch/SW_VDD",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.1459,
+        "z_at_1MHz_ohms": 0.3647,
+        "z_at_100kHz_ohms": 3.389
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=0.365\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C803.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C803.log",
+      "elapsed_s": 0.018,
+      "reference": "C803"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C805"
+      ],
+      "rail": "OUT6",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.3162,
+        "z_at_1MHz_ohms": 1.6183,
+        "z_at_100kHz_ohms": 15.9182
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=1.618\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C805.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C805.log",
+      "elapsed_s": 0.017,
+      "reference": "C805"
+    },
+    {
+      "subcircuit_type": "decoupling",
+      "components": [
+        "C806"
+      ],
+      "rail": "OUT5",
+      "cap_count": 1,
+      "expected": {},
+      "simulated": {
+        "z_min_ohms": 0.3162,
+        "z_at_1MHz_ohms": 1.6183,
+        "z_at_100kHz_ohms": 15.9182
+      },
+      "delta": {},
+      "model_note": "generic ESR + parasitic L from self-resonant frequency",
+      "status": "pass",
+      "note": "Z=1.618\u03a9 at 1MHz",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C806.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/decoupling_C806.log",
+      "elapsed_s": 0.018,
+      "reference": "C806"
+    },
+    {
+      "subcircuit_type": "regulator_feedback",
+      "components": [
+        "R304",
+        "R305"
+      ],
+      "regulator": "U303",
+      "expected": {
+        "ratio": 0.399061,
+        "vref_V": 0.6,
+        "vfb_V": 0.5985914999999999,
+        "vin_V": 1.5
+      },
+      "simulated": {
+        "vfb_V": 0.5986
+      },
+      "delta": {},
+      "status": "info",
+      "note": "Divider simulated; not compared against Vref (Vref is not from the part)",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/regulator-feedback_U303_R304_R305.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/regulator-feedback_U303_R304_R305.log",
+      "elapsed_s": 0.016,
+      "reference": "R304/R305"
+    },
+    {
+      "subcircuit_type": "inrush",
+      "components": [
+        "C314",
+        "C315",
+        "C316",
+        "C317"
+      ],
+      "regulator": "U303",
+      "expected": {
+        "v_target_V": 1.504,
+        "estimated_inrush_A": 0.099
+      },
+      "simulated": {
+        "i_peak_A": 0.0994,
+        "t_peak_us": 13.8,
+        "v_settled_V": 1.504
+      },
+      "delta": {
+        "v_settle_error_pct": 0.0
+      },
+      "status": "info",
+      "note": "Peak inrush 99.4mA at 14\u00b5s on the assumed soft-start; not compared against a limit",
+      "cir_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/inrush_idx0.cir",
+      "log_file": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd/inrush_idx0.log",
+      "elapsed_s": 0.02,
+      "reference": "C314/C315/C316/C317"
+    }
+  ],
+  "diagnostics": [],
+  "trust_summary": {
+    "total_findings": 0,
+    "trust_level": "high",
+    "by_confidence": {
+      "deterministic": 0,
+      "heuristic": 0,
+      "datasheet_backed": 0
+    },
+    "by_evidence_source": {
+      "datasheet": 0,
+      "topology": 0,
+      "heuristic_rule": 0,
+      "symbol_footprint": 0,
+      "bom": 0,
+      "geometry": 0,
+      "api_lookup": 0
+    },
+    "provenance_coverage_pct": null
+  },
+  "workdir": "/var/folders/fv/hzwsjpj16gq1xxm4vmbj4tbw0000gn/T/spice_sim_omxijqsd",
+  "total_elapsed_s": 1.068,
+  "simulator": "/opt/homebrew/bin/ngspice",
+  "ngspice": "/opt/homebrew/bin/ngspice"
+}

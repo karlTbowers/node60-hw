@@ -62,7 +62,7 @@ The script exits 0 only when every check passes. Warnings, such as a newer Homeb
    ```bash
    brew install --cask kicad
    ```
-   The cask is used only while it is still at 10.0.7. Once it moves on, the script downloads the same `kicad-unified-universal-10.0.7.dmg` from KiCad's GitHub releases, checks its sha256, copies `KiCad` into `/Applications/KiCad` and links `kicad-cli` into `/opt/homebrew/bin`, as the cask does. With `--extras` it also runs the reference Mac's other on-request packages, which the design process doesn't use:
+   The cask is used only while it is still at 10.0.8 (the pin since 2026-12-08; 10.0.7 before). Once it moves on, the script downloads the same `kicad-unified-universal-10.0.8.dmg` from KiCad's GitHub releases, checks its sha256, copies `KiCad` into `/Applications/KiCad` and links `kicad-cli` into `/opt/homebrew/bin`, as the cask does. With `--extras` it also runs the reference Mac's other on-request packages, which the design process doesn't use:
    ```bash
    brew install python@3.15 python-tk@3.15 numpy scipy imagemagick-full cmake ncdu sdl2_image sdl2_mixer sdl2_ttf
    ```
@@ -106,7 +106,8 @@ The checks run on a `git archive` export of `--ref` in a temporary folder, with 
 | macOS | 26.4 (25E246) | recorded |
 | Command Line Tools | 26.4.0.0.1774242506 | recorded |
 | Homebrew | 7.0.12 | recorded |
-| KiCad | 10.0.7 (cask, or the dmg by sha256) | pinned |
+| KiCad | 10.0.8 since 2026-12-08 (cask, or the dmg by sha256); the reference judging run was measured on 10.0.7 | pinned |
+| Packages added to KiCad's Python | `kicad-python-requirements.txt` (numpy 2.0.2, scipy 1.13.1, shapely 2.0.7, pillow 11.3.0, ortools 9.15.6755, pandas 2.3.3 and what they need) | pinned; installed by hand with `$KICAD_PY -m pip install --no-deps -r scripts/workstation/kicad-python-requirements.txt`, the script does not do it yet |
 | KiCad's Python | 3.9.13 (inside KiCad.app) | pinned with KiCad |
 | uv | 0.13.7 | recorded |
 | node / npm | 26.13.0 / 11.20.0 | recorded |

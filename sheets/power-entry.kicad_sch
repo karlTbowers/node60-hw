@@ -8997,12 +8997,6 @@
 		(uuid "6ca4b0ac-81d3-52c2-9ca8-c9b5d8936a07")
 	)
 	(junction
-		(at 510.54 229.87)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7188dd8a-fcc0-4b8a-a7ab-06c75c3ad9d7")
-	)
-	(junction
 		(at 448.31 342.9)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -9565,16 +9559,6 @@
 			(type default)
 		)
 		(uuid "2e077eaa-5164-56f4-bf89-bec05702a8d6")
-	)
-	(wire
-		(pts
-			(xy 500.38 229.87) (xy 510.54 229.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "2e2c63db-15dc-4a77-b0c9-5039fe698bc4")
 	)
 	(wire
 		(pts
@@ -11337,12 +11321,12 @@
 		(uuid "2e2ce4c3-8d1a-5d13-9329-b78893f2de01")
 	)
 	(label "RS_SENSE_P"
-		(at 215.9 57.15 180)
+		(at 204.47 57.15 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
 		(uuid "38b7d21a-f9b4-412d-b2f2-74cb8de75aea")
 	)
@@ -11357,22 +11341,22 @@
 		(uuid "3995fee1-7f91-5efe-8fc5-842619c4e5ed")
 	)
 	(label "HGATE"
-		(at 330.2 101.6 0)
+		(at 335.28 101.6 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "5802a10c-e6e0-5eeb-a6b0-376332e016a2")
 	)
 	(label "RS_SENSE_N"
-		(at 231.14 57.15 0)
+		(at 242.57 57.15 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "58674a3f-be73-4fd3-b0bd-ea767918a35a")
 	)
@@ -11457,12 +11441,12 @@
 		(uuid "a53191f8-3286-5375-a447-c41de5ef1b70")
 	)
 	(label "DGATE"
-		(at 209.55 101.6 0)
+		(at 218.44 101.6 180)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "b1dbc964-0a28-5a49-aea2-be66a226cf1b")
 	)
