@@ -1,0 +1,3122 @@
+{
+ "_": "GND flood on In2 and stitching (2026-12-08): return vias beside signal vias and a 5 mm stitching grid, proposed by the 2026-11-13 run's stitch.py on the board with PWR_GND_In2 filled; one grid via beside FID903 dropped (the fiducial's 0.6 mm pad clearance)",
+ "vias": [
+  {
+   "net": "GND",
+   "x": 155.8,
+   "y": 34.15,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for MDIO0_T1S_MDC via at (154.900, 34.150)"
+  },
+  {
+   "net": "GND",
+   "x": 192.172,
+   "y": 47.49,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for MDIO0_T1S_MDC via at (193.300, 47.900) (1.0 to 1.5 mm away)"
+  },
+  {
+   "net": "GND",
+   "x": 159.15,
+   "y": 34.2,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for MDIO0_T1S_MDIO via at (158.250, 34.200)"
+  },
+  {
+   "net": "GND",
+   "x": 190.211,
+   "y": 43.172,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for RMII0_T1S_CRS_DV via at (190.900, 43.050)"
+  },
+  {
+   "net": "GND",
+   "x": 189.375,
+   "y": 34.232,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for RMII0_T1S_RXD0 via at (188.800, 33.750)"
+  },
+  {
+   "net": "GND",
+   "x": 189.463,
+   "y": 35.764,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for RMII0_T1S_RXD1 via at (188.850, 35.250)"
+  },
+  {
+   "net": "GND",
+   "x": 189.2,
+   "y": 37.236,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for RMII0_T1S_RX_ER via at (188.750, 36.700)"
+  },
+  {
+   "net": "GND",
+   "x": 151.721,
+   "y": 38.707,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for RMII0_T1S_TXD0 via at (152.257, 38.257)"
+  },
+  {
+   "net": "GND",
+   "x": 187.4,
+   "y": 44.1,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for RMII0_T1S_TXD0 via at (188.500, 44.100) (1.0 to 1.5 mm away)"
+  },
+  {
+   "net": "GND",
+   "x": 268.45,
+   "y": 109.55,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI3_SWITCH3_CS_L via at (268.450, 108.850)"
+  },
+  {
+   "net": "GND",
+   "x": 214.15,
+   "y": 54.35,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI3_SWITCH3_MISO via at (213.250, 54.350)"
+  },
+  {
+   "net": "GND",
+   "x": 267.25,
+   "y": 108.0,
+   "d": 0.4,
+   "drill": 0.2,
+   "why": "return via for SPI3_SWITCH3_MISO via at (266.250, 108.000)"
+  },
+  {
+   "net": "GND",
+   "x": 204.307,
+   "y": 61.58,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI3_SWITCH3_SCK via at (203.825, 61.005)"
+  },
+  {
+   "net": "GND",
+   "x": 260.75,
+   "y": 110.4,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI3_SWITCH3_SCK via at (260.750, 109.700)"
+  },
+  {
+   "net": "GND",
+   "x": 118.9,
+   "y": 136.316,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI4_SWITCH1_CS_L via at (118.450, 135.780)"
+  },
+  {
+   "net": "GND",
+   "x": 209.461,
+   "y": 57.296,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI4_SWITCH1_MISO via at (210.150, 57.875)"
+  },
+  {
+   "net": "GND",
+   "x": 120.01,
+   "y": 136.443,
+   "d": 0.4,
+   "drill": 0.2,
+   "why": "return via for SPI4_SWITCH1_MOSI via at (120.650, 136.330)"
+  },
+  {
+   "net": "GND",
+   "x": 207.457,
+   "y": 61.58,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI4_SWITCH1_MOSI via at (206.975, 61.005)"
+  },
+  {
+   "net": "GND",
+   "x": 116.65,
+   "y": 137.43,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI4_SWITCH1_SCK via at (117.350, 137.430)"
+  },
+  {
+   "net": "GND",
+   "x": 210.652,
+   "y": 56.864,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI4_SWITCH1_SCK via at (210.530, 56.175)"
+  },
+  {
+   "net": "GND",
+   "x": 190.15,
+   "y": 138.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI5_SWITCH2_CS_L via at (190.850, 138.530)"
+  },
+  {
+   "net": "GND",
+   "x": 211.721,
+   "y": 53.079,
+   "d": 0.4,
+   "drill": 0.2,
+   "why": "return via for SPI5_SWITCH2_CS_L via at (210.405, 52.600) (1.0 to 1.5 mm away)"
+  },
+  {
+   "net": "GND",
+   "x": 191.31,
+   "y": 133.693,
+   "d": 0.4,
+   "drill": 0.2,
+   "why": "return via for SPI5_SWITCH2_MISO via at (191.950, 133.580)"
+  },
+  {
+   "net": "GND",
+   "x": 205.336,
+   "y": 62.906,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI5_SWITCH2_MISO via at (204.450, 62.750)"
+  },
+  {
+   "net": "GND",
+   "x": 192.35,
+   "y": 134.68,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI5_SWITCH2_MOSI via at (193.050, 134.680)"
+  },
+  {
+   "net": "GND",
+   "x": 206.457,
+   "y": 61.58,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI5_SWITCH2_MOSI via at (205.975, 61.005)"
+  },
+  {
+   "net": "GND",
+   "x": 189.05,
+   "y": 135.78,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SPI5_SWITCH2_SCK via at (189.750, 135.780)"
+  },
+  {
+   "net": "GND",
+   "x": 158.278,
+   "y": 41.259,
+   "d": 0.4,
+   "drill": 0.2,
+   "why": "return via for T1S_REFCLK via at (156.963, 41.737) (1.0 to 1.5 mm away)"
+  },
+  {
+   "net": "GND",
+   "x": 177.806,
+   "y": 40.172,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for T1S_REFCLK via at (178.495, 40.050)"
+  },
+  {
+   "net": "GND",
+   "x": 182.61,
+   "y": 68.75,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for I2C0_TELEMETRY_SCL via at (181.910, 68.750)"
+  },
+  {
+   "net": "GND",
+   "x": 183.251,
+   "y": 65.839,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for I2C1_TEMP_SCL via at (183.130, 65.150)"
+  },
+  {
+   "net": "GND",
+   "x": 217.532,
+   "y": 58.963,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for JTAG_TDI via at (216.825, 58.120) (1.0 to 1.5 mm away)"
+  },
+  {
+   "net": "GND",
+   "x": 221.4,
+   "y": 56.155,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SWD_DIO via at (220.650, 56.155)"
+  },
+  {
+   "net": "GND",
+   "x": 223.35,
+   "y": 54.386,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for UART0_DEBUG_CTS_L_HDR via at (222.900, 53.850)"
+  },
+  {
+   "net": "GND",
+   "x": 211.604,
+   "y": 57.408,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for UART0_DEBUG_RX via at (212.450, 57.100)"
+  },
+  {
+   "net": "GND",
+   "x": 210.008,
+   "y": 48.796,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for UART4_SPARE_RX via at (209.700, 47.950)"
+  },
+  {
+   "net": "GND",
+   "x": 153.3,
+   "y": 34.929,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for RESET_L via at (152.850, 34.150)"
+  },
+  {
+   "net": "GND",
+   "x": 184.191,
+   "y": 57.849,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for RESET_L via at (183.900, 57.050)"
+  },
+  {
+   "net": "GND",
+   "x": 214.795,
+   "y": 57.25,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for RESET_L via at (215.495, 57.250)"
+  },
+  {
+   "net": "GND",
+   "x": 186.269,
+   "y": 66.35,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for BATT_MON via at (185.569, 66.350)"
+  },
+  {
+   "net": "GND",
+   "x": 193.038,
+   "y": 59.865,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for BATT_MON via at (192.594, 58.644) (1.0 to 1.5 mm away)"
+  },
+  {
+   "net": "GND",
+   "x": 184.349,
+   "y": 68.25,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for INA228_ALERT_L via at (184.349, 67.550)"
+  },
+  {
+   "net": "GND",
+   "x": 112.388,
+   "y": 48.812,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for INH via at (111.487, 48.812)"
+  },
+  {
+   "net": "GND",
+   "x": 147.979,
+   "y": 40.75,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for INH via at (147.200, 40.300)"
+  },
+  {
+   "net": "GND",
+   "x": 150.15,
+   "y": 68.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for INH via at (149.450, 68.950)"
+  },
+  {
+   "net": "GND",
+   "x": 183.531,
+   "y": 68.132,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for LM_FLT_L via at (183.739, 66.950) (1.0 to 1.5 mm away)"
+  },
+  {
+   "net": "GND",
+   "x": 194.65,
+   "y": 32.736,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for FORCE_ON via at (194.200, 32.200)"
+  },
+  {
+   "net": "GND",
+   "x": 242.51,
+   "y": 42.375,
+   "d": 0.4,
+   "drill": 0.2,
+   "why": "return via for FORCE_ON via at (241.510, 42.375)"
+  },
+  {
+   "net": "GND",
+   "x": 144.964,
+   "y": 33.8,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for INH_HDR via at (145.500, 33.350)"
+  },
+  {
+   "net": "GND",
+   "x": 245.05,
+   "y": 42.375,
+   "d": 0.4,
+   "drill": 0.2,
+   "why": "return via for INH_HDR via at (244.050, 42.375)"
+  },
+  {
+   "net": "GND",
+   "x": 186.0,
+   "y": 68.912,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for NTC_RSENSE via at (185.100, 68.912)"
+  },
+  {
+   "net": "GND",
+   "x": 77.65,
+   "y": 127.9,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for NTC_SW1 via at (77.650, 126.600) (1.0 to 1.5 mm away)"
+  },
+  {
+   "net": "GND",
+   "x": 153.0,
+   "y": 138.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for NTC_SW2 via at (153.700, 138.530)"
+  },
+  {
+   "net": "GND",
+   "x": 114.5,
+   "y": 134.666,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SW1_FLT_L via at (114.050, 134.130)"
+  },
+  {
+   "net": "GND",
+   "x": 198.439,
+   "y": 59.65,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SW1_FLT_L via at (198.975, 59.200)"
+  },
+  {
+   "net": "GND",
+   "x": 115.55,
+   "y": 134.68,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SW1_SNS via at (116.250, 134.680)"
+  },
+  {
+   "net": "GND",
+   "x": 187.125,
+   "y": 130.348,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SW2_FLT_L via at (186.550, 130.830)"
+  },
+  {
+   "net": "GND",
+   "x": 189.1,
+   "y": 133.566,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SW2_SNS via at (188.650, 133.030)"
+  },
+  {
+   "net": "GND",
+   "x": 204.978,
+   "y": 64.105,
+   "d": 0.4,
+   "drill": 0.2,
+   "why": "return via for SW3_FLT_L via at (206.200, 64.550) (1.0 to 1.5 mm away)"
+  },
+  {
+   "net": "GND",
+   "x": 261.3,
+   "y": 116.9,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SW3_FLT_L via at (261.300, 116.200)"
+  },
+  {
+   "net": "GND",
+   "x": 260.806,
+   "y": 114.85,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SW3_SNS via at (260.200, 114.500)"
+  },
+  {
+   "net": "GND",
+   "x": 113.4,
+   "y": 138.516,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SW_LHI via at (112.950, 137.980)"
+  },
+  {
+   "net": "GND",
+   "x": 185.724,
+   "y": 138.415,
+   "d": 0.4,
+   "drill": 0.2,
+   "why": "return via for SW_LHI via at (185.550, 137.430)"
+  },
+  {
+   "net": "GND",
+   "x": 266.236,
+   "y": 117.2,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for SW_LHI via at (265.700, 117.650)"
+  },
+  {
+   "net": "GND",
+   "x": 189.042,
+   "y": 46.189,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for T1S_IRQ_L via at (189.700, 45.950)"
+  },
+  {
+   "net": "GND",
+   "x": 149.361,
+   "y": 33.467,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for T1S_LINK_MCU via at (150.050, 33.345)"
+  },
+  {
+   "net": "GND",
+   "x": 187.142,
+   "y": 53.911,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for T1S_LINK_MCU via at (187.800, 54.150)"
+  },
+  {
+   "net": "GND",
+   "x": 188.9,
+   "y": 55.862,
+   "d": 0.4,
+   "drill": 0.2,
+   "why": "return via for T1S_TERM_DROP via at (189.600, 54.650) (1.0 to 1.5 mm away)"
+  },
+  {
+   "net": "GND",
+   "x": 187.911,
+   "y": 53.326,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for T1S_TERM_END via at (188.875, 54.475) (1.0 to 1.5 mm away)"
+  },
+  {
+   "net": "GND",
+   "x": 150.811,
+   "y": 43.627,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for T1S_WAKE_IN_MCU via at (151.500, 43.505)"
+  },
+  {
+   "net": "GND",
+   "x": 163.75,
+   "y": 34.655,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for T1S_WAKE_OUT_MCU via at (163.050, 34.655)"
+  },
+  {
+   "net": "GND",
+   "x": 191.15,
+   "y": 45.8,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for T1S_WAKE_OUT_MCU via at (191.850, 45.800)"
+  },
+  {
+   "net": "GND",
+   "x": 188.25,
+   "y": 64.55,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "return via for TMP175_ALERT_L via at (187.550, 64.550)"
+  },
+  {
+   "net": "GND",
+   "x": 45.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 45.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 45.15,
+   "y": 55.296,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 45.374,
+   "y": 60.374,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 69.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 74.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 75)"
+  },
+  {
+   "net": "GND",
+   "x": 45.143,
+   "y": 80.002,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 80)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 84.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 85)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 89.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 90)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 94.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 95)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 99.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 100)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 104.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 105)"
+  },
+  {
+   "net": "GND",
+   "x": 45.143,
+   "y": 110.002,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 110)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 119.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 120)"
+  },
+  {
+   "net": "GND",
+   "x": 45.15,
+   "y": 125.296,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 125)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 129.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 44.95,
+   "y": 134.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (45, 135)"
+  },
+  {
+   "net": "GND",
+   "x": 50.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 50.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 49.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 49.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 50.15,
+   "y": 55.296,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 50.374,
+   "y": 60.374,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 49.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 49.95,
+   "y": 69.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 49.95,
+   "y": 74.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 75)"
+  },
+  {
+   "net": "GND",
+   "x": 50.143,
+   "y": 80.002,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 80)"
+  },
+  {
+   "net": "GND",
+   "x": 49.95,
+   "y": 84.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 85)"
+  },
+  {
+   "net": "GND",
+   "x": 49.95,
+   "y": 89.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 90)"
+  },
+  {
+   "net": "GND",
+   "x": 49.95,
+   "y": 94.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 95)"
+  },
+  {
+   "net": "GND",
+   "x": 49.95,
+   "y": 99.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 100)"
+  },
+  {
+   "net": "GND",
+   "x": 49.95,
+   "y": 104.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 105)"
+  },
+  {
+   "net": "GND",
+   "x": 50.143,
+   "y": 110.002,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 110)"
+  },
+  {
+   "net": "GND",
+   "x": 49.95,
+   "y": 114.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 115)"
+  },
+  {
+   "net": "GND",
+   "x": 48.15,
+   "y": 119.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 120)"
+  },
+  {
+   "net": "GND",
+   "x": 48.15,
+   "y": 129.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 48.211,
+   "y": 135.416,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (50, 135)"
+  },
+  {
+   "net": "GND",
+   "x": 55.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 55.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 54.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 54.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 55.15,
+   "y": 55.296,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 55.374,
+   "y": 60.374,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 54.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 54.95,
+   "y": 69.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 54.95,
+   "y": 74.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 75)"
+  },
+  {
+   "net": "GND",
+   "x": 55.143,
+   "y": 80.002,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 80)"
+  },
+  {
+   "net": "GND",
+   "x": 54.95,
+   "y": 84.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 85)"
+  },
+  {
+   "net": "GND",
+   "x": 54.95,
+   "y": 89.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 90)"
+  },
+  {
+   "net": "GND",
+   "x": 54.95,
+   "y": 94.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 95)"
+  },
+  {
+   "net": "GND",
+   "x": 54.95,
+   "y": 99.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 100)"
+  },
+  {
+   "net": "GND",
+   "x": 54.95,
+   "y": 104.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 105)"
+  },
+  {
+   "net": "GND",
+   "x": 55.143,
+   "y": 110.002,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 110)"
+  },
+  {
+   "net": "GND",
+   "x": 54.95,
+   "y": 114.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (55, 115)"
+  },
+  {
+   "net": "GND",
+   "x": 60.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (60, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 60.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (60, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 59.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (60, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 59.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (60, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 60.15,
+   "y": 55.296,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (60, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 60.374,
+   "y": 60.374,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (60, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 59.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (60, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 59.95,
+   "y": 69.15,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (60, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 65.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (65, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 65.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (65, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 64.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (65, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 64.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (65, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 65.15,
+   "y": 55.296,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (65, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 65.374,
+   "y": 60.374,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (65, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 64.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (65, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 70.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (70, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 70.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (70, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 69.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (70, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 69.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (70, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 70.15,
+   "y": 55.296,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (70, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 75.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (75, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 75.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (75, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 74.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (75, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 74.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (75, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 75.15,
+   "y": 55.296,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (75, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 76.15,
+   "y": 129.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (75, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 76.15,
+   "y": 134.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (75, 135)"
+  },
+  {
+   "net": "GND",
+   "x": 80.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (80, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 80.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (80, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 79.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (80, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 79.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (80, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 80.15,
+   "y": 55.296,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (80, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 79.257,
+   "y": 135.35,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (80, 135)"
+  },
+  {
+   "net": "GND",
+   "x": 85.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (85, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 85.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (85, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 84.95,
+   "y": 44.15,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (85, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 85.35,
+   "y": 50.643,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (85, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 85.15,
+   "y": 55.296,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (85, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 85.374,
+   "y": 60.374,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (85, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 90.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (90, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 90.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (90, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 89.95,
+   "y": 44.15,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (90, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 90.15,
+   "y": 55.296,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (90, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 90.374,
+   "y": 60.374,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (90, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 89.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (90, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 89.588,
+   "y": 68.598,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (90, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 94.639,
+   "y": 33.791,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (95, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 93.405,
+   "y": 40.364,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (95, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 95.374,
+   "y": 60.374,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (95, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 94.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (95, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 94.588,
+   "y": 68.598,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (95, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 99.639,
+   "y": 33.791,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (100, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 99.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (100, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 99.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (100, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 99.588,
+   "y": 68.598,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (100, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 99.95,
+   "y": 128.55,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (100, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 99.95,
+   "y": 134.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (100, 135)"
+  },
+  {
+   "net": "GND",
+   "x": 105.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (105, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 105.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (105, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 104.95,
+   "y": 129.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (105, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 104.95,
+   "y": 134.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (105, 135)"
+  },
+  {
+   "net": "GND",
+   "x": 110.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (110, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 110.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (110, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 109.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (110, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 110.75,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (110, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 109.95,
+   "y": 129.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (110, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 109.95,
+   "y": 134.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (110, 135)"
+  },
+  {
+   "net": "GND",
+   "x": 115.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (115, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 115.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (115, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 114.55,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (115, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 114.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (115, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 114.95,
+   "y": 59.75,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (115, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 115.75,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (115, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 115.75,
+   "y": 68.564,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (115, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 114.95,
+   "y": 129.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (115, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 120.105,
+   "y": 35.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (120, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 119.846,
+   "y": 39.564,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (120, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 119.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (120, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 119.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (120, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 119.777,
+   "y": 54.85,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (120, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 119.95,
+   "y": 59.75,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (120, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 119.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (120, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 119.588,
+   "y": 68.598,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (120, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 120.123,
+   "y": 130.05,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (120, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 124.639,
+   "y": 33.791,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (125, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 125.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (125, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 124.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (125, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 124.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (125, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 124.777,
+   "y": 54.85,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (125, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 124.95,
+   "y": 59.75,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (125, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 124.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (125, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 124.588,
+   "y": 68.598,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (125, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 129.639,
+   "y": 33.791,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (130, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 130.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (130, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 129.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (130, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 129.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (130, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 129.777,
+   "y": 54.85,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (130, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 129.95,
+   "y": 59.75,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (130, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 129.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (130, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 129.588,
+   "y": 68.598,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (130, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 134.639,
+   "y": 33.791,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (135, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 133.819,
+   "y": 43.819,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (135, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 134.777,
+   "y": 54.85,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (135, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 134.95,
+   "y": 59.75,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (135, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 134.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (135, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 134.588,
+   "y": 68.598,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (135, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 139.639,
+   "y": 33.791,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (140, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 139.846,
+   "y": 39.564,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (140, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 141.081,
+   "y": 43.819,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (140, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 139.777,
+   "y": 54.85,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (140, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 139.95,
+   "y": 59.75,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (140, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 139.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (140, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 140.312,
+   "y": 68.598,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (140, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 144.526,
+   "y": 39.526,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (145, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 143.15,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (145, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 145.105,
+   "y": 55.53,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (145, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 144.95,
+   "y": 59.75,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (145, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 143.984,
+   "y": 65.209,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (145, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 144.588,
+   "y": 68.598,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (145, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 151.495,
+   "y": 54.536,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (150, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 149.691,
+   "y": 63.984,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (150, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 150.75,
+   "y": 129.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (150, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 155.261,
+   "y": 51.109,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (155, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 154.777,
+   "y": 54.85,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (155, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 155.374,
+   "y": 60.374,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (155, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 154.691,
+   "y": 63.984,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (155, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 154.95,
+   "y": 69.15,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (155, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 160.816,
+   "y": 49.45,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (160, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 158.791,
+   "y": 54.639,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (160, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 159.691,
+   "y": 63.984,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (160, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 160.261,
+   "y": 68.791,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (160, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 164.95,
+   "y": 59.75,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (165, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 164.691,
+   "y": 63.984,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (165, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 170.233,
+   "y": 40.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (170, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 170.209,
+   "y": 43.984,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (170, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 170.35,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (170, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 170.261,
+   "y": 53.791,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (170, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 170.516,
+   "y": 60.516,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (170, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 170.55,
+   "y": 63.911,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (170, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 174.743,
+   "y": 44.177,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (175, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 174.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (175, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 174.639,
+   "y": 53.791,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (175, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 174.691,
+   "y": 63.984,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (175, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 175.45,
+   "y": 129.084,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (175, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 180.374,
+   "y": 45.374,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (180, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 179.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (180, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 179.639,
+   "y": 53.791,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (180, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 179.691,
+   "y": 63.984,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (180, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 179.95,
+   "y": 129.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (180, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 184.384,
+   "y": 45.516,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (185, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 184.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (185, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 190.233,
+   "y": 39.667,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (190, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 189.45,
+   "y": 69.084,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (190, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 190.296,
+   "y": 130.15,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (190, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 194.536,
+   "y": 41.495,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (195, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 194.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (195, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 194.45,
+   "y": 69.084,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (195, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 194.95,
+   "y": 129.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (195, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 199.846,
+   "y": 34.564,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (200, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 200.054,
+   "y": 40.336,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (200, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 199.45,
+   "y": 69.084,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (200, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 204.846,
+   "y": 34.564,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (205, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 209.846,
+   "y": 34.564,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (210, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 210.157,
+   "y": 44.177,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (210, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 215.85,
+   "y": 46.509,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (215, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 219.846,
+   "y": 34.564,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (220, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 219.846,
+   "y": 40.336,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (220, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 220.15,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (220, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 220.799,
+   "y": 69.101,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (220, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 224.846,
+   "y": 34.564,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (225, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 225.374,
+   "y": 45.374,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (225, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 224.05,
+   "y": 48.391,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (225, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 225.55,
+   "y": 129.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (225, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 229.846,
+   "y": 34.564,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (230, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 229.95,
+   "y": 39.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (230, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 230.25,
+   "y": 45.47,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (230, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 229.536,
+   "y": 48.405,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (230, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 234.846,
+   "y": 34.564,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (235, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 234.95,
+   "y": 39.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (235, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 235.25,
+   "y": 45.47,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (235, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 235.364,
+   "y": 48.405,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (235, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 239.846,
+   "y": 34.564,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (240, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 239.95,
+   "y": 39.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (240, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 239.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (240, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 240.364,
+   "y": 48.405,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (240, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 240.261,
+   "y": 61.109,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (240, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 244.95,
+   "y": 34.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (245, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 244.95,
+   "y": 39.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (245, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 244.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (245, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 245.364,
+   "y": 48.405,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (245, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 245.261,
+   "y": 61.109,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (245, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 244.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (245, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 249.95,
+   "y": 34.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (250, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 250.002,
+   "y": 40.143,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (250, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 249.536,
+   "y": 48.405,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (250, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 250.261,
+   "y": 61.109,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (250, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 249.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (250, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 249.45,
+   "y": 69.084,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (250, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 250.75,
+   "y": 129.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (250, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 34.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 39.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 254.536,
+   "y": 48.405,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 254.588,
+   "y": 61.302,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 60)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 64.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 65)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 69.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 70)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 74.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 75)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 79.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 80)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 84.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 85)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 89.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 90)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 94.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 95)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 99.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 100)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 104.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 105)"
+  },
+  {
+   "net": "GND",
+   "x": 255.233,
+   "y": 110.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 110)"
+  },
+  {
+   "net": "GND",
+   "x": 255.123,
+   "y": 115.05,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 115)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 119.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 120)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 124.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 125)"
+  },
+  {
+   "net": "GND",
+   "x": 254.95,
+   "y": 129.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (255, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 259.95,
+   "y": 34.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (260, 35)"
+  },
+  {
+   "net": "GND",
+   "x": 259.95,
+   "y": 39.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (260, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 260.209,
+   "y": 48.984,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (260, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 261.223,
+   "y": 118.677,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (260, 120)"
+  },
+  {
+   "net": "GND",
+   "x": 259.667,
+   "y": 125.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (260, 125)"
+  },
+  {
+   "net": "GND",
+   "x": 259.667,
+   "y": 130.233,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (260, 130)"
+  },
+  {
+   "net": "GND",
+   "x": 264.95,
+   "y": 39.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (265, 40)"
+  },
+  {
+   "net": "GND",
+   "x": 264.95,
+   "y": 44.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (265, 45)"
+  },
+  {
+   "net": "GND",
+   "x": 264.95,
+   "y": 49.95,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (265, 50)"
+  },
+  {
+   "net": "GND",
+   "x": 265.209,
+   "y": 53.984,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (265, 55)"
+  },
+  {
+   "net": "GND",
+   "x": 266.223,
+   "y": 111.223,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (265, 110)"
+  },
+  {
+   "net": "GND",
+   "x": 266.223,
+   "y": 116.223,
+   "d": 0.45,
+   "drill": 0.25,
+   "why": "stitching, grid point (265, 115)"
+  }
+ ],
+ "no_site": [
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of RMII0_T1S_RX_ER via at (163.875, 38.655)",
+   "rank": 0
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of RMII0_T1S_TX_EN via at (189.100, 43.700)",
+   "rank": 0
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SPI3_SWITCH3_CS_L via at (210.405, 51.600)",
+   "rank": 0
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SPI3_SWITCH3_MOSI via at (210.405, 53.600)",
+   "rank": 0
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of I2C0_TELEMETRY_SCL via at (196.560, 49.490)",
+   "rank": 1
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of I2C0_TELEMETRY_SDA via at (181.300, 68.150)",
+   "rank": 1
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of I2C1_TEMP_SCL via at (202.950, 56.700)",
+   "rank": 1
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of I2C1_TEMP_SDA via at (203.000, 55.950)",
+   "rank": 1
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of JTAG_TDI via at (200.500, 54.250)",
+   "rank": 1
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SWD_CLK via at (199.750, 54.350)",
+   "rank": 1
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SWD_SWO via at (200.529, 53.490)",
+   "rank": 1
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of UART0_DEBUG_CTS_L via at (204.033, 58.367)",
+   "rank": 1
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of UART0_DEBUG_CTS_L_HDR via at (206.170, 58.700)",
+   "rank": 1
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of UART0_DEBUG_RTS_L via at (205.300, 56.800)",
+   "rank": 1
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of UART4_SPARE_TX via at (209.700, 50.050)",
+   "rank": 1
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of RESET_L via at (196.400, 58.450)",
+   "rank": 1
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of INA228_ALERT_L via at (202.900, 57.500)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of LM_FLT_L via at (202.200, 56.761)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of BOARD_ID0 via at (205.350, 57.450)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of LED_STATUS via at (208.200, 48.300)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of NTC_RSENSE via at (170.650, 69.263)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of NTC_RSENSE via at (170.650, 79.000)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of NTC_RSENSE via at (192.515, 57.865)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of NTC_SW1 via at (200.448, 59.152)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of NTC_SW3 via at (205.425, 66.300)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of NTC_SW3 via at (228.150, 134.840)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SW_DI via at (80.550, 117.275)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SW_DI via at (155.200, 117.275)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SW_DI via at (229.850, 117.275)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of DGATE via at (149.900, 79.750)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of DGATE via at (174.400, 83.550)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of RS_SENSE_N via at (155.200, 80.800)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of RS_SENSE_N via at (159.000, 98.075)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of RS_SENSE_P via at (155.287, 82.400)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of RS_SENSE_P via at (159.000, 90.025)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SW1_FLT_L via at (74.750, 117.925)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SW1_FLT_L via at (87.400, 117.000)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SW1_SNS via at (199.850, 59.200)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SW2_FLT_L via at (149.400, 117.925)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SW2_FLT_L via at (161.450, 116.855)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SW2_SNS via at (201.100, 59.200)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SW3_FLT_L via at (224.050, 117.925)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SW3_FLT_L via at (236.400, 116.905)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of SW3_SNS via at (206.150, 65.650)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of T1S_IRQ_L via at (164.955, 39.250)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of T1S_IRQ_L via at (195.729, 47.090)",
+   "rank": 2
+  },
+  {
+   "skip": true,
+   "why": "no site within 1.5 mm of TMP175_ALERT_L via at (202.850, 58.600)",
+   "rank": 2
+  }
+ ]
+}

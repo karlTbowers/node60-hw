@@ -34,7 +34,7 @@ Six copper layers: F.Cu, In1.Cu–In4.Cu, B.Cu. The inner layers carry user name
 |---|---|
 | F.Cu | Top. Decoupling caps, D201, J401, the busbars' copper and the T1S trunk |
 | In1.Cu | GND plane |
-| In2.Cu | Signals north of y 70 mm (rule area `SIGNAL_WINDOW_In2Cu_1`), VBAT_PROT south of it |
+| In2.Cu | Mixed. Battery-net pours in the power band (VBAT_PROT, VBAT_IN, VBAT_D, VBAT_Q2D) and under the output connectors (OUT1 to OUT6), hand-routed signals elsewhere, and since 2026-12-08 a GND pour (`PWR_GND_In2`, priority 0, 0.25 mm clearance) over whatever is left: about 9,600 mm² in 35 pieces, each tied to In1 and In4 by GND vias. Until the hand route of December 2026 signals were allowed only north of y 70 mm (rule area `SIGNAL_WINDOW_In2Cu_1`, no longer on the board) |
 | In3.Cu | VBAT_PROT in the power band (x 72–238, y 71–122; 2026-11-04) with fingers north to L201 and U301; 3V3_MAIN everywhere else (north of y 70.8 with a 1V5_CORE island from U401's core to R303, D22 A, 2026-11-04; since D29 C, 2026-11-05, also the margins x < 72 and x > 238 and the strip y > 122 under the output connectors, which feed the output cells' pockets from below); no tracks |
 | In4.Cu | GND plane |
 | B.Cu | Bottom, where nearly every part sits |
@@ -172,7 +172,7 @@ These sizes appear in the track and via drop-downs on the PCB editor's toolbar. 
 |---|---:|---|
 | 0.35 / 0.20 mm | 0.075 mm | BGA fan-out between 0.8 mm-pitch balls: leaves room for a 0.10 mm track between neighbouring vias, and 0.15 mm of In3 copper between neighbouring vias (0.40 mm leaves 0.10, under the inner minimum, and the In3 planes under U401 fall apart). Every via under U401 is this size (D23): 83 of them, and 48 more outside it that can't grow or would cost a supply path (see Open with JLCPCB) |
 | 0.40 / 0.20 mm | 0.10 mm | Dense areas outside the BGA |
-| 0.45 / 0.25 mm | 0.10 mm | Default class: routine signals; the GND return vias and the 5 mm stitching grid added after routing (2026-11-13) |
+| 0.45 / 0.25 mm | 0.10 mm | Default class: routine signals; the GND return vias and the 5 mm stitching grid added after routing (2026-11-13) and again with the GND pour on In2 (2026-12-08: 73 return and 287 stitching vias) |
 | 0.60 / 0.30 mm | 0.15 mm | Power, stitching; the size to pick when a via larger than the default must go in a pad (a 0.30 mm hole is at JLCPCB's default fill limit for untented vias). The FET-tab and switch-pad vias are the Default 0.45 / 0.25 mm |
 | 0.60 / 0.33 mm (not a preset) | 0.135 mm | The nine GND vias in U501's exposed pad: Microchip's land pattern C04-2500 Rev B (LAN8670 data sheet DS60001573K, p. 267) gives a 3 × 3 array of 0.33 mm vias at 1.20 mm pitch, filled or tented. Kept at 0.33 mm as the data sheet asks; untented holes over 0.3 mm are filled only if the order remark asks (<Ref id="S42" />), so the remark names 0.33 mm |
 | 0.80 / 0.40 mm | 0.20 mm | High-current power vias, tented, outside pads (in a pad a 0.40 mm hole is not filled unless the remark names it) |
@@ -240,7 +240,7 @@ The custom rules refer to rule areas (KiCad keep-out zones) drawn on the board b
 |---|---|---|
 | `BUSBAR_VBAT_IN`, `BUSBAR_GND` | `scripts/place_connectors.py` | Moving a terminal |
 | `ESCAPE_U401`, `ESCAPE_U501`, `UNDER_Y401`, `UNDER_Y501` | `scripts/draw_rule_areas.py` | Moving U401, U501, Y401 or Y501 |
-| `SIGNAL_WINDOW_In2Cu_1`, `POWER_ONLY_*` | `scripts/draw_rule_areas.py`, from `plan.json`'s `plane_windows` | Changing the layer roles |
+| `POWER_ONLY_*` (In1, In3, In4: no tracks) | `scripts/draw_rule_areas.py`, from `plan.json`'s `plane_windows` | Changing the layer roles. The board no longer has `SIGNAL_WINDOW_In2Cu_1`; don't draw it again: a signal window forbids zone fill, so it would remove the GND pour on In2 north of y 70 mm |
 
 ## Checking the settings
 
