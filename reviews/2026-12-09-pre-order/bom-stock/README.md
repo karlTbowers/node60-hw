@@ -23,6 +23,24 @@ Eight of these nine can stop a build; the 383 Ω resistor and the 2.2 µF capaci
 easy substitutes, the six semiconductors and the relay do not. The PHY in revision D0 is not listed at any of
 the three (DEC-030 allows only D0).
 
+## The makers' own stores and Newark (same day, read in the browser)
+
+| Part | Where looked | What it shows |
+|---|---|---|
+| TPS2HCS08AQPWPRQ1 | ti.com | "Out of stock" (quantities and dates need a login). Newark: not in its catalogue |
+| INA228AQDGSRQ1 | ti.com | "Out of stock" |
+| LMQ66430MC3RXBRQ1 | ti.com | "Out of stock" |
+| LAN8670D0-E/LMXVAO | microchipdirect.com | Not listed. The non-automotive LAN8670D0-E/LMX is "available to order", estimated to ship 22 Jan 2027 (6 weeks). In stock there: LAN8670C2-E/LMX, 730 (revision C2, which DEC-030 rules out) |
+| IS25LP032D-JNLA3 | Newark | "Available to order", maker's lead time 16 weeks (also as -TR) |
+| G6KU-2F-Y-T1-TRS DC3 | Newark | "Available to order", 10 weeks. The 5 V and 12 V coils: 900 in stock each (DEC-017 rejected both) |
+| VETH100A1DD1HG3-08 | Newark | Not in its catalogue |
+
+So none of the seven parts without a substitute can be bought from stock anywhere that was looked at. The
+shortest paths seen: the PHY as LAN8670D0-E/LMX (not the automotive VAO code) in about 6 weeks, the relay in
+8 to 10 weeks, the flash in 16 weeks, the TI parts at 26 weeks by DigiKey's figure. Not looked at: Vishay's and
+ISSI's own channels, Arrow, Avnet, Future, Rochester, brokers, samples from the makers, and TI's dates behind
+its login.
+
 ## Thin
 
 | Part | Where | Per board | DigiKey | Mouser |

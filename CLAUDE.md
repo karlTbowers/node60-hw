@@ -114,7 +114,7 @@ After routing, don't run `scripts/draw_power.py` on the board: its via fields ar
 ## Current release blockers
 
 - **10 A continuous is unproven.** TPS2HCS08A-Q1 is rated 8 A per channel with both channels on at 85 °C. The 10 A rating stays blocked until the dual-channel thermal test passes.
-- LAN8670D0-E/LMXVAO and TPS2HCS08AQPWPRQ1 had zero distributor stock at the last observation (2026-10-13): procurement risk.
+- **Nine parts had no stock at DigiKey or Mouser on 2026-12-09** (`reviews/2026-12-09-pre-order/bom-stock/README.md`): LAN8670D0-E/LMXVAO (listed at none of DigiKey, Mouser, Newark or Microchip's store; the non-automotive LAN8670D0-E/LMX could be ordered at Microchip's store for about 22 Jan 2027), TPS2HCS08AQPWPRQ1, INA228AQDGSRQ1 and LMQ66430MC3RXBRQ1 (also "Out of stock" at ti.com; DigiKey gives 26 weeks), IS25LP032D-JNLA3 (Newark: to order, 16 weeks), G6KU-2F-Y-T1-TRS DC3 (Newark: to order, 10 weeks), VETH100A1DD1HG3-08 (39 weeks at DigiKey), and two with easy substitutes, AC0402FR-07383RL and AC0603KRX7R6BB225. No decision taken on any substitute. The first observation (2026-10-13) had only the PHY and the switch at zero.
 - Output and T1S connector pin 1 must be confirmed on AT13/ATM13 samples (GATE-HAR-01).
 - T1S termination relay G6KU-2F-Y-T1-TRS DC3 (DEC-017) had no stock at DigiKey or Mouser on 2026-10-28 (reel MOQ 900 at DigiKey).
 - Power entry (DEC-016): the downstream pass-through is limited to 40 A (provisional, 60 A target) until GATE-HAR-02 proves the current path; power-entry sealing is not decided. 74660016R is listed only at Mouser, with no stock figure (2026-10-28).
