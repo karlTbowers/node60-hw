@@ -249,6 +249,15 @@ found are data sheet conditions around the pins. None was changed; each is the u
    NXP allows 3 mA) and are useful on a scope. Claude's recommendation: no hardware change, correct the text
    (requirement, gate, DEC-008, DEC-009, five pages). **Closed 2026-12-09 (user: "Yes, correct the text"):** no hardware change; the outputs page, REQ-MON-003, GATE-MON-02 (now "Output current telemetry"), DEC-008 rev. B, DEC-009 rev. B, the firmware, verification, interfaces and compute pages, the pin-plan notes and the output-switch sheet's design note now say the reading is the switch's 10-bit register over SPI. The real error is for the bench at GATE-MON-02.
 6. **C511/C512 are 1206; AN1718 lists 0805** for the DC-block capacitors, under "do not deviate from these sizes".
+   **Analysed 2026-12-09, `t1s-line-capacitance/README.md`:** no 100 nF C0G exists in 0805 (DigiKey, that day),
+   so Microchip's size means X7R; the 1206 pads cost 0.15 pF across the line. Found on the way: the board's own
+   copper puts about 7.8 pF across the T1S line (estimate, `line_c.py`; the four connector pins 3.3 pF of it)
+   where DEC-012 counted on 4.5 pF, so the node is about 28 pF at data sheet maxima against OPEN Alliance's
+   25 pF; and the planes run unbroken under the choke FL501, against AN1718 section 2.0 item 6 and DEC-012's
+   own layout rule. Opening the planes round the connector pins and under the capacitor, relay and
+   termination pads gives back about 3.8 pF with no track moved. **Done 2026-12-09 (user: "Yes, land them"):**
+   sixteen `T1S_OPEN_*` rule areas on the board (`placement/2026-12-09-t1s-plane-openings/`), copper 7.9 → 3.6 pF,
+   node about 24.1 pF at maxima; C511/C512 stay 1206; DEC-012 rev. D. **Open:** the planes under the choke.
 7. **K501 may not set at +125 °C in the worst case:** must-set is 75 % of 3 V at 23 °C, about 3.15 V hot,
    against about 3.2 V at the coil. Switch the termination when the board is not hot, or retry.
 

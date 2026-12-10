@@ -3,7 +3,7 @@ id: DEC-012
 title: ACT1210E-241 common mode choke and VETH100A1DD1 ESD diodes on the T1S line
 status: accepted
 date: 2026-11-03
-revision: C
+revision: D
 page: subsystems/network
 requirements: [REQ-NET-001, REQ-NET-004, REQ-QUAL-001]
 parts: [ACT1210E-241-2P-TL00, ACT1210E-131-2P-TL00, DLW32MH241MX2L, VETH100A1DD1HG3-08, PESD1ETH10LS-QYL, PESD1ETH10L-QYL]
@@ -89,3 +89,30 @@ Placement decision D16-2 A (user, 2026-11-03) added **D503/D504**, a second VETH
 | Left for J903, J912, the trunk and the PHY stub | about 4.5 pF of 25 pF (3 pF against the 10 / 10 / 5 split) | |
 
 **Result: two pairs fit** the CMDI ≤ 25 pF budget with every part at its maximum, provided the choke is Class III or better (the existing open risk). The second pair takes 1.0 pF of the margin, so the connectors and traces now have about 4.5 pF instead of about 5.5 pF on the same basis. GATE-NET-02 measures the node's capacitance in both termination states. If it comes out tight, either alternative frees capacitance: ACT1210E-131 (Class IV, ≤ 7 pF, same footprint) gives back 3 pF; Nexperia PESD1ETH10L(S)-Q (0.4 pF max per diode, different footprint, no distributor stock on 2026-10-22) at both connectors gives back about 1.6 pF.
+
+## Rev. D: the board's own copper counted; plane openings under the line (2026-12-09)
+
+Rev. C left "about 4.5 pF" for the connectors, the trunk and the PHY stub without estimating them. The pre-order review did, from the routed board (`reviews/2026-12-09-pre-order/t1s-line-capacitance/`, `line_c.py`): the copper put about **7.9 pF** across the line, so the node stood at about 28 pF at data-sheet maxima, over the 25 pF target. The largest item was the four connector pins, each with a 2.2 mm pad on every layer 0.15 mm from all four planes.
+
+The user had the planes opened under the line (2026-12-09; run `placement/2026-12-09-t1s-plane-openings/`): sixteen rule areas `T1S_OPEN_*` that keep zone fill out and move no track.
+
+| Opening | Layers |
+|---|---|
+| A circle 0.8 mm from the pad edge round pins 1 and 2 of J903 and J912 | In1 to In4 |
+| Under C511 and C512: both pads and the body between, plus 0.3 mm | In1 |
+| Under K501's six line pads and pad 2 of R516 to R519, each plus 0.3 mm | In4 |
+
+| Board copper, across the line (estimate) | Before | After |
+|---|---|---|
+| Connector pins and vias | 3.9 pF | 1.2 pF |
+| Tracks (43 mm on F.Cu, 7 mm on B.Cu, 0.14 mm over a plane) | 2.2 pF | 1.7 pF |
+| SMD pads | 1.5 pF | 0.5 pF |
+| **Total**, with 0.2 pF for the coupled runs | **7.9 pF** | **3.6 pF** (3.7 pF in the drop state) |
+| **Node at data-sheet maxima** (parts 20.5 pF) | 28.4 pF | **24.1 pF** |
+
+The figures are estimates from geometry (tracks about ±15 %, pads ±30 %, pins and vias ±50 %); the connectors' own capacitance is not in them. GATE-NET-02 measures the node. The margin is under 1 pF, so the choke's class (the open risk above) matters more than before.
+
+**C511/C512 stay 1206** (GCM31C5C2A104JE02L, C0G) where AN1718 lists "0.1 uF, 100V, 0805" under a note not to deviate from listed sizes. No 100 nF C0G capacitor exists in 0805 (DigiKey, 2026-12-09), so Microchip's size would mean X7R; the larger pads cost 0.15 pF before the openings and less after. Microchip gives no reason for the size, so the immunity test at the EMC gate is where a difference would show.
+
+**Still not as AN1718 asks:** the planes run unbroken under the choke FL501 (section 2.0, item 6, and the layout rule in Consequences above). Not decided.
+

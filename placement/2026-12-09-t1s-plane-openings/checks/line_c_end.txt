@@ -1,0 +1,50 @@
+Board node60.kicad_pcb, relay in the end state
+Outer dielectric 0.1375 mm, er 3.91; outer copper 0.035 mm; board 2.00 mm
+Line P, to the planes
+   3.35 pF  43.2 mm of 0.165 mm track on F.Cu, 36.4 mm of it over In1's fill (62 ohm, 92 fF/mm)
+   0.65 pF  J903 pad 1, plated pin, 2.2 mm pad, clearances to the planes 0.80/0.80/0.80/0.80 mm
+   0.65 pF  J912 pad 1, plated pin, 2.2 mm pad, clearances to the planes 0.80/0.80/0.80/0.80 mm
+   0.58 pF  via at (156.86, 49.24), 0.45 mm pad, clearances to 4 planes 0.32/0.16/0.16/0.16
+   0.54 pF  via at (155.53, 46.00), 0.45 mm pad, clearances to 4 planes 0.68/0.16/0.16/0.16
+   0.23 pF  7.2 mm of 0.165 mm track on B.Cu, 2.5 mm of it over In4's fill (62 ohm, 92 fF/mm)
+   0.19 pF  FL501 pad 2, 1.05 x 0.6 mm on B.Cu, 100 % over In4's fill
+   0.13 pF  C511 pad 1, 1.2 x 1.8 mm on F.Cu, 0 % over In1's fill
+   0.13 pF  C511 pad 2, 1.2 x 1.8 mm on F.Cu, 0 % over In1's fill
+   0.13 pF  R519 pad 2, 1.15 x 1.8 mm on B.Cu, 0 % over In4's fill
+   0.10 pF  FL501 pad 3, 1.05 x 0.6 mm on B.Cu, 39 % over In4's fill
+   0.09 pF  K501 pad 5, 1.8 x 0.8 mm on B.Cu, 0 % over In4's fill
+   0.09 pF  K501 pad 6, 1.8 x 0.8 mm on B.Cu, 0 % over In4's fill
+   0.08 pF  U501 pad 30, 0.3 x 0.85 mm on B.Cu, 100 % over In4's fill
+   0.04 pF  D503 pad 2, 0.3 x 0.55 mm on B.Cu, 67 % over In4's fill
+   0.02 pF  D501 pad 2, 0.3 x 0.55 mm on B.Cu, 33 % over In4's fill
+   0.02 pF  4.0 mm of 0.15 mm track on B.Cu, 0.2 mm of it over In4's fill (65 ohm, 88 fF/mm)
+  tracks 3.60 pF, SMD pads 0.99 pF, pins and vias 2.43 pF; sum 7.03 pF
+Line N, to the planes
+   2.98 pF  43.3 mm of 0.165 mm track on F.Cu, 32.4 mm of it over In1's fill (62 ohm, 92 fF/mm)
+   0.65 pF  J903 pad 2, plated pin, 2.2 mm pad, clearances to the planes 0.80/0.80/0.80/0.80 mm
+   0.65 pF  J912 pad 2, plated pin, 2.2 mm pad, clearances to the planes 0.80/0.80/0.80/0.80 mm
+   0.58 pF  via at (153.12, 49.23), 0.45 mm pad, clearances to 4 planes 0.32/0.16/0.16/0.16
+   0.54 pF  via at (154.47, 46.00), 0.45 mm pad, clearances to 4 planes 0.68/0.16/0.16/0.16
+   0.23 pF  7.0 mm of 0.165 mm track on B.Cu, 2.5 mm of it over In4's fill (62 ohm, 92 fF/mm)
+   0.19 pF  FL501 pad 1, 1.05 x 0.6 mm on B.Cu, 100 % over In4's fill
+   0.13 pF  C512 pad 1, 1.2 x 1.8 mm on F.Cu, 0 % over In1's fill
+   0.13 pF  C512 pad 2, 1.2 x 1.8 mm on F.Cu, 0 % over In1's fill
+   0.13 pF  R517 pad 2, 1.15 x 1.8 mm on B.Cu, 0 % over In4's fill
+   0.10 pF  FL501 pad 4, 1.05 x 0.6 mm on B.Cu, 39 % over In4's fill
+   0.09 pF  K501 pad 3, 1.8 x 0.8 mm on B.Cu, 0 % over In4's fill
+   0.09 pF  K501 pad 4, 1.8 x 0.8 mm on B.Cu, 0 % over In4's fill
+   0.08 pF  U501 pad 31, 0.3 x 0.85 mm on B.Cu, 100 % over In4's fill
+   0.04 pF  D504 pad 2, 0.3 x 0.55 mm on B.Cu, 83 % over In4's fill
+   0.02 pF  D502 pad 2, 0.3 x 0.55 mm on B.Cu, 33 % over In4's fill
+   0.02 pF  4.0 mm of 0.15 mm track on B.Cu, 0.2 mm of it over In4's fill (65 ohm, 88 fF/mm)
+  tracks 3.23 pF, SMD pads 1.00 pF, pins and vias 2.43 pF; sum 6.66 pF
+Across the line: 7.03 pF and 6.66 pF in series = 3.42 pF
+  parallel runs: 25.9 mm coupled at 0.15 mm (Zdiff about 103 ohm) add about 0.19 pF
+  board copper across the line, about 3.6 pF
+    of which tracks: 1.71 pF
+    of which SMD pads: 0.50 pF
+    of which pins and vias: 1.22 pF
+Planes opened to 0.5 mm round each T1S connector pin: 4.4 pF less per line, about 2.2 pF less across the line (the formula is weakest here)
+Planes opened to 1.0 mm round each T1S connector pin: 5.5 pF less per line, about 2.7 pF less across the line (the formula is weakest here)
+C511/C512 as 0805 instead of 1206: 0.30 pF less per line to the planes, 0.15 pF less across the line
+In1 cut away under the four C511/C512 pads (next plane In2, 0.75 mm down): 0.52 pF less across the line
