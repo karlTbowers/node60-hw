@@ -41,8 +41,14 @@ writeFileSync(join(build, 'hero.json'), JSON.stringify({ geometry, kicad }));
 // The board with its models, and the receptacles and plugs (enclosure parts, not on the board)
 // through a scratch board so they come out in the same units and colours.
 const cli = (...args) => reuse && existsSync(args.at(-2)) ? null : execFileSync('kicad-cli', ['pcb', 'export', 'glb', '-f', ...args], { stdio: ['ignore', 'ignore', 'inherit'] });
+// A production board: the bench-only parts (scripts/bench_only_parts.txt, e.g. the bring-up header J402)
+// are left out. kicad-cli can only be told what to include, so the filter is every other reference.
+const benchOnly = new Set(readFileSync(join(repo, 'scripts/bench_only_parts.txt'), 'utf8').split('\n')
+  .map(l => l.trim()).filter(l => l && !l.startsWith('#')));
+const refs = [...new Set([...readFileSync(pcbFile, 'utf8').matchAll(/\(property "Reference" "([^"]+)"/g)].map(r => r[1]))]
+  .filter(r => !benchOnly.has(r));
 cli('--include-pads', '--include-silkscreen', '--include-soldermask', '--include-tracks', '--subst-models',
-    '-o', join(build, 'board.glb'), pcbFile);
+    '--component-filter', refs.join(','), '-o', join(build, 'board.glb'), pcbFile);
 const models = join(repo, 'lib/dropout-kicad-library/3dmodels/DropOut_Connector_Amphenol.3dshapes');
 const parts = [['RECR', 'SLPRATPSR'], ['RECB', 'SLPRATPSB'], ['PLGR', 'SLPPA25BSR'], ['PLGB', 'SLPPA25BSB']];
 const fps = parts.map(([ref, mpn], i) => `(footprint "hero:${ref}" (layer "F.Cu") (at ${i * 80} 0)

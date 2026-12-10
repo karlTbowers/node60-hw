@@ -1,0 +1,149 @@
+#!/usr/bin/env python3
+"""Enclosure parameters for the CAD model, taken from the placement scripts.
+
+scripts/enclosure_geometry.py (which reads scripts/place_connectors.py) is the source of every
+number here: nothing is typed in. The result is one flat table of named lengths in millimetres,
+in the enclosure frame (origin at the front-left-bottom outer corner, x east, y north, z up).
+
+    python3 mechanical/params.py [v15] [--set name=value ...]   # writes mechanical/build/params.json
+
+--set overrides a value for a what-if run (a moved receptacle, a thicker lid); the override is
+recorded in the file under "overrides" so a build made from it can't pass for the real one.
+"""
+import json
+import math
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import enclosure_geometry as geo  # noqa: E402
+
+OUT = Path(__file__).resolve().parent / "build" / "params.json"
+
+
+# The joint between tub, lid and north panel (user, 2026-12-09: thick walls, a locating lip, the north
+# wall separate, a flat bottom, floor 8 mm with M4). These are not in the placement scripts: version 15's
+# inside stays, and this material is added outside it. The figures marked (C) are Claude's from the
+# joint study, not reviewed one by one.
+JOINT = {
+    "rim": 8.0,              # walls thicker by this, outward (C): an M4 on its centre line
+    "front_wall_t": 14.8,    # front wall, flush with the output connectors' ends (user, 2026-12-09: "make them
+                             # flush"): the AT13's shroud ends 14.79 mm from the wall's inside face (Amphenol's STEP)
+    "north_wall_t": 12.9,    # north panel, flush with the T1S connectors' latch tabs, 12.90 mm (the same)
+    "floor_t": 8.0,          # floor thickness, grown downward (user: "Keep 8 mm, M4")
+    "thread": 6.0,           # M4 thread depth (C)
+    "tap_d": 3.3,            # M4 tap drill
+    "clear_d": 4.5,          # M4 clearance hole
+    "groove_w": 2.0,         # gasket groove in the lid, over the middle of the 3 mm wall (C)
+    "groove_d": 1.5,
+    "riser_t": 2.5,          # the upright walls of the raised band and the hood (C; 3 mm, the wall's, until 2026-12-10):
+                             # at 3 mm the hood's inside was exactly as wide as the two T1S connectors (0.00 mm) and the
+                             # band's riser 0.20 mm behind the output connectors; thinner leaves 0.5 mm, outside unchanged
+    "lip_t": 2.0,            # locating lip under the lid, inside the walls (C)
+    "lip_h": 2.5,
+    "cutout_small_r": 1.5,   # the connector cutouts' small inside corners (C): Amphenol's drawings give R0.76 and
+                             # R0.80 for a thin panel; through 13 to 15 mm of wall that needs a cutter no one has
+    "cavity_r": 4.5,         # the tub's two front cavity corners (C): 37.7 mm deep, JLCCNC's depth / 10 + 0.5 asks
+                             # R4.3; the board's corners are R5 for it (placement/2026-12-10-board-corners)
+    "inside_r": 3.0,         # inside corners elsewhere (C): a 6 mm cutter. So far: the hood's two inside corners
+    "edge_chamfer": 2.0,     # on the top edges of the raised band and the hood (C; user: "add a chamfer for the whole ledge")
+    "lid_screw_y1": 12.0,    # lid screws along the side walls (C): one under the band, three north of it
+    "lid_screw_y2": 52.0,    # 40 until the slopes: it would stand on one
+    "lid_screw_y3": 75.0,
+    "lid_screw_y4": 107.0,
+    "lid_screw_north_x": 40.0,   # on the north panel, from each side (C)
+    "lid_screw_hood_dx": 24.0,   # on the north panel under the hood, either side of its middle (C)
+    "panel_screw_z1": 4.0,       # panel screws into each side-wall end (C)
+    "panel_screw_z2": 14.0,
+    "panel_screw_x1": 20.0,      # panel screws into the floor's edge, from each side, plus one in the middle (C)
+    "panel_screw_x2": 70.0,
+}
+
+
+# Sloped shoulders (user, 2026-12-09: "Sloped shoulders"): where the lid's seat steps from the low level up to
+# the band's and the hood's, wall and lid slope, so the gasket runs through and the lid screws squeeze it.
+# Degrees from the horizontal, Claude's figures from the seal study: 45 on the side walls, 50 beside the hood.
+SLOPE_SIDE_DEG, SLOPE_HOOD_DEG = 45.0, 50.0     # user, 2026-12-09: 60 tried for machining and dropped ("let's not use the 60 degree slopes")
+
+# The lid's block over each slope is hipped: its other side slopes away too, steeper than the slope itself,
+# because at 45 degrees the blocks at the band's ends reach a battery plug that points outward (C).
+HIP_DEG = 60.0
+
+
+def params(version):
+    s = geo.spec(version)
+    raised = {r["label"]: r for r in s["raised"]}
+    front, hood = raised["raised front"], raised["T1S hood"]
+    surlok = s["cutout_types"]["SURLOK"]
+    p = {
+        "outside_x": s["outside"]["x"],
+        "outside_y": s["outside"]["y"],
+        "low_z": s["outside"]["z"],            # outer face of the low lid
+        "wall": s["wall"],
+        "lid_t": s["lid_thickness"],
+        "front_y1": front["y1"],               # raised front band: full width, y 0 to front_y1
+        "front_z": front["z"],
+        "hood_x0": hood["x0"],                 # T1S hood: x hood_x0 to hood_x1, y hood_y0 to the back
+        "hood_x1": hood["x1"],
+        "hood_y0": hood["y0"],
+        "hood_z": hood["z"],
+        "rec_d": surlok["d"],                  # receptacle hole
+        "rec_square": surlok["screw_square"],  # its four M4 screws, on a square of this side
+        "boss_d": geo.BOSS_D,
+        "boss_h": geo.BOSS_H,
+    }
+    assert front["x0"] == 0 and front["y0"] == 0 and front["x1"] == p["outside_x"], "front band no longer spans the width"
+    assert hood["y1"] == p["outside_y"], "hood no longer reaches the back wall"
+    p.update(JOINT)
+    rise = front["z"] - s["outside"]["z"]                # low seat to the band's seat
+    assert abs(hood["z"] - front["z"]) < 1e-9, "band and hood are no longer the same height: the hood's slope needs its own rise"
+    p["slope_side_run"] = rise / math.tan(math.radians(SLOPE_SIDE_DEG))    # the slope's length in plan
+    p["slope_hood_run"] = rise / math.tan(math.radians(SLOPE_HOOD_DEG))
+    p["hip_run"] = rise / math.tan(math.radians(HIP_DEG))
+    for key, typ in (("at13", "AT13"), ("atm13", "ATM13")):          # wall connectors: panel cutout and seal area
+        t = s["cutout_types"][typ]
+        p.update({f"{key}_w": t["width"], f"{key}_full": t["full"], f"{key}_total": t["total"], f"{key}_tab": t["tab"],
+                  f"{key}_near": t["near"], f"{key}_holes": t["holes"], f"{key}_hole_d": t["hole_d"], f"{key}_corner": t["corner"],
+                  # the slot's corners away from the board: the drawing's large radius on the AT13 (4 x R4.32), a
+                  # small one on the ATM13 (2 x R4.00 by the board, 6 x R0.80 elsewhere)
+                  f"{key}_corner_hi": t["corner"] if typ == "AT13" else JOINT["cutout_small_r"],
+                  f"{key}_seal_w": t["seal"][0], f"{key}_seal_h": t["seal"][1]})
+    for c in s["cutouts"]:
+        if c["face"] in ("front", "back"):
+            key = c["type"].lower()
+            assert c["near_edge"] == "down" and p.setdefault(f"{key}_z", c["z"]) == c["z"], c
+            assert (c["face"] == "front") == (key == "at13"), c
+            p[f'{c["ref"]}_x'] = c["x"]
+    for c in s["cutouts"]:
+        if c["face"] == "top":
+            assert c["type"] == "SURLOK", c
+            p[f'{c["ref"]}_x'], p[f'{c["ref"]}_y'] = c["x"], c["y"]
+    # The spec lists each boss on its own; the model derives them from the receptacle centres and the
+    # screw square. Check the two agree here (checks/check_lid.py also builds a lid from the spec's list).
+    h, seen = p["rec_square"] / 2, set()
+    for b in s["bosses"]:
+        cx, cy = p[f'{b["for"]}_x'], p[f'{b["for"]}_y']
+        assert abs(abs(b["x"] - cx) - h) < 1e-9 and abs(abs(b["y"] - cy) - h) < 1e-9 and b["d"] == p["boss_d"], b
+        assert abs(b["z1"] - (p["low_z"] - p["lid_t"])) < 1e-9 and abs(b["z1"] - b["z0"] - p["boss_h"]) < 1e-9, b
+        seen.add((b["for"], b["x"] > cx, b["y"] > cy))
+    assert len(seen) == len(s["bosses"]) == 4 * sum(c["face"] == "top" for c in s["cutouts"]), "not four bosses per receptacle"
+    return {k: round(v, 6) for k, v in p.items()}
+
+
+def main(argv):
+    version = next((a for a in argv if a.startswith("v")), geo.CURRENT)
+    p, over = params(version), {}
+    for a in argv:
+        if "=" in a:
+            k, v = a.split("=")
+            assert k in p, f"no parameter {k}"
+            over[k] = [p[k], float(v)]
+            p[k] = float(v)
+    OUT.parent.mkdir(exist_ok=True)
+    OUT.write_text(json.dumps({"version": version, "overrides": over, "params": p}, indent=1) + "\n")
+    print(f"{OUT.relative_to(ROOT)}: {version}, {len(p)} parameters" + (f", OVERRIDES {over}" if over else ""))
+
+
+if __name__ == "__main__":
+    main([a for a in sys.argv[1:] if a != "--set"])

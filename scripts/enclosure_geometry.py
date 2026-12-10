@@ -105,8 +105,11 @@ CUTOUT_TYPES = {
              "tab": 11.18, "corner": 4.32, "near": AT13_AXIS - 4.8, "holes": 25.40, "hole_d": 3.94,
              "seal": [35.20, 27.69]},
     # Drawing ATM13-2P-BMXX rev. A2; holes 8.58 from the near edge, placed on the STEP's axis.
-    "ATM13": {"shape": "keyed", "name": "ATM13-2P-BM04", "width": 14.00, "full": 13.00, "total": 17.15,
-              "tab": 17.60, "corner": 4.00, "near": 8.58, "holes": 25.79, "hole_d": 4.06,
+    # The slot is the 17.60 wide part and the key the 14.00 one (corrected 2026-12-09: they were the
+    # other way round, a 14 mm slot for a shroud that Amphenol's STEP has 16.6 mm wide from 8.07 below
+    # the axis to about 4.5 above it, then 12.76 wide to 8.09 above; the drawing's front view gives 16.6).
+    "ATM13": {"shape": "keyed", "name": "ATM13-2P-BM04", "width": 17.60, "full": 13.00, "total": 17.15,
+              "tab": 14.00, "corner": 4.00, "near": 8.58, "holes": 25.79, "hole_d": 4.06,
               "seal": [36.82, 26.95]},
     # SurLok Plus catalog IC-10 p. 13, 5.7 mm: the catalog gives "M4 screw", not a hole size.
     "SURLOK": {"shape": "round", "name": "SurLok Plus 5.7 mm", "d": 14.3, "screw_square": 18.0,

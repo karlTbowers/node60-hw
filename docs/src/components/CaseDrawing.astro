@@ -1,0 +1,19 @@
+---
+// One dimensioned drawing of the case, src/drawings/case/<name>.svg, drawn from the FreeCAD model by
+// mechanical/drawing.py (run with freecadcmd; the docs build has no FreeCAD, so the SVGs are committed).
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+interface Props {
+	name: string;
+	caption?: string;
+}
+const { name, caption } = Astro.props;
+const svg = readFileSync(join(process.cwd(), 'src/drawings/case', `${name}.svg`), 'utf8');
+---
+
+<figure class="diagram drawing not-content">
+	<div class="diagram-scroll" set:html={svg} />
+	{caption && <figcaption>{caption}</figcaption>}
+	<a class="diagram-source" href="https://github.com/karlTbowers/node60-hw/blob/main/mechanical/drawing.py">Source: mechanical/drawing.py, from mechanical/node60-enclosure.FCStd</a>
+</figure>

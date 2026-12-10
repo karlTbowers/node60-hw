@@ -1,0 +1,10 @@
+{"commands":[
+ {"command":"solid.fillet","params":{"edges":[[77.94,83.65,34.4],[159.76,83.65,34.4]],"radius":3,"name":"HandFillet"}},
+ {"command":"sketch.create","params":{"plane":"XY","name":"HandLabelSketch","offset":"hood_z"}},
+ {"command":"sketch.draw.dimensioned","params":{"command":"sketch.rectangle.center","params":{"center":[118.85,100.3],"corner":[128.85,105.3]},"dimensions":{"width":"20","height":"10"}}},
+ {"command":"sketch.dimension","params":{"entities":["origin","p5"],"type":"horizontal","value":"118.85"}},
+ {"command":"sketch.dimension","params":{"entities":["origin","p5"],"type":"vertical","value":"100.3"}},
+ {"command":"sketch.solve","params":{}},
+ {"command":"sketch.finish","params":{}},
+ {"command":"solid.extrude","params":{"distance":1,"operation":"cut","direction":"negative","name":"HandLabel"}}
+]}

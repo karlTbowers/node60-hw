@@ -1,0 +1,379 @@
+<title>Node60 Case Model</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* The current case as modelled in FreeCAD (mechanical/node60-enclosure.FCStd), shown from meshes that
+   mechanical/export_web.py writes to docs/public/models/. Unlike node60-enclosure.html this fragment is not
+   self-contained: it fetches ../models/node60-case.json and .bin, so it works on the site, not as an artifact. */
+:root {
+  --bg: #eef0f2; --panel: #f8f9fa; --fg: #1c2127; --muted: #5d6670; --line: #cfd4da;
+  --accent: #2f6fd6; --warn: #c2410c; --warn-bg: #fdf0e8; --scene: #e4e7eb; --ok: #15803d; --ok-bg: #e8f5ec;
+  --f-ui: "Barlow", "Helvetica Neue", Arial, sans-serif;
+  --f-data: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #15191e; --panel: #1b2026; --fg: #e3e7ec; --muted: #9aa4af; --line: #2c333b;
+  --accent: #6ea2f5; --warn: #fb923c; --warn-bg: #2b1d14; --scene: #1a1f25; --ok: #4ade80; --ok-bg: #15251b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #15191e; --panel: #1b2026; --fg: #e3e7ec; --muted: #9aa4af; --line: #2c333b;
+  --accent: #6ea2f5; --warn: #fb923c; --warn-bg: #2b1d14; --scene: #1a1f25; --ok: #4ade80; --ok-bg: #15251b; color-scheme: dark }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--fg); font-family: var(--f-ui); font-size: 15px; }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) 330px; height: 100%; }
+.view { position: relative; min-width: 0; min-height: 360px; background: var(--scene); }
+.view canvas { display: block; width: 100%; height: 100%; }
+.tools { position: absolute; left: max(12px, env(safe-area-inset-left, 0px)); top: 12px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 24px); }
+.tools button { font: 500 13px var(--f-ui); color: var(--fg); background: var(--panel); border: 1px solid var(--line);
+  border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+.tools button[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+.tools button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.pick { display: inline-flex; align-items: center; gap: 6px; font: 500 13px var(--f-ui); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 3px 8px; }
+.pick input[type=range] { width: 130px; }
+.labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.tag { position: absolute; transform: translate(-50%, -50%); font: 500 11px var(--f-data);
+  background: var(--panel); color: var(--fg); border: 1px solid var(--line); padding: 1px 5px; border-radius: 3px; white-space: nowrap; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; background: var(--panel); }
+.seg button { font: 500 12px var(--f-data); color: var(--fg); background: var(--panel); border: 0; padding: 4px 9px; cursor: pointer; }
+.seg button + button { border-left: 1px solid var(--line); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--panel); }
+.seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.plugs { display: grid; grid-template-columns: auto auto; gap: 6px 12px; align-items: center; font: 12px var(--f-data); }
+.presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.presets button { font: 500 12px var(--f-ui); color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 4px 9px; cursor: pointer; }
+.status { font: 500 12px var(--f-data); padding: 6px 8px; border-radius: 4px; margin-top: 8px; }
+.status.ok { color: var(--ok); background: var(--ok-bg); }
+.status.bad { color: var(--warn); background: var(--warn-bg); }
+.msg { position: absolute; left: 12px; bottom: 12px; font: 500 12px var(--f-data); color: var(--muted); }
+.rail { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto;
+  padding-block: 20px; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px));
+  display: flex; flex-direction: column; gap: 18px; }
+h1 { font-size: 20px; font-weight: 600; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 13px; margin: 4px 0 0; }
+h2 { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font: 12px var(--f-data); font-variant-numeric: tabular-nums; }
+dt { color: var(--muted); } dd { margin: 0; }
+.note { border-left: 3px solid var(--warn); background: var(--warn-bg); padding: 8px 10px; font-size: 13px; line-height: 1.45; }
+.note b { color: var(--warn); }
+p { margin: 0; font-size: 13px; line-height: 1.45; }
+ul, ol { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.45; }
+li { margin: 2px 0; }
+a { color: var(--accent); }
+@media (max-width: 760px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: 62vh auto; height: auto; }
+  .rail { border-left: 0; border-top: 1px solid var(--line); }
+}
+</style>
+
+<div class="app">
+  <div class="view" id="view">
+    <div class="tools">
+      <button id="b-lid" aria-pressed="true">Lid</button>
+      <button id="b-walls" aria-pressed="true">Walls</button>
+      <button id="b-plugs" aria-pressed="true">Plugs</button>
+      <button id="b-board" aria-pressed="true">Board</button>
+      <button id="b-explode" aria-pressed="false">Lift lid</button>
+      <button id="b-labels" aria-pressed="true">Labels</button>
+      <button id="b-edges" aria-pressed="true">Edges</button>
+      <label class="pick" for="assembly">Assembly
+        <input type="range" id="assembly" min="0" max="100" value="100">
+      </label>
+      <button id="v-iso">Iso</button>
+      <button id="v-top">Top</button>
+      <button id="v-front">Front</button>
+      <button id="v-side">Right</button>
+      <button id="v-north">North</button>
+    </div>
+    <div class="labels" id="labels"></div>
+    <div class="msg" id="msg" role="status">Loading the model…</div>
+  </div>
+  <aside class="rail">
+    <div>
+      <h1>Node60 case, current CAD model</h1>
+      <p class="sub" id="summary"></p>
+    </div>
+    <div class="note"><b>Work in progress, not ready to make.</b> This is the FreeCAD model as it stands. It is the case decided in DEC-032, round the board and placement of enclosure version 15 (DEC-025). The <a href="node60-enclosure.html">enclosure options mockup</a> and the drawings on the enclosure pages show version 15's placement with the 3 mm walls it assumed, 237.7 × 117 mm outside; this case keeps that inside and adds material outside it.</div>
+    <div>
+      <h2>Plug directions</h2>
+      <div class="plugs" id="plugs"></div>
+      <div class="presets" id="presets"></div>
+      <div class="status" id="status" role="status"></div>
+      <p style="margin-top:8px;color:var(--muted)" id="sweep"></p>
+    </div>
+    <div>
+      <h2>Case</h2>
+      <dl id="dims"></dl>
+    </div>
+    <div>
+      <h2>How it goes together</h2>
+      <ol id="asm"></ol>
+    </div>
+    <div>
+      <h2>Joint</h2>
+      <ul>
+        <li>The front wall and the north panel are as thick as their connectors are long, so the connector ends sit flush with the outside.</li>
+        <li>A lip under the lid drops inside the side walls and the north panel and locates it before the screws go in.</li>
+        <li>Where the lid's seat climbs to the raised band and to the T1S hood, wall and lid slope, so one gasket groove runs all the way round and the lid screws squeeze it.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Not designed yet</h2>
+      <ul>
+        <li>The gasket itself, and the two north corners where the panel's seal meets the lid's.</li>
+        <li>Threads or inserts, screw head recesses, every radius.</li>
+        <li>How the board is held, a vent, mounting to the vehicle.</li>
+        <li>The connector flange screws through the thick walls.</li>
+      </ul>
+    </div>
+    <p style="color:var(--muted)" id="source"></p>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(async () => {
+  const view = document.getElementById('view'), msg = document.getElementById('msg');
+  const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  let data, buf;
+  try {
+    data = await (await fetch('../models/node60-case.json')).json();
+    const r = await fetch('../models/node60-case.bin');
+    if (!r.ok) throw new Error(r.status);
+    buf = await r.arrayBuffer();
+  } catch (e) {
+    msg.textContent = 'The model files could not be loaded (' + e.message + ').';
+    return;
+  }
+  const F = data.facts;
+
+  // Facts, all from the export's own file.
+  const mm = v => v.toFixed(1).replace(/\.0$/, '');
+  document.getElementById('summary').textContent =
+    `Tub, north panel and lid, ${mm(F.outside_mm[0])} × ${mm(F.outside_mm[1])} × ${mm(F.outside_mm[2])} mm outside. Exported ${F.exported}.`;
+  const rows = [
+    ['outside', `${mm(F.outside_mm[0])} × ${mm(F.outside_mm[1])} × ${mm(F.outside_mm[2])} mm`],
+    ['inside', `as ${F.inside_unchanged_from}`],
+    ['board', `${mm(F.board_mm[0])} × ${mm(F.board_mm[1])} × ${mm(F.board_mm[2])} mm`],
+    ['side walls', `${mm(F.walls_mm.sides)} mm`],
+    ['front wall', `${mm(F.walls_mm.front)} mm`],
+    ['north panel', `${mm(F.walls_mm.north)} mm`],
+    ['floor', `${mm(F.walls_mm.floor)} mm`],
+    ['lid', `${mm(F.walls_mm.lid)} mm`],
+    ['lid screws', `${F.lid_screws} × ${F.screw}`],
+    ['panel screws', `${F.panel_screws} × ${F.screw}`],
+    ['slopes', Object.entries(F.slopes_deg).map(([k, v]) => `${v}° ${k}`).join(', ')],
+    ['aluminium', `${Math.round(F.volume_total_cm3)} cm³, about ${F.mass_kg_6061.toFixed(1)} kg`],
+  ];
+  document.getElementById('dims').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
+  document.getElementById('asm').innerHTML = [
+    `Board: lowered ${mm(F.travel_mm.board)} mm north of its place, then slid south so the six output connectors pass through the front wall.`,
+    `North panel: slid ${mm(F.travel_mm.panel)} mm south onto the two T1S connectors, then screwed to the wall ends and the floor's edge.`,
+    'Lid: lowered onto the walls and the panel; its lip locates it, then the screws go in.',
+  ].map(t => `<li>${t}</li>`).join('');
+  document.getElementById('source').textContent =
+    'Case shown from the FreeCAD model\'s own export. The wall connectors are the makers\' models, coarsened; the small parts on the board are blocks; parts fitted only on bench prototypes are left out. The lid receptacles, plugs and cables are envelopes from Amphenol\'s catalog and drawing, as in the enclosure options mockup; the cable is an assumed 11 mm.';
+
+  // Scene
+  const renderer = new THREE.WebGLRenderer({ antialias: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  view.insertBefore(renderer.domElement, view.firstChild);
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(32, 1, 10, 5000);
+  const controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true;
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x5a6068, 0.85));
+  const key = new THREE.DirectionalLight(0xffffff, 0.75); key.position.set(-300, 500, 400); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffffff, 0.3); fill.position.set(400, 200, -300); scene.add(fill);
+
+  const root = new THREE.Group(); scene.add(root);
+  root.position.set(-F.centre[0], -F.centre[1], -F.centre[2]);
+  const pieces = {}, edges = [];
+  for (const m of data.meshes) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, m.positions[0], m.positions[1]), 3));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, m.indices[0], m.indices[1]), 1));
+    const metal = m.piece !== 'board' || m.name === 'busbars';
+    const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({
+      color: m.color, flatShading: true, side: THREE.DoubleSide, metalness: metal ? 0.35 : 0.05, roughness: metal ? 0.6 : 0.8 }));
+    const group = pieces[m.piece] || (pieces[m.piece] = new THREE.Group());
+    group.add(mesh);
+    if (m.piece !== 'board' || m.name === 'pcb' || m.name === 'busbars') {
+      const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), new THREE.LineBasicMaterial({ color: 0x8b939c }));
+      group.add(e); edges.push(e);
+    }
+  }
+  // Lid group: the lid, and with it the receptacles and their cable plugs, drawn as the enclosure options
+  // mockup draws them (envelopes from Amphenol's catalog and drawing; shapes inside them are estimates).
+  const walls = new THREE.Group(); walls.add(pieces.tub, pieces.northpanel);
+  const lid = new THREE.Group(); lid.add(pieces.lid);
+  const plugs = new THREE.Group(); lid.add(plugs);
+  root.add(walls, pieces.board, lid);
+  const W = data.power, REC = W.receptacle, PL = W.plug;
+  const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.05, ...o });
+  const M = { red: mat(0xc0262d), black: mat(0x2a2d31), redPlug: mat(0xd8434a), blackPlug: mat(0x565c64), gasket: mat(0xd5d8da),
+              stud: mat(0x9aa1a8, { metalness: 0.7, roughness: 0.3 }), clash: mat(0xf97316), cable: mat(0x30343a) };
+  const box = (w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); return b; };
+  const cyl = (r, h, m, x, y, z) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 40), m); c.position.set(x, y, z); return c; };
+  const CLEAR = 3, FLANGE_CLEAR = 2, CABLE_D = 11, CABLE_RUN = 150, CABLE_CLEAR = 2;     // as scripts/check_surlok_clearance.py
+  const LOW = REC.panel_z, CONTACT = REC.contact_z, FLANGE_TOP = LOW + REC.seal + REC.flange_t, MATING = LOW + REC.front;
+  const labelBox = document.getElementById('labels'), labels = [];
+  const tag = (text, pos, group) => {
+    const el = document.createElement('div'); el.className = 'tag'; el.textContent = text;
+    labelBox.appendChild(el); labels.push({ el, pos: new THREE.Vector3(...pos), group });
+  };
+  for (const t of W.tags) tag(t.text, t.pos, t.group);
+  const TERMS = W.terms.map(c => ({ ...c, dir: 'N' }));
+  for (const t of TERMS) {
+    const x = t.x, z = -t.y, bat = t.label === 'VBAT_IN';
+    lid.add(cyl(3, REC.stud, M.stud, x, CONTACT - REC.stud / 2, z));                   // M6 stud, on the receptacle
+    lid.add(cyl(REC.body_d / 2, LOW - CONTACT, bat ? M.red : M.black, x, (LOW + CONTACT) / 2, z));
+    lid.add(box(REC.flange, REC.seal, REC.flange, M.gasket, x, LOW + REC.seal / 2, z));
+    lid.add(box(REC.flange, REC.flange_t, REC.flange, bat ? M.red : M.black, x, LOW + REC.seal + REC.flange_t / 2, z));
+    lid.add(cyl(8.5, MATING - FLANGE_TOP, bat ? M.red : M.black, x, (MATING + FLANGE_TOP) / 2, z));
+    const g = new THREE.Group(), pm = bat ? M.redPlug : M.blackPlug;                    // SurLok Plus SLPPA25BSx: head, arm, shell
+    g.position.set(x, FLANGE_TOP + 0.5, z);
+    const PW = PL.width, PH = PL.height, reach = PL.ahead;
+    g.add(cyl(PW / 2, PH, pm, 0, PH / 2, 0));
+    g.add(box(26, PW, PW, pm, 13, PH - PW / 2, 0));
+    const shell = new THREE.Mesh(new THREE.CylinderGeometry(7.5, 7.5, reach - 26, 32), pm);
+    shell.rotation.z = Math.PI / 2; shell.position.set(26 + (reach - 26) / 2, PH - PW / 2, 0); g.add(shell);
+    const cable = new THREE.Mesh(new THREE.CylinderGeometry(CABLE_D / 2, CABLE_D / 2, 30, 24), M.cable);
+    cable.rotation.z = Math.PI / 2; cable.position.set(reach + 15, PH - PW / 2, 0);
+    g.add(cable);                          // after the three plug bodies, which turn orange on a clash
+    plugs.add(g); t.plug = g;
+    tag(`${t.ref} ${t.label}`, [x, FLANGE_TOP + 0.5 + PH + 8, z], 'lid');
+  }
+
+  // Plug clearance in the lid plane, by the rules of scripts/check_surlok_clearance.py, in version 15's
+  // plan frame (the lid's raised band and hood have not moved in it).
+  const DIRS = { W: [-1, 0], N: [0, 1], E: [1, 0] };
+  function plugBox(t, d) {
+    const [dx, dy] = DIRS[d], h = PL.width / 2;
+    if (dx) { const [a, b] = [t.x - dx * PL.back, t.x + dx * PL.ahead].sort((p, q) => p - q); return [a, t.y - h, b, t.y + h]; }
+    const [a, b] = [t.y - dy * PL.back, t.y + dy * PL.ahead].sort((p, q) => p - q); return [t.x - h, a, t.x + h, b];
+  }
+  function cableBox(t, d) {
+    const [dx, dy] = DIRS[d], s = PL.ahead, h = CABLE_D / 2;
+    if (dx) { const [a, b] = [t.x + dx * s, t.x + dx * (s + CABLE_RUN)].sort((p, q) => p - q); return [a, t.y - h, b, t.y + h]; }
+    const [a, b] = [t.y + dy * s, t.y + dy * (s + CABLE_RUN)].sort((p, q) => p - q); return [t.x - h, a, t.x + h, b];
+  }
+  const flangeBox = t => [t.x - REC.flange / 2, t.y - REC.flange / 2, t.x + REC.flange / 2, t.y + REC.flange / 2];
+  const gap = (a, b) => Math.max(Math.max(a[0] - b[2], b[0] - a[2]), Math.max(a[1] - b[3], b[1] - a[3]));
+  function check(dirs) {
+    let worst = { g: Infinity, what: '' }; const bad = new Set();
+    const note = (g, need, what, ...who) => { if (g < worst.g) worst = { g, what }; if (g < need) who.forEach(i => bad.add(i)); };
+    TERMS.forEach((a, i) => {
+      for (const r of W.raised) note(gap(flangeBox(a), [r.x0, r.y0, r.x1, r.y1]), FLANGE_CLEAR, `${a.ref} flange vs ${r.label}`, i);
+      TERMS.forEach((b, j) => { if (i < j) note(gap(flangeBox(a), flangeBox(b)), FLANGE_CLEAR, `${a.ref} flange vs ${b.ref} flange`, i, j); });
+      const pa = plugBox(a, dirs[i]);
+      for (const r of W.raised) note(gap(pa, [r.x0, r.y0, r.x1, r.y1]), CLEAR, `${a.ref} ${dirs[i]} vs ${r.label}`, i);
+      for (const r of W.raised) note(gap(cableBox(a, dirs[i]), [r.x0, r.y0, r.x1, r.y1]), CABLE_CLEAR, `${a.ref} ${dirs[i]} cable vs ${r.label}`, i);
+      TERMS.forEach((b, j) => {
+        if (i === j) return;
+        note(gap(pa, flangeBox(b)), CLEAR, `${a.ref} ${dirs[i]} vs ${b.ref} flange`, i);
+        note(gap(cableBox(a, dirs[i]), flangeBox(b)), CABLE_CLEAR, `${a.ref} ${dirs[i]} cable vs ${b.ref} receptacle`, i);
+        note(gap(cableBox(a, dirs[i]), plugBox(b, dirs[j])), CABLE_CLEAR, `${a.ref} ${dirs[i]} cable vs ${b.ref} plug`, i, j);
+        if (i < j) note(gap(pa, plugBox(b, dirs[j])), CLEAR, `${a.ref} ${dirs[i]} vs ${b.ref} plug`, i, j);
+      });
+    });
+    return { worst, bad };
+  }
+  const rot = { E: 0, N: Math.PI / 2, W: Math.PI };
+  function applyDirs() {
+    const r = check(TERMS.map(t => t.dir));
+    TERMS.forEach((t, i) => {
+      t.plug.rotation.y = rot[t.dir];
+      t.plug.children.slice(0, 3).forEach(c => { c.material = r.bad.has(i) ? M.clash : (t.label === 'VBAT_IN' ? M.redPlug : M.blackPlug); });
+      t.buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.d === t.dir));
+    });
+    const st = document.getElementById('status');
+    st.className = 'status ' + (r.bad.size ? 'bad' : 'ok');
+    st.textContent = r.bad.size ? `Collision: ${r.worst.what}` : `Clear. Tightest ${r.worst.g.toFixed(1)} mm (${r.worst.what})`;
+  }
+  const outward = t => t.x < W.outside_v15[0] / 2 ? 'W' : 'E';
+  const plugRail = document.getElementById('plugs');
+  for (const t of TERMS) {
+    const name = document.createElement('span'); name.textContent = `${t.ref} ${t.label}`;
+    const seg = document.createElement('div'); seg.className = 'seg'; seg.setAttribute('role', 'group');
+    seg.setAttribute('aria-label', `${t.ref} cable direction`);
+    t.dir = outward(t);
+    t.buttons = t.plug_dirs.map(d => {
+      const b = document.createElement('button'); b.textContent = { W: 'West', N: 'North', E: 'East' }[d]; b.dataset.d = d;
+      b.addEventListener('click', () => { t.dir = d; applyDirs(); }); seg.appendChild(b); return b;
+    });
+    plugRail.append(name, seg);
+  }
+  const presets = document.getElementById('presets');
+  const preset = (label, fn) => { const b = document.createElement('button'); b.textContent = label;
+    b.addEventListener('click', () => { TERMS.forEach(fn); applyDirs(); }); presets.appendChild(b); };
+  preset('All outward', t => { t.dir = outward(t); });
+  preset('All north', t => { t.dir = 'N'; });
+  applyDirs();
+  {                                        // every allowed combination, as the script sweeps them
+    let n = 0, fail = 0, tight = Infinity;
+    const walk = (i, dirs) => {
+      if (i === TERMS.length) { const r = check(dirs); n++; if (r.bad.size) fail++; tight = Math.min(tight, r.worst.g); return; }
+      for (const d of TERMS[i].plug_dirs) walk(i + 1, [...dirs, d]);
+    };
+    walk(0, []);
+    document.getElementById('sweep').textContent = `${n - fail} of ${n} allowed combinations clear; the tightest leaves ${tight.toFixed(1)} mm.`;
+  }
+
+  // Assembly: the board comes down north of its place and slides south; the north panel slides on; the lid
+  // comes down with the receptacles and plugs.
+  const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+  let asmLid = 0, lift = 0, liftTarget = 0;
+  function assemble(t) {
+    const a = seg(t, 0, 0.3), b = seg(t, 0.3, 0.5), c = seg(t, 0.5, 0.75), d = seg(t, 0.75, 1);
+    pieces.board.position.set(0, 110 * (1 - a), -F.travel_mm.board * (1 - b));     // scene z = south
+    pieces.northpanel.position.set(0, 0, -70 * (1 - c));
+    asmLid = 140 * (1 - d);
+  }
+  const slider = document.getElementById('assembly');
+  slider.addEventListener('input', () => assemble(slider.value / 100));
+  assemble(1);
+
+  const toggle = (id, fn) => { const b = document.getElementById(id); b.addEventListener('click', () => {
+    const on = b.getAttribute('aria-pressed') !== 'true'; b.setAttribute('aria-pressed', on); fn(on); }); };
+  toggle('b-lid', on => { lid.visible = on; });
+  toggle('b-walls', on => { walls.visible = on; });
+  toggle('b-plugs', on => { plugs.visible = on; });
+  toggle('b-board', on => { pieces.board.visible = on; });
+  toggle('b-explode', on => { liftTarget = on ? 60 : 0; });
+  toggle('b-labels', on => { labelBox.hidden = !on; });
+  toggle('b-edges', on => { edges.forEach(e => { e.visible = on; }); });
+
+  const views = { iso: [-330, 300, 420], top: [0, 620, 0.1], front: [0, 60, 620], side: [620, 60, 0], north: [300, 280, -430] };
+  function look(name) { camera.position.set(...views[name]); controls.target.set(0, 0, 0); controls.update(); }
+  for (const name of Object.keys(views)) document.getElementById('v-' + name).addEventListener('click', () => look(name));
+  look('iso');
+
+  function theme() { renderer.setClearColor(new THREE.Color(css('--scene'))); }
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', theme);
+  new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  theme();
+  function size() {
+    const w = view.clientWidth, h = view.clientHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  }
+  new ResizeObserver(size).observe(view); size();
+  msg.textContent = '';
+  const v = new THREE.Vector3(), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function frame() {
+    lift += reduce ? (liftTarget - lift) : (liftTarget - lift) * 0.12;
+    lid.position.y = lift + asmLid;
+    controls.update();
+    renderer.render(scene, camera);
+    const w = view.clientWidth, h = view.clientHeight;
+    for (const l of labels) {
+      v.copy(l.pos).add(root.position);
+      if (l.group === 'lid') v.y += lift + asmLid;
+      if (l.group === 'board') v.add(pieces.board.position);
+      v.project(camera);
+      l.el.style.left = ((v.x + 1) / 2 * w) + 'px'; l.el.style.top = ((1 - v.y) / 2 * h) + 'px';
+      l.el.hidden = v.z > 1 || (l.group === 'lid' && (!lid.visible || !plugs.visible)) || (l.group === 'board' && !pieces.board.visible);
+    }
+    requestAnimationFrame(frame);
+  })();
+})();
+</script>

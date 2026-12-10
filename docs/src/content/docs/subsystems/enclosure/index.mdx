@@ -6,6 +6,7 @@ description: Thirteen candidate mechanical designs for the Node60 enclosure, eac
 import { Aside } from '@astrojs/starlight/components';
 import Ref from '../../../../components/Ref.astro';
 import idx from '../../../../diagrams/build/enclosure-versions.json';
+import kase from '../../../../../public/models/node60-case.json';
 
 export const f = (v) => Number(v.toFixed(2));
 export const top = (g) => Math.max(g.outside.z, ...g.raised.map((r) => r.z));
@@ -17,6 +18,27 @@ export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 **Version 15 is chosen** (<Ref id="DEC-025" />, 2026-11-01): version 11 (<Ref id="DEC-024" />) with 1/8" × 3/4" busbars instead of 1/8" × 1". Version 11 is version 9, which is version 7 (<Ref id="DEC-022" />) made as small as it goes, on version 10's 2.0 mm board (<Ref id="DEC-023" />). A 230 × 110 mm board, a raised band across the front over the outputs, a separate hood over the T1S pair, staggered receptacles in the low middle of the lid, and a removable north panel; the busbars rest on the REDCUBE spigots. The PCB holds it, with nearly every part on the bottom side. The other designs, kept as candidates from 2026-10-30, stay here as the record of the options. Each has its own page with a dimensioned drawing, a dimension table and a 3D mockup. All of them are generated from the same connector placement script, so every version stays consistent with the parts and with the checks below.
 
 **[Open the 3D mockup](../../mockups/node60-enclosure.html)** and switch between the versions.
+
+## The case round version 15
+
+Version 15 fixes the board, the connector placement and the inside. The case round it was decided on 2026-12-09 (<Ref id="DEC-032" />), when it was modelled in FreeCAD: **{kase.facts.outside_mm.join(' × ')} mm outside**, in three pieces (tub, lid, north panel).
+
+| | |
+|---|---|
+| Side walls | {kase.facts.walls_mm.sides} mm (version 15's 3 mm plus 8 outward, for the screws) |
+| Front wall | {kase.facts.walls_mm.front} mm, flush with the ends of the output connectors |
+| North panel | {kase.facts.walls_mm.north} mm, flush with the ends of the T1S connectors |
+| Floor | {kase.facts.walls_mm.floor} mm, flat underneath |
+| Lid | {kase.facts.walls_mm.lid} mm, with a locating lip inside the walls |
+| Seal line | one gasket groove all round; wall and lid slope where the lid's seat changes level |
+| Screws | {kase.facts.lid_screws} × {kase.facts.screw} in the lid, {kase.facts.panel_screws} × {kase.facts.screw} in the north panel |
+| Aluminium | {Math.round(kase.facts.volume_total_cm3)} cm³, about {kase.facts.mass_kg_6061.toFixed(1)} kg |
+
+**[Open the 3D model of the case](../../mockups/node60-case.html)** to take the lid off, turn the plugs and watch it go together. **[The dimensioned drawings](./case/)** are drawn from the same model.
+
+<Aside type="caution" title="The drawings below are version 15's">
+The table and the version pages below are the placement options, drawn with the 3 mm walls they assumed; for the case's own dimensions use [The case, dimensioned](./case/), which is drawn from the FreeCAD model. For version 15 the connector positions, panel cutouts, busbars and inside heights are right; its outline (237.7 × 117 mm) and wall thickness are replaced by the case above. The case is not ready to make: the gasket, the threads, how the board is held, a vent and the mounting are not designed.
+</Aside>
 
 <table>
 	<thead>

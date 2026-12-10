@@ -5,4 +5,11 @@ description: Node60 enclosure version 15, generated from its connector placement
 
 import EnclosureVersion from '../../../../components/EnclosureVersion.astro';
 
+import { Aside } from '@astrojs/starlight/components';
+import Ref from '../../../../components/Ref.astro';
+
+<Aside type="caution" title="Inside and placement only">
+This page is version 15 as a placement: connector positions, panel cutouts, busbars and inside heights, drawn with the 3 mm walls it assumed. The case built round it is larger outside, 253.7 × 138.7 × 49.7 mm with thick walls (<Ref id="DEC-032" />): see [The case round version 15](../#the-case-round-version-15) and the [3D model](../../../mockups/node60-case.html).
+</Aside>
+
 <EnclosureVersion version="v15" />
