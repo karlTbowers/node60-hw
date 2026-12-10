@@ -111,9 +111,9 @@
   page: subsystems/supervision
 
 - id: GATE-MON-02
-  title: SNS telemetry
+  title: Output current telemetry
   group: freeze
-  evidence: 0–10 A sweeps; 100 mA separation; KSNS1 error and drift
+  evidence: 0–10 A sweeps read over SPI (ADC_RESULT_CHx_I) against a reference meter; 100 mA separation; error at 100 mA, 1 A and 10 A (KSNS1 ratio plus the switch's ADC) and drift; scope picture of the SNS pulses at TP601, TP701 and TP801
   blocks: Telemetry
   status: open
   page: subsystems/outputs

@@ -242,6 +242,12 @@ found are data sheet conditions around the pins. None was changed; each is the u
    only during the two current conversions of a nine-step round robin. The MCU's three ADC taps (`SW1_SNS` to
    `SW3_SNS`) therefore see alternating pulses; per-output current comes from the 10-bit SPI registers.
    REQ-MON-003 ("3 × SPI-selected SNS ADC inputs") and GATE-MON-02 describe an analog-SNS part. Harmless as wired.
+   **Analysed 2026-12-09, `sns-telemetry/README.md`:** the site's whole SNS section assumes the MCU's 12-bit ADC
+   reads a steady level that SPI selects (17.3 counts per 100 mA). The reading is the switch's own 10-bit
+   register over SPI: 19.7 mA per count, 5.1 counts per 100 mA, and TI's ADC error (±15 % at 0.1 V, 0.72 A)
+   comes on top of the ratio error the site lists. The taps do no harm (0.37 mA at most into an ADC ball,
+   NXP allows 3 mA) and are useful on a scope. Claude's recommendation: no hardware change, correct the text
+   (requirement, gate, DEC-008, DEC-009, five pages). **Closed 2026-12-09 (user: "Yes, correct the text"):** no hardware change; the outputs page, REQ-MON-003, GATE-MON-02 (now "Output current telemetry"), DEC-008 rev. B, DEC-009 rev. B, the firmware, verification, interfaces and compute pages, the pin-plan notes and the output-switch sheet's design note now say the reading is the switch's 10-bit register over SPI. The real error is for the bench at GATE-MON-02.
 6. **C511/C512 are 1206; AN1718 lists 0805** for the DC-block capacitors, under "do not deviate from these sizes".
 7. **K501 may not set at +125 °C in the worst case:** must-set is 75 % of 3 V at 23 °C, about 3.15 V hot,
    against about 3.2 V at the coil. Switch the termination when the board is not hot, or retry.

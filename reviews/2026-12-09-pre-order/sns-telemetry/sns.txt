@@ -1,0 +1,27 @@
+Switch's own ADC (10 bit), KSNS1, RSNS 698 ohm
+  VADCREFHI min 2.76 V: 2.698 mV = 19.33 mA per count, full scale 19.77 A, 100 mA = 5.17 counts, 10 A = 517 counts
+  VADCREFHI typ 2.81 V: 2.747 mV = 19.68 mA per count, full scale 20.13 A, 100 mA = 5.08 counts, 10 A = 508 counts
+  VADCREFHI max 2.90 V: 2.835 mV = 20.31 mA per count, full scale 20.77 A, 100 mA = 4.92 counts, 10 A = 492 counts
+
+MCU ADC (12 bit, 3.3 V reference), if it could read the level
+  0.806 mV = 5.77 mA per count, 100 mA = 17.3 counts, TUE +/-6 counts = +/-4.8 mV = +/-35 mA
+
+SNS pin voltage and the errors TI gives (KSNS1 ratio; ADC accuracy given at 2.7, 1.4, 0.7 and 0.1 V,
+interpolated in a straight line between those points, which is this script's choice, not TI's)
+     10 A:  1396.0 mV,  508.2 counts, ratio +/-4 %, ADC about +/-3.3 % (sum +/-7.3 %, root sum square +/-5.2 %)
+      5 A:   698.0 mV,  254.1 counts, ratio +/-5 %, ADC about +/-4.0 % (sum +/-9.0 %, root sum square +/-6.4 %)
+    2.5 A:   349.0 mV,  127.1 counts, ratio +/-5 %, ADC about +/-10.4 % (sum +/-15.4 %, root sum square +/-11.6 %)
+      1 A:   139.6 mV,   50.8 counts, ratio +/-5 %, ADC about +/-14.3 % (sum +/-19.3 %, root sum square +/-15.1 %)
+    0.5 A:    69.8 mV,   25.4 counts, ratio +/-7 %, ADC not given under 0.1 V at x1
+   0.25 A:    34.9 mV,   12.7 counts, ratio +/-10 %, ADC not given under 0.1 V at x1
+    0.1 A:    14.0 mV,    5.1 counts, ratio +/-18 %, ADC not given under 0.1 V at x1
+  ADC +/-15 % at 0.1 V is +/-15 mV = +/-5.5 counts = +/-107 mA
+
+SNS filter: 3.28 us; to 1 count of 1023 in 22.7 us of the 50 us (minimum) each current conversion lasts
+MCU sampling: (R606 + RAD) x CAD = 201 ns; 12 bits needs about 1.7 us of sample time
+
+SNS above the MCU's supply: saturated sense current 6 mA (minimum) x RSNS = 4.19 V
+  worst case SNS at its absolute maximum 7 V: (7.0 - 3.3) / 10 kohm = 0.37 mA into the ADC ball, against NXP's 3 mA
+
+KSNS2 (not used with I2t on): 100 mA = 49.86 mV = 18.2 counts at x1, 398.9 mV = 145 counts at x8
+0.1 V on SNS with KSNS1 is 0.72 A

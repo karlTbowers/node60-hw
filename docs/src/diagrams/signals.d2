@@ -69,6 +69,6 @@ sensing.sup -> mcu: "RESET_L" {class: dig}
 
 mcu -> outputs.sw: "LPSPI4 / 5 / 3 · one bus per switch" {class: dig}
 mcu <-> outputs.sw: "3 × FLT/WAKE" {class: dig}
-mcu -- outputs.sw: "3 × SNS → ADC (698 Ω + filter)" {class: ana}
+mcu -- outputs.sw: "3 × SNS tap → ADC (10 kΩ, bring-up only)" {class: ana}
 mcu -> outputs.flash: "LPSPI2" {class: dig}
 mcu <-> outputs.dbg: "SWD · UART" {class: dig}

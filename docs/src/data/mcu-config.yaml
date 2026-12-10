@@ -241,19 +241,19 @@ SW1_SNS:
   group: adc
   dir: analog
   pull: none
-  note: U601 current sense through R606 10 kΩ
+  note: U601 SNS pin through R606 10 kΩ, a bring-up tap (pulses of both channels); output current is read over SPI, not here
 SW2_SNS:
   function: ADC1_P1
   group: adc
   dir: analog
   pull: none
-  note: U701 current sense through R706
+  note: U701 SNS pin through R706 10 kΩ, a bring-up tap; output current is read over SPI, not here
 SW3_SNS:
   function: ADC1_P4
   group: adc
   dir: analog
   pull: none
-  note: U801 current sense through R806
+  note: U801 SNS pin through R806 10 kΩ, a bring-up tap; output current is read over SPI, not here
 
 # Temperature and supply monitoring
 BATT_MON:

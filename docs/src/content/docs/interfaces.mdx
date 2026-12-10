@@ -9,7 +9,7 @@ The page split and net rules expose every decision that still needs evidence.
 |---|---|---|---|
 | A · Power entry | 2 | Fuse, TVS, LM74910H-Q1, DGATE/HGATE MOSFETs, shared 0.3 mΩ 4-terminal RSENSE, EMI, SW-pin OV/UV monitor divider, INA228A-Q1, TMP175-Q1, RSENSE NTC | VBAT_RAW, BATT_MON, VOUT/VBAT_PROT, RS_SENSE_P/RS_SENSE_N sense pairs, INA228_IN+/IN−, LM_FLT_L, I2C0 (INA228) and I2C1 (TMP175), INA228 ALERT, TMP175 ALERT, NTC_RSENSE, reverse/OV/OCP/SCP faults |
 | B · Regulators | 3 | Nanopower VDDAU LDO, LMQ66430 3.3 V buck on VBAT_FILT, TPS628502 1.5 V buck on 3V3_MAIN, direct INH gating, EN-pin chaining, TPS3702-Q1 | VDDAU_AON, INH, 3V3_MAIN, 1V5_CORE, startup timing, RESET_L supervisor path, power good of both bucks (DEC-029); no FS26 or wake latch |
-| C · MCU / NVM | 4 | S32K344, IS25LP032D SPI NOR, reset, SWT/CMU, debug, ADC, four LPSPI buses, two LPI2C buses | RMII, MDIO, 3 SNS, BATT_MON ADC, 4 NTC ADCs, INA228 I2C0, TMP175 I2C1, flash SPI/CS, three output-switch SPI buses, faults |
+| C · MCU / NVM | 4 | S32K344, IS25LP032D SPI NOR, reset, SWT/CMU, debug, ADC, four LPSPI buses, two LPI2C buses | RMII, MDIO, 3 SNS taps, BATT_MON ADC, 4 NTC ADCs, INA228 I2C0, TMP175 I2C1, flash SPI/CS, three output-switch SPI buses, faults |
 | D · T1S | 5 | LAN8670, VDDAU/VDDA/VDDP domain split, clock, straps, coupling, ESD | TRXP/N, direct INH-to-buck-EN path, T1S_IRQ_L, PHYAD; link status and the wake pins to the MCU through removable links (DEC-031); no local wake input |
 | E–G · Outputs | 6–8 | One dual-channel switch block and one package NTC per sheet | SPI, SNS, LHI, SWn_FLT_L (FLT/WAKE pin), NTC ADC net, two outputs, thermal pad |
 | K · Connectors | 9 | Outputs, high-current input, T1S pair | Pin/net table, wire gauge, fusing, no hidden joins |
@@ -18,7 +18,7 @@ Schematic page numbers: page 1 is the root (index) sheet. Reference designators 
 
 ## Net-level rules
 
-- Name all six outputs and all three SNS nets; document every SPI diagnostic-mux mapping.
+- Name all six outputs and all three SNS nets; document which SPI register holds each output's current, voltage and temperature reading.
 - Route LAN8670 INH directly to the LMQ66430 (U302) EN and chain the TPS628502 (U303) EN from 3V3_MAIN for rail order. Do not add FS26, a wake latch, or an MCU-controlled gate in this path.
 - Keep VDDAU on the nanopower always-on LDO and put LAN8670 VDDA/VDDP, MCU, flash, and all remaining logic on switched rails. Enforce VDDA ≤ VDDAU + 0.5 V through all transients.
 - Place IS25LP032D-JNLA3 on switched 3V3_MAIN with dedicated chip select, decoupling, and accessible SPI test pads.
@@ -54,7 +54,7 @@ The schematic and this site follow the naming rules adopted on 2026-10-22 (handb
 | INA228 ALERT | `INA228_ALERT_L` |
 | Regulator power good (DEC-029) | `3V3_MAIN_PG` (U302), `1V5_CORE_PG` (U303); high = in regulation |
 | LHI | `SW_LHI` (MCU PTE4, pulled low on each switch) |
-| SNS (×3) | `SW1_SNS`, `SW2_SNS`, `SW3_SNS` |
+| SNS (×3), each through 10 kΩ to an MCU ADC input and a test pad: a bring-up tap, not the telemetry source (the switch's own ADC is, over SPI) | `SW1_SNS`, `SW2_SNS`, `SW3_SNS` at the MCU; `SW_SNS` at each switch |
 | Switch SPI, one bus per switch (DEC-018) | `SPI4_SWITCH1_*` (U601), `SPI5_SWITCH2_*` (U701), `SPI3_SWITCH3_*` (U801); each `_SCK`, `_MOSI`, `_MISO`, `_CS_L`. Each line has a 33 Ω series resistor at its driver (2026-11-13): R409–R417 at U401 on SCK, MOSI and CS_L, where the short net from the ball to the resistor is `<line>_MCU`; R608 / R708 / R808 at each switch's SDO pin, where it is `SW_SDO` |
 | Flash SPI | `SPI2_FLASH_SCK`, `SPI2_FLASH_MOSI`, `SPI2_FLASH_MISO`, `SPI2_FLASH_CS_L`. SCK has a 33 Ω series resistor at U401 (R418; `SPI2_FLASH_SCK_MCU` from the ball to it). `FLASH_HOLD_L` (U402 pin 7, HOLD#/RESET#/IO3) is a GPIO output on ball A1 (PTG10) with R403 10 kΩ to 3V3_MAIN, so it stays high through reset; `FLASH_WP_L` is pulled up by R402 and not on the MCU |
 | I²C, one bus per sensor (DEC-028) | `I2C0_TELEMETRY_SCL`, `I2C0_TELEMETRY_SDA` (INA228, LPI2C0); `I2C1_TEMP_SCL`, `I2C1_TEMP_SDA` (TMP175, LPI2C1) |

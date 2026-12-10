@@ -1,6 +1,6 @@
 ---
 title: Three dual-channel smart eFuses
-description: Node60 TPS2HCS08A-Q1 output stage, SPI control, SNS current telemetry and accuracy, I²t protection, and thermal budget.
+description: Node60 TPS2HCS08A-Q1 output stage, SPI control, per-output current telemetry over SPI and its accuracy, I²t protection, and thermal budget.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -10,7 +10,7 @@ import GateList from '../../../components/GateList.astro';
 import DecisionList from '../../../components/DecisionList.astro';
 import Ref from '../../../components/Ref.astro';
 
-Three TPS2HCS08A-Q1 devices provide six SPI-controlled outputs, shared analog SNS telemetry, diagnostics, and programmable I²t wire protection (<Ref id="DEC-008" />).
+Three TPS2HCS08A-Q1 devices provide six SPI-controlled outputs, per-output current telemetry from each switch's own ADC over SPI, diagnostics, and programmable I²t wire protection (<Ref id="DEC-008" />).
 
 <Metrics items={[
   ['8.9 mΩ', 'RON typical at 25 °C'],
@@ -45,24 +45,42 @@ Each switch's SPI watchdog is on (WD_EN = 1, WD_TO = 400 ms), with CHx_LH_IN set
 | SPI integrity | One bus per switch, CRC | Fault on CRC, timeout, or readback mismatch; the fault is located to one switch |
 | Loss of SPI | Per-switch SPI watchdog, 400 ms | That switch's two outputs off (limp-home), FLT low |
 
-## SNS path and 100 mA resolution
+## Current telemetry and 100 mA resolution
 
-Each device’s shared SNS output feeds one MCU ADC channel through a 698 Ω resistor and a low-leakage filter. SPI selects the observed output. The selection state is stored with every sample. No per-output shunt or external monitor is fitted; the shared 0.3 mΩ LM74910H RSENSE and INA228A-Q1 independently monitor the total input rail.
+Each switch measures its two output currents itself. A copy of the output current, divided by the sense ratio KSNS, flows out of the SNS pin through a 698 Ω resistor (R605, R705, R805, with 4.7 nF across each). The switch's own 10-bit ADC converts that voltage, one channel after the other, and puts the results in the SPI registers `ADC_RESULT_CH1_I` and `ADC_RESULT_CH2_I` (TPS2HCS08-Q1 data sheet SLVSHR0, section 8.4.2.2, "Digital Current Sense Output"). Firmware reads the two registers over SPI, checks each one's ready bit (`ISNS_RDY_CHx`), and stores the sense ratio and scale in force with every reading. No per-output shunt or external monitor is fitted; the shared 0.3 mΩ LM74910H RSENSE and INA228A-Q1 independently monitor the total input rail.
 
 | Quantity | Calculation | Result |
 |---|---|---|
-| MCU ADC LSB | 3.3 V / 4096 | 0.806 mV |
-| 100 mA, KSNS1 | 0.1 A / 5,000 × 698 Ω | 13.96 mV · 17.3 counts |
-| 10 A, KSNS1 | 10 A / 5,000 × 698 Ω | 1.396 V · 1,732 counts |
-| 100 mA, KSNS2 | 0.1 A / 1,400 × 698 Ω | 49.86 mV · 61.9 counts |
+| Switch ADC LSB | 2.81 V / 1023 | 2.747 mV |
+| Current per count, KSNS1 | 2.747 mV / 698 Ω × 5,000 | 19.7 mA (19.3 to 20.3 mA over the reference's 2.76 to 2.90 V) |
+| 100 mA, KSNS1 | 0.1 A / 5,000 × 698 Ω | 13.96 mV · 5.1 counts |
+| 10 A, KSNS1 | 10 A / 5,000 × 698 Ω | 1.396 V · 508 counts |
+| Full scale, KSNS1 | 1023 counts × 19.7 mA | 20.1 A |
+| 100 mA, KSNS2, ×1 scale | 0.1 A / 1,400 × 698 Ω | 49.86 mV · 18.2 counts |
+| 100 mA, KSNS2, ×8 scale | 49.86 mV × 8 | 398.9 mV at the ADC · 145 counts |
+
+<Aside type="note" title="Corrected on 2026-12-09">
+Rev A described SNS as a steady analog level that SPI points at one output and the MCU's 12-bit ADC reads, with 17.3 counts per 100 mA. The part does not work that way. The pin carries channel 1's level and then channel 2's, for 50 µs or more each, and nothing while the switch converts its other inputs. No register points the pin at one channel, and nothing tells the MCU which conversion is running. The reading is the switch's 10-bit register: 5.1 counts per 100 mA (<Ref id="DEC-008" /> rev. B, <Ref id="DEC-009" /> rev. B).
+</Aside>
+
+### The SNS taps to the MCU
+
+Each SNS pin also reaches an MCU ADC input through 10 kΩ, with a test pad on the MCU side: `SW1_SNS` (R606, TP601, ADC1_P0), `SW2_SNS` (R706, TP701, ADC1_P1) and `SW3_SNS` (R806, TP801, ADC1_P4). They are not the telemetry source, and firmware does not read them for telemetry. They stay on the board for two reasons:
+
+- At bring-up the test pads show the pulse train on an oscilloscope: both channels' levels and the conversion timing.
+- Firmware could later sample in step with the pulses for a finer second reading (0.806 mV per count against the switch's 2.747 mV). TI does not specify the timing that would need, so it would rest on bench work and is not designed.
+
+The taps do no harm. If SNS ever reached its 7 V absolute maximum, the 10 kΩ would let (7 − 3.3 V) / 10 kΩ = 0.37 mA into the ADC ball, against NXP's 3 mA injection limit.
 
 <Aside type="tip" title="Resolution, not absolute accuracy">
-The nominal count separation supports a 100 mA resolution claim after filtering and calibration. It does not imply ±100 mA absolute accuracy. Baseline KSNS1 ratio error is ±18% at 100 mA, improving to ±5% at 1 A and ±4% at 10 A.
+Five counts per 100 mA step support the 100 mA resolution claim (REQ-MON-002) after filtering and calibration, with a third of the count margin Rev A claimed. It does not imply ±100 mA absolute accuracy. Two errors apply to every reading: the sense ratio's and the switch ADC's.
 </Aside>
 
 ### Accuracy by mode
 
-| Load current | KSNS1 error | KSNS2 error |
+The sense ratio's error, from TI's table:
+
+| Load current | KSNS1 ratio error | KSNS2 ratio error |
 |---|---|---|
 | 10 A | ±4% | Not applicable |
 | 1 A | ±5% | Not applicable |
@@ -71,8 +89,20 @@ The nominal count separation supports a 100 mA resolution claim after filtering 
 | 100 mA | ±18% | ±10% |
 | 25 mA | Not specified | ±20% |
 
+The switch's ADC has an error row of its own ("ISNS ADC accuracy"), given by the voltage on SNS. With KSNS1 and ×1 scale:
+
+| Load current | Voltage on SNS | Switch ADC error | With the KSNS1 ratio error, summed |
+|---|---|---|---|
+| 10 A | 1.396 V | ±3.25% (TI's 1.4 V point) | about ±7% |
+| 5 A | 0.698 V | ±4% (TI's 0.7 V point) | ±9% |
+| 1 A | 0.140 V | up to ±15% (TI's nearest point, 0.1 V) | up to ±20% |
+| 0.72 A | 0.100 V | ±15%, which is ±15 mV or ±107 mA | ±20 to ±22% (ratio ±5% at 1 A, ±7% at 500 mA) |
+| Below 0.72 A | Below 0.1 V | Not specified at ×1 scale | Not specified |
+
+Two things here are this page's reading, not TI's statement. TI gives the ADC rows with the low-current ratio enabled (`OL_ON_EN_CHx` = 1); they are applied to KSNS1 because the ADC is the same. And TI does not say whether the ratio rows already include the ADC's error; the last column adds the two, which is the cautious reading. <Ref id="GATE-MON-02" long /> measures the real error at 100 mA, 1 A and 10 A.
+
 <Aside type="caution" title="I²t and low-current mode interact">
-KSNS2 improves low-current ratio accuracy, but TI recommends using KSNS2 and 8× ADC scaling only with I²t disabled; altered scaling can lower the effective I²t trip threshold. Rev A keeps KSNS1 while I²t is active and budgets ±18% at 100 mA (<Ref id="DEC-009" />).
+KSNS2 improves low-current ratio accuracy, but TI recommends using KSNS2 and 8× ADC scaling only with I²t disabled; altered scaling can lower the effective I²t trip threshold. The design keeps KSNS1 and ×1 scale while I²t is active (<Ref id="DEC-009" />). Below 0.72 A the reading's accuracy is then not specified by TI and is measured at the gate.
 </Aside>
 
 ## I²t protection profile

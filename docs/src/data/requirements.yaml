@@ -81,7 +81,7 @@
   group: parameter
   parameter: Current telemetry
   text: 100 mA resolution per output; independent total-rail measurement
-  consequence: 3 × SPI-selected SNS ADC inputs plus INA228A-Q1 digital input-current monitor
+  consequence: Each switch's own 10-bit ADC read over SPI, 19.7 mA per count (5.1 counts per 100 mA), plus INA228A-Q1 digital input-current monitor
   page: subsystems/outputs
   verified_by: [GATE-MON-01, GATE-MON-02]
 
