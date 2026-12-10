@@ -1,0 +1,1013 @@
+[
+ {
+  "mpn": "744383560056HT",
+  "q": 1,
+  "dnp": 0,
+  "refs": "L302",
+  "dk": 935,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "None"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "74438356022HT",
+  "q": 2,
+  "dnp": 0,
+  "refs": "L201,L301",
+  "dk": 2745,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "141 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "74660016R",
+  "q": 4,
+  "dnp": 0,
+  "refs": "J901,J902,J910,J911",
+  "dk": null,
+  "dkerr": "not found",
+  "status": null,
+  "mouser": [
+   "665 In Stock"
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "ABM8AIG-16.000MHZ-8-1Z-T",
+  "q": 1,
+  "dnp": 0,
+  "refs": "Y401",
+  "dk": 1911,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "2277 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "AC0402FR-07100KL",
+  "q": 2,
+  "dnp": 0,
+  "refs": "R306,R307",
+  "dk": 1056664,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "2345218 In Stock"
+  ],
+  "newark": 10
+ },
+ {
+  "mpn": "AC0402FR-0726K7L",
+  "q": 1,
+  "dnp": 0,
+  "refs": "R208",
+  "dk": 64,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "184801 In Stock"
+  ],
+  "newark": 3
+ },
+ {
+  "mpn": "AC0402FR-07383RL",
+  "q": 3,
+  "dnp": 0,
+  "refs": "R210,R438,R439",
+  "dk": null,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   null
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "AC0402FR-0749R9L",
+  "q": 1,
+  "dnp": 0,
+  "refs": "R301",
+  "dk": 266068,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "240068 In Stock"
+  ],
+  "newark": 8
+ },
+ {
+  "mpn": "AC0402FR-0751KL",
+  "q": 1,
+  "dnp": 0,
+  "refs": "R305",
+  "dk": 180003,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "237616 In Stock"
+  ],
+  "newark": 6
+ },
+ {
+  "mpn": "AC0402FR-0776K8L",
+  "q": 1,
+  "dnp": 0,
+  "refs": "R304",
+  "dk": 60808,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "239121 In Stock"
+  ],
+  "newark": 3
+ },
+ {
+  "mpn": "AC0402JR-070RL",
+  "q": 6,
+  "dnp": 0,
+  "refs": "R309,R312,R408,R525,R527,R529",
+  "dk": 3089243,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "4347441 In Stock"
+  ],
+  "newark": 9
+ },
+ {
+  "mpn": "AC0402JR-0710KL",
+  "q": 32,
+  "dnp": 2,
+  "refs": "R203,R211,R213,R310,R311,R401-R405,R505-R515,R524,R526,R602,R603,R606,R702,R703,R706,R802,R803,R806",
+  "dk": 422658,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "241046 In Stock"
+  ],
+  "newark": 6
+ },
+ {
+  "mpn": "AC0402JR-0710RL",
+  "q": 4,
+  "dnp": 0,
+  "refs": "R202,R601,R701,R801",
+  "dk": 7990,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "58578 In Stock"
+  ],
+  "newark": 3
+ },
+ {
+  "mpn": "AC0402JR-072K2L",
+  "q": 14,
+  "dnp": 9,
+  "refs": "R313,R406,R407,R419,R420,R430-R437,R523",
+  "dk": 300000,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "1748 In Stock"
+  ],
+  "newark": 6
+ },
+ {
+  "mpn": "AC0402JR-0733RL",
+  "q": 15,
+  "dnp": 0,
+  "refs": "R409-R418,R503,R504,R608,R708,R808",
+  "dk": 228125,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "71595 In Stock"
+  ],
+  "newark": 4
+ },
+ {
+  "mpn": "AC0402JR-074K7L",
+  "q": 4,
+  "dnp": 0,
+  "refs": "R308,R604,R704,R804",
+  "dk": 61804,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   null
+  ],
+  "newark": 7
+ },
+ {
+  "mpn": "AC0603FR-07107KL",
+  "q": 1,
+  "dnp": 0,
+  "refs": "R204",
+  "dk": 1588,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "128867 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "AC0603FR-072K1L",
+  "q": 1,
+  "dnp": 0,
+  "refs": "R207",
+  "dk": 11285,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "76329 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "AC0603FR-072KL",
+  "q": 1,
+  "dnp": 0,
+  "refs": "R205",
+  "dk": 122265,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "286238 In Stock"
+  ],
+  "newark": 6
+ },
+ {
+  "mpn": "AC0603FR-0749R9L",
+  "q": 1,
+  "dnp": 0,
+  "refs": "R209",
+  "dk": 38291,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "545742 In Stock"
+  ],
+  "newark": 6
+ },
+ {
+  "mpn": "AC0603FR-077K87L",
+  "q": 1,
+  "dnp": 0,
+  "refs": "R206",
+  "dk": 1108,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "40052 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "AC0603KRX7R6BB225",
+  "q": 2,
+  "dnp": 0,
+  "refs": "C302,C421",
+  "dk": null,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "None"
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "AC0805FR-07100KL",
+  "q": 1,
+  "dnp": 0,
+  "refs": "R520",
+  "dk": 124891,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "172891 In Stock"
+  ],
+  "newark": 9
+ },
+ {
+  "mpn": "ACT1210E-241-2P-TL00",
+  "q": 1,
+  "dnp": 0,
+  "refs": "FL501",
+  "dk": 179,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "10800 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "AT13-2P-BM04",
+  "q": 6,
+  "dnp": 0,
+  "refs": "J904-J909",
+  "dk": 169,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "126 In Stock"
+  ],
+  "newark": 1
+ },
+ {
+  "mpn": "ATM13-2P-BM04",
+  "q": 2,
+  "dnp": 0,
+  "refs": "J903,J912",
+  "dk": 2,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "110 In Stock"
+  ],
+  "newark": 1
+ },
+ {
+  "mpn": "BVR-Z-R0003-1.0",
+  "q": 1,
+  "dnp": 0,
+  "refs": "R201",
+  "dk": 6336,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": "not found",
+  "newark": 0
+ },
+ {
+  "mpn": "Busbar_Cu_19.05x3.175mm_L125.05mm_2xD6.5mm_P106mm",
+  "q": 1,
+  "dnp": 0,
+  "refs": "BB901",
+  "note": "not a bought part number"
+ },
+ {
+  "mpn": "Busbar_Cu_19.05x3.175mm_L176.05mm_2xD6.5mm_P157mm",
+  "q": 1,
+  "dnp": 0,
+  "refs": "BB902",
+  "note": "not a bought part number"
+ },
+ {
+  "mpn": "CGA4J2X7R2A104K125AA",
+  "q": 1,
+  "dnp": 0,
+  "refs": "C514",
+  "dk": 45898,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "87104 In Stock"
+  ],
+  "newark": 3
+ },
+ {
+  "mpn": "CGA5L2X7R2A105K160AA",
+  "q": 5,
+  "dnp": 0,
+  "refs": "C209,C301,C602,C702,C802",
+  "dk": 207776,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "59807 In Stock"
+  ],
+  "newark": 8
+ },
+ {
+  "mpn": "CNA6P1X7R2A475K250AE",
+  "q": 5,
+  "dnp": 0,
+  "refs": "C205,C206,C218,C304,C305",
+  "dk": 174,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "286 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "CRCW06030000Z0EAHP",
+  "q": 2,
+  "dnp": 0,
+  "refs": "R302,R303",
+  "dk": 1240759,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "602966 In Stock"
+  ],
+  "newark": 5
+ },
+ {
+  "mpn": "CRCW12061K50FKEA",
+  "q": 2,
+  "dnp": 0,
+  "refs": "R516,R518",
+  "dk": 38751,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "89436 In Stock"
+  ],
+  "newark": 28
+ },
+ {
+  "mpn": "CRCW120649R9FKEAHP",
+  "q": 2,
+  "dnp": 0,
+  "refs": "R517,R519",
+  "dk": 24039,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "11179 In Stock"
+  ],
+  "newark": 6
+ },
+ {
+  "mpn": "DMC2710UVQ-7",
+  "q": 2,
+  "dnp": 0,
+  "refs": "Q501,Q502",
+  "dk": 2816,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "2802 In Stock"
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "ECS-3225SMVQ-500-DS-TR",
+  "q": 1,
+  "dnp": 0,
+  "refs": "Y501",
+  "dk": 144,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "947 In Stock"
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "ERA-3AEB103V",
+  "q": 4,
+  "dnp": 0,
+  "refs": "R212,R607,R707,R807",
+  "dk": 105375,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "1237166 In Stock"
+  ],
+  "newark": 11
+ },
+ {
+  "mpn": "ERA-3AEB6980V",
+  "q": 3,
+  "dnp": 0,
+  "refs": "R605,R705,R805",
+  "dk": 8119,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "13380 In Stock"
+  ],
+  "newark": 4
+ },
+ {
+  "mpn": "ERJ-2RKF1003X",
+  "q": 2,
+  "dnp": 0,
+  "refs": "R521,R522",
+  "dk": 2568459,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "2112164 In Stock"
+  ],
+  "newark": 8
+ },
+ {
+  "mpn": "FTSH-105-01-L-DV-K",
+  "q": 1,
+  "dnp": 0,
+  "refs": "J401",
+  "dk": 94036,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "81292 In Stock"
+  ],
+  "newark": 15
+ },
+ {
+  "mpn": "G6KU-2F-Y-T1-TRS DC3",
+  "q": 1,
+  "dnp": 0,
+  "refs": "K501",
+  "dk": null,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "None"
+  ],
+  "newark": 1
+ },
+ {
+  "mpn": "GCJ188R72A104KA01D",
+  "q": 16,
+  "dnp": 0,
+  "refs": "C201,C203,C204,C208,C219,C303,C310,C601,C605,C606,C701,C705,C706,C801,C805,C806",
+  "dk": 1683312,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "896388 In Stock"
+  ],
+  "newark": 3
+ },
+ {
+  "mpn": "GCM1555C1H100JA16D",
+  "q": 3,
+  "dnp": 0,
+  "refs": "C319,C424,C425",
+  "dk": 492659,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   null
+  ],
+  "newark": 3
+ },
+ {
+  "mpn": "GCM155R71C104KA55D",
+  "q": 28,
+  "dnp": 0,
+  "refs": "C214,C215,C309,C317,C318,C401-C404,C406-C414,C417-C420,C423,C502,C504,C507,C510,C513",
+  "dk": 2307349,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "1884186 In Stock"
+  ],
+  "newark": 5
+ },
+ {
+  "mpn": "GCM155R71C224KE02D",
+  "q": 1,
+  "dnp": 0,
+  "refs": "C422",
+  "dk": 369105,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "17858 In Stock"
+  ],
+  "newark": 1
+ },
+ {
+  "mpn": "GCM155R71H103KA55D",
+  "q": 5,
+  "dnp": 0,
+  "refs": "C426,C501,C503,C506,C509",
+  "dk": 76757,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "1792551 In Stock"
+  ],
+  "newark": 4
+ },
+ {
+  "mpn": "GCM1885C1H103GA16D",
+  "q": 2,
+  "dnp": 1,
+  "refs": "C210,C212",
+  "dk": 4169,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "1155 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "GCM1885C1H472JA16D",
+  "q": 3,
+  "dnp": 0,
+  "refs": "C604,C704,C804",
+  "dk": 111528,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "31815 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "GCM1885C2A103JE02D",
+  "q": 1,
+  "dnp": 0,
+  "refs": "C202",
+  "dk": 3493,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "1625 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "GCM188R71C105KA64D",
+  "q": 2,
+  "dnp": 0,
+  "refs": "C306,C415",
+  "dk": 578991,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "8548 In Stock"
+  ],
+  "newark": 3
+ },
+ {
+  "mpn": "GCM188R71C474KA55D",
+  "q": 3,
+  "dnp": 0,
+  "refs": "C603,C703,C803",
+  "dk": 157422,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "150563 In Stock"
+  ],
+  "newark": 3
+ },
+ {
+  "mpn": "GCM21BR71C475KA73L",
+  "q": 1,
+  "dnp": 0,
+  "refs": "C405",
+  "dk": 112508,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "204257 In Stock"
+  ],
+  "newark": 3
+ },
+ {
+  "mpn": "GCM31C5C1H683JA16L",
+  "q": 1,
+  "dnp": 0,
+  "refs": "C211",
+  "dk": 1465,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "3902 In Stock"
+  ],
+  "newark": 5
+ },
+ {
+  "mpn": "GCM31C5C2A104JE02L",
+  "q": 6,
+  "dnp": 0,
+  "refs": "C216,C511,C512,C607,C707,C807",
+  "dk": 230,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   null
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "GCM31CR71C106KA64L",
+  "q": 4,
+  "dnp": 0,
+  "refs": "C311,C416,C505,C508",
+  "dk": 178992,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "103261 In Stock"
+  ],
+  "newark": 3
+ },
+ {
+  "mpn": "GCM32ER71A226KE12L",
+  "q": 6,
+  "dnp": 0,
+  "refs": "C307,C308,C312,C314-C316",
+  "dk": 407,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "20127 In Stock"
+  ],
+  "newark": 6
+ },
+ {
+  "mpn": "GYF1H470MCQ1GS",
+  "q": 1,
+  "dnp": 1,
+  "refs": "C207",
+  "dk": 5782,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   null
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "IAUTN08S5N012LATMA1",
+  "q": 4,
+  "dnp": 0,
+  "refs": "Q201-Q204",
+  "dk": 1051,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "1793 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "INA228AQDGSRQ1",
+  "q": 1,
+  "dnp": 0,
+  "refs": "U202",
+  "dk": null,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   null
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "IS25LP032D-JNLA3",
+  "q": 1,
+  "dnp": 0,
+  "refs": "U402",
+  "dk": null,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   null
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "LAN8670D0-E/LMXVAO",
+  "q": 1,
+  "dnp": 0,
+  "refs": "U501",
+  "dk": null,
+  "dkerr": "not found",
+  "status": null,
+  "mouser": "not found",
+  "newark": 0
+ },
+ {
+  "mpn": "LM74910HQRGERQ1",
+  "q": 1,
+  "dnp": 0,
+  "refs": "U201",
+  "dk": 5291,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "41 In Stock"
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "LMQ66430MC3RXBRQ1",
+  "q": 1,
+  "dnp": 0,
+  "refs": "U302",
+  "dk": null,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   null
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "NCU18XH103F6SRB",
+  "q": 4,
+  "dnp": 0,
+  "refs": "RT201,RT601,RT701,RT801",
+  "dk": 51104,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "255197 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "RG1005P-1242-B-T5",
+  "q": 1,
+  "dnp": 0,
+  "refs": "R501",
+  "dk": 166144,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "None"
+  ],
+  "newark": 3
+ },
+ {
+  "mpn": "S1751-46R",
+  "q": 7,
+  "dnp": 0,
+  "refs": "TP209,TP308,TP412,TP507,TP606,TP706,TP806",
+  "dk": 170851,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "171171 In Stock"
+  ],
+  "newark": 3
+ },
+ {
+  "mpn": "S32K344EHT1MMMST",
+  "q": 1,
+  "dnp": 0,
+  "refs": "U401",
+  "dk": 755,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "688 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "SNT-100-BK-G",
+  "q": 0,
+  "dnp": 1,
+  "refs": "JP401",
+  "dk": null,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "205685 In Stock"
+  ],
+  "newark": 4
+ },
+ {
+  "mpn": "TLMG1100-GS15",
+  "q": 1,
+  "dnp": 0,
+  "refs": "D401",
+  "dk": 155960,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "186350 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "TLMY1100-GS15",
+  "q": 1,
+  "dnp": 0,
+  "refs": "D402",
+  "dk": 18533,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "67091 In Stock"
+  ],
+  "newark": 2
+ },
+ {
+  "mpn": "TMP175AQDGKRQ1",
+  "q": 1,
+  "dnp": 0,
+  "refs": "U203",
+  "dk": 3669,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "2545 In Stock"
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "TPS2HCS08AQPWPRQ1",
+  "q": 3,
+  "dnp": 0,
+  "refs": "U601,U701,U801",
+  "dk": null,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   null
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "TPS3702AX33QDDCRQ1",
+  "q": 1,
+  "dnp": 0,
+  "refs": "U304",
+  "dk": 113113,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "None"
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "TPS628502QDRLRQ1",
+  "q": 1,
+  "dnp": 0,
+  "refs": "U303",
+  "dk": 6571,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "1852 In Stock"
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "TPS7B8133QWDRVRQ1",
+  "q": 1,
+  "dnp": 0,
+  "refs": "U301",
+  "dk": 2045,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "None"
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "TSM-106-01-L-DV",
+  "q": 1,
+  "dnp": 0,
+  "refs": "J402",
+  "dk": 3724,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "3552 In Stock"
+  ],
+  "newark": 38
+ },
+ {
+  "mpn": "VETH100A1DD1HG3-08",
+  "q": 4,
+  "dnp": 0,
+  "refs": "D501-D504",
+  "dk": null,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   null
+  ],
+  "newark": 0
+ },
+ {
+  "mpn": "XLD8A24CAHM3_A/I",
+  "q": 1,
+  "dnp": 0,
+  "refs": "D201",
+  "dk": 738,
+  "dkerr": null,
+  "status": "Active",
+  "mouser": [
+   "None"
+  ],
+  "newark": 0
+ }
+]

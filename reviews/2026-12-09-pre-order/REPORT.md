@@ -271,6 +271,12 @@ found are data sheet conditions around the pins. None was changed; each is the u
 
 ### Minor
 
+**Analysed 2026-12-09, `minor-items/README.md`:** the FLT resistors, Y501's duty cycle, U302's capacitance with
+R302 out and R209 need no change (two bring-up measurements noted); the VDDAU bulk capacitor is overtaken by
+C312. A bead position on the PHY's VDDA was tried on a copy (`placement/2026-12-09-vdda-bead-trial/`): it fits
+only 6 mm from the pin, lengthens the pin's supply path and leaves the 10 µF on the wrong side. **Not taken
+(user, 2026-12-09: "Yes, leave it"). The minor items are closed.**
+
 - No 10 µF bulk capacitor on VDDAU and no ferrite-bead positions at the PHY (both recommendations).
 - Y501's 45/55 % duty cycle equals the PHY's limit, with no margin on paper.
 - U302's two 22 µF are under TI's 40 µF "minimum effective" when R302 is out for bring-up.
