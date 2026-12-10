@@ -181,6 +181,26 @@ found are data sheet conditions around the pins. None was changed; each is the u
    12.4 kΩ, "within ± 1% tolerance across the entire expected operating temperature range". R501 is
    AC0402FR-0712K4L, ±1 % and ±100 ppm/K: about ±2 % from -40 to +125 °C. A 0.1 %, 25 ppm/K part fits the same
    0402 pads; the library has no such 12.4 kΩ part yet. **No layout change; a library part and a schematic field.**
+   **Part search, the same day** (0.1 %, ±25 ppm/K, AEC-Q200, 0402; every figure read in the maker's data sheet;
+   stock and prices observed 2026-12-09):
+
+   | MPN | Maker | Rated | DigiKey | Mouser |
+   |---|---|---|---|---|
+   | RG1005P-1242-B-T5 | Susumu | 1/16 W, 75 V, -55 to +155 °C | 166,144, $0.17 @1 | 0, 140 days, $0.096 @1k |
+   | TNPW040212K4BEED | Vishay | 0.13 W, 75 V, -55 to +175 °C | 27,331, $0.26 @1 | 13,766, $0.229 @1k |
+   | RNCF0402BTE12K4 | Stackpole | 0.1 W, 50 V, -55 to +155 °C | 20,417, $0.11 @1 | 0, 175 days |
+   | ERA-2AEB1242X | Panasonic | 0.063 W, 50 V, -55 to +155 °C | 0 | 0, 287 days |
+
+   Over -40 to +125 °C each is 0.1 % + 25 ppm/K × 100 K = 0.35 % before ageing, against Microchip's 1 %.
+   **Only the Susumu part fits the library's 0402 footprint as it is** (the footprint is generated from the
+   bodies built on it; the other three have a shorter bottom termination or a wider body tolerance, and adding
+   one moves every 0402 resistor's pads by 0.005 to 0.01 mm). So the Susumu part alone is in
+   karlTbowers/dropout-kicad-library pull request 55. **Done:** the user merged it the same day and R501 is now
+   RG1005P-1242-B-T5 on the schematic and the board (`r501/README.md`); this finding is closed. The other three
+   were built on the user's word ("Build them now"): library pull request 56, merged by the user, which changes
+   the shared 0402 resistor footprint (pads 0.59 × 0.60 at ±0.455 → 0.59 × 0.64 at ±0.465). The user then had
+   this board brought to it ("Update the board"): 98 footprints updated and six GND vias moved 0.01 to
+   0.015 mm, run `placement/2026-12-09-r0402-land/`.
 2. **VDDAU_AON very likely rises faster than the PHY allows.** Table 7-2 gives a power supply ramp rate of
    300 µs/V at least. VBAT_PROT rises at 3.9 to 7.5 V/ms (133 to 256 µs/V, from the HGATE current and C202),
    and U301 has no soft start, so the rail first jumps to its input through the current limit. Inferred, not

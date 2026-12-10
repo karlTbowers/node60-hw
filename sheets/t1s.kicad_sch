@@ -4429,7 +4429,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "DropOut_Resistor:AC0402FR-0712K4L"
+		(symbol "DropOut_Resistor:RG1005P-1242-B-T5"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -4472,7 +4472,7 @@
 					)
 				)
 			)
-			(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+			(property "Datasheet" "https://www.susumu.co.jp/dl/?filename=n_catalog_partition01_en.pdf&type=application/pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4483,7 +4483,7 @@
 					)
 				)
 			)
-			(property "Description" "Yageo AC thick film chip resistor, 12.4 kΩ ±1%, 1/16 W, 50 V, ±100 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+			(property "Description" "Susumu RG thin film chip resistor, 12.4 kΩ ±0.1%, 1/16 W, 75 V, ±25 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4494,7 +4494,7 @@
 					)
 				)
 			)
-			(property "Manufacturer" "Yageo"
+			(property "Manufacturer" "Susumu"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4505,7 +4505,7 @@
 					)
 				)
 			)
-			(property "MPN" "AC0402FR-0712K4L"
+			(property "MPN" "RG1005P-1242-B-T5"
 				(at 2.54 -2.794 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4516,7 +4516,7 @@
 					(justify left)
 				)
 			)
-			(property "DigiKey_PN" "YAG5256CT-ND"
+			(property "DigiKey_PN" "RG10P12.4KBCT-ND"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4527,7 +4527,7 @@
 					)
 				)
 			)
-			(property "Mouser_PN" "603-AC0402FR-0712K4L"
+			(property "Mouser_PN" "754-RG1005P-1242-BT5"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4549,7 +4549,7 @@
 					)
 				)
 			)
-			(property "Tolerance" "±1%"
+			(property "Tolerance" "±0.1%"
 				(at 2.54 -0.953 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4571,8 +4571,8 @@
 					)
 				)
 			)
-			(property "Voltage" "50V"
-				(at 7.62 -0.953 0)
+			(property "Voltage" "75V"
+				(at 10.16 -0.953 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -4583,7 +4583,7 @@
 				)
 			)
 			(property "Case" "0402"
-				(at 12.7 -0.953 0)
+				(at 15.24 -0.953 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -4593,7 +4593,18 @@
 					(justify left)
 				)
 			)
-			(property "ki_keywords" "resistor thick film automotive"
+			(property "Notes" "Precision part: not substitutable (0.1 %, ±25 ppm/K thin film). Chosen for a bias resistor that must stay within ±1 % over -40 to +125 °C (Microchip LAN8670 RBIAS)."
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "resistor thin film precision automotive"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4615,7 +4626,7 @@
 					)
 				)
 			)
-			(symbol "AC0402FR-0712K4L_1_1"
+			(symbol "RG1005P-1242-B-T5_1_1"
 				(rectangle
 					(start -1.016 -2.54)
 					(end 1.016 2.54)
@@ -7288,7 +7299,7 @@
 		)
 		(uuid "b1e9bbbe-83ce-54e1-b384-7ca0b0f86fa7")
 	)
-	(text "DESIGN VALUES (LAN8670 DS60001573K; OPEN Alliance 10BASE-T1S; Node60 DEC-007, DEC-012)\nMode straps MODE[1:0] = 10b (RMII, 50 MHz REFCLKIN): RXD3/MODE1 pulled up, RXD2/MODE0 pulled down, 10k each.\nPHYAD[4:0] = 00001b: RXER/PHYAD0 up; CRSDV/PHYAD1, RXD0/PHYAD2, RXD1/PHYAD3, CRS/PHYAD4 down (10k).\n  PHYAD is a hardware strap only; the PLCA node ID is commissioned in flash (separate from PHYAD).\nTXEN 10k pull-down (Microchip: prevents transmission while the MAC is in reset). MDIO 10k pull-up to VDDP.\nIRQ_N open drain, 10k pull-up to 3V3_MAIN -> T1S_IRQ_L to the MCU (PHY ready after cold boot).\nINH: P-channel open drain to VDDAU with 10k pull-down (Microchip ref.), drives the 3V3_MAIN buck EN and the\n  LM74910H SLEEP pin directly (DEC-004). No FS26, latch or MCU gate.\nRESET_N on RESET_L (TPS3702 window supervisor + S32K344 RESET_B): every MCU reset also resets the PHY,\n  so straps are re-latched and firmware always re-initializes from a known state.\nWAKE_IN, WAKE_OUT and GPIO0 (LINK status, rev. D0 only: DEC-030) go to the MCU through removable links (0R; 2.2k on WAKE_IN), each with a 10k\n  pull-down position and a test point (DEC-031, box at the bottom). Bus wake stays the only wake source (DEC-007).\nTXD2/TXD3 unused in RMII (internal pull-downs). TXER/ACMA unused -> VSS. TXCLK/RXPI, XTO unused: no-connect.\n  COL unused in RMII -> VSS through R529 (0R; data sheet: tie to VSS in RMII mode).\nRBIAS 12.4k 1 % (Microchip reference).\nDecoupling: 10nF + 100nF at every VDDP/VDDA/VDDAU pin, 10uF bulk on VDDP and VDDA (Microchip sec. 6).\n  10nF goes closest to its pin. Ferrite beads in the reference are optional and not fitted.\nLine interface (DEC-012 rev. C, Microchip AN1718), layout order connector -> ESD -> termination -> DC block -> CMC -> PHY:\n  C DC block 2 x 100nF C0G 100 V (OPEN Alliance: >= 50 V). FL501 ACT1210E-241 (240 uH, 10BASE-T1S rated).\n  D ESD 4 x VETH100A1DD1 (<= 2 pF/line each): D501/D502 at J903, D503/D504 at J912 (DEC-012 rev. C, D16-2).\n  Keep the pair symmetric through the CMC.\n  Capacitance budget: CMDI <= 25 pF: PHY 8.5 + CMC 10 + ESD 2 x 1.0 (two pairs) leaves ~4.5 pF for connectors + traces.\n  Termination: OA split network switched by latching relay K501 (DEC-017), box below right.\n50 MHz clock: Y501 ECS-3225SMVQ, enable tied high (runs with 3V3_MAIN). One output, two 33R series resistors,\n  one to PHY XTI/REFCLKIN, one to the MCU RMII REF_CLK. Length-match both traces (Microchip layout note).\nOPEN: TDK has not published a CMC class for ACT1210E-241 (DEC-012 risk). VETH100A1DD1 24 V working voltage\n  vs a 24 V short to battery on the bus: see DEC-012.\n"
+	(text "DESIGN VALUES (LAN8670 DS60001573K; OPEN Alliance 10BASE-T1S; Node60 DEC-007, DEC-012)\nMode straps MODE[1:0] = 10b (RMII, 50 MHz REFCLKIN): RXD3/MODE1 pulled up, RXD2/MODE0 pulled down, 10k each.\nPHYAD[4:0] = 00001b: RXER/PHYAD0 up; CRSDV/PHYAD1, RXD0/PHYAD2, RXD1/PHYAD3, CRS/PHYAD4 down (10k).\n  PHYAD is a hardware strap only; the PLCA node ID is commissioned in flash (separate from PHYAD).\nTXEN 10k pull-down (Microchip: prevents transmission while the MAC is in reset). MDIO 10k pull-up to VDDP.\nIRQ_N open drain, 10k pull-up to 3V3_MAIN -> T1S_IRQ_L to the MCU (PHY ready after cold boot).\nINH: P-channel open drain to VDDAU with 10k pull-down (Microchip ref.), drives the 3V3_MAIN buck EN and the\n  LM74910H SLEEP pin directly (DEC-004). No FS26, latch or MCU gate.\nRESET_N on RESET_L (TPS3702 window supervisor + S32K344 RESET_B): every MCU reset also resets the PHY,\n  so straps are re-latched and firmware always re-initializes from a known state.\nWAKE_IN, WAKE_OUT and GPIO0 (LINK status, rev. D0 only: DEC-030) go to the MCU through removable links (0R; 2.2k on WAKE_IN), each with a 10k\n  pull-down position and a test point (DEC-031, box at the bottom). Bus wake stays the only wake source (DEC-007).\nTXD2/TXD3 unused in RMII (internal pull-downs). TXER/ACMA unused -> VSS. TXCLK/RXPI, XTO unused: no-connect.\n  COL unused in RMII -> VSS through R529 (0R; data sheet: tie to VSS in RMII mode).\nRBIAS 12.4k 0.1 %, 25 ppm/K thin film (R501; Microchip: within 1 % over the whole temperature range).\nDecoupling: 10nF + 100nF at every VDDP/VDDA/VDDAU pin, 10uF bulk on VDDP and VDDA (Microchip sec. 6).\n  10nF goes closest to its pin. Ferrite beads in the reference are optional and not fitted.\nLine interface (DEC-012 rev. C, Microchip AN1718), layout order connector -> ESD -> termination -> DC block -> CMC -> PHY:\n  C DC block 2 x 100nF C0G 100 V (OPEN Alliance: >= 50 V). FL501 ACT1210E-241 (240 uH, 10BASE-T1S rated).\n  D ESD 4 x VETH100A1DD1 (<= 2 pF/line each): D501/D502 at J903, D503/D504 at J912 (DEC-012 rev. C, D16-2).\n  Keep the pair symmetric through the CMC.\n  Capacitance budget: CMDI <= 25 pF: PHY 8.5 + CMC 10 + ESD 2 x 1.0 (two pairs) leaves ~4.5 pF for connectors + traces.\n  Termination: OA split network switched by latching relay K501 (DEC-017), box below right.\n50 MHz clock: Y501 ECS-3225SMVQ, enable tied high (runs with 3V3_MAIN). One output, two 33R series resistors,\n  one to PHY XTI/REFCLKIN, one to the MCU RMII REF_CLK. Length-match both traces (Microchip layout note).\nOPEN: TDK has not published a CMC class for ACT1210E-241 (DEC-012 risk). VETH100A1DD1 24 V working voltage\n  vs a 24 V short to battery on the bus: see DEC-012.\n"
 		(exclude_from_sim no)
 		(at 381 40.64 0)
 		(effects
@@ -13801,7 +13812,7 @@
 		)
 	)
 	(symbol
-		(lib_id "DropOut_Resistor:AC0402FR-0712K4L")
+		(lib_id "DropOut_Resistor:RG1005P-1242-B-T5")
 		(at 284.48 199.39 0)
 		(unit 1)
 		(body_style 1)
@@ -13844,7 +13855,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://yageogroup.com/content/datasheet/asset/file/PYU-AC_51_ROHS_L"
+		(property "Datasheet" "https://www.susumu.co.jp/dl/?filename=n_catalog_partition01_en.pdf&type=application/pdf"
 			(at 284.48 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -13855,7 +13866,7 @@
 				)
 			)
 		)
-		(property "Description" "Yageo AC thick film chip resistor, 12.4 kΩ ±1%, 1/16 W, 50 V, ±100 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
+		(property "Description" "Susumu RG thin film chip resistor, 12.4 kΩ ±0.1%, 1/16 W, 75 V, ±25 ppm/K, AEC-Q200, -55 to +155 °C, 0402 (1005 metric)"
 			(at 284.48 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -13866,7 +13877,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "Susumu"
 			(at 284.48 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -13877,7 +13888,7 @@
 				)
 			)
 		)
-		(property "MPN" "AC0402FR-0712K4L"
+		(property "MPN" "RG1005P-1242-B-T5"
 			(at 287.02 203.275 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13888,7 +13899,7 @@
 				(justify left)
 			)
 		)
-		(property "DigiKey_PN" "YAG5256CT-ND"
+		(property "DigiKey_PN" "RG10P12.4KBCT-ND"
 			(at 284.48 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -13899,7 +13910,7 @@
 				)
 			)
 		)
-		(property "Mouser_PN" "603-AC0402FR-0712K4L"
+		(property "Mouser_PN" "754-RG1005P-1242-BT5"
 			(at 284.48 199.39 0)
 			(hide yes)
 			(show_name no)
@@ -13921,7 +13932,7 @@
 				)
 			)
 		)
-		(property "Tolerance" "±1%"
+		(property "Tolerance" "±0.1%"
 			(at 287.02 199.719 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13943,8 +13954,8 @@
 				)
 			)
 		)
-		(property "Voltage" "50V"
-			(at 291.846 199.719 0)
+		(property "Voltage" "75V"
+			(at 294.64 199.719 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -13963,6 +13974,17 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+		(property "Notes" "Precision part: not substitutable (0.1 %, ±25 ppm/K thin film). Chosen for a bias resistor that must stay within ±1 % over -40 to +125 °C (Microchip LAN8670 RBIAS)."
+			(at 284.48 199.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
 			)
 		)
 		(pin "1"

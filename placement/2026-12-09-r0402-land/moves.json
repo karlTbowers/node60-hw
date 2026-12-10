@@ -1,0 +1,92 @@
+[
+ {
+  "from": [
+   210.652,
+   56.864
+  ],
+  "to": [
+   210.652,
+   56.879
+  ],
+  "moved_mm": 0.015,
+  "pad": 0.45,
+  "drill": 0.25,
+  "tracks_ending_on_it": [],
+  "passes_where_it_is": false
+ },
+ {
+  "from": [
+   150.811,
+   43.627
+  ],
+  "to": [
+   150.796,
+   43.627
+  ],
+  "moved_mm": 0.015,
+  "pad": 0.45,
+  "drill": 0.25,
+  "tracks_ending_on_it": [],
+  "passes_where_it_is": false
+ },
+ {
+  "from": [
+   206.457,
+   61.58
+  ],
+  "to": [
+   206.457,
+   61.59
+  ],
+  "moved_mm": 0.01,
+  "pad": 0.45,
+  "drill": 0.25,
+  "tracks_ending_on_it": [],
+  "passes_where_it_is": false
+ },
+ {
+  "from": [
+   149.361,
+   33.467
+  ],
+  "to": [
+   149.346,
+   33.467
+  ],
+  "moved_mm": 0.015,
+  "pad": 0.45,
+  "drill": 0.25,
+  "tracks_ending_on_it": [],
+  "passes_where_it_is": false
+ },
+ {
+  "from": [
+   207.457,
+   61.58
+  ],
+  "to": [
+   207.457,
+   61.59
+  ],
+  "moved_mm": 0.01,
+  "pad": 0.45,
+  "drill": 0.25,
+  "tracks_ending_on_it": [],
+  "passes_where_it_is": false
+ },
+ {
+  "from": [
+   204.307,
+   61.58
+  ],
+  "to": [
+   204.307,
+   61.59
+  ],
+  "moved_mm": 0.01,
+  "pad": 0.45,
+  "drill": 0.25,
+  "tracks_ending_on_it": [],
+  "passes_where_it_is": false
+ }
+]

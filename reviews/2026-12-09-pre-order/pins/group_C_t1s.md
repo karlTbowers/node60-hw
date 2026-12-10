@@ -79,6 +79,8 @@ centre pad 3.5 × 3.5 mm, pin 1 top left, counting counter-clockwise: recommende
    expected operating temperature range." R501 is Yageo AC0402FR-0712K4L: ±1 % at 25 °C with ±100 ppm/°C. From
    25 °C to +125 °C that adds up to 1.0 %, to -40 °C up to 0.65 %, so the worst case is about ±2 %, not ±1 %. A
    0.1 %, 25 ppm/°C part in the same 0402 pads stays inside ±0.35 %.
+   *Added later on 2026-12-09:* R501 is now Susumu RG1005P-1242-B-T5 (0.1 %, ±25 ppm/K), so the table above
+   shows pin 26's resistor as it was (`../r501/README.md`).
 2. **CHECK: supply ramp rate on VDDAU.** Table 7-2 (p. 246, checked on the page image): "Power Supply Ramp Rate",
    minimum 300 µs/V, that is, no faster than about 1 ms for 3.3 V. `3V3_MAIN` comes from a buck with soft start
    and meets it. `VDDAU_AON` comes from U301 (TPS7B8133-Q1), which has no soft start: output current limit 180 to

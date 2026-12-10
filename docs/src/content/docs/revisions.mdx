@@ -50,6 +50,7 @@ Changes accepted since Rev A. Rev B is tagged when the user closes it.
   - **Bench use only (user, 2026-12-08):** J402 stands 9.65 mm above the board (9.91 mm with the shunt) and the low lid leaves 9.0 mm, so a board with the header fitted cannot take the lid; a board that goes into the enclosure is built without it. A lower through-hole header was the alternative and was not taken.
   - GATE-MCU-01 was re-run for A13, B14 and N17 and signed off the same day (user, 2026-12-08).
 - The 3.3 V buck U302 runs in forced PWM instead of auto mode (user, 2026-12-09). Its MODE/SYNC pin (pin 13, net `3V3_MAIN_MODE`) is on a strap instead of a direct tie to GND: R313, 2.2 kΩ to 3V3_MAIN, fitted, selects forced PWM; R314, 2.2 kΩ to GND, not fitted, selects auto mode. Fit one, never none. The pin-level datasheet check of that day found that in auto mode the buck lowers its frequency below about 0.3 to 0.6 A of load, through the AM band, with spread spectrum off; forced PWM holds 2.2 MHz, as chosen for the 1.5 V buck in DEC-026.
+- The PHY's bias resistor R501 (12.4 kΩ on RBIAS) is a 0.1 %, ±25 ppm/K thin-film part, Susumu RG1005P-1242-B-T5, instead of a 1 %, ±100 ppm/K thick-film one (user, 2026-12-09). Microchip asks for 12.4 kΩ within ±1 % over the whole operating temperature range; the old part was about ±2 % from -40 to +125 °C, the new one is 0.35 % before ageing. Same footprint and place.
 
 ## Rev A
 
