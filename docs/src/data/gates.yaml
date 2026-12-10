@@ -210,7 +210,7 @@
 - id: GATE-NET-02
   title: Switched termination
   group: freeze
-  evidence: Leg resistance in both relay states (49.9 Ω end ±1 %, 1.5 kΩ drop) at -40, +25 and +125 °C; node differential capacitance in both states against the 15 pF limit, with J903 and J912 fitted; relay set and reset from 3V3_MAIN at -40 and +125 °C with a 10 ms pulse; state held through power-off and parked sleep; firmware restores the stored state at cold boot; shock and vibration do not change the state
+  evidence: Leg resistance in both relay states (49.9 Ω end ±1 %, 1.5 kΩ drop) at -40, +25 and +125 °C; node differential capacitance in both states against the 15 pF limit, with J903 and J912 fitted; relay set and reset from 3V3_MAIN at -40 and +125 °C with a 10 ms pulse, at +125 °C also with 3V3_MAIN at 3.10 V (R312 out; DEC-017 rev. B); state held through power-off and parked sleep; firmware restores the stored state at cold boot; shock and vibration do not change the state
   blocks: Termination release
   status: open
   page: subsystems/network

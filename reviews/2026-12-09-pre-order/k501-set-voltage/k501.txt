@@ -1,0 +1,11 @@
+coil C | needs, worst relay | needs, average relay | gets at 3.30 V | at 3.27 V (U302's minimum) | at 3.10 V (supervisor's floor)
+   -40 |  1.68 V |  1.12 V |  3.20 V |  3.17 V |  3.00 V
+    23 |  2.25 V |  1.50 V |  3.22 V |  3.19 V |  3.03 V
+    85 |  2.81 V |  1.87 V |  3.22 V |  3.19 V |  3.02 V
+   105 |  2.99 V |  1.99 V |  3.22 V |  3.19 V |  3.02 V
+   115 |  3.08 V |  2.05 V |  3.22 V |  3.19 V |  3.02 V
+   125 |  3.17 V |  2.11 V |  3.22 V |  3.19 V |  3.02 V
+rail 3.40 V: a worst-case relay sets up to a coil temperature of about 141 C
+rail 3.30 V: a worst-case relay sets up to a coil temperature of about 130 C
+rail 3.27 V: a worst-case relay sets up to a coil temperature of about 127 C
+rail 3.10 V: a worst-case relay sets up to a coil temperature of about 108 C

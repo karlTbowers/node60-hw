@@ -261,6 +261,13 @@ found are data sheet conditions around the pins. None was changed; each is the u
    (`T1S_VOID_FL501`, all six layers, two GND vias deleted; `placement/2026-12-09-choke-void/`). **Closed.**
 7. **K501 may not set at +125 °C in the worst case:** must-set is 75 % of 3 V at 23 °C, about 3.15 V hot,
    against about 3.2 V at the coil. Switch the termination when the board is not hot, or retry.
+   **Analysed 2026-12-09, `k501-set-voltage/README.md`:** at a 3.30 V rail a worst-case relay still sets at
+   125 °C (3.17 V needed, 3.22 V at the coil); at the supervisor's 3.10 V floor only up to about 108 °C. An
+   average relay has over 1 V of margin. A failed pulse leaves the relay where it was and nothing reads it
+   back. Claude's recommendation: no hardware change, firmware pulses only at or under 100 °C, and a hot,
+   low-rail test at GATE-NET-02. **Recorded 2026-12-09 (user: "record it"):** DEC-017 rev. B, firmware page,
+   GATE-NET-02. The user's question whether to raise 3V3_MAIN: not needed, U302's guaranteed 3.27 V already
+   sets a worst-case relay at 125 °C, and the PHY's 3.465 V maximum leaves little room. **Closed.**
 
 ### Minor
 

@@ -3,7 +3,7 @@ id: DEC-017
 title: Second T1S connector for a bus pass-through, and a relay-switched OPEN Alliance termination
 status: accepted
 date: 2026-10-28
-revision: A
+revision: B
 page: subsystems/network
 requirements: [REQ-NET-001, REQ-NET-004, REQ-QUAL-001]
 parts: [ATM13-2P-BM04, G6KU-2F-Y-T1-TRS_DC3, G6KU-2F-Y-T1_DC3, G6KU-2F-Y-T1-TRS_DC5, G6KU-2F-Y-T1-TRS_DC12, DMC2710UVQ-7, DMC2400UVQ-7, CRCW120649R9FKEAHP, CRCW12061K50FKEA, AC0805FR-07100KL, CGA4J2X7R2A104K125AA]
@@ -64,3 +64,14 @@ OPEN Alliance's 10BASE-T1S Implementation Specification (V1.0, §5.3 and §6.4.1
 - **GATE-MCU-01:** PTD0/PTD1 are new pin uses; both are plain GPIOs (checked against NXP's IOMUX table). The ball map is unchanged.
 - **Supply:** G6KU-2F-Y-T1-TRS DC3 had no stock at DigiKey or Mouser on 2026-10-28 (the DC5 and DC12 versions are stocked). GATE-BOM-01.
 - **Qualification:** the relay lists no AEC-Q200 qualification; the MOSFETs are AEC-Q101.
+
+## Rev. B: the relay hot (2026-12-09)
+
+Omron gives the 3 V coil's must-set and must-reset voltage, 2.25 V at most, for a coil at 23 °C, and says copper adds about 0.4 % per °C (K106-E1-16, Precautions); it gives no hot maximum. By that rule a worst-case relay needs 3.17 V at 125 °C. Through the two driver FETs at their maximum on-resistance the coil gets 3.22 V from a 3.30 V rail, 3.19 V from 3.27 V (U302's guaranteed minimum) and 3.02 V from 3.10 V (the lowest rail the supervisor lets the MCU run on). So a worst-case relay sets up to about 127 °C with U302 in tolerance and only up to about 108 °C at the supervisor's floor; an average relay needs 2.11 V at 125 °C (`reviews/2026-12-09-pre-order/k501-set-voltage/`).
+
+A pulse that fails leaves the relay where it was, and nothing reads its state back. The user chose no hardware change (2026-12-09), with:
+
+- **Firmware rule:** the relay is pulsed only when the board temperature (TMP175 or an NTC) is at or under 100 °C. Above that, firmware holds the request, reports it, and pulses once the board has cooled.
+- **Bench test (GATE-NET-02):** set and reset at +125 °C ambient with 3V3_MAIN at 3.10 V (link R312 out), on the first boards' relays.
+
+**3V3_MAIN stays at 3.3 V.** The user asked whether to set it a little higher. Its ceiling is the PHY's 3.465 V maximum on all three supplies, with the supervisor's overvoltage trip at 3.47 to 3.53 V; a 3.40 V setting would sit 0.025 V under the PHY's limit at its top tolerance and gain about 14 °C for the worst-case relay. U302 is used in its fixed 3.3 V mode (3.27 to 3.32 V); another voltage means a feedback divider, one more resistor position at pin 11 on a routed regulator, and the loss of R309 as the loop-test link. Not taken: U302's own minimum already covers a worst-case relay at 125 °C.
