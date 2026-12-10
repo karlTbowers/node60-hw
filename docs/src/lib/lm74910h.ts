@@ -116,6 +116,9 @@ export const FET = {
 
 export const TVS = { vwm: 24, vbrMin: 26.7, vbrMax: 29.5, vcMax: 26, ipp: 180 } as const;
 
+/** The output switches' VBB limits: TPS2HCS08-Q1 SLVSHR0, section 6.1 (absolute maximum ratings) and Table 9-4. */
+export const SWITCH = { vbbCont: 28, vbbLoadDump: 36, vbbShort: 24 } as const;
+
 /** Operating points used in the worked examples. */
 export const OP = {
 	iRated: 60, // A, the input's rated current (REQ-PWR-002, DEC-001)

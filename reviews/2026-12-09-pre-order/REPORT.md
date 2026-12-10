@@ -216,6 +216,14 @@ found are data sheet conditions around the pins. None was changed; each is the u
    continuous VBB 28 V, load dump 36 V. Table 9-4: from 24 to 35 V the device passes the pulse "but does not
    protect against short circuits". The LM74910H cuts off at 34.0 V, so a steady 28 to 34 V input reaches VBB.
    A 12 V system's standard tests (18 V, 24 V jump start) stay under 28 V. Not recorded with the 34 V decision.
+   **Worked through later the same day (`vbb-rating/README.md`):** the first look left out the input TVS D201
+   (breakdown 26.7 to 29.5 V, then holds 18 to 26 V), which is ahead of the switches. A surge trips it before the
+   34 V cut-off is reached, and a steady input above its breakdown is not a state the node can be in. What is
+   left over 28 V is a window of 1.5 V at most. Claude's recommendation: keep 34.0 V and record three points
+   (no short-circuit protection of the outputs above 24 V; the cut-off's 36.4 V top against the 36 V load-dump
+   rating if D201 is open; the 28 V rating itself). Lowering the cut-off under 28 V would switch the node off in
+   every load dump. **The user chose that ("Yes, record it"):** recorded on the calculations, outputs and power
+   pages; no hardware change; this finding is closed.
 
 ### Works as wired, but changes what the design can claim
 

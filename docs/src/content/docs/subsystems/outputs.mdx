@@ -25,6 +25,7 @@ Three TPS2HCS08A-Q1 devices provide six SPI-controlled outputs, shared analog SN
 | Package | HTSSOP-16 PowerPAD, PWP | Exposed VBB pad; broad copper and via array required |
 | Orderable part | TPS2HCS08AQPWPRQ1 | Production data; May 2025 datasheet |
 | Channels | 2 per device | 3 packages for six outputs; paired thermal behavior |
+| Supply (VBB) | 28 V continuous, 36 V load dump; outputs protected against a short up to 24 V | The input TVS D201 (breakdown 26.7 to 29.5 V, then 18 to 26 V) keeps VBB inside the continuous rating; the 34.0 V input cut-off is behind it. Above 24 V, as in a jump start, a shorted output is not protected by the switch ([calculation](../../calculations/lm74910h/)) |
 
 <Aside type="danger" title="The 13 A number needs context">
 The 13 A value is available only with one channel enabled. The all-channels-on line is 8 A per channel at 85 °C. If direct thermal proof fails, derate the output, improve thermal spreading, or move the higher-current revision forward (<Ref id="GATE-THM-01" long />).

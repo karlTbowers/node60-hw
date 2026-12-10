@@ -11,7 +11,7 @@ import Ref from '../../../components/Ref.astro';
 import * as c from '../../../lib/lm74910h';
 
 export const R = String.raw;
-export const { P, DS, FET, TVS, OP, COUT, si, tex: t, sig, fix, range, pct } = c;
+export const { P, DS, FET, TVS, SWITCH, OP, COUT, si, tex: t, sig, fix, range, pct } = c;
 
 U201, an **LM74910HQRGERQ1**, guards Node60's battery input (<Ref id="DEC-001" />). It drives two banks of MOSFETs with the current shunt between them, and from that one position it blocks a reversed battery, disconnects on overvoltage and undervoltage, trips on overcurrent and on a short circuit, limits inrush, and keeps the always-on supply fed while the node is parked.
 
@@ -454,6 +454,14 @@ The node disconnects above {fix(c.ladder.ovRise, 1)} V and reconnects under {fix
 
 This is cut-off, not clamping. Above the threshold the whole node loses power until the voltage comes back down. The data sheet also shows a clamp arrangement, with the ladder taken from the output (figure 9-16); we do not use it, because the ladder also has to report the battery-side voltage.
 
+**What the output switches need from this (recorded 2026-12-09).** The TPS2HCS08-Q1's supply pin is rated {SWITCH.vbbCont} V continuous and {SWITCH.vbbLoadDump} V for a load dump, and TI protects its outputs against a short only up to {SWITCH.vbbShort} V (SLVSHR0, section 6.1 and Table 9-4). The cut-off is above the continuous rating, so it is D201, not the cut-off, that keeps the switches inside it:
+
+- A surge trips D201 at {TVS.vbrMax} V at most, and D201 then holds the input at {TVS.vcMax} V or less. The node rides through powered and the switches never see the cut-off voltage.
+- A steady input above D201's breakdown ({TVS.vbrMin} V to {TVS.vbrMax} V) is not a state the node can stay in: D201 conducts until it fails or the source fuse opens. That would be a 24 V vehicle, which the node is not made for (<Ref id="REQ-PWR-002" />).
+- That leaves a steady input between {SWITCH.vbbCont} V and D201's actual breakdown, {fix(TVS.vbrMax - SWITCH.vbbCont, 1)} V at most at 25 °C. Nothing in a 12 V vehicle sits there; a jump start is {TVS.vwm} V.
+
+Two limits remain and were accepted with the cut-off (user, 2026-12-09). Above {SWITCH.vbbShort} V the switches do not protect their outputs against a short, and a jump start is at that limit; the circuit breaker and the fast trip still act on the whole input. And a cut-off under {SWITCH.vbbCont} V was looked at and not taken: it would sit below D201's breakdown, so every load dump would switch the whole node off where today it rides through.
+
 ### Tolerance of the thresholds
 
 The comparator limits are {DS.vOvR.min} V to {DS.vOvR.max} V rising and {DS.vOvF.min} V to {DS.vOvF.max} V falling. With 1 % resistors the divider ratio can be off by nearly 2 % in the worst case (one side high, the other low):
@@ -467,6 +475,8 @@ The comparator limits are {DS.vOvR.min} V to {DS.vOvR.max} V rising and {DS.vOvF
 |---|---|---|
 | Overvoltage, rising | {fix(c.ladder.ovRise, 1)} V | {fix(c.ladder.ovRiseMin, 1)} V to {fix(c.ladder.ovRiseMax, 1)} V |
 | Undervoltage, falling | {fix(c.ladder.uvFall, 2)} V | {fix(c.ladder.uvFallMin, 2)} V to {fix(c.ladder.uvFallMax, 2)} V |
+
+The top of the overvoltage range, {fix(c.ladder.ovRiseMax, 1)} V, is above the output switches' {SWITCH.vbbLoadDump} V load-dump rating. It matters only if D201 has failed open or is not fitted, since D201 otherwise keeps the input under {TVS.vbrMax} V.
 
 The SW switch itself is {DS.rSw.typ} Ω typical ({DS.rSw.max} Ω maximum) in series with the ladder; that shifts the thresholds by at most {fix(c.ladder.rSwErr * 100, 2)} %.
 

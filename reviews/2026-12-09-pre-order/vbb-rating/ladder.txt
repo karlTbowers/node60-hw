@@ -1,0 +1,8 @@
+As built: R206 7.87k, R207 2.1k
+  cut-off rising  32.5 / 34.0 / 36.4 V
+  reconnect       29.6 / 31.2 / 33.1 V
+  undervoltage, falling 5.47 V; BATT_MON ratio 0.08380
+Under 28 V at the top of the tolerance: R206 7.15k, R207 2.74k
+  cut-off rising  24.9 / 26.0 / 27.9 V
+  reconnect       22.7 / 23.9 / 25.3 V
+  undervoltage, falling 5.50 V; BATT_MON ratio 0.08319
