@@ -1,0 +1,4 @@
+# Parts fitted only on bench prototypes, never on a board that goes into the enclosure. They are left
+# out of every render and of the enclosure's fit checks (user, 2026-12-09). One reference per line.
+# J402: the 2 x 6 bring-up header (Samtec TSM-106-01-L-DV), 9.65 mm tall where the low lid leaves 9.0 mm.
+J402

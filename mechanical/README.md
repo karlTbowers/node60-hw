@@ -1,0 +1,398 @@
+# Node60 enclosure: mechanical CAD
+
+The enclosure is modelled in **FreeCAD** (user, 2026-12-09), in `node60-enclosure.FCStd`. Every
+dimension that depends on the board comes from the placement scripts, never typed in.
+
+Status (2026-12-09): **tub, north panel and lid are modelled, with the joint the user chose** (walls
+8 mm thicker outward, the front and north walls flush with their connectors' ends, floor 8 mm, a
+locating lip, M4 screws, sloped shoulders where the lid's seat changes level; outside
+253.7 × 138.7 × 49.7 mm, 684 cm³ of aluminium, about 1.8 kg).
+Nothing here is ready to print or machine: see "What is not designed yet".
+
+## How it fits together
+
+```
+scripts/place_connectors.py, scripts/enclosure_geometry.py     the source of every position (unchanged)
+        |
+mechanical/params.py            -> build/params.json           71 named lengths, enclosure frame, mm; the
+        |                                                      joint's own numbers are its JOINT table
+mechanical/freecad/model.py     -> node60-enclosure.FCStd      writes the `params` sheet, nothing else
+        |                       -> build/{tub,northpanel,lid}-freecad.step
+        |                       checks each body against the same piece built from boxes and cylinders
+        |                       (joint-study/joint.py and seal.py); no unshared volume is allowed
+mechanical/board_step.py        -> build/joint/board.step      the board with its part models, as a production
+        |                                                      board: without scripts/bench_only_parts.txt (J402)
+mechanical/joint-study/check_fit.py                            the pieces against the board and every part's
+                                                               3D model, in place and on the way in
+mechanical/drawing.py           -> docs/src/drawings/case/     dimensioned views and sections of the case, drawn and
+                                                               measured on the exported bodies; committed (no FreeCAD in the docs build)
+mechanical/export_web.py        -> docs/public/models/         meshes and facts for the site's 3D page of the
+                                                               current case (docs/src/mockups/node60-case.html);
+                                                               committed, since the docs build has no FreeCAD
+```
+
+```bash
+python3 mechanical/build.py                  # after a placement change: parameters, model, STEP, check
+python3 mechanical/tests/test_hand_edit.py   # do hand-made features survive a parameter change?
+python3 mechanical/build.py rim=10 --fcstd build/x.FCStd --step build/x-lid-freecad.step   # a what-if on a copy
+```
+
+`build/` is generated and not in git. The frame is version 15's: origin at the front-left-bottom
+outer corner of the 3 mm walls, x east, y north, z up. The joint's added material lies outside it,
+at negative x and y and below z 0 (the flat bottom is at z -5).
+
+## Rules for the FreeCAD file
+
+- **The file is yours to edit in FreeCAD.** Scripts only write the cells of the `params` sheet and
+  recompute. `model.py` builds the file once (`build.py --create`) and refuses to overwrite it.
+  It was rebuilt four times on 2026-12-09, each on the user's word for that change (the three
+  bodies, the pocket removal, the flush walls, the sloped shoulders) and each time with no hand-made feature in it; the
+  earlier files are in `build/`. Before any further rebuild, look for hand-made features first.
+- **Take dimensions from the `params` sheet** (`params.lid_t`, `params.J901_x`, ...), so they follow
+  the board. A number typed into a sketch stays where it is when a connector moves.
+- **Leave the document's `UseHasher` property off.** With it on (FreeCAD's default), FreeCAD 1.1.4
+  lost a fillet's edge as soon as the sketch under it changed size; with it off the fillet followed.
+  Tested by script only, on this lid and on a single padded box; not tried by hand in the GUI.
+  `model.py` creates the file with it off and `build.py` fails if it is on.
+- A new parameter is added in `params.py`; the next build adds its row to the sheet.
+- Close the file in FreeCAD before running `build.py`, or FreeCAD will overwrite the update on save.
+
+## What is modelled, and what is not designed yet
+
+Three Part Design bodies, every dimension an expression on the `params` sheet:
+
+- **Tub:** 8 mm floor, side walls 11 mm (version 15's 3 mm plus 8 outward), tall under the band;
+  the front wall 14.8 mm, flush with the output connectors' ends; each output connector's panel
+  cutout and flange-screw holes, through the full wall; M4 tap
+  holes for the lid on the wall tops and for the north panel in the wall ends and the floor's edge.
+- **NorthPanel:** a 12.9 mm plate over the tub's north end, flush with the T1S connectors' latch
+  tabs, tall under the hood; the same cutouts
+  for the two T1S connectors; nine clearance holes; tap holes for the lid on its top.
+- **Lid:** 4 mm low plate, raised front band and T1S hood, receptacle holes and sixteen bosses as
+  before; now reaching over the thick walls to their outer faces (the screws stay on the line 4 mm
+  outside version 15's walls, Claude's choice), with 19 clearance holes, a 2 × 2.5 mm locating lip
+  inside the side walls and the north panel, and a 2 × 1.5 mm gasket groove.
+- **Sloped shoulders (user, 2026-12-09: "Sloped shoulders"):** where the lid's seat steps from the
+  low level up to the band's (on each side wall, north of the band) and up to the hood's (on the
+  north panel, either side of the hood), the wall slopes and the lid lies on it as a 4 mm strip, with
+  a fin joining the strip to the low plate; the gasket groove runs up each slope, so it is one loop.
+  45° on the side walls (20.5 mm long), 50° beside the hood (17.2 mm), in `params.py`. 60° on all
+  four was modelled for the machining review and dropped by the user the same day ("let's not use
+  the 60 degree slopes"); that model is `build/node60-enclosure.slopes-60.FCStd`. The side-wall lid screws at y 40 moved to y 52, off the slope.
+- **Machining review (user, 2026-12-09, on a marked-up picture):** each slope now starts at the outer
+  edge of the band or the hood, so its top runs on from theirs with no ledge; the lid's block over a
+  slope is hipped (it slopes away on its other side too: toward the middle at the band's ends,
+  toward the south beside the hood), so no square end or upright inside corner is left. The hips
+  are 60° (`HIP_DEG`, Claude's): at 45° the blocks at the band's ends cut 20 mm³ into a battery
+  plug pointing outward; at 60° that plug is 3.9 mm clear. With the slope starting at the hood's
+  outer face, a battery cable going north passes 2.25 mm from the block beside the hood (3.09 mm
+  before; the rule for cables is 2 mm, the cable an assumed 11 mm); the band's
+  north edge and the hood's south and side edges have a 2 mm chamfer. Not possible as asked: a full
+  slope along the band (the battery receptacles' flanges sit 2.3 mm behind it), full-length slopes on
+  the hood's sides (a battery plug pointing north is in the way), and shortening the band or the
+  tall sections (the connectors fill them). Inside corner radii are still to come.
+
+Not designed, so not modelled:
+
+- the threads themselves (tapped, or inserts in a printed part) and screw head recesses;
+- the gasket itself and the two north corners where the panel's seal meets the lid's (the four
+  vertical steps in its line are gone: sloped shoulders); the hard stop that sets the lid's height against the receptacles;
+- how the board is held (it has no mounting holes); a vent; mounting to the vehicle;
+- every radius. JLCCNC asks an inside radius of at least depth / 10 + 0.5 mm.
+
+The T1S (ATM13) cutout was wrong in the placement scripts until 2026-12-09 (a 14.0 mm slot for a
+16.6 mm shroud: the drawing's 14.00 and 17.60 widths were the wrong way round). Corrected in
+`scripts/enclosure_geometry.py` on the user's word, from a section of Amphenol's STEP at the wall;
+with it the north panel slides onto the T1S connectors without contact in `check_fit.py`.
+
+## Variants (the machined one is what is modelled; the others are planned)
+
+One model, with the process-dependent values kept apart from the shared geometry:
+
+| Variant | Made by | Notes |
+|---|---|---|
+| Machined aluminium | JLCCNC, 6061 | STEP plus a 2D PDF for threads and tolerances; black anodize |
+| Printed, lid separate | JLC3DP (MJF or SLS nylon) | ±0.3 mm to 100 mm, ±0.4 % beyond: the 0.85 mm side gap to the board is too small; M4 inserts need Ø4.6 holes with 3 mm of wall, so bigger bosses |
+| ~~Printed, lid and walls in one piece~~ | JLC3DP | Asked for by the user on 2026-12-09 and dropped the same day: not possible on this layout (below). The printed case is tub and lid |
+| Fit prototype | Bambu Lab H2D | Whole case fits in one piece (325 x 320 x 325 mm single nozzle) |
+
+**One-piece printed case: not built. Decided (user, 2026-12-09: "Keep tub and lid"): option B.** The
+printed case has the machined case's pieces (tub, lid, north panel) with printed values. The
+record of what was looked at:
+
+**First look.** Version 15 was laid out round a lid that
+comes off, and the board's way in depends on it:
+
+- Today the board comes down from above with the lid off, 15.1 mm north of its place, and slides
+  south so the six output shrouds pass through the front wall; the north panel goes on after.
+- With the top fixed, the board would have to come in from below or from the north end. Either way
+  the output headers (27.84 mm tall, top at z 39.0) end up under the low lid (inside at z 20.2):
+  15.1 mm north of home their back edge is at y 40.2, and the raised front band ends at y 25.1.
+  The band cannot grow that far north, since the battery receptacles' flanges start at y 30.4.
+
+So a top joined to all four walls does not work on this layout. What could be one piece:
+
+| Option | One piece | Still separate | Cost |
+|---|---|---|---|
+| A | top and the two side walls | front panel, north panel, floor plate | three sealed joints where the machined case has two |
+| B | floor and three walls (the tub, as now) | lid, north panel | nothing changes; the printed case is the machined one with printed values |
+| C | a new enclosure version with the whole top at the band's height | north panel | 44.7 mm tall everywhere; the receptacles need seats 20 mm down inside, fitted after the board; new placement version and checks |
+| D | lid and north wall as one cover | the tub (floor and three walls) | two pieces; not shown to work yet, see below |
+
+**Two pieces, only the north wall separate (user's question, 2026-12-09).** Checked against the
+board's top-side parts by `checks/two_piece.py` (KiCad's Python, read-only):
+
+- *Shell plus north wall, on version 15's shape: no.* The board would slide 125 mm south through
+  the north opening, which is 17.2 mm tall under the low lid (9.0 mm above the board, 5.0 mm
+  under the bosses). The six output headers lead and stand 27.84 mm: 18.8 mm too tall. The split
+  only works with the tall flat top of option C, and then the four receptacle seats hang in the
+  headers' path, so they are separate parts fitted after the board: more than two pieces, six
+  joints to seal. Not checked for C: the underside (a board sliding 125 mm passes over whatever
+  holds it, and nearly every part is on the bottom) and the plug cables, which leave a seat
+  20 mm below the top sideways.
+- *Option D, tub plus one cover (lid and north wall in one piece): the parts pass only after two
+  changes, and the seal is not designed.* The cover comes down 13.4 mm north of its place and
+  slides south onto the T1S shrouds. (1) With the hood as drawn the low lid lands on the T1S
+  headers; the hood has to start 14.4 mm further south (y 69.25). `check_surlok_clearance.py`
+  has not been run with that hood. (2) J902's north-west boss passes over J401 with 0.53 mm
+  too little room; the boss must be shorter there, and a printed boss for an insert is larger
+  than the Ø8 one checked. Open: the closed T1S cutouts hold the cover at its final height for
+  the whole slide, so it drags along the gasket on the three wall tops instead of closing onto
+  it. The lid and north panel of today each close straight onto their own gasket.
+
+**Found in passing: the hood's side walls touch the T1S headers.** The hood's outline is the
+headers' width plus 2.5 mm a side, and the mockup (and this lid) put a 3 mm riser inside that
+outline: inside width 75.82 mm, and the two header flanges at 39 mm pitch span 36.82 + 39 =
+75.82 mm. The height review of 2026-12-09 measured to the outline (2.97 mm), not to the riser.
+The hood's width comes from `scripts/enclosure_geometry.py`; its outside is 3.1 mm from a
+battery plug pointing north, so a wider hood and a thinner riser both have a cost. Not decided.
+
+## SolidCraft trial (2026-12-09)
+
+`trial-solidcraft/` holds the same lid built in SolidCraft 0.59.0 through its command line, as a
+trial the user asked for. See its README. FreeCAD stays the tool.
+
+## Joint study: how the lid and north panel screw to the tub (2026-12-09)
+
+A study to compare, **nothing chosen yet**. `joint-study/joint.py` (run with `freecadcmd`)
+builds three versions as plain solids, not parametric and not part of `node60-enclosure.FCStd`:
+`build/joint/<version>.FCStd` (Tub, Lid, NorthPanel), a STEP file per piece, pictures in
+`build/joint/pictures/`. `joint-study/check_fit.py` intersects each piece with the board and
+every part's 3D model (`kicad-cli pcb export step`), in place and on the way in.
+
+Why the case has to grow: the walls are 3 mm, the board leaves 0.85 mm at the sides and 0.5 mm
+front and back, and the front wall has 2.1 mm between the output connectors' seals, so an M4
+screw has nowhere to go inside version 15's outline. All three versions keep version 15's
+inside and add material outside it (negative x, y, z in the enclosure frame).
+
+| version | what it is | outside (mm) | aluminium (cm³, three pieces) |
+|---|---|---|---|
+| `rim` | an 8 mm rim outside the walls, 6 mm deep, at the top edge and round the north opening | 253.7 × 133.0 × 52.7 | 345 |
+| `thick` | the rim carried down to the floor: walls 11 mm, relieved to 3 mm in a pocket round each connector | the same | 434 |
+| `step` | `rim`, plus a 2 × 2.5 mm lip under the lid that drops inside the side walls and the north panel | the same | 347 |
+
+Common to all three, each **Claude's choice for the study**: 19 M4 lid screws and 9 M4 panel
+screws on the rim's centre line; a 2 × 1.5 mm gasket groove in the lid over the middle of the
+wall; the north panel a plate over the ends of the side walls and floor, screwed horizontally
+into a column at each wall end and into an 8 mm rib under the floor's north edge (so the case
+no longer sits flat; it stands 8 mm lower at the north edge).
+
+What the models show:
+
+- The three are the same size outside: 16 mm more each way than version 15 (237.7 × 117), and
+  8 mm lower at the north rib.
+- `thick` buys nothing at the front wall or under the hood: the pockets round the connectors
+  leave 0.1 mm webs between the output connectors. Its gain is stiffer side walls, for 89 cm³
+  (about 240 g) more aluminium.
+- `step`: the lip cannot run under the band or the hood (the headers stand 1.0 to 1.6 mm under
+  them, against the wall), so it runs along the side walls north of the band and along the
+  north panel. East-west the lid is held by the two side lips; north by the panel lip; south by
+  the band's riser against the end of the tall side walls.
+- Fit check, the same for all three: the board goes in and the panel goes on with the lip in
+  place; the lid clears every part except J402's posts (the bench-only header, known). The
+  connector seals overlap their walls by about 1 mm, which is the uncompressed seal in Amphenol's
+  model.
+- **Found by the check, in `scripts/enclosure_geometry.py`; fixed later the same day (user: "Yes, fix it"):** the ATM13 (T1S) panel
+  cutout is drawn with a 14.0 mm slot, and the connector's shroud is 16.6 mm wide there
+  (Amphenol's STEP; the drawing gives 16.6 too). The cutout's 14.00 and 17.60 widths look
+  swapped. The site's enclosure drawing has the same cutout.
+
+Not designed in any of them: the four vertical steps in the seal line (the groove stops at
+each), the seal where the panel's gasket meets the lid's at the north corners, screw head
+recesses, radii, the hard stop that sets the lid's height against the receptacles, whether a
+plug's latch clears the rim above the output connectors (no plug model), and the printed
+case's wider rim (M4 inserts need about 11 mm).
+
+**Thick walls with the lip (user, 2026-12-09: "i like thick walls plus the locating lip").**
+Built as a fourth version, `thick-lip`: `thick`'s tub and north panel under `step`'s lid; 436 cm³
+of aluminium; the fit check gives the same result as the other three. A preference so far, not
+recorded as a decision.
+
+**Top and north wall as one piece (user's question, 2026-12-09): no, and wall thickness does not
+change it.** `check_fit.py` fuses each version's lid and north panel and brings the cover in the
+only way it can go, 13.4 mm north of its place and slid south (the T1S shrouds pass through closed
+cutouts): the hood's south wall hits both T1S connectors, and the screw boss of J902 grazes J401
+(the 0.53 mm of `checks/two_piece.py`). The north wall is separate because of how the T1S
+connectors go through it, not for want of screw material. What would make one cover fit is what
+that check found: a hood 14.4 mm longer to the south, a shorter boss over J401 (or J401 moved),
+and a seal that tolerates the cover sliding 13.4 mm along it. With the lip, only the side lips
+could stay (they would guide the slide); the lip along the north wall goes.
+
+**Chosen direction (user, 2026-12-09): thick walls, the locating lip, the north wall a separate
+piece ("keep it separate"), and a flat bottom ("make it so the bottom is flat").** Built as the
+fifth version, `flat`: `thick-lip` without the rib under the floor.
+
+**The floor is 8 mm thick, grown downward (user, 2026-12-09: "instead of a sill just make the
+bottom thicker").** The panel's five lower M4 screws go into the floor's north edge, on its centre
+line, as they went into the rib. Outside 253.7 × 133.0 × 49.7 mm (5 mm taller than version 15,
+all of it below the old floor; the inside and the board's height above the inside floor are
+unchanged), 570 cm³ of aluminium (about 1.5 kg; the 3 mm floor version was 436 cm³). The 8 mm was
+Claude's figure, for the same M4 as everywhere else; **kept by the user (2026-12-09: "Keep 8 mm,
+M4")** over 6 mm with M3 screws (about 60 cm³ less). Fit check: as the other versions, the board checked at six positions of its slide.
+
+Tried first and dropped by the user: a 2.5 mm sill inside the floor's north edge with six M3
+screws (0.79 mm under the bottom-side parts on the way in, a gap where K501 passes).
+
+## Seal study: the vertical steps in the lid's seal line (2026-12-09)
+
+**Chosen: `slope`, now in the main model** (the user first thought the thicker walls made it
+unnecessary; they make the unsqueezed faces deeper, 11 to 13 mm, but nothing presses a gasket on
+them). The comparison as it was put: The user, looking at the model: "it does not look like there would be a good
+seal around the T1S section of the north wall and the top lid. especially at the vertical sides of
+the north wall next to the T1S connectors." Right: the lid meets the north panel's tall section on
+two vertical faces, and the tall side walls under the band on two more; the lid screws pull down
+and squeeze nothing there. `joint-study/seal.py` builds two ways out on the chosen joint, as plain
+solids in `build/joint/` (`slope.FCStd`, `hood-panel.FCStd`); `check_fit.py` checks them too.
+
+| | `slope` | `hood-panel` |
+|---|---|---|
+| What changes | each of the four steps becomes a slope, on the wall and under the lid; the gasket groove runs up it | the hood becomes part of the north panel; the lid has an opening round it and seals on a ledge at the low lid's level |
+| Steps left vertical | none | two, at the band on the side walls |
+| Slopes | side walls 45° (20.5 mm long); beside the hood 50° (17.2 mm) | none |
+| Hood | as before | 14.4 mm longer to the south (start y 69.25), to slide over the T1S connectors |
+| Lid screws | 19 (the two at y 40 moved to y 52, off the slope) | 26 (9 round the hood, into the ledge; the 2 on the hood go) |
+| Aluminium | 578 cm³ | 581 cm³ |
+| Outside | 253.7 × 133.0 × 49.7 mm | the same |
+
+Both: board in, panel on (six positions of its slide) and lid on without contact, J402 apart; the
+nearest cable plug stays 3.09 mm from the case, as before (a battery plug pointing north, beside
+the hood; plug and 11 mm cable as the site's mockup draws them).
+
+Claude's choices and what is still open in each:
+
+- `slope`: the two angles. A gasket on a 45° face gets about 0.7 of the screw's squeeze, on 50°
+  about 0.64. Where a slope meets the inside, a triangular fin on the lid joins the sloped strip to
+  the low plate (inside the side walls at the band, inside the north panel at the hood). The lid is
+  no longer a plate with square pockets: the slopes are angled cuts for JLCCNC.
+- `hood-panel`: the ledge is 9 mm wide and only 4.7 mm thick, because it passes 0.55 mm over the GND
+  busbar; an M4 has 4.7 mm of thread in it. The lid's opening is drawn with no gap to the hood. The
+  panel is a deeper part to machine (a 48 mm long hood on an 11 mm wall). The band's two steps
+  would still need a slope or another answer.
+- Neither does anything about the two north corners, where the panel's own seal meets the lid's.
+
+## Do the thick walls need pockets round the connectors? (user's question, 2026-12-09)
+
+**By the models, no; the user had them removed (2026-12-09: "remove the pockets").** The main model and the
+reference (`joint.py`'s "flat") have full 11 mm walls with only the cutouts and flange-screw holes;
+the three pieces are now 620 cm³ of aluminium (about 1.7 kg). `joint-study/walls.py` builds the front wall and the north panel at the full 11 mm
+with only the panel cutouts and flange-screw holes, and puts the connectors from the board's STEP
+in them (`build/joint/walls-*.step`). Measured from Amphenol's models and drawings:
+
+| | Output connector (AT13, front wall) | T1S connector (ATM13, north wall) |
+|---|---|---|
+| Shroud outside, in the wall | 17.15 × 17.10 mm; cutout 18.16 × 18.03 | 16.60 × 16.15 mm; cutout 17.60 × 17.15 |
+| Shroud length from the inside face | 14.79 mm: 3.79 mm stands out of an 11 mm wall | 10.5 mm: it ends 0.5 mm inside the wall; only the latch tab (12.75 wide) reaches 12.90, 1.90 mm out |
+| Opening inside the shroud | 15.15 × 15.05 mm | 12.35 × 13.15 mm |
+| Mating plug, overall (Amphenol drawing) | AT06-2S: 28.4 long, 15.0 wide, 15.8 high | ATM06-2S: 27.7 long, 12 wide, 16.2 high with its latch |
+
+**With Amphenol's plug models (user, 2026-12-09: "Get the plug models"; `joint-study/mate.py`): neither
+plug touches an 11 mm wall without a pocket.** Each plug was turned latch up, centred in its shroud
+and pushed in until the connector's pins meet its front face, then 3 mm further (the models' plugs
+are closed at the front; a real one takes the pins and may seat deeper):
+
+| | AT06-2S in an output connector | ATM06-2S in a T1S connector |
+|---|---|---|
+| Pins meet the plug's front | 14.75 mm inside the shroud's mouth | 13.00 mm inside |
+| Plug stands out of the 11 mm wall | 17.6 mm (14.6 if 3 mm deeper) | 14.3 mm (11.3) |
+| Latch above the cutout's top only from | 11.4 mm outside the wall (8.4) | 9.2 mm outside (6.2) |
+| Latch's highest point, to press | 15.1 mm outside the wall (12.1) | 12.1 mm outside (9.1) |
+| Nearest the plug comes to the wall, no pocket | 0.80 mm | 1.34 mm (1.31) |
+
+- The plug goes inside the shroud and the latch only rises above the cutout well outside the wall,
+  so **the pockets are not needed for the plugs to mate or to be unlatched**, by the models.
+- Not covered by the models: a thick fingertip beside six plugs in a row (the pockets would not
+  help there either), boots or backshells on the cables, and the uncompressed seals.
+- TE's application specification 114-151046 for the Deutsch equivalents (DT13/DT15 headers) says
+  "Recommended panel thickness is 6.25 [.250] max." That is TE's figure for TE's part; Amphenol's
+  drawings give no panel thickness. 11 mm is outside it; why TE sets it is not stated.
+- The flange screws (#6-19 thread-forming, from outside into the connector's flange) need to be
+  8 mm longer through an 11 mm wall, or sit in a counterbore.
+
+Sources: Amphenol drawings AT06-2S-XXX rev. A5 and ATM06-2S-XXX rev. A3 (amphenol-industrial.de),
+read by a research agent from the drawing images; TE 114-151046 rev. A section 3.11; Amphenol's
+customer STEP files c3d-at06-2s-01-000.stp and c3d-atm06-2s-01-000.stp from the same product pages,
+in `build/joint/plugs/` (not in git, and not yet in the vendor documents repo). The earlier reading
+from the drawings alone, that the ATM06's latch might foul the wall, was wrong: the latch is low
+where it passes the wall. A printed wall piece with a real connector and plug would confirm it.
+
+**Walls flush with the connectors' ends (user's question, 2026-12-09): it works by the models, and
+the user adopted it ("Yes, make them flush"): see "What is modelled".** `mate.py` also tries a wall whose outer face is at the connector's furthest point:
+
+| | Front wall, output connectors | North wall, T1S connectors |
+|---|---|---|
+| Wall thickness for flush | 14.79 mm (3.79 more than now) | 12.90 mm (1.90 more; flush with the latch tab, the shroud's mouth 2.4 mm inside) |
+| Nearest the plug comes to the wall | 0.80 mm | 1.32 mm (1.29 if seated 3 mm deeper) |
+| Latch above the cutout's top only from | 7.6 mm outside the wall (4.6) | 7.3 mm (4.3) |
+| Latch's highest point | 11.4 mm outside (8.4) | 10.2 mm (7.2) |
+| Plug stands out | 13.9 mm (10.9) | 12.4 mm (9.4) |
+
+What it would change: the case 138.7 mm deep instead of 133.0 (253.7 wide as now); about 57 cm³ more
+aluminium (arithmetic, not modelled); the front wall, north wall and side walls three different
+thicknesses, so the lid's edge and screw line need a decision there; the connector flange screws
+through 14.8 and 12.9 mm of wall; TE's 6.25 mm note further off.
+
+**Bench-only parts (user, 2026-12-09):** the bring-up header J402 is never fitted on a board that
+goes into the enclosure, so it is left out of the board's STEP export, the pictures and the fit
+check (`scripts/bench_only_parts.txt`). Earlier results above that say "J402 apart" were made with
+it in; without it the lid clears every part.
+
+**On the site (user, 2026-12-09):** `docs/src/mockups/node60-case.html` shows the current case in 3D
+beside the enclosure options mockup, with the same controls (lid, walls, plugs, lift lid, labels,
+assembly, views, each cable plug's direction and the clearance check). The case and board come from
+`export_web.py`'s meshes (`docs/public/models/node60-case.bin` and `.json`, about 2 MB, committed);
+the lid receptacles, plugs and cables are drawn as the mockup draws them. After the model or the board
+changes: `python3 mechanical/build.py && python3 mechanical/board_step.py`, then
+`freecadcmd mechanical/export_web.py`, then commit the two files.
+
+**Since 2026-12-10 the band's and the hood's upright walls are 2.5 mm, not 3 (`riser_t`, Claude's
+figure; the outside is unchanged):** 0.50 mm beside the T1S connectors, 0.87 mm behind them, 0.70 mm
+behind the output connectors; above them 1.62 and 0.99 mm as before. Before that:
+
+**How close the case is to the connectors (user's question, 2026-12-09; `checks/connector_clearance.py`):**
+it cannot get closer. Above the output connectors 1.62 mm, behind them 0.20 mm; above the T1S pair
+0.99 mm, behind 0.37 mm, **beside them 0.00 mm** (the hood's inside is exactly the two flanges wide:
+that needs loosening, not tightening). The only slack is 5.0 mm between the outer output connectors
+and the side walls, which the board's width sets.
+
+**Inside corner radii (user, 2026-12-09: "Yes, add radii"): done where no design decision is needed.**
+
+- **Connector cutouts** (through 14.8 and 12.9 mm of wall): the slot's corners as Amphenol's
+  drawings have them (AT13 four R4.32; ATM13 two R4.00 by the board), every other inside corner
+  R1.5 (`cutout_small_r`, Claude's) where the drawings give R0.76 and R0.80 for a thin panel. The
+  slot's rounded corners run into the key, as on the drawing. The connectors and the board still
+  pass (`check_fit.py`).
+- **The hood's two inside corners:** R3 (`inside_r`, a 6 mm cutter). The T1S flanges' own corners
+  are R7.6, so they clear.
+- **The tub's two front cavity corners: R4.5 (`cavity_r`), since the board's corners were rounded to
+  R5 for it on 2026-12-10** (user: "round or chamfer the board corners";
+  `placement/2026-12-10-board-corners/`). The board still comes no nearer the tub than the 0.50 mm
+  front gap. Before that: The board's square corner sits
+  0.85 and 0.50 mm from the walls there, so the largest radius that clears it is R2.27, and the
+  corner is 37.7 mm deep: JLCCNC's rule (depth / 10 + 0.5) asks R4.3. Ways out: round or chamfer
+  the board's four corners by about 4 mm (a board change, before it is ordered); accept R2 and a
+  long thin cutter; or more room round the board (a placement change). A relief drilled into the
+  corner does not work: it would cut the gasket's seat on the wall top or the output connector's
+  seal face.
+- **Not modelled:** the valleys on top of the lid where a hipped block meets the band or the hood
+  (a ball cutter leaves its own radius there), and the gasket groove's corners (the cutter's path).
+

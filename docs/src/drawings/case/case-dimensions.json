@@ -1,0 +1,53 @@
+{
+ "exported": "2026-12-10",
+ "outside": [
+  253.7,
+  138.7,
+  49.66
+ ],
+ "receptacle_holes": {
+  "d": 14.3,
+  "x_from_left": [
+   48.35,
+   73.85,
+   179.85,
+   205.35
+  ],
+  "y_from_front": [
+   55.7,
+   84.7
+  ]
+ },
+ "tub_cutout_axes": {
+  "u_from_left_as_seen": [
+   33.6,
+   70.9,
+   108.2,
+   145.5,
+   182.8,
+   220.1
+  ],
+  "height_from_bottom": [
+   29.98
+  ]
+ },
+ "northpanel_cutout_axes": {
+  "u_from_left_as_seen": [
+   107.35,
+   146.35
+  ],
+  "height_from_bottom": [
+   31.18
+  ]
+ },
+ "section_AA": {
+  "floor": 8.0,
+  "front_wall": 14.8,
+  "north_wall": 12.9,
+  "low_lid": 4.0
+ },
+ "section_BB": {
+  "west_wall": 11.0,
+  "east_wall": 11.0
+ }
+}

@@ -1,0 +1,606 @@
+{
+ "commands": [
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "outside_x",
+    "expression": "237.7 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "outside_y",
+    "expression": "117.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "low_z",
+    "expression": "24.2 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "wall",
+    "expression": "3.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "lid_t",
+    "expression": "4.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "front_y1",
+    "expression": "28.1 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "front_z",
+    "expression": "44.655 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hood_x0",
+    "expression": "77.94 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hood_x1",
+    "expression": "159.76 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hood_y0",
+    "expression": "83.65 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "hood_z",
+    "expression": "44.655 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rec_d",
+    "expression": "14.3 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "rec_square",
+    "expression": "18.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_d",
+    "expression": "8.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "boss_h",
+    "expression": "4.0 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "J901_x",
+    "expression": "171.85 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "J901_y",
+    "expression": "43.9 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "J902_x",
+    "expression": "197.35 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "J902_y",
+    "expression": "72.9 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "J910_x",
+    "expression": "65.85 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "J910_y",
+    "expression": "43.9 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "J911_x",
+    "expression": "40.35 mm"
+   }
+  },
+  {
+   "command": "parameters.add",
+   "params": {
+    "name": "J911_y",
+    "expression": "72.9 mm"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "LowPlateSketch",
+    "offset": "low_z - lid_t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "0 mm"
+    ],
+    "p1": [
+     "outside_x",
+     "outside_y"
+    ]
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "lid_t",
+    "operation": "new",
+    "direction": "positive",
+    "name": "LowPlate"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "FrontBandSketch",
+    "offset": "low_z - lid_t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "0 mm"
+    ],
+    "p1": [
+     "outside_x",
+     "front_y1"
+    ]
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "front_z - low_z + lid_t",
+    "operation": "join",
+    "direction": "positive",
+    "name": "FrontBand"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "FrontBandInsideSketch",
+    "offset": "front_z - lid_t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "0 mm",
+     "0 mm"
+    ],
+    "p1": [
+     "outside_x",
+     "front_y1 - wall"
+    ]
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "front_z - low_z",
+    "operation": "cut",
+    "direction": "negative",
+    "name": "FrontBandInside"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "HoodSketch",
+    "offset": "low_z - lid_t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "hood_x0",
+     "hood_y0"
+    ],
+    "p1": [
+     "hood_x1",
+     "outside_y"
+    ]
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "hood_z - low_z + lid_t",
+    "operation": "join",
+    "direction": "positive",
+    "name": "Hood"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "HoodInsideSketch",
+    "offset": "hood_z - lid_t"
+   }
+  },
+  {
+   "command": "sketch.rectangle.two_point",
+   "params": {
+    "p0": [
+     "hood_x0 + wall",
+     "hood_y0 + wall"
+    ],
+    "p1": [
+     "hood_x1 - wall",
+     "outside_y"
+    ]
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "hood_z - low_z",
+    "operation": "cut",
+    "direction": "negative",
+    "name": "HoodInside"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "BossSketch",
+    "offset": "low_z - lid_t"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J910_x - rec_square / 2",
+     "J910_y - rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J910_x - rec_square / 2",
+     "J910_y + rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J910_x + rec_square / 2",
+     "J910_y - rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J910_x + rec_square / 2",
+     "J910_y + rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J911_x - rec_square / 2",
+     "J911_y - rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J911_x - rec_square / 2",
+     "J911_y + rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J911_x + rec_square / 2",
+     "J911_y - rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J911_x + rec_square / 2",
+     "J911_y + rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J901_x - rec_square / 2",
+     "J901_y - rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J901_x - rec_square / 2",
+     "J901_y + rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J901_x + rec_square / 2",
+     "J901_y - rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J901_x + rec_square / 2",
+     "J901_y + rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J902_x - rec_square / 2",
+     "J902_y - rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J902_x - rec_square / 2",
+     "J902_y + rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J902_x + rec_square / 2",
+     "J902_y - rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J902_x + rec_square / 2",
+     "J902_y + rec_square / 2"
+    ],
+    "diameter": "boss_d"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "boss_h",
+    "operation": "join",
+    "direction": "negative",
+    "name": "Bosses"
+   }
+  },
+  {
+   "command": "sketch.create",
+   "params": {
+    "plane": "XY",
+    "name": "ReceptacleHoleSketch",
+    "offset": "low_z"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J910_x",
+     "J910_y"
+    ],
+    "diameter": "rec_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J911_x",
+     "J911_y"
+    ],
+    "diameter": "rec_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J901_x",
+     "J901_y"
+    ],
+    "diameter": "rec_d"
+   }
+  },
+  {
+   "command": "sketch.circle.center",
+   "params": {
+    "center": [
+     "J902_x",
+     "J902_y"
+    ],
+    "diameter": "rec_d"
+   }
+  },
+  {
+   "command": "sketch.solve",
+   "params": {}
+  },
+  {
+   "command": "sketch.finish",
+   "params": {}
+  },
+  {
+   "command": "solid.extrude",
+   "params": {
+    "distance": "lid_t",
+    "operation": "cut",
+    "direction": "negative",
+    "through_all": true,
+    "name": "ReceptacleHoles"
+   }
+  }
+ ]
+}

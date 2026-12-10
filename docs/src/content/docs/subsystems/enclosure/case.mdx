@@ -1,0 +1,39 @@
+---
+title: The case, dimensioned
+description: Dimensioned drawings of the Node60 case, drawn from the FreeCAD model.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import CaseDrawing from '../../../../components/CaseDrawing.astro';
+import Ref from '../../../../components/Ref.astro';
+import d from '../../../../drawings/case/case-dimensions.json';
+
+export const f = (v) => Number(v.toFixed(2));
+export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+The case round enclosure version 15's board (<Ref id="DEC-032" />): tub, lid and removable north panel, **{d.outside.map(f).join(' × ')} mm outside**. Every line and dimension below is drawn and measured on the FreeCAD model (`mechanical/node60-enclosure.FCStd`), so the drawings and the model cannot disagree; they were last drawn on {d.exported}. **[Open the case in 3D](../../../mockups/node60-case.html).**
+
+Dimensions are millimetres from the case's outside front-left-bottom corner, as seen from outside on each face. Third-angle views.
+
+| Measured on the model | |
+|---|---|
+| Outside | {d.outside.map(f).join(' × ')} mm |
+| Front wall | {d.section_AA.front_wall} mm (the output connectors end flush with it) |
+| North panel | {d.section_AA.north_wall} mm (the T1S connectors end flush with it) |
+| Side walls | {d.section_BB.west_wall} mm |
+| Floor | {d.section_AA.floor} mm |
+| Low lid | {d.section_AA.low_lid} mm |
+| Output cutout axes | {d.tub_cutout_axes.u_from_left_as_seen.join(', ')} mm from the left, {d.tub_cutout_axes.height_from_bottom[0]} mm up |
+| T1S cutout axes | {d.northpanel_cutout_axes.u_from_left_as_seen.join(', ')} mm from the left as seen from the north, {d.northpanel_cutout_axes.height_from_bottom[0]} mm up |
+| Receptacle holes | Ø{d.receptacle_holes.d} at x {d.receptacle_holes.x_from_left.join(', ')} and y {d.receptacle_holes.y_from_front.join(', ')} from the front-left corner |
+
+<Aside type="caution" title="Not ready to make">
+Not designed yet: the gasket and the two north corners where the panel's seal meets the lid's, the threads or inserts and their callouts, tolerances, screw head recesses, how the board is held, a vent and the mounting. A drawing for JLCCNC (threads, tolerances, finish) comes after those.
+</Aside>
+
+<CaseDrawing name="case-top" caption="Top, lid on: the raised band over the outputs, the T1S hood with its sloped shoulders, and the four receptacle holes." />
+<CaseDrawing name="case-front" caption="Front: the six output connector cutouts in the 14.8 mm front wall." />
+<CaseDrawing name="case-back" caption="North panel, seen from the north: the two T1S connector cutouts." />
+<CaseDrawing name="case-right" caption="Right side: the raised band, the 45° sloped shoulder down to the low lid, and the north panel at the right." />
+<CaseDrawing name="case-section-aa" caption="Section A-A, north-south through the middle: front wall, floor, north panel, low lid, band and hood." />
+<CaseDrawing name="case-section-bb" caption="Section B-B, east-west north of the band: side walls, floor, the low lid with its locating lip, and two receptacle holes." />

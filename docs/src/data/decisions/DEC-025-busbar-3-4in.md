@@ -25,7 +25,7 @@ Version 14 tried 3/16" × 3/4" bars to free that area. It costs thread: the rece
 ## Decision
 
 - **The busbars are 1/8" × 3/4" C110 copper flat bar** (3.175 × 19.05 mm), cut to length and drilled in house: enclosure version 15, which is version 11 with the narrower bar.
-- **Everything else is version 11's** (DEC-024): the 230 × 110 × 2.0 mm board and its connector plan, the receptacles, the lid, the removable north panel, and every height. The board sits 6.17 mm off the floor, and the enclosure is 237.7 × 117 mm outside, 24.2 mm tall at the low lid and 44.7 mm at the band and hood, with 9.0 mm under the low lid above the board.
+- **Everything else is version 11's** (DEC-024): the 230 × 110 × 2.0 mm board and its connector plan, the receptacles, the lid, the removable north panel, and every height. The board sits 6.17 mm off the floor, and the enclosure is 237.7 × 117 mm outside, 24.2 mm tall at the low lid and 44.7 mm at the band and hood, with 9.0 mm under the low lid above the board. **The outside dimensions and the 3 mm walls were replaced on 2026-12-09 by DEC-032** (the case's joint: 253.7 × 138.7 × 49.7 mm); the inside, the board and the placement stand.
 - **Scripts:** `scripts/place_connectors.py` sets `CURRENT = "v15"`, and the PCB is placed from it. Its busbar footprints BB901 and BB902 and the `BUSBAR_<net>` rule areas follow the 19.05 mm bar. `scripts/check_surlok_clearance.py` passes all 16 plug combinations (tightest 2.0 mm, flange to flange), and `scripts/check_assembly.py` fits the board with the removable north panel, both as in version 11.
 
 ## Consequences
