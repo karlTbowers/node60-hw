@@ -27,3 +27,9 @@ With the rounded board the nearest the board comes to the tub is still the 0.50 
 corners are no tighter (`mechanical/joint-study/check_fit.py`, board in place and on the way in).
 
 Not done: the docs' hero renders were not re-run.
+
+**Zone fills saved again (2026-12-10, CI on pull request 83).** The board as first committed carried
+saved fills that overlapped the VDDAU_AON feed to C312 on F.Cu (three clearance errors in CI's DRC,
+which does not refill); with a refill there were none. Refilled and saved with
+`kicad-cli pcb drc --refill-zones --save-board`; DRC without a refill, as CI runs it, 0 errors.
+
