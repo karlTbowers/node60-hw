@@ -36,6 +36,8 @@ PCB = "node60.kicad_pcb"
 LIB = "lib/dropout-kicad-library/footprints"
 
 # Board outline (mm). Origin = top-left (back-left) corner.
+CORNER_R = 5.0     # outline corner radius (2026-12-10, placement/2026-12-10-board-corners): the enclosure's cavity
+                   # corners need a radius a cutter can make, and a square board corner would not clear it
 X0, Y0 = 30.0, 30.0
 W, D = 250.0, 160.0
 FRONT = Y0 + D
@@ -587,6 +589,7 @@ def main(netlist, version=CURRENT):
     outline = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_RECT)
     outline.SetStart(pcbnew.VECTOR2I(pcbnew.FromMM(left(v)), pcbnew.FromMM(Y0)))
     outline.SetEnd(pcbnew.VECTOR2I(pcbnew.FromMM(right(v)), pcbnew.FromMM(front(v))))
+    outline.SetCornerRadius(pcbnew.FromMM(CORNER_R))
     outline.SetLayer(pcbnew.Edge_Cuts)
     outline.SetWidth(pcbnew.FromMM(0.1))
     board.Add(outline)
