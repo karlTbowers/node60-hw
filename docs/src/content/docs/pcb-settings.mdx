@@ -242,6 +242,7 @@ The custom rules refer to rule areas (KiCad keep-out zones) drawn on the board b
 | `BUSBAR_VBAT_IN`, `BUSBAR_GND` | `scripts/place_connectors.py` | Moving a terminal |
 | `ESCAPE_U401`, `ESCAPE_U501`, `UNDER_Y401`, `UNDER_Y501` | `scripts/draw_rule_areas.py` | Moving U401, U501, Y401 or Y501 |
 | `T1S_OPEN_*` (16 areas: no plane fill round the T1S connector pins on In1 to In4, under C511/C512 on In1, under K501's and the termination resistors' line pads on In4; DEC-012 rev. D) | `placement/2026-12-09-t1s-plane-openings/open_planes.py` | Moving J903, J912, C511, C512, K501 or R516 to R519 |
+| `T1S_VOID_FL501` (no fill on any of the six layers under the choke; Microchip AN1718 section 2.0 item 6; DEC-012 rev. D) | `placement/2026-12-09-choke-void/void_choke.py` | Moving FL501 |
 | `POWER_ONLY_*` (In1, In3, In4: no tracks) | `scripts/draw_rule_areas.py`, from `plan.json`'s `plane_windows` | Changing the layer roles. The board no longer has `SIGNAL_WINDOW_In2Cu_1`; don't draw it again: a signal window forbids zone fill, so it would remove the GND pour on In2 north of y 70 mm |
 
 ## Checking the settings

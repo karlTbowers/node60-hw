@@ -140,4 +140,4 @@ Option 3 was done ("Yes, open the planes", then "Yes, land them"): the openings 
 `placement/2026-12-09-t1s-plane-openings/`. Board copper about 3.6 pF across the line, node about 24.1 pF at
 data sheet maxima. The capacitors stay 1206 C0G (option 1), recorded in DEC-012 rev. D. `line_c_end.txt` and
 `line_c_drop.txt` here are the board before the openings; the run folder has it after. Option 4, the void under
-the choke, is not decided.
+the choke, landed the same day too (`placement/2026-12-09-choke-void/`).

@@ -1,0 +1,19 @@
+08:50:44 PM: Debug: Adding duplicate image handler for 'PNG file'
+08:50:44 PM: Debug: Adding duplicate image handler for 'JPEG file'
+08:50:44 PM: Debug: Adding duplicate image handler for 'TIFF file'
+08:50:44 PM: Debug: Adding duplicate image handler for 'GIF file'
+08:50:44 PM: Debug: Adding duplicate image handler for 'PNM file'
+08:50:44 PM: Debug: Adding duplicate image handler for 'PCX file'
+08:50:44 PM: Debug: Adding duplicate image handler for 'IFF file'
+08:50:44 PM: Debug: Adding duplicate image handler for 'Windows icon file'
+08:50:44 PM: Debug: Adding duplicate image handler for 'Windows cursor file'
+08:50:44 PM: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+08:50:44 PM: Debug: Adding duplicate image handler for 'TGA file'
+08:50:44 PM: Debug: Adding duplicate image handler for 'XPM file'
+B.Cu    PWR_GND_B                      16229.0 ->   16222.4 mm2 (-6.6), pieces 20 -> 20
+F.Cu    PWR_GND_F                      17591.8 ->   17584.3 mm2 (-7.5), pieces 5 -> 5
+In1.Cu  PWR_GND_In1                    22468.7 ->   22461.2 mm2 (-7.5), pieces 1 -> 1
+In2.Cu  PWR_GND_In2                     9618.6 ->    9609.6 mm2 (-8.9), pieces 38 -> 39
+In3.Cu  PWR_3V3_MAIN_In3               15244.7 ->   15235.4 mm2 (-9.3), pieces 2 -> 2
+In4.Cu  PWR_GND_In4                    22452.2 ->   22442.0 mm2 (-10.3), pieces 1 -> 1
+pieces in all: 114 -> 115

@@ -114,5 +114,5 @@ The figures are estimates from geometry (tracks about ±15 %, pads ±30 %, pins 
 
 **C511/C512 stay 1206** (GCM31C5C2A104JE02L, C0G) where AN1718 lists "0.1 uF, 100V, 0805" under a note not to deviate from listed sizes. No 100 nF C0G capacitor exists in 0805 (DigiKey, 2026-12-09), so Microchip's size would mean X7R; the larger pads cost 0.15 pF before the openings and less after. Microchip gives no reason for the size, so the immunity test at the EMC gate is where a difference would show.
 
-**Still not as AN1718 asks:** the planes run unbroken under the choke FL501 (section 2.0, item 6, and the layout rule in Consequences above). Not decided.
+**Void under the choke (user, 2026-12-09; run `placement/2026-12-09-choke-void/`).** Until then the planes ran unbroken under FL501, against AN1718 section 2.0 item 6 and the layout rule in Consequences above. A rule area `T1S_VOID_FL501` now keeps fill off all six layers under the choke's body plus 0.2 mm, and the two GND vias that stood there are gone. One thing remains under it: `T1S_WAKE_IN_MCU`, a static line, crosses on In2. Board copper across the line after it: 3.5 pF (3.6 pF in the drop state).
 
