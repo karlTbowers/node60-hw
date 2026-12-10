@@ -1,0 +1,14 @@
+As the board is: U301 charges C302 + C509 + C510 = 2.31 uF at its current limit
+  180 mA: 78 V/ms = 12.8 us/V, 23 x faster than the limit
+  510 mA: 221 V/ms = 4.5 us/V, 66 x faster than the limit
+  690 mA: 299 V/ms = 3.3 us/V, 90 x faster than the limit
+
+Load through the resistor: 0.90 mA awake, 1.13 mA with the force-on shunt, 0.056 mA asleep
+
+RC after U301 (U301's output taken as a step, the worst case):
+  R     C nominal  C worst   tau nom/worst   first slope nom/worst   10-90 % nom/worst   drop awake/bench   VDDAU min
+   33.0    22 uF    14.6 uF  0.73 / 0.48 ms    220 /  146 us/V           604 /  401 us/V      30 /  38 mV       3.213 V
+   49.9    22 uF    14.6 uF  1.10 / 0.73 ms    333 /  221 us/V           914 /  606 us/V      45 /  57 mV       3.194 V
+  100.0    22 uF    14.6 uF  2.20 / 1.46 ms    667 /  442 us/V          1831 / 1215 us/V      91 / 114 mV       3.136 V
+   49.9    10 uF     7.3 uF  0.50 / 0.36 ms    151 /  110 us/V           415 /  303 us/V      45 /  57 mV       3.194 V
+   33.0    44 uF    29.2 uF  1.45 / 0.96 ms    440 /  292 us/V          1208 /  802 us/V      30 /  38 mV       3.213 V

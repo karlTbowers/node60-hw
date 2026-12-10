@@ -1,0 +1,13 @@
+{
+ "about": "C312, the 22 uF of the ramp filter on VDDAU_AON (user, 2026-12-09). No room near R301: the user's silkscreen text and the FORCE_ON track fill the bottom side north-east of U501. C312 stands on B.Cu under J903, between that connector's mounting hole and Y501, pad 1 (VDDAU_AON) south. The line leaves TP301 through a via in its pad, runs on F.Cu east along y 42.1 (nothing else is on F.Cu there; 2.7 mm north of the T1S trunk's corridor) and north at x 177.0 to a via in C312's pad 1 at (177.9, 38.45), in the gap In2 leaves between RMII0_T1S_TXD1 (y 37.95) and T1S_REFCLK. C312's GND pad joins the B.Cu pour: six RMII lines run under it on In2, so it has no via of its own.",
+ "moves": {
+  "C312": {"x": 177.9, "y": 36.61, "p1": "S", "side": "B"}
+ },
+ "tracks": [
+  {"net": "VDDAU_AON", "layer": "F.Cu", "w": 0.2, "pts": [[163.85, 41.5], [164.45, 42.1], [176.4, 42.1], [177.0, 41.5], [177.0, 39.35], [177.9, 38.45]]}
+ ],
+ "vias": [
+  {"net": "VDDAU_AON", "x": 163.85, "y": 41.5, "d": 0.45, "drill": 0.25},
+  {"net": "VDDAU_AON", "x": 177.9, "y": 38.45, "d": 0.45, "drill": 0.25}
+ ]
+}

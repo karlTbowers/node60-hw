@@ -205,6 +205,13 @@ found are data sheet conditions around the pins. None was changed; each is the u
    300 µs/V at least. VBAT_PROT rises at 3.9 to 7.5 V/ms (133 to 256 µs/V, from the HGATE current and C202),
    and U301 has no soft start, so the rail first jumps to its input through the current limit. Inferred, not
    measured. A resistor in R301's place with capacitance after it would slow it; to measure at bring-up.
+   **Worked through later the same day (`vddau-ramp/README.md`):** the fast part is U301 itself, which has no
+   soft start and charges the rail's 2.31 µF at its current limit, 3 to 13 µs/V, 23 to 90 times faster than
+   the limit. 49.9 Ω in R301's place with 22 µF after it gives 333 µs/V at the start (914 µs/V from 10 to
+   90 %) and costs 57 mV of VDDAU at most. That needs a new 0402 value in the library and one new 1210
+   footprint. **The user chose to fit it ("Yes, fit it now"):** C312 (22 µF) is on the schematic and the board,
+   run `placement/2026-12-09-vddau-ramp-filter/`, and R301 is 49.9 Ω since library pull request 57 was merged.
+   This finding is closed on paper; the ramp itself is to be measured at TP301 at bring-up.
 3. **The switches' supply can exceed its 28 V continuous rating.** TPS2HCS08-Q1, section 6.1: maximum
    continuous VBB 28 V, load dump 36 V. Table 9-4: from 24 to 35 V the device passes the pulse "but does not
    protect against short circuits". The LM74910H cuts off at 34.0 V, so a steady 28 to 34 V input reaches VBB.
