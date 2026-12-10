@@ -66,3 +66,23 @@ Mouser (205,685). The two busbars are made, not bought.
 - Prices (the lookup gives DigiKey's part numbers and stock, not a costed BOM).
 - Whether the distributors' zero is a true zero or an allocation: DigiKey reports the quantity as empty, with
   0 in every packaging line; Mouser's availability field is empty.
+
+## Substitutes for a first build (looked at 2026-12-09; none chosen)
+
+The user expects to fit non-automotive parts on the first boards. Each candidate below has the same package
+as the part on the board (DigiKey's package data and the makers' ordering codes; the candidates' own data
+sheets were not read), so none needs a copper change. Stock is DigiKey's on 2026-12-09.
+
+| On the board | Candidate | Same land? | Stock | What differs |
+|---|---|---|---|---|
+| LMQ66430MC3RXBRQ1 (3 A) | LMQ66420MC3RXBRQ1 | yes: same family, data sheet and 14-pin package | 17 | 2 A instead of 3 A; still automotive |
+| IS25LP032D-JNLA3 | IS25LP032D-JNLE | yes: JN = 150-mil SOIC-8 | 8,272 | rated to +105 °C |
+| G6KU-2F-Y-T1-TRS DC3 | G6KU-2F-Y DC3 (tube) or -TR | yes: the -Y land | 4,103 / 3,741 | +85 °C; standard coil, 91 Ω, 33 mA (data sheet table), so its set voltage figures differ |
+| LAN8670D0-E/LMXVAO | LAN8670D0-E/LMX | yes: LMX, 32-VQFN 5 × 5 | 0; Microchip's store: to order, about 22 Jan 2027 | no automotive suffix |
+| INA228AQDGSRQ1 | INA228AIDGSR | yes: 10-VSSOP | 0 at DigiKey and Mouser | none found in stock |
+| VETH100A1DD1HG3-08 | VETH100A1DD1-G3-08 | yes: DFN1006-2B | 0 at DigiKey and Mouser | none found in stock |
+| TPS2HCS08AQPWPRQ1 | none | - | - | DigiKey lists no other TPS2HCS08 |
+
+The LMR66430 parts that are in stock (MB3, R3, R5) are a different family from the LMQ66430 (no built-in
+capacitors, other frequency and pin options); not checked as substitutes. Three parts have no stocked
+candidate at all: the output switch, the INA228 and the ESD diodes.
