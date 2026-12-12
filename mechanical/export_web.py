@@ -3,7 +3,7 @@
     python3 mechanical/build.py && python3 mechanical/board_step.py     # the model's STEP files, the board's
     freecadcmd mechanical/export_web.py
 
-Reads build/{tub,northpanel,lid}-freecad.step (the exports build.py has just checked against their
+Reads build/{tub,northpanel,lid}.step (Fusion's exports, which build.py has just checked against their
 reference solids) and build/joint/board.step (the production board: no bench-only parts), and writes
 docs/public/models/node60-case.bin (triangles) and node60-case.json (what is in it, and the facts the
 page shows). The docs build has no FreeCAD, so both files are committed: run this again after the
@@ -61,7 +61,7 @@ def mesh(shapes, tol, angle=None, blocks=False):
     return pos, idx
 
 
-case = {n: Part.read(str(BUILD / f"{n}-freecad.step")) for n in ("tub", "northpanel", "lid")}
+case = {n: Part.read(str(BUILD / f"{n}.step")) for n in ("tub", "northpanel", "lid")}
 board = Part.read(str(BUILD / "joint" / "board.step"))
 pcb = max(board.Solids, key=lambda s: s.BoundBox.XLength * s.BoundBox.YLength)
 bb = pcb.BoundBox

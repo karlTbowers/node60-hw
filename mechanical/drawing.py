@@ -1,5 +1,6 @@
-"""Dimensioned drawings of the case, from the FreeCAD model (user, 2026-12-10: "use the FreeCAD model for
-Node60 dimensions for everything").
+"""Dimensioned drawings of the case, from the Fusion model's STEP exports (user, 2026-12-10: the CAD model is the
+source of Node60's dimensions for everything; 2026-12-11: that model is in Fusion, not FreeCAD). FreeCAD's
+TechDraw is only the drawing engine here; it reads the STEP files and nothing else.
 
     python3 mechanical/build.py                      # the model's STEP exports, checked against their references
     freecadcmd mechanical/drawing.py                 # -> docs/src/drawings/case/*.svg and case-dimensions.json
@@ -29,7 +30,7 @@ BUILD = HERE / "build"
 OUT = ROOT / "docs" / "src" / "drawings" / "case"
 V = App.Vector
 
-pieces = {n: Part.read(str(BUILD / f"{n}-freecad.step")) for n in ("tub", "northpanel", "lid")}
+pieces = {n: Part.read(str(BUILD / f"{n}.step")) for n in ("tub", "northpanel", "lid")}
 case = Part.makeCompound(list(pieces.values()))
 BB = case.BoundBox
 X0, Y0, Z0 = BB.XMin, BB.YMin, BB.ZMin                     # the outside front-left-bottom corner
