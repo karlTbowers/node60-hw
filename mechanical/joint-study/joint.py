@@ -189,7 +189,7 @@ def panel(version, flat=False):
     return s.removeSplitter()
 
 
-def lid(version, flush=False):
+def lid(version, flush=False, groove=True):
     x0, x1, y0, y1 = -R, X + R, YF if flush else -R, YNO if flush else Y + R
     s = fuse([box(x0, x1, y0, y1, SEAT, LOW),
               box(x0, x1, y0, BAND["y1"], SEAT, BAND["z"]),
@@ -214,7 +214,8 @@ def lid(version, flush=False):
     low = box(x0, x1, BAND["y1"], y1, SEAT, SEAT + GROOVE_D).cut(box(HX0, HX1, HY0, y1, 0, 100))
     high = fuse([box(x0, x1, y0, BY, SEAT_HI, SEAT_HI + GROOVE_D),
                  box(HX0 + RISER, HX1 - RISER, HY0 + RISER, y1, SEAT_HI, SEAT_HI + GROOVE_D)])
-    s = s.cut(ring.common(low)).cut(ring.common(high))
+    if groove:                                     # the study's lid groove; seal.slope() has the gasket's own
+        s = s.cut(ring.common(low)).cut(ring.common(high))
     for x, y, z in LID_SCREWS:
         s = s.cut(cyl(CLEAR, LT, (x, y, z), (0, 0, 1)))
     return s.removeSplitter()

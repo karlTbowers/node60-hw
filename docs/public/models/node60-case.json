@@ -1,6 +1,6 @@
 {
  "facts": {
-  "exported": "2026-12-11",
+  "exported": "2026-12-12",
   "version": "v15",
   "outside_mm": [
    253.7,
@@ -8,12 +8,12 @@
    49.7
   ],
   "volume_cm3": {
-   "tub": 425.9,
-   "northpanel": 98.7,
-   "lid": 166.3
+   "tub": 424.3,
+   "northpanel": 96.5,
+   "lid": 167.1
   },
-  "volume_total_cm3": 690.9,
-  "mass_kg_6061": 1.87,
+  "volume_total_cm3": 688.0,
+  "mass_kg_6061": 1.86,
   "walls_mm": {
    "sides": 11.0,
    "front": 14.8,
@@ -26,7 +26,7 @@
   "screw": "M4",
   "slopes_deg": {
    "side walls": 45.0,
-   "beside the hood": 50.0
+   "beside the hood": 60.0
   },
   "board_mm": [
    230.0,
@@ -208,12 +208,12 @@
    "piece": "tub",
    "positions": [
     0,
-    35058
+    37386
    ],
-   "triangles": 23448,
+   "triangles": 25000,
    "indices": [
-    140232,
-    70344
+    149544,
+    75000
    ]
   },
   {
@@ -222,13 +222,13 @@
    "color": "#6a727b",
    "piece": "northpanel",
    "positions": [
-    421608,
-    15516
+    449544,
+    17988
    ],
-   "triangles": 10408,
+   "triangles": 12056,
    "indices": [
-    483672,
-    31224
+    521496,
+    36168
    ]
   },
   {
@@ -237,13 +237,13 @@
    "color": "#4d545c",
    "piece": "lid",
    "positions": [
-    608568,
-    30306
+    666168,
+    31452
    ],
-   "triangles": 20292,
+   "triangles": 21056,
    "indices": [
-    729792,
-    60876
+    791976,
+    63168
    ]
   },
   {
@@ -252,12 +252,12 @@
    "color": "#1f6b45",
    "piece": "board",
    "positions": [
-    973296,
+    1044648,
     3984
    ],
    "triangles": 2836,
    "indices": [
-    989232,
+    1060584,
     8508
    ]
   },
@@ -267,12 +267,12 @@
    "color": "#b87333",
    "piece": "board",
    "positions": [
-    1023264,
+    1094616,
     13560
    ],
    "triangles": 9048,
    "indices": [
-    1077504,
+    1148856,
     27144
    ]
   },
@@ -282,12 +282,12 @@
    "color": "#9aa0a6",
    "piece": "board",
    "positions": [
-    1186080,
+    1257432,
     72654
    ],
    "triangles": 48392,
    "indices": [
-    1476696,
+    1548048,
     145176
    ]
   },
@@ -297,12 +297,12 @@
    "color": "#23262a",
    "piece": "board",
    "positions": [
-    2057400,
+    2128752,
     9216
    ],
    "triangles": 4608,
    "indices": [
-    2094264,
+    2165616,
     13824
    ]
   }

@@ -9,6 +9,9 @@ mechanical/fusion/model.py.
     python3 mechanical/build.py --create         # first time only: build and save the design
     python3 mechanical/build.py --scratch [--step-dir D] [name=value ...]   # a what-if in a new, unsaved design
     python3 mechanical/build.py --board          # the board: STEP from KiCad -> node60-board -> linked -> fit check
+    python3 mechanical/build.py --rebuild REV "why"   # only on the user's word: the three bodies built again from
+                                                 # this model.py, if nothing in the design is beyond what
+                                                 # model.py at git revision REV makes (no hand-made feature)
 
 The design is edited by hand and by script; this only ever writes its user parameters. Exports go to
 build/{tub,northpanel,lid}.step (or --step-dir) and, for the design itself, node60-enclosure.f3d with
@@ -69,10 +72,38 @@ def board():
     print("then run build.py, so node60-enclosure.f3d follows the enclosure's new version")
 
 
+def known_features(rev):
+    """What model.py at git revision `rev` makes: built in a scratch design and listed, for --rebuild."""
+    old = subprocess.run(["git", "show", f"{rev}:mechanical/fusion/model.py"], capture_output=True, text=True,
+                         check=True, cwd=MECH).stdout
+    data = json.loads((MECH / "build" / "params.json").read_text())
+    cfg = {"mode": "scratch", "list": True, "step": {}, "f3d": None, "close": True}
+    src = old.replace("__DATA__", repr(data), 1).replace("__CFG__", repr(cfg), 1)
+    if "LISTING" not in src:                       # model.py from before listing(): add it
+        src = src.replace('        print(f"built a scratch design ({doc.name}), not saved")\n',
+                          '        print(f"built a scratch design ({doc.name}), not saved")\n'
+                          '        print("LISTING" + json.dumps(_listing(design)))\n', 1)
+        src += """
+def _listing(design):
+    root, out = design.rootComponent, {}
+    for name in BODIES:
+        c = root.occurrences.itemByName(f"{name}:1").component
+        out[name] = {"features": [c.features.item(k).name for k in range(c.features.count)],
+                     "sketches": [c.sketches.item(k).name for k in range(c.sketches.count)]}
+    tl = design.timeline
+    out["timeline"] = [tl.item(i).name for i in range(tl.count)]
+    return out
+"""
+    out = bridge.run(src)
+    line = next(ln for ln in out.splitlines() if ln.startswith("LISTING"))
+    return json.loads(line[len("LISTING"):])
+
+
 def main(argv):
     if "--board" in argv:
         return board()
-    mode = "create" if "--create" in argv else "scratch" if "--scratch" in argv else "update"
+    mode = ("create" if "--create" in argv else "scratch" if "--scratch" in argv
+            else "rebuild" if "--rebuild" in argv else "update")
     sets = [a for a in argv if "=" in a]
     if sets and mode != "scratch":
         sys.exit("name=value overrides are for --scratch: the design itself takes only the placement scripts' values")
@@ -84,6 +115,10 @@ def main(argv):
            "step": {n: str(step_dir / f"{n.lower()}.step") for n in BODIES},
            "f3d": None if mode == "scratch" else str(F3D), "close": mode == "scratch",
            "f3d_version": json.loads(F3D_VERSION.read_text())["version"] if F3D_VERSION.exists() and F3D.exists() else None}
+    if mode == "rebuild":
+        i = argv.index("--rebuild")
+        rev, why = argv[i + 1], argv[i + 2]
+        cfg.update(known=known_features(rev), board=BOARD, message=f"Rebuilt by mechanical/fusion/model.py: {why}")
     try:
         out = bridge.run(fusion_source(data, cfg))
     except bridge.FusionError as e:

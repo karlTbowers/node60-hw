@@ -35,8 +35,18 @@ JOINT = {
     "thread": 6.0,           # M4 thread depth (C)
     "tap_d": 3.3,            # M4 tap drill
     "clear_d": 4.5,          # M4 clearance hole
-    "groove_w": 2.0,         # gasket groove in the lid, over the middle of the 3 mm wall (C)
-    "groove_d": 1.5,
+    # Gasket (2026-12-12, user: "Yes" to designing it; every figure here is Claude's, from Parker's O-Ring Handbook
+    # ORD 5700, Design Chart 4-2, face seal glands, AS568 -0xx: 1.78 +/- 0.08 mm cord, gland depth 1.27 to 1.37 mm,
+    # 19 to 32 % squeeze, groove 2.57 to 2.72 mm wide for liquids). The groove is in the tops of the tub and the
+    # north panel, not in the lid: the cord lies in it under gravity while the lid goes on, and under the slopes
+    # there is wall to cut it into (the lid's strip over a 60 degree slope is 2.0 mm thick across it).
+    "groove_w": 2.65,        # 2.57 to 2.72 (Parker); fill 71 % nominal, 82 % at the worst tolerances
+    "groove_d": 1.32,        # 1.27 to 1.37 (Parker), measured across the surface, also on the slopes: 26 % squeeze
+    "groove_land": 1.0,      # metal between the groove and the cavity; outside it 1.35 mm to the lid screws' threads
+    "knee_r": 7.0,           # the wall top's radius at each end of each slope (the lid's matches): the groove's
+                             # bottom then bends at 5.68 and 8.32 mm, over three times the cord (Parker: a groove's
+                             # inside corner radius at least three times the cross-section)
+    "knee_m": 6.0,           # how far the knee profiles reach past the sharp corner (> knee_r * tan(30 deg) = 4.04)
     "riser_t": 2.5,          # the upright walls of the raised band and the hood (C; 3 mm, the wall's, until 2026-12-10):
                              # at 3 mm the hood's inside was exactly as wide as the two T1S connectors (0.00 mm) and the
                              # band's riser 0.20 mm behind the output connectors; thinner leaves 0.5 mm, outside unchanged
@@ -49,7 +59,8 @@ JOINT = {
     "inside_r": 3.0,         # inside corners elsewhere (C): a 6 mm cutter. So far: the hood's two inside corners
     "edge_chamfer": 2.0,     # on the top edges of the raised band and the hood (C; user: "add a chamfer for the whole ledge")
     "lid_screw_y1": 12.0,    # lid screws along the side walls (C): one under the band, three north of it
-    "lid_screw_y2": 52.0,    # 40 until the slopes: it would stand on one
+    "lid_screw_y2": 54.0,    # 40 until the slopes: it would stand on one; 52 until the knees were rounded (2026-12-12):
+                             # the lid's clearance hole reached the round, which ends at y 51.45
     "lid_screw_y3": 75.0,
     "lid_screw_y4": 107.0,
     "lid_screw_north_x": 40.0,   # on the north panel, from each side (C)
@@ -63,8 +74,9 @@ JOINT = {
 
 # Sloped shoulders (user, 2026-12-09: "Sloped shoulders"): where the lid's seat steps from the low level up to
 # the band's and the hood's, wall and lid slope, so the gasket runs through and the lid screws squeeze it.
-# Degrees from the horizontal, Claude's figures from the seal study: 45 on the side walls, 50 beside the hood.
-SLOPE_SIDE_DEG, SLOPE_HOOD_DEG = 45.0, 50.0     # user, 2026-12-09: 60 tried for machining and dropped ("let's not use the 60 degree slopes")
+# Degrees from the horizontal, Claude's figures from the seal study: 45 on the side walls, 50 beside the hood (60 since 2026-12-11).
+SLOPE_SIDE_DEG, SLOPE_HOOD_DEG = 45.0, 60.0     # user, 2026-12-09: 60 on all four tried for machining and dropped ("let's not use the 60 degree slopes");
+                                                # user, 2026-12-11: 60 beside the hood (was 50), shortening each 17.16 -> 11.81 mm
 
 # The lid's block over each slope is hipped: its other side slopes away too, steeper than the slope itself,
 # because at 45 degrees the blocks at the band's ends reach a battery plug that points outward (C).
@@ -101,6 +113,10 @@ def params(version):
     p["slope_side_run"] = rise / math.tan(math.radians(SLOPE_SIDE_DEG))    # the slope's length in plan
     p["slope_hood_run"] = rise / math.tan(math.radians(SLOPE_HOOD_DEG))
     p["hip_run"] = rise / math.tan(math.radians(HIP_DEG))
+    for key, deg in (("side", SLOPE_SIDE_DEG), ("hood", SLOPE_HOOD_DEG)):
+        half = math.tan(math.radians(deg) / 2)
+        p[f"knee_t_{key}"] = JOINT["knee_r"] * half       # a knee round's centre from the sharp corner, along the flat
+        p[f"groove_k_{key}"] = JOINT["groove_d"] * half   # the groove bottom's sharp corner, back from the wall's
     for key, typ in (("at13", "AT13"), ("atm13", "ATM13")):          # wall connectors: panel cutout and seal area
         t = s["cutout_types"][typ]
         p.update({f"{key}_w": t["width"], f"{key}_full": t["full"], f"{key}_total": t["total"], f"{key}_tab": t["tab"],

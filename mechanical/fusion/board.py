@@ -27,6 +27,18 @@ CFG = __CFG__            # noqa: F821  mode (board, link, fit), project, folder,
 CM = 0.1
 
 
+def wait_for_version(doc, before, timeout=120):
+    """As in model.py: Fusion reports the old version number for a while after save() returns."""
+    import time
+    t = time.time()
+    while time.time() - t < timeout:
+        adsk.doEvents()
+        if doc.dataFile and doc.dataFile.versionNumber > before:
+            return doc.dataFile.versionNumber
+        time.sleep(0.5)
+    raise RuntimeError(f"the save did not show up as a new version within {timeout} s (still {before})")
+
+
 def folder_of(app):
     projects = [q for q in app.data.dataProjects if q.name == CFG["project"]]
     assert projects, f"no Fusion project named {CFG['project']}"
@@ -84,12 +96,13 @@ def board(app):
                     for f in pcb.faces if f.geometry.surfaceType == adsk.core.SurfaceTypes.CylinderSurfaceType
                     and abs(f.geometry.radius / CM - 1.6) < 0.01})
     print(f"board: 3.2 mm holes in the PCB at (enclosure frame) {holes}")
+    before = 0 if new else doc.dataFile.versionNumber
     if new:
         doc.saveAs(CFG["board"], folder, "Production board from mechanical/board_step.py (kicad-cli, without bench-only parts)", "")
         print(f"saved {CFG['project']}/{CFG['folder']}/{CFG['board']}")
     else:
         doc.save("Board re-imported from mechanical/board_step.py")
-        print(f"saved {CFG['board']}, a new version")
+        print(f"saved {CFG['board']}, version {wait_for_version(doc, before)}")
 
 
 def link(app):
@@ -118,8 +131,9 @@ def link(app):
         else:
             print(f"{CFG['board']} in {CFG['document']} is at the latest version ({ref.version})")
     if changed:
+        before = doc.dataFile.versionNumber
         doc.save(f"Board {CFG['board']} linked at its latest version")
-        print(f"saved {CFG['document']}, version {doc.dataFile.versionNumber}")
+        print(f"saved {CFG['document']}, version {wait_for_version(doc, before)}")
 
 
 def fit(app):

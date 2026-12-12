@@ -13,6 +13,12 @@ settings in place of DATA and CFG below before sending it.
             user parameters and nothing else, lets Fusion recompute, exports STEP and a .f3d archive, and saves a new
             version only if a value changed. Features added by hand in Fusion are not touched.
     scratch a what-if or a test: builds a new design as create does, exports, never saves.
+    rebuild only on the user's word for a change that is more than parameters (2026-12-12: the gasket groove).
+            Opens the design as update does and refuses if anything in it was made by hand: every feature and
+            sketch of Tub, NorthPanel and Lid must be one the previous model.py makes (CFG["known"], listed by
+            build.py from a scratch build of that version), and the timeline may hold nothing else but the
+            board's link. Then deletes the three components, builds them again, and saves a new version; the
+            board's link stays. The version before stays in Fusion's version history.
 
 Frame: the enclosure's (origin front-left-bottom outer corner of version 15's 3 mm walls, x east, y north, z up),
 in mm. Fusion's own unit inside the API is the centimetre: every coordinate handed to it is divided by 10.
@@ -187,6 +193,94 @@ class Sk:
         self.dim(0, c.centerSketchPoint, x, f"{name}_x")
         self.dim(1, c.centerSketchPoint, y, f"{name}_y")
 
+    def hv(self, line, du, dv):
+        """Hold a line that runs along model u (dv == 0) or v (du == 0) level with that axis."""
+        on_sketch_x = self.map[self.AXES[self.plane][0 if dv == 0 else 1]][0] == 0
+        gc = self.s.geometricConstraints
+        (gc.addHorizontal if on_sketch_x else gc.addVertical)(line)
+
+    def filleted(self, name, pts, fillets):
+        """A closed polygon through the model points pts [(u, v) expressions] whose corners k in `fillets` are
+        rounded: fillets[k] = (radius, axis, centre[, other]), the round's centre held at `centre` along model axis
+        `axis` (0 u, 1 v), and at `other` along the other axis if given (where tangency alone leaves it free, as on
+        a line between two rounds), and its radius at `radius`; tangency places the rest. The other corners are held where pts say.
+        A line from a rounded corner that runs along u or v is held level with it."""
+        vals = [(self.val(a), self.val(b)) for a, b in pts]
+        ls = self.closed(vals)
+        n = len(pts)
+        for j in range(n):                      # line j runs from corner j to corner j + 1
+            (u0, v0), (u1, v1) = vals[j], vals[(j + 1) % n]
+            if (j in fillets or (j + 1) % n in fillets) and (abs(u1 - u0) < 1e-9 or abs(v1 - v0) < 1e-9):
+                self.hv(ls[j], u1 - u0, v1 - v0)
+        arcs = self.s.sketchCurves.sketchArcs
+        for k, (radius, axis, centre, *other) in sorted(fillets.items()):
+            before, after = ls[k - 1], ls[k]
+            def near(line, frac):
+                a, b = line.startSketchPoint.geometry, line.endSketchPoint.geometry
+                return P3(a.x + (b.x - a.x) * frac, a.y + (b.y - a.y) * frac, 0)
+            a = arcs.addFillet(before, near(before, 0.9), after, near(after, 0.1), self.val(radius) * CM)
+            g = a.centerSketchPoint.geometry
+            d = self.s.sketchDimensions.addRadialDimension(a, P3(g.x + 0.2, g.y + 0.2, 0))
+            self.param(d, fx(radius), f"{name}_r{k}")
+            self.dim(axis, a.centerSketchPoint, centre, f"{name}_c{k}")
+            if other:
+                self.dim(1 - axis, a.centerSketchPoint, other[0], f"{name}_d{k}")
+        for k, (a, b) in enumerate(pts):
+            if k not in fillets:
+                self.dim(0, ls[k].startSketchPoint, a, f"{name}_x{k}")
+                self.dim(1, ls[k].startSketchPoint, b, f"{name}_y{k}")
+
+    def sector(self, name, cx, cy, r_in, r_out, quadrant):
+        """A quarter of a ring about (cx, cy): radii r_in to r_out, from 90 x quadrant degrees to 90 more
+        (counted from model +u toward +v). Both arcs share the centre; the two ends run through it."""
+        CX, CY, RI, RO = (self.val(e) for e in (cx, cy, r_in, r_out))
+        a0 = 90 * quadrant
+        at = lambda r, deg: (CX + r * math.cos(math.radians(deg)), CY + r * math.sin(math.radians(deg)))   # noqa: E731
+        made = []
+        for r in (RI, RO):
+            pts = [self.pt(*at(r, a0 + k)) for k in (0, 45, 90)]
+            a = self.s.sketchCurves.sketchArcs.addByThreePoints(*pts)
+            first = a.startSketchPoint if a.startSketchPoint.geometry.distanceTo(pts[0]) < a.endSketchPoint.geometry.distanceTo(pts[0]) else a.endSketchPoint
+            last = a.endSketchPoint if first == a.startSketchPoint else a.startSketchPoint
+            made.append((a, first, last))
+        (ai, fi, li), (ao, fo, lo) = made
+        gc = self.s.geometricConstraints
+        gc.addCoincident(ao.centerSketchPoint, ai.centerSketchPoint)
+        lines = self.s.sketchCurves.sketchLines
+        for (p, q), deg in (((fi, fo), a0), ((li, lo), a0 + 90)):
+            line = lines.addByTwoPoints(p, q)
+            along_u = deg % 180 == 0
+            self.hv(line, 1 if along_u else 0, 0 if along_u else 1)
+            gc.addCoincident(ai.centerSketchPoint, line)
+        for k, (a, r) in enumerate(((ai, r_in), (ao, r_out))):
+            g = a.centerSketchPoint.geometry
+            d = self.s.sketchDimensions.addRadialDimension(a, P3(g.x + 0.2 * (k + 1), g.y + 0.2, 0))
+            self.param(d, fx(r), f"{name}_r{k}")
+        self.dim(0, ai.centerSketchPoint, cx, f"{name}_cx")
+        self.dim(1, ai.centerSketchPoint, cy, f"{name}_cy")
+
+    def corner_fill(self, name, x0, y0, r, su, sv):
+        """What fills a square inside corner at (x0, y0) to radius r: the corner's two sides run from it toward
+        su (+1 or -1 along model u) and sv (along v), and the arc between them is tangent to both."""
+        X0, Y0, R_ = (self.val(e) for e in (x0, y0, r))
+        cu, cv = X0 + su * R_, Y0 + sv * R_
+        c0, p1, p2 = self.pt(X0, Y0), self.pt(X0, Y0 + sv * R_), self.pt(X0 + su * R_, Y0)
+        lines = self.s.sketchCurves.sketchLines
+        l1 = lines.addByTwoPoints(c0, p1)                   # along v
+        l2 = lines.addByTwoPoints(l1.startSketchPoint, p2)  # along u
+        mid = self.pt(cu - su * R_ / math.sqrt(2), cv - sv * R_ / math.sqrt(2))
+        a = self.s.sketchCurves.sketchArcs.addByThreePoints(l1.endSketchPoint, mid, l2.endSketchPoint)
+        self.hv(l1, 0, 1)
+        self.hv(l2, 1, 0)
+        gc = self.s.geometricConstraints
+        gc.addTangent(a, l1)
+        gc.addTangent(a, l2)
+        g = a.centerSketchPoint.geometry
+        d = self.s.sketchDimensions.addRadialDimension(a, P3(g.x + 0.2, g.y + 0.2, 0))
+        self.param(d, fx(r), f"{name}_r")
+        self.dim(0, l1.startSketchPoint, x0, f"{name}_x")
+        self.dim(1, l1.startSketchPoint, y0, f"{name}_y")
+
 
 def direction(sketch, along):
     """Fusion's extent direction for the model vector `along`: its positive side is the sketch's normal."""
@@ -196,9 +290,10 @@ def direction(sketch, along):
     return POS if sum(a * b for a, b in zip(n, along)) > 0 else NEG
 
 
-def feature(body, kind, name, sketch, length=None, Type=None, Reversed=False):
+def feature(body, kind, name, sketch, length=None, Type=None, Reversed=False, ring=False):
     """FreeCAD's Pad (along the sketch's normal) or Pocket (against it); Reversed flips; Type THROUGH: through all.
-    `body` is a holder {"comp", "body"}: the first Pad makes the body."""
+    `body` is a holder {"comp", "body"}: the first Pad makes the body. ring: only the profiles with a hole in them
+    (a ring between two closed outlines), not the regions inside the inner outline."""
     sketch.s.isComputeDeferred = False
     assert sketch.s.isFullyConstrained, f"{sketch.name} is not fully constrained"
     nrm = Sk.NORMAL[sketch.plane]
@@ -206,7 +301,9 @@ def feature(body, kind, name, sketch, length=None, Type=None, Reversed=False):
     along = tuple(sign * c for c in nrm)
     profs = adsk.core.ObjectCollection.create()
     for pr in sketch.s.profiles:
-        profs.add(pr)
+        if not ring or pr.profileLoops.count > 1:
+            profs.add(pr)
+    assert profs.count, f"{name}: no profile to use"
     op = FEAT.CutFeatureOperation if kind == "Pocket" else (FEAT.JoinFeatureOperation if body["body"] else FEAT.NewBodyFeatureOperation)
     ext = body["comp"].features.extrudeFeatures
     inp = ext.createInput(profs, op)
@@ -241,6 +338,9 @@ YF = "(params.wall - params.front_wall_t)"        # the front wall's outer face,
 YNO = f"({YN} + params.north_wall_t)"             # the north panel's outer face, flush with the T1S connectors
 XS, NS, YS = f"({X} + {R} / 2)", f"(-{R} / 2)", f"({Y} + {R} / 2)"      # screw centre lines
 HX0, HX1 = "(params.hood_x0 + params.riser_t)", "(params.hood_x1 - params.riser_t)"       # inside the hood's side walls
+GL, GW = "params.groove_land", "params.groove_w"
+GI, GO = f"({W} - {GL})", f"({W} - {GL} - {GW})"                            # the groove's inner and outer edges
+GRI, GRO = f"(params.cavity_r + {GL})", f"(params.cavity_r + {GL} + {GW})"  # and their radii at the corners
 OUTPUTS = ("J904", "J905", "J906", "J907", "J908", "J909")
 T1S = ("J912", "J903")
 RECEPTACLES = ("J910", "J911", "J901", "J902")
@@ -268,16 +368,48 @@ def connector(body, p, refs, key, y_out, y_in, out_reversed):
     feature(body, "Pocket", "CutoutTabs", s, Type=THROUGH)
 
 
-def wedge(a, d, run):
-    return [(a, SEAT), (a, HI), (f"({a} {d} {run})", SEAT)]
-
-
 def strip(a, d, run):
     return [(a, SEAT), (f"({a} {d} {run})", SEAT), (f"({a} {d} {run})", "params.low_z"), (a, "params.front_z")]
 
 
-def groove(a, d, run):
-    return [(a, HI), (f"({a} {d} {run})", SEAT), (f"({a} {d} {run})", f"({SEAT} + params.groove_d)"), (a, f"({HI} + params.groove_d)")]
+def knee(a, sg, run, t):
+    """The wall top's section across a slope, with its two knees rounded (params.knee_r): the slope runs from
+    (a, HI) down to (a sg run, SEAT), sg "+" or "-" the way it descends along the sketch's u; the profile reaches
+    knee_m past each sharp corner and 1 mm below SEAT. Returns (points, fillets) for Sk.filleted."""
+    m, ng = "params.knee_m", "-" if sg == "+" else "+"
+    low = f"({a} {sg} {run})"
+    pts = [(f"({a} {ng} {m})", f"({SEAT} - 1 mm)"), (f"({a} {ng} {m})", HI), (a, HI), (low, SEAT),
+           (f"({low} {sg} {m})", SEAT), (f"({low} {sg} {m})", f"({SEAT} - 1 mm)")]
+    return pts, {2: ("params.knee_r", 0, f"({a} {ng} {t})"), 3: ("params.knee_r", 0, f"({low} {sg} {t})")}
+
+
+def groove_band(u0, u1, slopes):
+    """The groove along a straight run, in the run's own vertical plane: its bottom is the wall top (as knee())
+    lowered by groove_d across the surface, from u0 to u1; its top 1 mm above the highest seat, so the cut also
+    takes the air over the groove. slopes: (a, sg, run, t, k) for each slope along the run, in order, as knee();
+    k is groove_d * tan(half the slope angle). The bottom's rounds share the wall top's centres."""
+    gd, r = "params.groove_d", "params.knee_r"
+    top, hi, lo = f"({HI} + 1 mm)", f"({HI} - {gd})", f"({SEAT} - {gd})"
+    first_high = slopes[0][1] == "+"
+    pts, fillets = [(u0, top), (u0, hi if first_high else lo)], {}
+    for i, (a, sg, run, t, k) in enumerate(slopes):
+        ng = "-" if sg == "+" else "+"
+        low = f"({a} {sg} {run})"
+        high_corner = (f"({a} {ng} {k})" if sg == "+" else f"({a} + {k})", hi)
+        low_corner = (f"({low} - {k})" if sg == "+" else f"({low} + {k})", lo)
+        high = (len(pts), (f"({r} - {gd})", 0, f"({a} {ng} {t})"))
+        if sg == "-" and i + 1 < len(slopes):               # a level run between two rounds: hold its height too
+            high = (high[0], high[1] + (f"({HI} - {r})",))
+        lowf = (len(pts) + 1, (f"({r} + {gd})", 0, f"({low} {sg} {t})"))
+        if sg == "+":                                       # walking along u: high corner, then down to the low one
+            pts += [high_corner, low_corner]
+            fillets.update([high, lowf])
+        else:                                               # walking along u: low corner, then up to the high one
+            pts += [low_corner, high_corner]
+            fillets.update([(len(pts) - 2, lowf[1]), (len(pts) - 1, high[1])])
+    last_high = slopes[-1][1] == "-"
+    pts += [(u1, hi if last_high else lo), (u1, top)]
+    return pts, fillets
 
 
 RS, RH, HP = "params.slope_side_run", "params.slope_hood_run", "params.hip_run"
@@ -345,8 +477,12 @@ def create_tub(root, p):
     s.rect("block", NR, XR, YF, YN)
     feature(body, "Pad", "Block", s, f"{HI} - {FZ}")
     s = Sk(c, "LowTopSketch", HI, p)                        # north of the band the walls stop under the low lid
-    s.rect("low", f"{NR} - 1 mm", f"{XR} + 1 mm", A, f"{YN} + 1 mm")
+    s.rect("low", f"{NR} - 1 mm", f"{XR} + 1 mm", f"({A} - params.knee_m)", f"{YN} + 1 mm")
     feature(body, "Pocket", "LowTop", s, f"{HI} - {SEAT}")
+    for name, x0, length in (("SlopeWest", NR, f"{R} + {W}"), ("SlopeEast", f"({X} - {W})", f"{W} + {R}")):
+        s = Sk(c, f"{name}Sketch", x0, p, "YZ")           # the side wall slopes down north of the band, knees rounded
+        s.filleted("slope", *knee(A, "+", RS, "params.knee_t_side"))
+        feature(body, "Pad", name, s, length)
     s = Sk(c, "CavitySketch", HI, p)                        # version 15's inside, open to the north
     s.rect("cavity", W, f"({X} - {W})", W, f"{YN} + 1 mm")
     feature(body, "Pocket", "Cavity", s, f"{HI} - {W}")
@@ -354,14 +490,32 @@ def create_tub(root, p):
     holes(body, p, "LidThreadsHigh", HI, lid_screws("hi"), "params.tap_d", "params.thread")
     holes(body, p, "LidThreadsLow", SEAT, lid_screws("low"), "params.tap_d", "params.thread")
     holes(body, p, "PanelThreads", YN, panel_screws(), "params.tap_d", "params.thread", "XZ", Reversed=True)
-    for name, x0, length in (("SlopeWest", NR, f"{R} + {W}"), ("SlopeEast", f"({X} - {W})", f"{W} + {R}")):
-        s = Sk(c, f"{name}Sketch", x0, p, "YZ")           # the side wall slopes down north of the band
-        s.poly("slope", wedge(A, "+", RS))
-        feature(body, "Pad", name, s, length)
     # The cavity's two front corners (its other two are at the north panel); the board's corners are rounded for it.
     upright_radius(body, "CavityRadius", "params.cavity_r", 1e9,
                    [(p["wall"], p["wall"]), (p["outside_x"] - p["wall"], p["wall"])])
+    # The gasket groove: the front run and its two corners level under the band, each side wall's run in its own
+    # plane over the slope, and the north corners (shared with the north panel) level under the low lid.
+    s = Sk(c, "GrooveRingSketch", HI, p)
+    s.rrect("outer", GO, f"({X} - {GO})", GO, f"({YN} + {GL} + {GW})", GRO, GRO)
+    s.rrect("inner", GI, f"({X} - {GI})", GI, f"({YN} + {GL})", GRI, GRI)
+    feature(body, "Pocket", "GrooveRing", s, "params.groove_d", ring=True)
+    for name, x0, rev in (("West", GI, False), ("East", f"({X} - {GI})", True)):
+        s = Sk(c, f"GrooveSide{name}Sketch", x0, p, "YZ")
+        s.filleted("groove", *groove_band(f"({W} + params.cavity_r)", f"({YN} - params.cavity_r)",
+                                          [(A, "+", RS, "params.knee_t_side", "params.groove_k_side")]))
+        feature(body, "Pocket", f"GrooveSide{name}", s, "params.groove_w", Reversed=rev)
+    groove_corners(body, p)
     return body
+
+
+def groove_corners(body, p):
+    """The groove's two north corners, level under the low lid: quarter rings about the cavity's north corners,
+    which the north panel rounds (CornerFill). Cut from the tub and from the panel alike."""
+    s = Sk(body["comp"], "GrooveCornersSketch", SEAT, p)
+    cy = f"({YN} - params.cavity_r)"
+    s.sector("west", f"({W} + params.cavity_r)", cy, GRI, GRO, 1)
+    s.sector("east", f"({X} - {W} - params.cavity_r)", cy, GRI, GRO, 0)
+    feature(body, "Pocket", "GrooveCorners", s, "params.groove_d")
 
 
 # ---------------------------------------------------------------- the north panel
@@ -372,17 +526,31 @@ def create_panel(root, p):
     s.rect("plate", NR, XR, YN, YNO)
     feature(body, "Pad", "Plate", s, f"{SEAT} - {FZ}")
     s = Sk(c, "TallSketch", SEAT, p)                        # under the hood it stands to the hood's cap
-    s.rect("tall", "params.hood_x0", "params.hood_x1", YN, YNO)
+    s.rect("tall", "(params.hood_x0 + params.knee_m)", "(params.hood_x1 - params.knee_m)", YN, YNO)
     feature(body, "Pad", "Tall", s, f"{HIH} - {SEAT}")
+    s = Sk(c, "SlopeSketch", YN, p, "XZ")                   # the tall section slopes down either side of the hood
+    s.filleted("west", *knee("params.hood_x0", "-", RH, "params.knee_t_hood"))
+    s.filleted("east", *knee("params.hood_x1", "+", RH, "params.knee_t_hood"))
+    feature(body, "Pad", "Slopes", s, "params.north_wall_t", Reversed=True)
+    s = Sk(c, "CornerFillSketch", W, p)                     # rounds the cavity's north corners, as the tub's front ones
+    corner_fills(s)
+    feature(body, "Pad", "CornerFill", s, f"{SEAT} - {W}")
     connector(body, p, T1S, "atm13", YNO, YN, True)
     holes(body, p, "ScrewHoles", YN, panel_screws(), "params.clear_d", None, "XZ", Type=THROUGH)
     holes(body, p, "LidThreadsLow", SEAT, lid_screws("panel_low"), "params.tap_d", "params.thread")
     holes(body, p, "LidThreadsHigh", HIH, lid_screws("panel_hi"), "params.tap_d", "params.thread")
-    s = Sk(c, "SlopeSketch", YN, p, "XZ")                   # the tall section slopes down either side of the hood
-    s.poly("west", wedge("params.hood_x0", "-", RH))
-    s.poly("east", wedge("params.hood_x1", "+", RH))
-    feature(body, "Pad", "Slopes", s, "params.north_wall_t", Reversed=True)
+    s = Sk(c, "GrooveNorthSketch", f"({YN} + {GL})", p, "XZ")     # the groove along the panel, over both slopes
+    s.filleted("groove", *groove_band(f"({W} + params.cavity_r)", f"({X} - {W} - params.cavity_r)",
+                                      [("params.hood_x0", "-", RH, "params.knee_t_hood", "params.groove_k_hood"),
+                                       ("params.hood_x1", "+", RH, "params.knee_t_hood", "params.groove_k_hood")]))
+    feature(body, "Pocket", "GrooveNorth", s, "params.groove_w")
+    groove_corners(body, p)
     return body
+
+
+def corner_fills(s):
+    s.corner_fill("west", W, YN, "params.cavity_r", 1, -1)
+    s.corner_fill("east", f"({X} - {W})", YN, "params.cavity_r", -1, -1)
 
 
 # ---------------------------------------------------------------- the lid
@@ -430,21 +598,9 @@ def create_lid(root, p):
     s.rect("west", W, "(params.hood_x0 - 1 mm)", f"({YN} - {lt})", YN)
     s.rect("east", "(params.hood_x1 + 1 mm)", f"({X} - {W})", f"({YN} - {lt})", YN)
     feature(body, "Pad", "LipNorth", s, "params.lip_h", Reversed=True)
-
-    # Gasket groove over the middle of the 3 mm wall, on each level run of the joint.
-    g0, g1 = f"(({W} - params.groove_w) / 2)", f"(({W} + params.groove_w) / 2)"
-    for name, at, rects in (
-            ("GrooveLowSides", SEAT, [("west", g0, g1, "params.front_y1", f"({Y} - {g0})"),
-                                      ("east", f"({X} - {g1})", f"({X} - {g0})", "params.front_y1", f"({Y} - {g0})")]),
-            ("GrooveLowNorth", SEAT, [("west", g1, "params.hood_x0", f"({Y} - {g1})", f"({Y} - {g0})"),
-                                      ("east", "params.hood_x1", f"({X} - {g1})", f"({Y} - {g1})", f"({Y} - {g0})")]),
-            ("GrooveFront", HI, [("front", g0, f"({X} - {g0})", g0, g1)]),
-            ("GrooveBandSides", HI, [("west", g0, g1, g1, A), ("east", f"({X} - {g1})", f"({X} - {g0})", g1, A)]),
-            ("GrooveHood", HIH, [("hood", "params.hood_x0", "params.hood_x1", f"({Y} - {g1})", f"({Y} - {g0})")])):
-        s = Sk(c, f"{name}Sketch", at, p)
-        for r in rects:
-            s.rect(*r)
-        feature(body, "Pocket", name, s, "params.groove_d", Reversed=True)
+    s = Sk(c, "LipCornersSketch", SEAT, p)                 # the lip follows the cavity's rounded north corners
+    corner_fills(s)
+    feature(body, "Pocket", "LipCorners", s, "params.lip_h")
 
     s = Sk(c, "ReceptacleHoleSketch", "params.low_z", p)
     for ref in RECEPTACLES:
@@ -457,8 +613,8 @@ def create_lid(root, p):
     TOP, LOW, C = "params.front_z", "params.low_z", "params.edge_chamfer"
     hx0, hx1 = "params.hood_x0", "params.hood_x1"
     ys, yn = f"({YN} - {W} - {HP})", f"({YN} - {W})"            # the hood blocks' hips run from ys up to yn
-    sides = (("West", NR, NR, g0), ("East", f"({X} - 2 * {W} - {HP})", f"({X} - {W})", f"({X} - {g1})"))
-    for name, x_block, x_wall, x_groove in sides:
+    sides = (("West", NR, NR), ("East", f"({X} - 2 * {W} - {HP})", f"({X} - {W})"))
+    for name, x_block, x_wall in sides:
         s = Sk(c, f"SlopeBlock{name}Sketch", x_block, p, "YZ")
         s.poly("block", strip(A, "+", RS))
         feature(body, "Pad", f"SlopeBlock{name}", s, f"{R} + 2 * {W} + {HP}")
@@ -474,30 +630,22 @@ def create_lid(root, p):
         s = Sk(c, f"HipHood{name}Sketch", x, p, "YZ")
         s.poly("hip", [(ys, LOW), (ys, f"({TOP} + 1 mm)"), (yn, f"({TOP} + 1 mm)"), (yn, TOP)])
         feature(body, "Pocket", f"HipHood{name}", s, RH, Reversed=True)
-    for name, x_block, x_wall, x_groove in sides:               # the side walls' slopes, and their high seat under the riser
+    # The seat over each slope and its rounded knees: where a knee's round runs in under the band's or the hood's
+    # hollow, the lid is first filled down to the seat there (KneeFill), then everything below the wall top goes.
+    s = Sk(c, "KneeFillSketch", SEAT, p)
+    s.rect("west", NR, W, f"({A} - params.knee_m)", BY)
+    s.rect("east", f"({X} - {W})", XR, f"({A} - params.knee_m)", BY)
+    s.rect("hood_west", HX0, f"({hx0} + params.knee_m)", YN, YNO)
+    s.rect("hood_east", f"({hx1} - params.knee_m)", HX1, YN, YNO)
+    feature(body, "Pad", "KneeFill", s, f"{HI} - {SEAT}")
+    for name, x_block, x_wall in sides:                      # the side walls' slopes, and their high seat under the riser
         s = Sk(c, f"SlopeSeat{name}Sketch", x_wall, p, "YZ")
-        s.poly("seat", wedge(A, "+", RS))
+        s.filleted("seat", *knee(A, "+", RS, "params.knee_t_side"))
         feature(body, "Pocket", f"SlopeSeat{name}", s, f"{W} + {R}", Reversed=True)
-    s = Sk(c, "BandSeatSketch", HI, p)
-    s.rect("west", f"{NR} - 1 mm", W, BY, A)
-    s.rect("east", f"({X} - {W})", f"{XR} + 1 mm", BY, A)
-    feature(body, "Pocket", "BandSeat", s, f"{HI} - {SEAT}")
     s = Sk(c, "SlopeSeatHoodSketch", YN, p, "XZ")            # the north panel's slopes, and its tall section's ends
-    s.poly("west", wedge(hx0, "-", RH))
-    s.poly("east", wedge(hx1, "+", RH))
+    s.filleted("west", *knee(hx0, "-", RH, "params.knee_t_hood"))
+    s.filleted("east", *knee(hx1, "+", RH, "params.knee_t_hood"))
     feature(body, "Pocket", "SlopeSeatHood", s, "params.north_wall_t")
-    s = Sk(c, "HoodSeatSketch", HIH, p)
-    s.rect("west", hx0, HX0, YN, f"{YNO} + 1 mm")
-    s.rect("east", HX1, hx1, YN, f"{YNO} + 1 mm")
-    feature(body, "Pocket", "HoodSeat", s, f"{HIH} - {SEAT}")
-    for name, x_block, x_wall, x_groove in sides:
-        s = Sk(c, f"SlopeGroove{name}Sketch", x_groove, p, "YZ")
-        s.poly("groove", groove(A, "+", RS))
-        feature(body, "Pocket", f"SlopeGroove{name}", s, "params.groove_w", Reversed=True)
-    s = Sk(c, "SlopeGrooveHoodSketch", f"({Y} - {g1})", p, "XZ")
-    s.poly("west", groove(hx0, "-", RH))
-    s.poly("east", groove(hx1, "+", RH))
-    feature(body, "Pocket", "SlopeGrooveHood", s, "params.groove_w")
     s = Sk(c, "ChamferBandSketch", f"(2 * {W})", p, "YZ")    # top edges: the band's north edge, the hood's south and sides
     s.poly("edge", [(f"({A} - {C})", TOP), (A, TOP), (A, f"({TOP} - {C})")])
     feature(body, "Pocket", "ChamferBand", s, f"{X} - 4 * {W}", Reversed=True)
@@ -583,6 +731,20 @@ def export(design, doc):
         print(f"f3d version {version}")
 
 
+def wait_for_version(doc, before, timeout=120):
+    """The version a save made. Fusion uploads in the background and keeps reporting the old version number for
+    a while after save() returns (2707.1.23), so wait for it to move on, or a stale number would skip the .f3d."""
+    import time
+    t = time.time()
+    while time.time() - t < timeout:
+        adsk.doEvents()
+        f = doc.dataFile
+        if f and f.versionNumber > before:
+            return f.versionNumber
+        time.sleep(0.5)
+    raise RuntimeError(f"the save did not show up as a new version within {timeout} s (still {before})")
+
+
 def folder_of(app):
     """The Fusion folder that holds the design (CFG project, then CFG folder under its root)."""
     projects = [q for q in app.data.dataProjects if q.name == CFG["project"]]
@@ -617,6 +779,30 @@ def build_new(app):
     return doc, design
 
 
+def listing(design):
+    """Each component's features and sketches, and the timeline's names."""
+    root, out = design.rootComponent, {}
+    for name in BODIES:
+        occ = root.occurrences.itemByName(f"{name}:1")
+        c = occ.component if occ else None
+        out[name] = {"features": [c.features.item(k).name for k in range(c.features.count)] if c else [],
+                     "sketches": [c.sketches.item(k).name for k in range(c.sketches.count)] if c else []}
+    tl = design.timeline
+    out["timeline"] = [tl.item(i).name for i in range(tl.count)]
+    return out
+
+
+def made_by_hand(design):
+    """What in the design the previous model.py does not make (CFG["known"]), nor the board's link."""
+    have, known, out = listing(design), CFG["known"], []
+    for name in BODIES:
+        for part in ("features", "sketches"):
+            out += [f"{name}: {part[:-1]} {n}" for n in have[name][part] if n not in known[name][part]]
+    board = {f"Component Insert {CFG['board']}:1", "Pin1"}
+    out += [f"timeline: {n}" for n in have["timeline"] if n not in known["timeline"] and n not in board]
+    return out
+
+
 def run(_context: str):
     app = adsk.core.Application.get()
     mode, save = CFG["mode"], None
@@ -632,6 +818,28 @@ def run(_context: str):
     elif mode == "scratch":                            # a what-if or a test: a new design, never saved
         doc, design = build_new(app)
         print(f"built a scratch design ({doc.name}), not saved")
+        if CFG.get("list"):
+            print("LISTING" + json.dumps(listing(design)))
+    elif mode == "rebuild":                            # the user's word, for a change beyond parameters
+        doc = find_document(app)
+        if doc.isModified:
+            raise RuntimeError(f"{CFG['document']} has unsaved changes in Fusion: save or discard them first")
+        design = adsk.fusion.Design.cast(doc.products.itemByProductType("DesignProductType"))
+        hand = made_by_hand(design)
+        if hand:
+            raise RuntimeError("the design holds work the scripts did not make, so it is not rebuilt: " + "; ".join(hand))
+        root = design.rootComponent
+        for name in BODIES:
+            root.occurrences.itemByName(f"{name}:1").deleteMe()
+        changed, added, stale = write_params(design, DATA)
+        for line in changed + added:
+            print("parameter", line)
+        for name in stale:
+            print("PROBLEM the design has a parameter the scripts no longer give:", name)
+        for make in BODIES.values():
+            make(root, DATA["params"])
+        save = lambda: doc.save(CFG["message"][:900])   # noqa: E731
+        print("rebuilt Tub, NorthPanel and Lid")
     else:                                              # update
         doc = find_document(app)
         if doc.isModified:
@@ -657,8 +865,10 @@ def run(_context: str):
         raise RuntimeError("the model did not build cleanly: " + "; ".join(bad))
     report(design)
     if save:
+        before = doc.dataFile.versionNumber if doc.isSaved and doc.dataFile else 0
         save()
-        print(f"saved {CFG['project']}/{CFG['folder']}/{CFG['document']}, version {doc.dataFile.versionNumber}")
+        version = wait_for_version(doc, before)
+        print(f"saved {CFG['project']}/{CFG['folder']}/{CFG['document']}, version {version}")
     export(design, doc)
     if CFG.get("close"):
         doc.close(False)
