@@ -2,7 +2,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* The current case as modelled in FreeCAD (mechanical/node60-enclosure.FCStd), shown from meshes that
+/* The current case as modelled in Fusion (mechanical/node60-enclosure.f3d), shown from meshes that
    mechanical/export_web.py writes to docs/public/models/. Unlike node60-enclosure.html this fragment is not
    self-contained: it fetches ../models/node60-case.json and .bin, so it works on the site, not as an artifact. */
 :root {
@@ -91,7 +91,7 @@ a { color: var(--accent); }
       <h1>Node60 case, current CAD model</h1>
       <p class="sub" id="summary"></p>
     </div>
-    <div class="note"><b>Work in progress, not ready to make.</b> This is the FreeCAD model as it stands. It is the case decided in DEC-032, round the board and placement of enclosure version 15 (DEC-025). The <a href="node60-enclosure.html">enclosure options mockup</a> and the drawings on the enclosure pages show version 15's placement with the 3 mm walls it assumed, 237.7 × 117 mm outside; this case keeps that inside and adds material outside it.</div>
+    <div class="note"><b>Work in progress, not ready to make.</b> This is the Fusion model as it stands. It is the case decided in DEC-032, round the board and placement of enclosure version 15 (DEC-025). The <a href="node60-enclosure.html">enclosure options mockup</a> and the drawings on the enclosure pages show version 15's placement with the 3 mm walls it assumed, 237.7 × 117 mm outside; this case keeps that inside and adds material outside it.</div>
     <div>
       <h2>Plug directions</h2>
       <div class="plugs" id="plugs"></div>
@@ -171,7 +171,7 @@ a { color: var(--accent); }
     'Lid: lowered onto the walls and the panel; its lip locates it, then the screws go in.',
   ].map(t => `<li>${t}</li>`).join('');
   document.getElementById('source').textContent =
-    'Case shown from the FreeCAD model\'s own export. The wall connectors are the makers\' models, coarsened; the small parts on the board are blocks; parts fitted only on bench prototypes are left out. The lid receptacles, plugs and cables are envelopes from Amphenol\'s catalog and drawing, as in the enclosure options mockup; the cable is an assumed 11 mm.';
+    'Case shown from the Fusion model\'s own export. The wall connectors are the makers\' models, coarsened; the small parts on the board are blocks; parts fitted only on bench prototypes are left out. The lid receptacles, plugs and cables are envelopes from Amphenol\'s catalog and drawing, as in the enclosure options mockup; the cable is an assumed 11 mm.';
 
   // Scene
   const renderer = new THREE.WebGLRenderer({ antialias: true });

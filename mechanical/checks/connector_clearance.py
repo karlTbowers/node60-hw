@@ -29,7 +29,7 @@ RISER = params_py.JOINT["riser_t"]             # the band's and the hood's uprig
 board = Part.read(str(BUILD / "joint" / "board.step"))
 pcb = max(board.Solids, key=lambda s: s.BoundBox.XLength * s.BoundBox.YLength).BoundBox
 shift = V(B["x0"] - pcb.XMin, B["y0"] - pcb.YMin, B["z0"] - pcb.ZMin)
-pieces = {n: Part.read(str(BUILD / f"{n}-freecad.step")) for n in ("lid", "tub", "northpanel")}
+pieces = {n: Part.read(str(BUILD / f"{n}.step")) for n in ("lid", "tub", "northpanel")}
 inside = {"x0": W, "x1": S["outside"]["x"] - W}
 print("room round each connector's body, mm (inside faces of the raised band or hood; negative = overlap)")
 for c in S["cutouts"]:

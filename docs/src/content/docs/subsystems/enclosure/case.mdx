@@ -1,6 +1,6 @@
 ---
 title: The case, dimensioned
-description: Dimensioned drawings of the Node60 case, drawn from the FreeCAD model.
+description: Dimensioned drawings of the Node60 case, drawn from the Fusion model.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -11,7 +11,7 @@ import d from '../../../../drawings/case/case-dimensions.json';
 export const f = (v) => Number(v.toFixed(2));
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-The case round enclosure version 15's board (<Ref id="DEC-032" />): tub, lid and removable north panel, **{d.outside.map(f).join(' × ')} mm outside**. Every line and dimension below is drawn and measured on the FreeCAD model (`mechanical/node60-enclosure.FCStd`), so the drawings and the model cannot disagree; they were last drawn on {d.exported}. **[Open the case in 3D](../../../mockups/node60-case.html).**
+The case round enclosure version 15's board (<Ref id="DEC-032" />): tub, lid and removable north panel, **{d.outside.map(f).join(' × ')} mm outside**. Every line and dimension below is drawn and measured on the Fusion model's own STEP exports (the design is kept as `mechanical/node60-enclosure.f3d`), so the drawings and the model cannot disagree; they were last drawn on {d.exported}. **[Open the case in 3D](../../../mockups/node60-case.html).**
 
 Dimensions are millimetres from the case's outside front-left-bottom corner, as seen from outside on each face. Third-angle views.
 

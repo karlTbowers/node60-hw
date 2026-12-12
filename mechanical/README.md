@@ -1,65 +1,127 @@
 # Node60 enclosure: mechanical CAD
 
-The enclosure is modelled in **FreeCAD** (user, 2026-12-09), in `node60-enclosure.FCStd`. Every
-dimension that depends on the board comes from the placement scripts, never typed in.
+The enclosure is modelled in **Autodesk Fusion** (user, 2026-12-11: "Replace FreeCAD"; FreeCAD from 2026-12-09
+to 2026-12-11), as the design `node60-enclosure` in the Fusion project "Default Project", folder `Node60`, with a
+copy in this repo as `node60-enclosure.f3d`. Every dimension that depends on the board comes from the placement
+scripts, never typed in.
 
-Status (2026-12-09): **tub, north panel and lid are modelled, with the joint the user chose** (walls
+Status (2026-12-11): **tub, north panel and lid are modelled, with the joint the user chose** (walls
 8 mm thicker outward, the front and north walls flush with their connectors' ends, floor 8 mm, a
 locating lip, M4 screws, sloped shoulders where the lid's seat changes level; outside
-253.7 × 138.7 × 49.7 mm, 684 cm³ of aluminium, about 1.8 kg).
+253.7 × 138.7 × 49.7 mm, 691 cm³ of aluminium, about 1.9 kg).
 Nothing here is ready to print or machine: see "What is not designed yet".
+
+**Moved from FreeCAD to Fusion on 2026-12-11.** `fusion/model.py` is a port of the FreeCAD script, feature for
+feature under the same names; the Fusion bodies match the reference solids with no unshared volume (as the
+FreeCAD bodies did), and the drawings and the site's 3D page were drawn again from Fusion's exports with the same
+measurements. The FreeCAD file and script are in git history (last at `c84894f`: `mechanical/node60-enclosure.FCStd`,
+`mechanical/freecad/model.py`). FreeCAD stays installed as a headless geometry kernel: the reference check, the
+drawings (TechDraw), the web meshes and the fit checks read Fusion's STEP files with it. The drawings stay
+with `drawing.py`, which measures and dimensions the exported bodies by script; they were not redrawn in
+Fusion's own drawing workspace.
 
 ## How it fits together
 
 ```
 scripts/place_connectors.py, scripts/enclosure_geometry.py     the source of every position (unchanged)
         |
-mechanical/params.py            -> build/params.json           71 named lengths, enclosure frame, mm; the
+mechanical/params.py            -> build/params.json           84 named lengths, enclosure frame, mm; the
         |                                                      joint's own numbers are its JOINT table
-mechanical/freecad/model.py     -> node60-enclosure.FCStd      writes the `params` sheet, nothing else
-        |                       -> build/{tub,northpanel,lid}-freecad.step
-        |                       checks each body against the same piece built from boxes and cylinders
-        |                       (joint-study/joint.py and seal.py); no unshared volume is allowed
+mechanical/build.py             -> the Fusion design           writes its user parameters, nothing else, through
+        |   (fusion/model.py, sent by fusion/bridge.py         Fusion's local MCP server; saves a new version
+        |    to Fusion's MCP server)                           only when a value changed
+        |                       -> build/{tub,northpanel,lid}.step
+        |                       -> node60-enclosure.f3d (+ .f3d.json: the design's version it holds; committed)
+mechanical/build.py --board     -> node60-board (Fusion)       the production board (board_step.py's STEP, every
+        |   (fusion/board.py)                                  part's model, no J402) as its own direct design,
+        |                                                      moved into the enclosure frame; linked into
+        |                                                      node60-enclosure at its latest version, grounded;
+        |                                                      then every board body against the case
+mechanical/checks/against_reference.py (freecadcmd)            each body against the same piece built from boxes,
+        |                                                      cylinders and prisms (joint-study/joint.py and
+        |                                                      seal.py); no unshared volume is allowed
 mechanical/board_step.py        -> build/joint/board.step      the board with its part models, as a production
         |                                                      board: without scripts/bench_only_parts.txt (J402)
 mechanical/joint-study/check_fit.py                            the pieces against the board and every part's
                                                                3D model, in place and on the way in
 mechanical/drawing.py           -> docs/src/drawings/case/     dimensioned views and sections of the case, drawn and
-                                                               measured on the exported bodies; committed (no FreeCAD in the docs build)
+                                                               measured on the exported bodies; committed (the docs
+                                                               build has neither Fusion nor FreeCAD)
 mechanical/export_web.py        -> docs/public/models/         meshes and facts for the site's 3D page of the
                                                                current case (docs/src/mockups/node60-case.html);
-                                                               committed, since the docs build has no FreeCAD
+                                                               committed, for the same reason
 ```
 
 ```bash
+python3 mechanical/build.py --board          # after a board change: the board design, the link, the fit check
 python3 mechanical/build.py                  # after a placement change: parameters, model, STEP, check
 python3 mechanical/tests/test_hand_edit.py   # do hand-made features survive a parameter change?
-python3 mechanical/build.py rim=10 --fcstd build/x.FCStd --step build/x-lid-freecad.step   # a what-if on a copy
+python3 mechanical/build.py --scratch rim=10 --step-dir mechanical/build/x   # a what-if in a new, unsaved design
 ```
+
+Fusion must be running, signed in, with its MCP server on: **Preferences > General > API > Fusion MCP Server**
+(port 27182). `fusion/bridge.py` speaks that server's protocol directly (`python3 mechanical/fusion/bridge.py
+script.py` runs any Fusion script), so the build needs no Claude connector. A build takes about 5 s when the
+design exists and about 45 s for a new one (`--create`, `--scratch`, the hand-edit test).
 
 `build/` is generated and not in git. The frame is version 15's: origin at the front-left-bottom
 outer corner of the 3 mm walls, x east, y north, z up. The joint's added material lies outside it,
-at negative x and y and below z 0 (the flat bottom is at z -5).
+at negative x and y and below z 0 (the flat bottom is at z -5). In Fusion the design keeps those coordinates;
+Fusion's view may show y up (its default), which does not change the geometry.
 
-## Rules for the FreeCAD file
+## The board in the assembly (2026-12-11)
 
-- **The file is yours to edit in FreeCAD.** Scripts only write the cells of the `params` sheet and
-  recompute. `model.py` builds the file once (`build.py --create`) and refuses to overwrite it.
-  It was rebuilt four times on 2026-12-09, each on the user's word for that change (the three
-  bodies, the pocket removal, the flush walls, the sloped shoulders) and each time with no hand-made feature in it; the
-  earlier files are in `build/`. Before any further rebuild, look for hand-made features first.
-- **Take dimensions from the `params` sheet** (`params.lid_t`, `params.J901_x`, ...), so they follow
-  the board. A number typed into a sketch stays where it is when a connector moves.
-- **Leave the document's `UseHasher` property off.** With it on (FreeCAD's default), FreeCAD 1.1.4
-  lost a fillet's edge as soon as the sketch under it changed size; with it off the fillet followed.
-  Tested by script only, on this lid and on a single padded box; not tried by hand in the GUI.
-  `model.py` creates the file with it off and `build.py` fails if it is on.
-- A new parameter is added in `params.py`; the next build adds its row to the sheet.
-- Close the file in FreeCAD before running `build.py`, or FreeCAD will overwrite the update on save.
+The enclosure design holds the board as an external reference, `node60-board:1`, grounded at the origin (user,
+2026-12-11: "bring into the Fusion assembly the PCB with all of the connectors on it"; "make sure the new mounting
+holes are in it"). `node60-board` is its own design in the same folder: a direct design (no timeline; the board
+has no parameters of its own) holding one component, PCBA, which is kicad-cli's STEP of the production board
+(354 references, every part's model, the busbars BB901/BB902, J402 left out as bench-only) moved by a plain
+translation into the enclosure frame: the PCB body's lowest corner to the board corner from
+`enclosure_geometry.spec()`, as `joint-study/check_fit.py` and `export_web.py` place it (-36.150, 143.500,
+9.175 mm on 2026-12-11). The SurLok receptacles, plugs and cables are not board parts and are not in it.
+
+- **After any board change** (placement, a part, its model): `python3 mechanical/build.py --board`, then
+  `python3 mechanical/build.py` so `node60-enclosure.f3d` follows. `--board` writes the STEP again, deletes and
+  re-imports PCBA in `node60-board` (a new version), moves the enclosure's reference to it, and runs the fit check.
+  Don't edit `node60-board` by hand: the next `--board` replaces its content. Features in the enclosure design may
+  reference the board's geometry, but a re-import gives Fusion new bodies, so such references may need picking
+  again.
+- **The mounting holes are in it:** the PCB body has both 3.2 mm holes, MH901 at (220.35, 105.5) and MH902 at
+  (14.85, 36.5) in the enclosure frame ((256.5, 38.0) and (51.0, 107.0) on the board), printed by every `--board`
+  run. The posts and screw holes for them in the case floor are still not designed.
+- **Fit check (`fusion/board.py`, mode fit; read-only):** each of the 395 board bodies against the tub, north panel
+  and lid with Fusion's own booleans. On 2026-12-11 the only overlaps were the eight wall connectors' seals, as
+  `check_fit.py` found before: each AT13 154.9 mm³, 0.99 mm into the front wall's inside face (y 2.01 to 3.00), each
+  ATM13 179.3 mm³, 1.15 mm into the north panel's (y 114.00 to 115.15): Amphenol's models show the seal
+  uncompressed. Anything else it prints is a collision.
+- `node60-enclosure.f3d` holds the case's bodies; the board appears to stay a link to `node60-board` in it, not a
+  copy. In git the board's source is the KiCad board itself: `--board` rebuilds the design from it.
+
+## Rules for the Fusion design
+
+- **The design is yours to edit in Fusion.** Scripts only write its user parameters (`Modify > Change
+  Parameters`, comment "mechanical/params.py") and let it recompute. `build.py --create` builds it once and
+  refuses when a design of that name is in the folder.
+- **A build refuses to run while the design has unsaved changes**: save or discard them in Fusion first, so a
+  build's new version holds only the parameter change. An update that changes no value neither recomputes nor
+  saves.
+- **Take dimensions from the user parameters** (`lid_t`, `J901_x`, ...), so they follow the board. A number
+  typed into a sketch stays where it is when a connector moves. The scripted sketches' dimensions are named
+  `<sketch>_<point>` (for example `BlockSketch_block_x0`) and their expressions use only user parameters.
+- A new parameter is added in `params.py`; the next build adds it to the design.
+- After saving a hand edit in Fusion, run `build.py` so `node60-enclosure.f3d` follows (it is written again only
+  when the design's version has moved on: Fusion writes a different archive on every export, even of an
+  unchanged design) and commit it.
+- How the port places sketches, which a hand edit can ignore: Fusion's sketch on its XZ plane runs z downward and
+  its YZ sketch has model y across and z down, so every point and dimension goes through the sketch's transform;
+  a sketch dimension is a distance, so a coordinate below zero has the expression `-(e)` (a change that moves it
+  across zero makes the dimension negative and Fusion fails loudly); Fusion 2707 refuses a dimension to a point
+  that lines up, as drawn, with another dimensioned point, so the script draws each point a few micrometres off
+  and the dimension's expression puts it back; a through-all cut takes its direction from its extent.
 
 ## What is modelled, and what is not designed yet
 
-Three Part Design bodies, every dimension an expression on the `params` sheet:
+Three components (Tub, NorthPanel, Lid), one body each, every dimension an expression on the user parameters:
 
 - **Tub:** 8 mm floor, side walls 11 mm (version 15's 3 mm plus 8 outward), tall under the band;
   the front wall 14.8 mm, flush with the output connectors' ends; each output connector's panel
@@ -170,7 +232,7 @@ battery plug pointing north, so a wider hood and a thinner riser both have a cos
 ## SolidCraft trial (2026-12-09)
 
 `trial-solidcraft/` holds the same lid built in SolidCraft 0.59.0 through its command line, as a
-trial the user asked for. See its README. FreeCAD stays the tool.
+trial the user asked for. See its README. FreeCAD stayed the tool then; since 2026-12-11 the model is in Fusion.
 
 ## Joint study: how the lid and north panel screw to the tub (2026-12-09)
 

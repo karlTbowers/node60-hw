@@ -1,35 +1,105 @@
 #!/usr/bin/env python3
 """Bring the enclosure model up to date with the placement scripts and export it.
 
-    python3 mechanical/build.py                 # parameters -> FreeCAD file -> check -> STEP
-    python3 mechanical/build.py --create        # first time only: make the FreeCAD file
-    python3 mechanical/build.py --fcstd F --step S [name=value ...]   # a what-if on a copy
+The model is an Autodesk Fusion design (user, 2026-12-11: Fusion replaces FreeCAD). Fusion must be running with
+its MCP server on (Preferences > General > API > Fusion MCP Server); mechanical/fusion/bridge.py sends it
+mechanical/fusion/model.py.
 
-The FreeCAD file is edited by hand and by script; this only ever writes its `params` sheet.
+    python3 mechanical/build.py                  # parameters -> the Fusion design -> STEP, .f3d -> check
+    python3 mechanical/build.py --create         # first time only: build and save the design
+    python3 mechanical/build.py --scratch [--step-dir D] [name=value ...]   # a what-if in a new, unsaved design
+    python3 mechanical/build.py --board          # the board: STEP from KiCad -> node60-board -> linked -> fit check
+
+The design is edited by hand and by script; this only ever writes its user parameters. Exports go to
+build/{tub,northpanel,lid}.step (or --step-dir) and, for the design itself, node60-enclosure.f3d with
+node60-enclosure.f3d.json (the design's version it holds), both committed; the archive is written again only
+when the version in Fusion has moved on, since Fusion never writes the same archive twice. Each body is then checked against its reference solid (checks/against_reference.py, run with
+freecadcmd: FreeCAD is still the geometry kernel for the checks and the drawings, not the model).
 """
+import json
 import os
 import subprocess
 import sys
 from pathlib import Path
 
 MECH = Path(__file__).resolve().parent
+sys.path.insert(0, str(MECH / "fusion"))
+import bridge  # noqa: E402
+
 FREECADCMD = "/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd"
+PROJECT, FOLDER, DOCUMENT = "Default Project", "Node60", "node60-enclosure"     # where the design lives in Fusion
+BOARD = "node60-board"                            # the production board's design, linked into DOCUMENT
+F3D = MECH / "node60-enclosure.f3d"
+F3D_VERSION = MECH / "node60-enclosure.f3d.json"      # which version of the design F3D holds
+BODIES = ("Tub", "NorthPanel", "Lid")
+
+
+def fusion_source(data, cfg):
+    src = (MECH / "fusion" / "model.py").read_text()
+    return src.replace("__DATA__", repr(data), 1).replace("__CFG__", repr(cfg), 1)
+
+
+def check(step_dir):
+    r = subprocess.run([FREECADCMD, str(MECH / "checks" / "against_reference.py")], capture_output=True, text=True,
+                       env=dict(os.environ, NODE60_STEP_DIR=str(step_dir)))
+    keep = ("tub:", "northpanel:", "lid:", "  extra", "  missing", "reference:")
+    print("\n".join(line for line in r.stdout.splitlines() if line.startswith(keep)), flush=True)
+    return "reference: ok" in r.stdout
+
+
+def board():
+    """The board after a placement change: KiCad's STEP (board_step.py), a new version of the board design, the
+    enclosure's link moved to it, then every board body against the case."""
+    sys.path.insert(0, str(MECH.parent / "scripts"))
+    import enclosure_geometry as geo
+    subprocess.run([sys.executable, MECH / "board_step.py"], check=True)
+    b = geo.spec(geo.CURRENT)["board"]
+    src = (MECH / "fusion" / "board.py").read_text()
+    out = []
+    for mode in ("board", "link", "fit"):
+        cfg = {"mode": mode, "project": PROJECT, "folder": FOLDER, "board": BOARD, "document": DOCUMENT,
+               "step": str(MECH / "build" / "joint" / "board.step"), "corner": (b["x0"], b["y0"], b["z0"])}
+        try:
+            text = bridge.run(src.replace("__CFG__", repr(cfg), 1), read_only=mode == "fit")
+        except bridge.FusionError as e:
+            print(e)
+            sys.exit(f"Fusion run failed ({mode})")
+        print(text, flush=True)
+        out.append(text)
+    print("then run build.py, so node60-enclosure.f3d follows the enclosure's new version")
 
 
 def main(argv):
-    env = dict(os.environ, NODE60_MECH=str(MECH), NODE60_DO="create" if "--create" in argv else "update")
-    for flag, var in (("--fcstd", "NODE60_FCSTD"), ("--step", "NODE60_STEP")):
-        if flag in argv:
-            env[var] = str(Path(argv[argv.index(flag) + 1]).resolve())
+    if "--board" in argv:
+        return board()
+    mode = "create" if "--create" in argv else "scratch" if "--scratch" in argv else "update"
     sets = [a for a in argv if "=" in a]
+    if sets and mode != "scratch":
+        sys.exit("name=value overrides are for --scratch: the design itself takes only the placement scripts' values")
+    step_dir = Path(argv[argv.index("--step-dir") + 1]).resolve() if "--step-dir" in argv else MECH / "build"
+    step_dir.mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, MECH / "params.py", *sets], check=True)
-    r = subprocess.run([FREECADCMD, str(MECH / "freecad" / "model.py")], env=env, capture_output=True, text=True)
-    keep = ("tub:", "northpanel:", "lid:", "saved", "changed", "new parameter", "PROBLEM", "parameters unchanged", "reference check")   # FreeCAD's own chatter is dropped
-    print("\n".join(line for line in r.stdout.splitlines() if line.startswith(keep)), flush=True)
-    # freecadcmd exits 0 even when the script raised, so success is the script's own last line.
-    if r.returncode or "PROBLEM" in r.stdout or "\nsaved " not in r.stdout:
-        print((r.stdout + r.stderr).strip()[-3000:])
-        sys.exit("FreeCAD run failed")
+    data = json.loads((MECH / "build" / "params.json").read_text())
+    cfg = {"mode": mode, "project": PROJECT, "folder": FOLDER, "document": DOCUMENT,
+           "step": {n: str(step_dir / f"{n.lower()}.step") for n in BODIES},
+           "f3d": None if mode == "scratch" else str(F3D), "close": mode == "scratch",
+           "f3d_version": json.loads(F3D_VERSION.read_text())["version"] if F3D_VERSION.exists() and F3D.exists() else None}
+    try:
+        out = bridge.run(fusion_source(data, cfg))
+    except bridge.FusionError as e:
+        print(e)
+        sys.exit("Fusion run failed")
+    print(out, flush=True)
+    version = next((int(ln.split()[-1]) for ln in out.splitlines() if ln.startswith("f3d version ")), None)
+    if version is not None and version != cfg["f3d_version"]:
+        F3D_VERSION.write_text(json.dumps({"fusion": f"{PROJECT}/{FOLDER}/{DOCUMENT}", "version": version}, indent=1) + "\n")
+    if data["overrides"]:
+        print("reference check skipped: parameters are overridden")
+    elif not check(step_dir):
+        sys.exit("the model differs from its reference solids")
+    if sets:
+        subprocess.run([sys.executable, MECH / "params.py"], check=True, capture_output=True)   # the real parameters back
+
 
 if __name__ == "__main__":
     main(sys.argv[1:])
