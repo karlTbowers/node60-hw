@@ -19,5 +19,6 @@
   (lib (name "DropOut_Relay_SMD")(type "KiCad")(uri "${KIPRJMOD}/lib/dropout-kicad-library/footprints/DropOut_Relay_SMD.pretty")(options "")(descr "DropOut library"))
   (lib (name "DropOut_Busbar")(type "KiCad")(uri "${KIPRJMOD}/lib/dropout-kicad-library/footprints/DropOut_Busbar.pretty")(options "")(descr "DropOut library"))
   (lib (name "DropOut_Fiducial")(type "KiCad")(uri "${KIPRJMOD}/lib/dropout-kicad-library/footprints/DropOut_Fiducial.pretty")(options "")(descr "DropOut library"))
+  (lib (name "DropOut_MountingHole")(type "KiCad")(uri "${KIPRJMOD}/lib/dropout-kicad-library/footprints/DropOut_MountingHole.pretty")(options "")(descr "DropOut library"))
   (lib (name "DropOut_LED_SMD")(type "KiCad")(uri "${KIPRJMOD}/lib/dropout-kicad-library/footprints/DropOut_LED_SMD.pretty")(options "")(descr "DropOut library"))
 )
