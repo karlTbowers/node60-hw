@@ -8,6 +8,7 @@ mechanical/fusion/model.py.
     python3 mechanical/build.py                  # parameters -> the Fusion design -> STEP, .f3d -> check
     python3 mechanical/build.py --create         # first time only: build and save the design
     python3 mechanical/build.py --scratch [--step-dir D] [name=value ...]   # a what-if in a new, unsaved design
+    python3 mechanical/build.py --board          # the board: STEP from KiCad -> node60-board -> linked -> fit check
 
 The design is edited by hand and by script; this only ever writes its user parameters. Exports go to
 build/{tub,northpanel,lid}.step (or --step-dir) and, for the design itself, node60-enclosure.f3d with
@@ -27,6 +28,7 @@ import bridge  # noqa: E402
 
 FREECADCMD = "/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd"
 PROJECT, FOLDER, DOCUMENT = "Default Project", "Node60", "node60-enclosure"     # where the design lives in Fusion
+BOARD = "node60-board"                            # the production board's design, linked into DOCUMENT
 F3D = MECH / "node60-enclosure.f3d"
 F3D_VERSION = MECH / "node60-enclosure.f3d.json"      # which version of the design F3D holds
 BODIES = ("Tub", "NorthPanel", "Lid")
@@ -45,7 +47,31 @@ def check(step_dir):
     return "reference: ok" in r.stdout
 
 
+def board():
+    """The board after a placement change: KiCad's STEP (board_step.py), a new version of the board design, the
+    enclosure's link moved to it, then every board body against the case."""
+    sys.path.insert(0, str(MECH.parent / "scripts"))
+    import enclosure_geometry as geo
+    subprocess.run([sys.executable, MECH / "board_step.py"], check=True)
+    b = geo.spec(geo.CURRENT)["board"]
+    src = (MECH / "fusion" / "board.py").read_text()
+    out = []
+    for mode in ("board", "link", "fit"):
+        cfg = {"mode": mode, "project": PROJECT, "folder": FOLDER, "board": BOARD, "document": DOCUMENT,
+               "step": str(MECH / "build" / "joint" / "board.step"), "corner": (b["x0"], b["y0"], b["z0"])}
+        try:
+            text = bridge.run(src.replace("__CFG__", repr(cfg), 1), read_only=mode == "fit")
+        except bridge.FusionError as e:
+            print(e)
+            sys.exit(f"Fusion run failed ({mode})")
+        print(text, flush=True)
+        out.append(text)
+    print("then run build.py, so node60-enclosure.f3d follows the enclosure's new version")
+
+
 def main(argv):
+    if "--board" in argv:
+        return board()
     mode = "create" if "--create" in argv else "scratch" if "--scratch" in argv else "update"
     sets = [a for a in argv if "=" in a]
     if sets and mode != "scratch":

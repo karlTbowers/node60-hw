@@ -32,6 +32,11 @@ mechanical/build.py             -> the Fusion design           writes its user p
         |    to Fusion's MCP server)                           only when a value changed
         |                       -> build/{tub,northpanel,lid}.step
         |                       -> node60-enclosure.f3d (+ .f3d.json: the design's version it holds; committed)
+mechanical/build.py --board     -> node60-board (Fusion)       the production board (board_step.py's STEP, every
+        |   (fusion/board.py)                                  part's model, no J402) as its own direct design,
+        |                                                      moved into the enclosure frame; linked into
+        |                                                      node60-enclosure at its latest version, grounded;
+        |                                                      then every board body against the case
 mechanical/checks/against_reference.py (freecadcmd)            each body against the same piece built from boxes,
         |                                                      cylinders and prisms (joint-study/joint.py and
         |                                                      seal.py); no unshared volume is allowed
@@ -48,6 +53,7 @@ mechanical/export_web.py        -> docs/public/models/         meshes and facts 
 ```
 
 ```bash
+python3 mechanical/build.py --board          # after a board change: the board design, the link, the fit check
 python3 mechanical/build.py                  # after a placement change: parameters, model, STEP, check
 python3 mechanical/tests/test_hand_edit.py   # do hand-made features survive a parameter change?
 python3 mechanical/build.py --scratch rim=10 --step-dir mechanical/build/x   # a what-if in a new, unsaved design
@@ -62,6 +68,34 @@ design exists and about 45 s for a new one (`--create`, `--scratch`, the hand-ed
 outer corner of the 3 mm walls, x east, y north, z up. The joint's added material lies outside it,
 at negative x and y and below z 0 (the flat bottom is at z -5). In Fusion the design keeps those coordinates;
 Fusion's view may show y up (its default), which does not change the geometry.
+
+## The board in the assembly (2026-12-11)
+
+The enclosure design holds the board as an external reference, `node60-board:1`, grounded at the origin (user,
+2026-12-11: "bring into the Fusion assembly the PCB with all of the connectors on it"; "make sure the new mounting
+holes are in it"). `node60-board` is its own design in the same folder: a direct design (no timeline; the board
+has no parameters of its own) holding one component, PCBA, which is kicad-cli's STEP of the production board
+(354 references, every part's model, the busbars BB901/BB902, J402 left out as bench-only) moved by a plain
+translation into the enclosure frame: the PCB body's lowest corner to the board corner from
+`enclosure_geometry.spec()`, as `joint-study/check_fit.py` and `export_web.py` place it (-36.150, 143.500,
+9.175 mm on 2026-12-11). The SurLok receptacles, plugs and cables are not board parts and are not in it.
+
+- **After any board change** (placement, a part, its model): `python3 mechanical/build.py --board`, then
+  `python3 mechanical/build.py` so `node60-enclosure.f3d` follows. `--board` writes the STEP again, deletes and
+  re-imports PCBA in `node60-board` (a new version), moves the enclosure's reference to it, and runs the fit check.
+  Don't edit `node60-board` by hand: the next `--board` replaces its content. Features in the enclosure design may
+  reference the board's geometry, but a re-import gives Fusion new bodies, so such references may need picking
+  again.
+- **The mounting holes are in it:** the PCB body has both 3.2 mm holes, MH901 at (220.35, 105.5) and MH902 at
+  (14.85, 36.5) in the enclosure frame ((256.5, 38.0) and (51.0, 107.0) on the board), printed by every `--board`
+  run. The posts and screw holes for them in the case floor are still not designed.
+- **Fit check (`fusion/board.py`, mode fit; read-only):** each of the 395 board bodies against the tub, north panel
+  and lid with Fusion's own booleans. On 2026-12-11 the only overlaps were the eight wall connectors' seals, as
+  `check_fit.py` found before: each AT13 154.9 mm³, 0.99 mm into the front wall's inside face (y 2.01 to 3.00), each
+  ATM13 179.3 mm³, 1.15 mm into the north panel's (y 114.00 to 115.15): Amphenol's models show the seal
+  uncompressed. Anything else it prints is a collision.
+- `node60-enclosure.f3d` holds the case's bodies; the board appears to stay a link to `node60-board` in it, not a
+  copy. In git the board's source is the KiCad board itself: `--board` rebuilds the design from it.
 
 ## Rules for the Fusion design
 
