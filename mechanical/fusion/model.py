@@ -446,11 +446,46 @@ def holes(body, p, name, at, where, d, length=None, plane="XY", **props):
     return feature(body, "Pocket", name, s, length, **props)
 
 
+# M4 x 0.7, class 6H, right hand: Fusion's thread table (ISO Metric profile). Fusion draws the hole at the class's
+# mean minor diameter, 3.332 mm, whatever diameter the input gives; the drill (tap_d) is 3.3.
+TAP_THREAD = ("ISO Metric profile", "M4x0.7", "6H")
+
+
+def tapped(body, p, name, at, where, depth, plane="XY", Reversed=False):
+    """Blind M4 tapped holes (user, 2026-12-13): one Fusion hole feature, tapped with a cosmetic thread thread_len
+    long from the face, drilled `depth` to the shoulder with the drill's 118 degree point below. The holes sit at
+    sketch points held by the parameters and go the way holes() would pocket them."""
+    s = Sk(body["comp"], f"{name}Sketch", at, p, plane)
+    pts = adsk.core.ObjectCollection.create()
+    for n, a, b in where:
+        pts.add(s.point(n, a, b))
+    s.s.isComputeDeferred = False
+    assert s.s.isFullyConstrained, f"{s.name} is not fully constrained"
+    nrm = Sk.NORMAL[plane]
+    along = tuple((1 if Reversed else -1) * c for c in nrm)          # as feature("Pocket", Reversed=...) cuts
+    hf = body["comp"].features.holeFeatures
+    inp = hf.createSimpleInput(VI(fx("params.tap_d")))
+    assert inp.setPositionBySketchPoints(pts), f"{name}: hole positions refused"
+    assert inp.setDistanceExtent(VI(fx(depth))), f"{name}: depth refused"
+    assert inp.setToTappedHole(adsk.fusion.ThreadInfo.create(False, True, *TAP_THREAD, True)), f"{name}: no {TAP_THREAD}"
+    inp.isModeled = False
+    inp.setLengthAndOffset(VI(fx("params.thread_len")), VI("0 mm"))
+    inp.isDefaultDirection = direction(s, along) == NEG              # a hole's own way is against the sketch's normal
+    inp.participantBodies = [body["body"]]
+    f = hf.add(inp)
+    f.name = name
+    s.s.isVisible = False
+    assert f.sideFaces.count and f.healthState == adsk.fusion.FeatureHealthStates.HealthyFeatureHealthState, \
+        f"{name}: {f.errorOrWarningMessage}"
+    return f
+
+
 def upright_radius(body, name, radius, zmax, corners):
     """Round the body's upright edges that stand at the given (x, y) corners (mm) and end below zmax."""
     edges = adsk.core.ObjectCollection.create()
     for e in body["body"].edges:
-        if e.geometry.curveType != adsk.core.Curve3DTypes.Line3DCurveType:
+        g = e.geometry                                     # None at a drill point's tip (a cone's apex)
+        if g is None or g.curveType != adsk.core.Curve3DTypes.Line3DCurveType:
             continue
         a, b = e.startVertex.geometry, e.endVertex.geometry
         a, b = (a.x / CM, a.y / CM, a.z / CM), (b.x / CM, b.y / CM, b.z / CM)
@@ -490,9 +525,9 @@ def create_tub(root, p):
     s.rect("cavity", W, f"({X} - {W})", W, f"{YN} + 1 mm")
     feature(body, "Pocket", "Cavity", s, f"{HI} - {W}")
     connector(body, p, OUTPUTS, "at13", YF, W, False)
-    holes(body, p, "LidThreadsHigh", HI, lid_screws("hi"), "params.tap_d", "params.thread")
-    holes(body, p, "LidThreadsLow", SEAT, lid_screws("low"), "params.tap_d", "params.thread")
-    holes(body, p, "PanelThreads", YN, panel_screws(), "params.tap_d", "params.thread", "XZ", Reversed=True)
+    tapped(body, p, "LidThreadsHigh", HI, lid_screws("hi"), "params.thread")
+    tapped(body, p, "LidThreadsLow", SEAT, lid_screws("low"), "params.thread")
+    tapped(body, p, "PanelThreads", YN, panel_screws(), "params.thread", "XZ", Reversed=True)
     # The cavity's two front corners (its other two are at the north panel); the board's corners are rounded for it.
     upright_radius(body, "CavityRadius", "params.cavity_r", 1e9,
                    [(p["wall"], p["wall"]), (p["outside_x"] - p["wall"], p["wall"])])
@@ -540,8 +575,8 @@ def create_panel(root, p):
     feature(body, "Pad", "CornerFill", s, f"{SEAT} - {W}")
     connector(body, p, T1S, "atm13", YNO, YN, True)
     holes(body, p, "ScrewHoles", YN, panel_screws(), "params.clear_d", None, "XZ", Type=THROUGH)
-    holes(body, p, "LidThreadsLow", SEAT, lid_screws("panel_low"), "params.tap_d", "params.thread")
-    holes(body, p, "LidThreadsHigh", HIH, lid_screws("panel_hi"), "params.tap_d", "params.thread")
+    tapped(body, p, "LidThreadsLow", SEAT, lid_screws("panel_low"), "params.thread")
+    tapped(body, p, "LidThreadsHigh", HIH, lid_screws("panel_hi"), "params.thread")
     s = Sk(c, "GrooveNorthSketch", f"({YN} + {GL})", p, "XZ")     # the groove along the panel, over both slopes
     s.filleted("groove", *groove_band(f"({W} + params.cavity_r)", f"({X} - {W} - params.cavity_r)",
                                       [("params.hood_x0", "-", RH, "params.knee_t_hood", "params.groove_k_hood"),
@@ -611,11 +646,11 @@ def create_lid(root, p):
         s.circle(ref, f"params.{ref}_x", f"params.{ref}_y", "params.rec_d")
     feature(body, "Pocket", "ReceptacleHoles", s, Type=THROUGH)
     # The receptacles' four M4 screws go into blind tapped holes in the pads (user, 2026-12-13: no path for water
-    # into the cavity; "Tapped in the aluminium"): drilled tap_d from the lid's top, rec_hole deep, so 5 mm of full
-    # thread and metal left under the drill's point.
+    # into the cavity; "Tapped in the aluminium"): drilled tap_d from the lid's top, rec_hole deep, so thread_len of
+    # full thread and metal left under the drill's point.
     where = [(f"{ref}_{ty}{tx}", f"(params.{ref}_x {sx} params.rec_square / 2)", f"(params.{ref}_y {sy} params.rec_square / 2)")
              for ref in RECEPTACLES for sx, tx in (("-", "w"), ("+", "e")) for sy, ty in (("-", "s"), ("+", "n"))]
-    holes(body, p, "ReceptacleThreads", "params.low_z", where, "params.tap_d", "params.rec_hole")
+    tapped(body, p, "ReceptacleThreads", "params.low_z", where, "params.rec_hole")
 
     # Sloped shoulders (see FreeCAD's model.py for the reasoning).
     TOP, LOW = "params.front_z", "params.low_z"
@@ -725,6 +760,8 @@ def edge_through(body, pt, tol=0.02):
     q = P3(pt[0] * CM, pt[1] * CM, pt[2] * CM)
     best = None
     for e in body["body"].edges:
+        if e.evaluator is None:                            # a drill point's tip (a cone's apex) has no curve
+            continue
         ok, par = e.evaluator.getParameterAtPoint(q)
         if not ok:
             continue
@@ -812,12 +849,41 @@ def export(design, doc):
         comp = root.occurrences.itemByName(f"{name}:1").component
         em.execute(em.createSTEPExportOptions(path, comp))
         print("exported", name, path)
+    if CFG.get("holes"):
+        write_holes(design, CFG["holes"])
     if CFG.get("f3d"):
         version = doc.dataFile.versionNumber
         if version != CFG.get("f3d_version"):
             em.execute(em.createFusionArchiveExportOptions(CFG["f3d"]))
             print("exported", CFG["f3d"])
         print(f"f3d version {version}")
+
+
+def write_holes(design, path):
+    """The design's tapped holes as JSON for the drawings (a STEP file has no cosmetic threads): per hole feature,
+    its thread, drilled diameter and depth, thread length, tip angle, and each hole's centre on its face and its
+    direction (mm, the enclosure frame)."""
+    root, out = design.rootComponent, []
+    for name in BODIES:
+        comp = root.occurrences.itemByName(f"{name}:1").component
+        for k in range(comp.features.holeFeatures.count):
+            h = comp.features.holeFeatures.item(k)
+            if h.isSuppressed or not h.thread:
+                continue
+            t, info = h.thread, h.thread.threadInfo
+            d = h.direction
+            pts = h.holePositionDefinition.sketchPoints
+            out.append({"body": name, "feature": h.name, "thread": info.threadDesignation, "class": info.threadClass,
+                        "type": info.threadType, "major_d": round(info.majorDiameter * 10, 4),
+                        "drill_d": round(h.holeDiameter.value * 10, 4), "depth": round(h.extentDefinition.distance.value * 10, 4),
+                        "thread_length": None if t.isFullLength else round(t.threadLength.value * 10, 4),
+                        "tip_angle": round(math.degrees(h.tipAngle.value), 3), "modeled": t.isModeled,
+                        "direction": [round(c, 6) for c in (d.x, d.y, d.z)],
+                        "at": [[round(c / CM, 4) for c in (q.worldGeometry.x, q.worldGeometry.y, q.worldGeometry.z)]
+                               for q in (pts.item(i) for i in range(pts.count))]})
+    with open(path, "w") as fh:
+        json.dump(out, fh, indent=1)
+    print(f"holes: {sum(len(h['at']) for h in out)} tapped holes in {len(out)} features -> {path}")
 
 
 def wait_for_version(doc, before, timeout=120):

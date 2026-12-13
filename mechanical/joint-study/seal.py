@@ -197,7 +197,7 @@ def slope():
         tub = tub.cut(j.box(a, b, A - KM, YN + 1, SEAT, HI + 1)).fuse(yz(a, b, knee(A, 1, RUN_S)))
     for x, y, z in j.LID_SCREWS:                                  # the knees reach over the threads at lid_screw_y2
         if y < Y:
-            tub = tub.cut(j.cyl(j.TAP, j.D, (x, y, z - j.D), (0, 0, 1)))
+            tub = tub.cut(j.tap(j.D, (x, y, z - j.D), (0, 0, 1)))
     hood = ((HX0, -1), (HX1, 1))                                  # hood's outer faces, the way outward
     for x, d in hood:
         panel = panel.cut(j.box(min(x - d * KM, x + d * (RUN_H + KM)), max(x - d * KM, x + d * (RUN_H + KM)), YN, YNO, SEAT, HI + 1))

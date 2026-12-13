@@ -32,8 +32,11 @@ JOINT = {
                              # flush"): the AT13's shroud ends 14.79 mm from the wall's inside face (Amphenol's STEP)
     "north_wall_t": 12.9,    # north panel, flush with the T1S connectors' latch tabs, 12.90 mm (the same)
     "floor_t": 8.0,          # floor thickness, grown downward (user: "Keep 8 mm, M4")
-    "thread": 6.0,           # M4 thread depth (C)
-    "tap_d": 3.3,            # M4 tap drill
+    "thread": 6.0,           # the lid screws' and panel screws' M4 tapped holes, drilled this deep to the shoulder (C);
+                             # the drill's 118 degree point goes about 1 mm further
+    "thread_len": 5.0,       # full M4 thread in every tapped hole (user, 2026-12-13: "turn those holes into the Fusion
+                             # tapped hole features"; the length is Claude's: 1 mm short of the drilled depth for the tap)
+    "tap_d": 3.3,            # M4 tap drill (Fusion's tapped hole is drawn 3.332, the 6H minor diameter's mid-tolerance)
     "clear_d": 4.5,          # M4 clearance hole
     # Gasket (2026-12-12, user: "Yes" to designing it; every figure here is Claude's, from Parker's O-Ring Handbook
     # ORD 5700, Design Chart 4-2, face seal glands, AS568 -0xx: 1.78 +/- 0.08 mm cord, gland depth 1.27 to 1.37 mm,

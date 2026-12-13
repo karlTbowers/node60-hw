@@ -32,8 +32,8 @@ def hand_features(design, p):
     edges = adsk.core.ObjectCollection.create()
     holes = [(p[f"{r}_x"], p[f"{r}_y"]) for r in ("J910", "J911", "J901", "J902")]
     for e in body.edges:                                # the receptacle holes' top rims (the lid's outer edges and
-        g = e.geometry                                  # its rounds are the script's since 2026-12-12)
-        if g.curveType != adsk.core.Curve3DTypes.Circle3DCurveType:
+        g = e.geometry                                  # its rounds are the script's since 2026-12-12; a drill
+        if g is None or g.curveType != adsk.core.Curve3DTypes.Circle3DCurveType:    # point's tip has no curve)
             continue
         c = g.center
         if abs(c.z / CM - p["low_z"]) < 1e-6 and abs(g.radius / CM - p["rec_d"] / 2) < 1e-6 \\
