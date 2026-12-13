@@ -1,5 +1,5 @@
 {
- "exported": "2026-12-12",
+ "exported": "2026-12-13",
  "outside": [
   253.7,
   138.7,
@@ -56,6 +56,7 @@
   "Gasket groove: bottom corners R0.1 to R0.4 (a corner-radius cutter); width 2.65 and depth 1.32 mm, measured across the surface.",
   "Sealing surfaces, Ra 0.8 \u00b5m (32 \u00b5in) or better, no tool marks across the groove: the groove's bottom and the lid's faces over it, slopes included.",
   "Sloped and curved faces (slopes, their R7 ends, the lid's cones and rounds) may be finished with a ball-end cutter, meeting note 4 where it applies.",
-  "M4 \u00d7 0.7 threaded holes: countersink 90\u00b0 to 4.3 mm at the entry."
+  "M4 \u00d7 0.7 threaded holes: countersink 90\u00b0 to 4.3 mm at the entry.",
+  "Receptacle screw holes (16, in the lid's top round the four power receptacles): M4 \u00d7 0.7 blind, drill \u00d83.3 \u00d7 6 deep, 5 mm full thread. Do not break through into the cavity."
  ]
 }

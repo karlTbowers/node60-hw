@@ -135,6 +135,23 @@ they are what costs most, but notes and a plain edge break help):
   seat (the outer ones lose 2 % of a 7.6 mm disc to the chamfer, outside a 7 mm head); the hand-edit test's
   stand-in fillet moved to the lid's four receptacle holes, since the lid's front corners are chamfered now.
 
+## Receptacle screw pads (2026-12-13)
+
+The four SurLok Plus receptacles each fix to the lid with four M4 screws on an 18 mm square. Until 2026-12-13 the
+lid had four Ø8 × 4 mm columns under each, and no holes. On the user's word ("one solid shape for all 4 screw
+bosses"; the screws must not "go through the bosses into the case cavity" (the user said Radlok and meant SurLok
+Plus); then "Tapped in the aluminium" when asked):
+
+- **`ReceptaclePads`:** one pad under the low plate per receptacle, a 26 × 26 mm square (the screw square plus a
+  boss diameter) with R4 corners, as deep as the columns were (`boss_h`, 4 mm); the receptacle's Ø14.3 hole goes
+  through its middle. Nearest board part: the busbar, 1.84 mm below; at J902 a small part 2.7 mm away.
+- **`ReceptacleThreads`:** 16 blind M4 × 0.7 holes from the lid's top, drilled Ø3.3 to `rec_hole` (6 mm), 5 mm of
+  full thread. Pad and plate are 8 mm, so 2 mm of metal under the flat bottom, about 1 mm under a drill's point:
+  no way through into the cavity. 5 mm is about 1.25 × the screw's diameter, plenty for a receptacle's screw
+  torque, less than full screw strength; the pad cannot grow down without closing on the busbar.
+- Not taken: steel wire thread inserts (harder threads for frequent removal; an extra part, and whether JLCCNC fits
+  them is unchecked). The drawing's notes ask for the holes blind.
+
 ## Unused outputs: dummy plugs, not plates (2026-12-12)
 
 The user asked whether a user could close an unused output with an O-ring sealed block-off plate on the front
