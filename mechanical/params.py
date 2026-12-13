@@ -46,27 +46,43 @@ JOINT = {
     "knee_r": 7.0,           # the wall top's radius at each end of each slope (the lid's matches): the groove's
                              # bottom then bends at 5.68 and 8.32 mm, over three times the cord (Parker: a groove's
                              # inside corner radius at least three times the cross-section)
+    "lid_knee_r": 7.0,       # the lid's top over each slope, rounded at its upper edge and its foot as the wall top is
+                             # (user, 2026-12-12: "smooth curves just like you just made the wall slopes"; the radius is
+                             # Claude's: the wall's), in the same Fusion fillet as top_round_r. The lid stays as thick
+                             # across each slope as before, 2.83 mm at 45 degrees, 2.0 at 60.
     "knee_m": 6.0,           # how far the knee profiles reach past the sharp corner (> knee_r * tan(30 deg) = 4.04)
     "riser_t": 2.5,          # the upright walls of the raised band and the hood (C; 3 mm, the wall's, until 2026-12-10):
                              # at 3 mm the hood's inside was exactly as wide as the two T1S connectors (0.00 mm) and the
                              # band's riser 0.20 mm behind the output connectors; thinner leaves 0.5 mm, outside unchanged
     "lip_t": 2.0,            # locating lip under the lid, inside the walls (C)
     "lip_h": 2.5,
+    "outer_chamfer": 0.5,    # 45 degree chamfer on every sharp outside edge of the closed case (user, 2026-12-12: "the
+                             # notes plus 0.5 mm chamfers in the model", for machining and the anodize); 0.5 is the most
+                             # the north panel takes: its side screws' heads come within 0.5 mm of the side faces
     "cutout_small_r": 1.5,   # the connector cutouts' small inside corners (C): Amphenol's drawings give R0.76 and
                              # R0.80 for a thin panel; through 13 to 15 mm of wall that needs a cutter no one has
     "cavity_r": 4.5,         # the tub's two front cavity corners (C): 37.7 mm deep, JLCCNC's depth / 10 + 0.5 asks
                              # R4.3; the board's corners are R5 for it (placement/2026-12-10-board-corners)
     "inside_r": 3.0,         # inside corners elsewhere (C): a 6 mm cutter. So far: the hood's two inside corners
-    "edge_chamfer": 2.0,     # on the top edges of the raised band and the hood (C; user: "add a chamfer for the whole ledge")
-    "lid_screw_y1": 12.0,    # lid screws along the side walls (C): one under the band, three north of it
-    "lid_screw_y2": 54.0,    # 40 until the slopes: it would stand on one; 52 until the knees were rounded (2026-12-12):
-                             # the lid's clearance hole reached the round, which ends at y 51.45
-    "lid_screw_y3": 75.0,
-    "lid_screw_y4": 107.0,
-    "lid_screw_north_x": 40.0,   # on the north panel, from each side (C)
-    "lid_screw_hood_dx": 24.0,   # on the north panel under the hood, either side of its middle (C)
+    "top_round_r": 4.0,      # the lid's outside where the raised band and hood meet the slopes and the low lid (user,
+                             # 2026-12-12: "make these areas look better and smoother"): one Fusion fillet over the band's
+                             # and the hood's top edges, the hood's outer corners, where each block's cone meets the band
+                             # or the hood, and the feet of the band and the hood. The 2 mm chamfers on the band's and the
+                             # hood's top edges (user, 2026-12-09) are gone with it. 4 mm is the largest Fusion makes
+                             # there (5 fails where the rounds meet); Claude's figure.
+    # Lid screws, 22 since 2026-12-12 (user: "Yes, apply it"; was 19): spaced 18 to 42 mm along the gasket (10 to
+    # 67 before), one either side of each slope, one at each north corner, and the hood's clear of the T1S cutouts
+    # (its two at x 94.85 and 142.85 had threads ending 0.015 mm above them). Positions are Claude's.
+    "lid_screw_y1": 20.0,    # along the side walls (C): one under the band, before the slope (12 until 2026-12-12)
+    "lid_screw_y2": 54.0,    # past the slope: 40 until the slopes, it would stand on one; 52 until the knees were
+                             # rounded (2026-12-12): the lid's clearance hole reached the round, which ends at y 51.45
+    "lid_screw_y3": 84.0,    # (75, and a fourth at 107, until 2026-12-12: the north corner screw took its place)
+    "lid_screw_north_x1": 27.0,  # on the north panel, from each side; a screw at each north corner as well
+    "lid_screw_north_x2": 58.0,  # just before the hood's slope (one at 40 until 2026-12-12)
+    "lid_screw_hood_dx": 32.35,  # under the hood: one in its middle and one this far either side (24, none in the
+                                 # middle, until 2026-12-12); the nearest keeps 3.85 mm of metal to a T1S cutout
     "panel_screw_z1": 4.0,       # panel screws into each side-wall end (C)
-    "panel_screw_z2": 14.0,
+    "panel_screw_z2": 10.0,      # 14 until 2026-12-12: below the north corner's lid screw thread (1.95 mm of metal)
     "panel_screw_x1": 20.0,      # panel screws into the floor's edge, from each side, plus one in the middle (C)
     "panel_screw_x2": 70.0,
 }
@@ -78,8 +94,9 @@ JOINT = {
 SLOPE_SIDE_DEG, SLOPE_HOOD_DEG = 45.0, 60.0     # user, 2026-12-09: 60 on all four tried for machining and dropped ("let's not use the 60 degree slopes");
                                                 # user, 2026-12-11: 60 beside the hood (was 50), shortening each 17.16 -> 11.81 mm
 
-# The lid's block over each slope is hipped: its other side slopes away too, steeper than the slope itself,
-# because at 45 degrees the blocks at the band's ends reach a battery plug that points outward (C).
+# The lid's block over each slope ends in a quarter cone (user, 2026-12-12: "Option 2 is plan of record"); until
+# then it was hipped, its other side sloping away at HIP_DEG. The cone reaches as far from the slope as that hip did
+# (hip_run): at 45 degrees the blocks at the band's ends would reach a battery plug that points outward (C).
 HIP_DEG = 60.0
 
 

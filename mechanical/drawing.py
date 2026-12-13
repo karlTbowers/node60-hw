@@ -382,6 +382,29 @@ section_sheet("section-bb", V(0, 1, 0), V(0, YB, 0), (1, 0, 0), (0, 0, 1), (0, -
               "SECTION B-B (seen from the south)",
               "Cut north of the band: side walls, floor, low lid and its locating lip, two receptacle holes.", marks_bb)
 
+# Notes for the machine shop (user, 2026-12-12: "the notes plus 0.5 mm chamfers in the model"). The finish and the
+# groove's corner radius are Parker's for a static face seal (O-Ring Handbook; parker.com's "Static O-Ring Sealing":
+# sealing surfaces 32 microinches; the 0.005 to 0.015 in groove radius from Parker's face-groove table as reproduced
+# by others, not read on Parker's own page). The rest are ordinary shop practice, Claude's.
+NOTES = [
+    "Break all sharp edges 0.2 to 0.5 mm unless shown. The case's outer edges are chamfered 0.5 × 45° in the model.",
+    "Gasket groove (tops of the tub and the north panel, slopes included): deburr its edges only, 0.1 mm at most, no chamfer.",
+    "Gasket groove: bottom corners R0.1 to R0.4 (a corner-radius cutter); width 2.65 and depth 1.32 mm, measured across the surface.",
+    "Sealing surfaces, Ra 0.8 µm (32 µin) or better, no tool marks across the groove: the groove's bottom and the lid's faces over it, slopes included.",
+    "Sloped and curved faces (slopes, their R7 ends, the lid's cones and rounds) may be finished with a ball-end cutter, meeting note 4 where it applies.",
+    "M4 × 0.7 threaded holes: countersink 90° to 4.3 mm at the entry.",
+]
+import textwrap                                            # noqa: E402
+rows = [(f"{k}." if i == 0 else "", part) for k, line in enumerate(NOTES, 1) for i, part in enumerate(textwrap.wrap(line, 98))]
+sh = Sheet(178, 8 + 4.2 * len(rows) + 1.4 * len(NOTES), 1, margin=(4, 14, 4, 2))
+for r, (num, part) in enumerate(rows):
+    y = 20 + r * 4.2 + 1.4 * sum(1 for n, _ in rows[1:r + 1] if n)     # a little more space before each note
+    sh.text(6, y, num, "l", "start")
+    sh.text(10, y, part, "l", "start")
+(OUT / "case-notes.svg").write_text(sh.svg("NOTES", "For the machined aluminium case, all three pieces."), encoding="utf-8")
+written.append("case-notes.svg")
+dims["notes"] = NOTES
+
 (OUT / "case-dimensions.json").write_text(json.dumps(dims, indent=1) + "\n", encoding="utf-8")
 print("DRAWINGS", ", ".join(written))
 print("DIMS", json.dumps(dims))

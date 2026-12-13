@@ -23,6 +23,8 @@ Each output has its own **Amphenol Sine AT13-2P-BM04** header: BoardLock AT13, 2
 
 **Pin assignment:** pin 1 = OUTx, pin 2 = that output's local ground return. Up to 60 A of load return current (six outputs at 10 A) therefore flows back through the node to the power-entry star ground and out through the node's ground conductor. That conductor, its input contacts, and the board's return path must carry 60 A, matched to the battery feed.
 
+**Unused outputs (2026-12-12, user: "we will use dummy plugs"):** an output that is not wired is closed with a dummy plug, an AT06-2S housing with its wedgelock and a sealing plug in each of its two cavities, latched onto the header like a wired plug. The case stays sealed without it (the header's flange gasket and potted rear seal the wall), but an open header gathers water and dirt on its pins; the dummy plug keeps them dry with the connector's own mated seal, the condition of its IP67 rating. The sealing plugs' part number is not chosen yet. An O-ring sealed block-off plate screwed to the front wall was looked at and not taken: one fits on a single port with free ports either side, or as one plate over neighbouring ports, but not as separate plates on neighbouring ports (37.3 mm apart, where the ring round the header's flange holes needs 38.6 mm), and every version depends on how the headers are fixed to the wall, which is not designed yet.
+
 <Aside type="caution" title="Confirm pin 1 on the first sample">
 Amphenol's drawing labels pins 1 and 2 on the mounting face, and the footprint follows it. Confirm the moulded cavity numbers on the first sample and label them on the harness drawing, so OUTx and ground cannot be swapped at the harness.
 </Aside>

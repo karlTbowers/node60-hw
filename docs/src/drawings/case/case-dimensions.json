@@ -49,5 +49,13 @@
  "section_BB": {
   "west_wall": 11.0,
   "east_wall": 11.0
- }
+ },
+ "notes": [
+  "Break all sharp edges 0.2 to 0.5 mm unless shown. The case's outer edges are chamfered 0.5 \u00d7 45\u00b0 in the model.",
+  "Gasket groove (tops of the tub and the north panel, slopes included): deburr its edges only, 0.1 mm at most, no chamfer.",
+  "Gasket groove: bottom corners R0.1 to R0.4 (a corner-radius cutter); width 2.65 and depth 1.32 mm, measured across the surface.",
+  "Sealing surfaces, Ra 0.8 \u00b5m (32 \u00b5in) or better, no tool marks across the groove: the groove's bottom and the lid's faces over it, slopes included.",
+  "Sloped and curved faces (slopes, their R7 ends, the lid's cones and rounds) may be finished with a ball-end cutter, meeting note 4 where it applies.",
+  "M4 \u00d7 0.7 threaded holes: countersink 90\u00b0 to 4.3 mm at the entry."
+ ]
 }

@@ -9,10 +9,10 @@
   ],
   "volume_cm3": {
    "tub": 424.3,
-   "northpanel": 96.5,
-   "lid": 167.1
+   "northpanel": 96.2,
+   "lid": 166.5
   },
-  "volume_total_cm3": 688.0,
+  "volume_total_cm3": 687.1,
   "mass_kg_6061": 1.86,
   "walls_mm": {
    "sides": 11.0,
@@ -21,7 +21,7 @@
    "floor": 8.0,
    "lid": 4.0
   },
-  "lid_screws": 19,
+  "lid_screws": 22,
   "panel_screws": 9,
   "screw": "M4",
   "slopes_deg": {
@@ -208,12 +208,12 @@
    "piece": "tub",
    "positions": [
     0,
-    37386
+    36000
    ],
-   "triangles": 25000,
+   "triangles": 24068,
    "indices": [
-    149544,
-    75000
+    144000,
+    72204
    ]
   },
   {
@@ -222,13 +222,13 @@
    "color": "#6a727b",
    "piece": "northpanel",
    "positions": [
-    449544,
-    17988
+    432816,
+    21744
    ],
-   "triangles": 12056,
+   "triangles": 14552,
    "indices": [
-    521496,
-    36168
+    519792,
+    43656
    ]
   },
   {
@@ -237,13 +237,13 @@
    "color": "#4d545c",
    "piece": "lid",
    "positions": [
-    666168,
-    31452
+    694416,
+    71574
    ],
-   "triangles": 21056,
+   "triangles": 47816,
    "indices": [
-    791976,
-    63168
+    980712,
+    143448
    ]
   },
   {
@@ -252,12 +252,12 @@
    "color": "#1f6b45",
    "piece": "board",
    "positions": [
-    1044648,
+    1554504,
     3984
    ],
    "triangles": 2836,
    "indices": [
-    1060584,
+    1570440,
     8508
    ]
   },
@@ -267,12 +267,12 @@
    "color": "#b87333",
    "piece": "board",
    "positions": [
-    1094616,
+    1604472,
     13560
    ],
    "triangles": 9048,
    "indices": [
-    1148856,
+    1658712,
     27144
    ]
   },
@@ -282,12 +282,12 @@
    "color": "#9aa0a6",
    "piece": "board",
    "positions": [
-    1257432,
+    1767288,
     72654
    ],
    "triangles": 48392,
    "indices": [
-    1548048,
+    2057904,
     145176
    ]
   },
@@ -297,12 +297,12 @@
    "color": "#23262a",
    "piece": "board",
    "positions": [
-    2128752,
+    2638608,
     9216
    ],
    "triangles": 4608,
    "indices": [
-    2165616,
+    2675472,
     13824
    ]
   }

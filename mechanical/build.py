@@ -9,9 +9,12 @@ mechanical/fusion/model.py.
     python3 mechanical/build.py --create         # first time only: build and save the design
     python3 mechanical/build.py --scratch [--step-dir D] [name=value ...]   # a what-if in a new, unsaved design
     python3 mechanical/build.py --board          # the board: STEP from KiCad -> node60-board -> linked -> fit check
+    python3 mechanical/build.py --save-as NAME   # a design of its own beside node60-enclosure, to try things in
+                                                 # by hand; refuses if NAME exists
     python3 mechanical/build.py --rebuild REV "why"   # only on the user's word: the three bodies built again from
                                                  # this model.py, if nothing in the design is beyond what
-                                                 # model.py at git revision REV makes (no hand-made feature)
+                                                 # model.py at git revision REV makes (no hand-made feature);
+                                                 # REV may also be a folder holding fusion/model.py and params.py
 
 The design is edited by hand and by script; this only ever writes its user parameters. Exports go to
 build/{tub,northpanel,lid}.step (or --step-dir) and, for the design itself, node60-enclosure.f3d with
@@ -45,7 +48,7 @@ def fusion_source(data, cfg):
 def check(step_dir):
     r = subprocess.run([FREECADCMD, str(MECH / "checks" / "against_reference.py")], capture_output=True, text=True,
                        env=dict(os.environ, NODE60_STEP_DIR=str(step_dir)))
-    keep = ("tub:", "northpanel:", "lid:", "  extra", "  missing", "reference:")
+    keep = ("tub:", "northpanel:", "lid:", "  extra", "  missing", "  the difference", "  (inside", "  beyond", "  in the cones", "  the cut", "  tub:", "  northpanel:", "  lid:", "reference:")
     print("\n".join(line for line in r.stdout.splitlines() if line.startswith(keep)), flush=True)
     return "reference: ok" in r.stdout
 
@@ -73,10 +76,18 @@ def board():
 
 
 def known_features(rev):
-    """What model.py at git revision `rev` makes: built in a scratch design and listed, for --rebuild."""
-    old = subprocess.run(["git", "show", f"{rev}:mechanical/fusion/model.py"], capture_output=True, text=True,
-                         check=True, cwd=MECH).stdout
-    data = json.loads((MECH / "build" / "params.json").read_text())
+    """What model.py at git revision `rev` makes: built in a scratch design and listed, for --rebuild. `rev` may be a
+    folder holding a copy of fusion/model.py and params.py instead (a design built from files never committed)."""
+    if Path(rev).is_dir():
+        old, old_params = (Path(rev) / "fusion" / "model.py").read_text(), (Path(rev) / "params.py").read_text()
+    else:
+        old = subprocess.run(["git", "show", f"{rev}:mechanical/fusion/model.py"], capture_output=True, text=True,
+                             check=True, cwd=MECH).stdout
+        old_params = subprocess.run(["git", "show", f"{rev}:mechanical/params.py"], capture_output=True, text=True,
+                                    check=True, cwd=MECH).stdout
+    ns = {"__file__": str(MECH / "params.py"), "__name__": "params_at_rev"}   # that revision's parameters, as it ran
+    exec(compile(old_params, f"{rev}:mechanical/params.py", "exec"), ns)
+    data = {"params": ns["params"](json.loads((MECH / "build" / "params.json").read_text())["version"]), "overrides": {}}
     cfg = {"mode": "scratch", "list": True, "step": {}, "f3d": None, "close": True}
     src = old.replace("__DATA__", repr(data), 1).replace("__CFG__", repr(cfg), 1)
     if "LISTING" not in src:                       # model.py from before listing(): add it
@@ -107,13 +118,17 @@ def main(argv):
     sets = [a for a in argv if "=" in a]
     if sets and mode != "scratch":
         sys.exit("name=value overrides are for --scratch: the design itself takes only the placement scripts' values")
-    step_dir = Path(argv[argv.index("--step-dir") + 1]).resolve() if "--step-dir" in argv else MECH / "build"
+    save_as = argv[argv.index("--save-as") + 1] if "--save-as" in argv else None   # a design of its own, to try
+    if save_as:                                                                     # things in by hand (2026-12-12)
+        mode = "create"
+    step_dir = (Path(argv[argv.index("--step-dir") + 1]).resolve() if "--step-dir" in argv
+                else MECH / "build" / save_as if save_as else MECH / "build")
     step_dir.mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, MECH / "params.py", *sets], check=True)
     data = json.loads((MECH / "build" / "params.json").read_text())
-    cfg = {"mode": mode, "project": PROJECT, "folder": FOLDER, "document": DOCUMENT,
+    cfg = {"mode": mode, "project": PROJECT, "folder": FOLDER, "document": save_as or DOCUMENT,
            "step": {n: str(step_dir / f"{n.lower()}.step") for n in BODIES},
-           "f3d": None if mode == "scratch" else str(F3D), "close": mode == "scratch",
+           "f3d": None if mode == "scratch" or save_as else str(F3D), "close": mode == "scratch",
            "f3d_version": json.loads(F3D_VERSION.read_text())["version"] if F3D_VERSION.exists() and F3D.exists() else None}
     if mode == "rebuild":
         i = argv.index("--rebuild")

@@ -259,6 +259,47 @@ class Sk:
         self.dim(0, ai.centerSketchPoint, cx, f"{name}_cx")
         self.dim(1, ai.centerSketchPoint, cy, f"{name}_cy")
 
+    def quarter(self, name, cx, cy, ru, rv, su, sv):
+        """A quarter ellipse about (cx, cy): radius ru along model u toward su (+1 or -1), rv along v toward sv; a
+        circle when ru and rv are the same expression. The ellipse's axes are held along u and v, its centre and
+        radii by the expressions; the quarter's two straight sides run from the centre along u and v to the curve.
+        Returns the quarter's profile (the sketch's profile nearest its area)."""
+        CX, CY, RU, RV = (self.val(e) for e in (cx, cy, ru, rv))
+        c0 = self.pt(CX, CY)
+        sk, gc = self.s, self.s.geometricConstraints
+        if fx(ru) == fx(rv):
+            curve = sk.sketchCurves.sketchCircles.addByCenterRadius(c0, RU * CM)
+            g = curve.centerSketchPoint.geometry
+            self.param(sk.sketchDimensions.addRadialDimension(curve, P3(g.x + 0.2, g.y + 0.2, 0)), fx(ru), f"{name}_r")
+        else:
+            major_u = RU > RV
+            pu, pv = self.pt(CX + su * RU, CY), self.pt(CX, CY + sv * RV)
+            curve = sk.sketchCurves.sketchEllipses.add(c0, pu if major_u else pv, pv if major_u else pu)
+            self.hv(curve.majorAxisLine, 1 if major_u else 0, 0 if major_u else 1)
+            g = curve.centerSketchPoint.geometry
+            big, small = (ru, rv) if major_u else (rv, ru)
+            self.param(sk.sketchDimensions.addEllipseMajorRadiusDimension(curve, P3(g.x + 0.3, g.y + 0.3, 0)), fx(big), f"{name}_ra")
+            self.param(sk.sketchDimensions.addEllipseMinorRadiusDimension(curve, P3(g.x + 0.4, g.y + 0.2, 0)), fx(small), f"{name}_rb")
+        centre = curve.centerSketchPoint
+        lines = sk.sketchCurves.sketchLines
+        for du, dv in ((1, 0), (0, 1)):                     # the two straight sides, from the centre to the curve
+            end = self.pt(CX + su * RU * du, CY + sv * RV * dv)
+            line = lines.addByTwoPoints(centre, end)
+            self.hv(line, du, dv)
+            gc.addCoincident(line.endSketchPoint, curve)
+        self.dim(0, centre, cx, f"{name}_cx")
+        self.dim(1, centre, cy, f"{name}_cy")
+        sk.isComputeDeferred = False
+        want = math.pi * RU * RV / 4 * CM * CM
+        return min(sk.profiles, key=lambda pr: abs(pr.areaProperties().area - want))
+
+    def point(self, name, u, v):
+        """A sketch point held at the model point (u, v)."""
+        q = self.s.sketchPoints.add(self.pt(self.val(u), self.val(v)))
+        self.dim(0, q, u, f"{name}_x")
+        self.dim(1, q, v, f"{name}_y")
+        return q
+
     def corner_fill(self, name, x0, y0, r, su, sv):
         """What fills a square inside corner at (x0, y0) to radius r: the corner's two sides run from it toward
         su (+1 or -1 along model u) and sv (along v), and the arc between them is tangent to both."""
@@ -369,62 +410,24 @@ def connector(body, p, refs, key, y_out, y_in, out_reversed):
 
 
 def strip(a, d, run):
+    """The lid's block over a slope, in section: from the seat up to its top surface, which runs down the slope from
+    the raised level (front_z) at a to the low lid's (low_z) at a d run. Its edges are rounded in lid_rounds()."""
     return [(a, SEAT), (f"({a} {d} {run})", SEAT), (f"({a} {d} {run})", "params.low_z"), (a, "params.front_z")]
-
-
-def knee(a, sg, run, t):
-    """The wall top's section across a slope, with its two knees rounded (params.knee_r): the slope runs from
-    (a, HI) down to (a sg run, SEAT), sg "+" or "-" the way it descends along the sketch's u; the profile reaches
-    knee_m past each sharp corner and 1 mm below SEAT. Returns (points, fillets) for Sk.filleted."""
-    m, ng = "params.knee_m", "-" if sg == "+" else "+"
-    low = f"({a} {sg} {run})"
-    pts = [(f"({a} {ng} {m})", f"({SEAT} - 1 mm)"), (f"({a} {ng} {m})", HI), (a, HI), (low, SEAT),
-           (f"({low} {sg} {m})", SEAT), (f"({low} {sg} {m})", f"({SEAT} - 1 mm)")]
-    return pts, {2: ("params.knee_r", 0, f"({a} {ng} {t})"), 3: ("params.knee_r", 0, f"({low} {sg} {t})")}
-
-
-def groove_band(u0, u1, slopes):
-    """The groove along a straight run, in the run's own vertical plane: its bottom is the wall top (as knee())
-    lowered by groove_d across the surface, from u0 to u1; its top 1 mm above the highest seat, so the cut also
-    takes the air over the groove. slopes: (a, sg, run, t, k) for each slope along the run, in order, as knee();
-    k is groove_d * tan(half the slope angle). The bottom's rounds share the wall top's centres."""
-    gd, r = "params.groove_d", "params.knee_r"
-    top, hi, lo = f"({HI} + 1 mm)", f"({HI} - {gd})", f"({SEAT} - {gd})"
-    first_high = slopes[0][1] == "+"
-    pts, fillets = [(u0, top), (u0, hi if first_high else lo)], {}
-    for i, (a, sg, run, t, k) in enumerate(slopes):
-        ng = "-" if sg == "+" else "+"
-        low = f"({a} {sg} {run})"
-        high_corner = (f"({a} {ng} {k})" if sg == "+" else f"({a} + {k})", hi)
-        low_corner = (f"({low} - {k})" if sg == "+" else f"({low} + {k})", lo)
-        high = (len(pts), (f"({r} - {gd})", 0, f"({a} {ng} {t})"))
-        if sg == "-" and i + 1 < len(slopes):               # a level run between two rounds: hold its height too
-            high = (high[0], high[1] + (f"({HI} - {r})",))
-        lowf = (len(pts) + 1, (f"({r} + {gd})", 0, f"({low} {sg} {t})"))
-        if sg == "+":                                       # walking along u: high corner, then down to the low one
-            pts += [high_corner, low_corner]
-            fillets.update([high, lowf])
-        else:                                               # walking along u: low corner, then up to the high one
-            pts += [low_corner, high_corner]
-            fillets.update([(len(pts) - 2, lowf[1]), (len(pts) - 1, high[1])])
-    last_high = slopes[-1][1] == "-"
-    pts += [(u1, hi if last_high else lo), (u1, top)]
-    return pts, fillets
-
-
-RS, RH, HP = "params.slope_side_run", "params.slope_hood_run", "params.hip_run"
-A = "params.front_y1"                             # the side walls' high seat ends at the band's outer face
 
 
 def lid_screws(level):
     """(name, x, y) of the lid screws whose seat is at `level`: "hi" under the band, "low", "panel_low", "panel_hi"."""
     mids = [(f"front_{k}", f"((params.{a}_x + params.{b}_x) / 2)", NS) for k, (a, b) in enumerate(zip(OUTPUTS, OUTPUTS[1:]), 1)]
-    sides = [(f"{n}_{k}", x, f"params.lid_screw_y{k}") for n, x in (("west", NS), ("east", XS)) for k in (1, 2, 3, 4)]
+    sides = [(f"{n}_{k}", x, f"params.lid_screw_y{k}") for n, x in (("west", NS), ("east", XS)) for k in (1, 2, 3)]
+    north = [("corner_w", NS, YS), ("corner_e", XS, YS)] + [
+        (f"north_{t}{k}", x, YS) for k in (1, 2)
+        for t, x in (("w", f"params.lid_screw_north_x{k}"), ("e", f"({X} - params.lid_screw_north_x{k})"))]
+    hood = "((params.hood_x0 + params.hood_x1) / 2)"
     return {"hi": [("front_w", NS, NS), ("front_e", XS, NS)] + mids + [t for t in sides if t[0].endswith("_1")],
             "low": [t for t in sides if not t[0].endswith("_1")],
-            "panel_low": [("north_w", "params.lid_screw_north_x", YS), ("north_e", f"({X} - params.lid_screw_north_x)", YS)],
-            "panel_hi": [(f"hood_{t}", f"((params.hood_x0 + params.hood_x1) / 2 {sg} params.lid_screw_hood_dx)", YS)
-                         for sg, t in (("-", "w"), ("+", "e"))]}[level]
+            "panel_low": north,
+            "panel_hi": [("hood_w", f"({hood} - params.lid_screw_hood_dx)", YS), ("hood_m", hood, YS),
+                         ("hood_e", f"({hood} + params.lid_screw_hood_dx)", YS)]}[level]
 
 
 def panel_screws():
@@ -606,30 +609,25 @@ def create_lid(root, p):
     for ref in RECEPTACLES:
         s.circle(ref, f"params.{ref}_x", f"params.{ref}_y", "params.rec_d")
     feature(body, "Pocket", "ReceptacleHoles", s, Type=THROUGH)
-    every = [t for level in ("hi", "low", "panel_low", "panel_hi") for t in lid_screws(level)]
-    holes(body, p, "ScrewHoles", "params.front_z", every, "params.clear_d", None, Type=THROUGH)
 
     # Sloped shoulders (see FreeCAD's model.py for the reasoning).
-    TOP, LOW, C = "params.front_z", "params.low_z", "params.edge_chamfer"
+    TOP, LOW = "params.front_z", "params.low_z"
     hx0, hx1 = "params.hood_x0", "params.hood_x1"
-    ys, yn = f"({YN} - {W} - {HP})", f"({YN} - {W})"            # the hood blocks' hips run from ys up to yn
-    sides = (("West", NR, NR), ("East", f"({X} - 2 * {W} - {HP})", f"({X} - {W})"))
+    yn = f"({YN} - {W})"                                     # the hood blocks reach full height from here
+    # Each block ends in a quarter cone (block_cones()), so the two side blocks and the hood's run only as far
+    # as the slope's end: x 2 W from the side walls' outer faces, y yn along the hood (user, 2026-12-12: option 2).
+    sides = (("West", NR, NR), ("East", f"({X} - 2 * {W})", f"({X} - {W})"))
     for name, x_block, x_wall in sides:
         s = Sk(c, f"SlopeBlock{name}Sketch", x_block, p, "YZ")
         s.poly("block", strip(A, "+", RS))
-        feature(body, "Pad", f"SlopeBlock{name}", s, f"{R} + 2 * {W} + {HP}")
-    s = Sk(c, "SlopeBlockHoodSketch", ys, p, "XZ")
+        feature(body, "Pad", f"SlopeBlock{name}", s, f"{R} + 2 * {W}")
+    s = Sk(c, "SlopeBlockHoodSketch", yn, p, "XZ")
     s.poly("west", strip(hx0, "-", RH))
     s.poly("east", strip(hx1, "+", RH))
-    feature(body, "Pad", "SlopeBlockHood", s, f"{W} + {HP} + params.north_wall_t", Reversed=True)
-    s = Sk(c, "HipSidesSketch", A, p, "XZ")                  # the side blocks slope away toward the middle
-    for name, e, d in (("west", f"(2 * {W})", "+"), ("east", f"({X} - 2 * {W})", "-")):
-        s.poly(name, [(e, TOP), (f"({e} {d} {HP})", LOW), (f"({e} {d} {HP})", f"({TOP} + 1 mm)"), (e, f"({TOP} + 1 mm)")])
-    feature(body, "Pocket", "HipSides", s, RS)
-    for name, x in (("West", f"({hx0} - {RH})"), ("East", hx1)):  # the hood blocks slope away toward the south
-        s = Sk(c, f"HipHood{name}Sketch", x, p, "YZ")
-        s.poly("hip", [(ys, LOW), (ys, f"({TOP} + 1 mm)"), (yn, f"({TOP} + 1 mm)"), (yn, TOP)])
-        feature(body, "Pocket", f"HipHood{name}", s, RH, Reversed=True)
+    feature(body, "Pad", "SlopeBlockHood", s, f"{W} + params.north_wall_t", Reversed=True)
+    block_cones(body, p)
+    every = [t for level in ("hi", "low", "panel_low", "panel_hi") for t in lid_screws(level)]
+    holes(body, p, "ScrewHoles", "params.front_z", every, "params.clear_d", None, Type=THROUGH)
     # The seat over each slope and its rounded knees: where a knee's round runs in under the band's or the hood's
     # hollow, the lid is first filled down to the seat there (KneeFill), then everything below the wall top goes.
     s = Sk(c, "KneeFillSketch", SEAT, p)
@@ -646,21 +644,105 @@ def create_lid(root, p):
     s.filleted("west", *knee(hx0, "-", RH, "params.knee_t_hood"))
     s.filleted("east", *knee(hx1, "+", RH, "params.knee_t_hood"))
     feature(body, "Pocket", "SlopeSeatHood", s, "params.north_wall_t")
-    s = Sk(c, "ChamferBandSketch", f"(2 * {W})", p, "YZ")    # top edges: the band's north edge, the hood's south and sides
-    s.poly("edge", [(f"({A} - {C})", TOP), (A, TOP), (A, f"({TOP} - {C})")])
-    feature(body, "Pocket", "ChamferBand", s, f"{X} - 4 * {W}", Reversed=True)
-    s = Sk(c, "ChamferHoodSouthSketch", hx0, p, "YZ")
-    s.poly("edge", [("params.hood_y0", f"({TOP} - {C})"), ("params.hood_y0", TOP), (f"(params.hood_y0 + {C})", TOP)])
-    feature(body, "Pocket", "ChamferHoodSouth", s, f"{hx1} - {hx0}", Reversed=True)
-    s = Sk(c, "ChamferHoodSidesSketch", "params.hood_y0", p, "XZ")
-    s.poly("west", [(hx0, f"({TOP} - {C})"), (hx0, TOP), (f"({hx0} + {C})", TOP)])
-    s.poly("east", [(hx1, f"({TOP} - {C})"), (hx1, TOP), (f"({hx1} - {C})", TOP)])
-    feature(body, "Pocket", "ChamferHoodSides", s, f"{yn} - params.hood_y0")
 
     # Inside corner radius: the hood's two inside corners (its other two are at the north panel).
     upright_radius(body, "HoodInsideRadius", "params.inside_r", p["hood_z"] - p["lid_t"] + 0.01,
                    [(p["hood_x0"] + p["riser_t"], p["hood_y0"] + p["riser_t"]), (p["hood_x1"] - p["riser_t"], p["hood_y0"] + p["riser_t"])])
+    lid_rounds(body, p)
     return body
+
+
+def block_cones(body, p):
+    """Each sloped block of the lid ends in a quarter cone (user, 2026-12-12: "a simpler smooth blended corner",
+    drawn; chosen as the plan of record over the hipped ends, "Option 2 is plan of record"): apex at the slope's
+    top corner, base on the low lid's top a quarter ellipse about the point under it, reaching the slope's run
+    along the slope (so the cone meets the slope's end tangent, with no edge) and hip_run (as far as the 60 degree
+    hip of before) away from it; beside the hood, where slope and hip are both 60 degrees, a quarter circle. Each
+    a loft from the base to the apex, joined to the lid; every point and radius held by the parameters."""
+    W, A, X = "params.wall", "params.front_y1", "params.outside_x"
+    yn = f"({YN} - {W})"
+    HP, RS, RH = "params.hip_run", "params.slope_side_run", "params.slope_hood_run"
+    comp = body["comp"]
+    cones = [("SideWest", f"(2 * {W})", A, HP, RS, 1, 1), ("SideEast", f"({X} - 2 * {W})", A, HP, RS, -1, 1),
+             ("HoodWest", "params.hood_x0", yn, RH, RH, -1, -1), ("HoodEast", "params.hood_x1", yn, RH, RH, 1, -1)]
+    for name, cx, cy, ru, rv, su, sv in cones:
+        base = Sk(comp, f"Cone{name}BaseSketch", "params.low_z", p)
+        prof = base.quarter("base", cx, cy, ru, rv, su, sv)
+        tip = Sk(comp, f"Cone{name}ApexSketch", "params.front_z", p)
+        apex = tip.point("apex", cx, cy)
+        tip.s.isComputeDeferred = False
+        lofts = comp.features.loftFeatures
+        li = lofts.createInput(FEAT.JoinFeatureOperation)
+        li.loftSections.add(prof)
+        li.loftSections.add(apex)
+        li.isSolid = True
+        f = lofts.add(li)
+        f.name = f"Cone{name}"
+        base.s.isVisible = tip.s.isVisible = False
+
+
+def lid_rounds(body, p):
+    """The lid's outside, rounded where the raised band and hood meet the slopes and the low lid (user, 2026-12-12:
+    "smooth curves just like you just made the wall slopes", then "make these areas look better and smoother"):
+    one fillet feature, each slope's upper edge and foot (running on round its cone) at lid_knee_r (as the wall top
+    under it), and at top_round_r the band's and the hood's top edges, the hood's two outer corners, the edges where
+    each cone meets the band's riser or the hood's side, and the feet of the band and the hood, with tangent chains
+    followed, so Fusion blends them where they meet. Edges are found by a point on them (mm), from the values at
+    build time. (Option 1, hipped ends with their edges and feet rounded too, is kept as the Fusion design
+    node60-lid-option-1, not built by this file.)"""
+    v = lambda k: p[k]                                        # noqa: E731
+    X, W, R = v("outside_x"), v("wall"), v("rim")
+    A, RS, RH, HP = v("front_y1"), v("slope_side_run"), v("slope_hood_run"), v("hip_run")   # HP: the side cones' reach
+    TOP, LOW = v("front_z"), v("low_z")
+    hx0, hx1, hy0 = v("hood_x0"), v("hood_x1"), v("hood_y0")
+    yn = v("outside_y") - 2 * W                               # the hood blocks reach full height from here
+    ys = yn - RH                                              # the hood's cones end here
+    yno = v("outside_y") - W + v("north_wall_t")
+    mid = (TOP + LOW) / 2
+    knees = [((-R + 2 * W) / 2, A, TOP), (X + (R - 2 * W) / 2, A, TOP),           # each slope's upper edge
+             (hx0, (yn + yno) / 2, TOP), (hx1, (yn + yno) / 2, TOP),
+             ((-R + 2 * W) / 2, A + RS, LOW), (X + (R - 2 * W) / 2, A + RS, LOW),   # and its foot, which runs on
+             (hx0 - RH, (yn + yno) / 2, LOW), (hx1 + RH, (yn + yno) / 2, LOW)]     # round the cone (tangent chain)
+    pts = [(X / 2, A, TOP),                                                     # the band's north top edge
+           (hx0, (hy0 + yn) / 2, TOP), (hx1, (hy0 + yn) / 2, TOP), ((hx0 + hx1) / 2, hy0, TOP),   # the hood's top edges
+           (hx0, hy0, mid), (hx1, hy0, mid),                                    # and its two outer corners
+           (2 * W + HP / 2, A, mid), (X - 2 * W - HP / 2, A, mid),               # where each cone meets the band's
+           (hx0, (ys + yn) / 2, mid), (hx1, (ys + yn) / 2, mid),                 # riser or the hood's side (a line)
+           (X / 2, A, LOW),                                                     # the band's and the hood's feet
+           (hx0, (hy0 + ys) / 2, LOW), (hx1, (hy0 + ys) / 2, LOW), ((hx0 + hx1) / 2, hy0, LOW)]
+    round_edges(body, "TopRounds", [("params.lid_knee_r", knees), ("params.top_round_r", pts)], chain=True)
+
+
+def edge_through(body, pt, tol=0.02):
+    """The body's edge that passes within tol (mm) of the point."""
+    q = P3(pt[0] * CM, pt[1] * CM, pt[2] * CM)
+    best = None
+    for e in body["body"].edges:
+        ok, par = e.evaluator.getParameterAtPoint(q)
+        if not ok:
+            continue
+        ok, at = e.evaluator.getPointAtParameter(par)
+        lo, hi = e.evaluator.getParameterExtents()[1:]
+        if ok and lo - 1e-9 <= par <= hi + 1e-9:
+            d = at.distanceTo(q) / CM
+            if d < tol and (best is None or d < best[0]):
+                best = (d, e)
+    assert best, f"no edge through {tuple(round(c, 3) for c in pt)}"
+    return best[1]
+
+
+def round_edges(body, name, sets, chain=False):
+    """One fillet feature: sets = [(radius, [point on each edge])], each its own edge set, so Fusion blends them."""
+    fl = body["comp"].features.filletFeatures
+    inp = fl.createInput()
+    for radius, pts in sets:
+        edges = adsk.core.ObjectCollection.create()
+        for pt in pts:
+            edges.add(edge_through(body, pt))
+        inp.edgeSetInputs.addConstantRadiusEdgeSet(edges, VI(fx(radius)), chain)
+    f = fl.add(inp)
+    f.name = name
+    return f
 
 
 BODIES = {"Tub": create_tub, "NorthPanel": create_panel, "Lid": create_lid}
@@ -767,15 +849,84 @@ def find_document(app):
     return app.documents.open(files[0], True)
 
 
+def make_all(root, p):
+    """The three bodies, then the chamfer on their outside edges (which needs all three to tell outside from joint)."""
+    made = {name: make(root, p) for name, make in BODIES.items()}
+    outer_chamfers(root, made)
+
+
+GRID = (0.07, 0.21, 0.36, 0.5, 0.64, 0.79, 0.93)      # where on a face's parameter range outside_face() looks
+
+
+def outside_face(root, comps, face):
+    """Does the face look out of the closed case: from every point of a 7 x 7 grid on it, a ray along its outward
+    normal meets none of the three bodies (a face on a joint starts inside the next body; a hole's wall, the cavity
+    and the groove see across). A grid, not one point: a wall top under the lid sees the sky through a screw's
+    clearance hole. A face no grid point lands on counts as not outside."""
+    ev = face.evaluator
+    rng = ev.parametricRange()
+    seen = 0
+    for i in GRID:
+        for k in GRID:
+            uv = adsk.core.Point2D.create(rng.minPoint.x + (rng.maxPoint.x - rng.minPoint.x) * i,
+                                          rng.minPoint.y + (rng.maxPoint.y - rng.minPoint.y) * k)
+            if not ev.isParameterOnFace(uv):
+                continue
+            ok, pt = ev.getPointAtParameter(uv)
+            ok, n = ev.getNormalAtParameter(uv)
+            start = P3(pt.x + n.x * 0.002, pt.y + n.y * 0.002, pt.z + n.z * 0.002)          # 0.02 mm out
+            hits = root.findBRepUsingRay(start, n, adsk.fusion.BRepEntityTypes.BRepFaceEntityType, -1.0, False)
+            if any(h.body.parentComponent.name in comps for h in hits):
+                return False
+            seen += 1
+    return seen > 0
+
+
+def outer_chamfers(root, made):
+    """outer_chamfer at 45 degrees on every sharp, convex edge between two outside faces of the closed case (user,
+    2026-12-12): the box's edges, the band's and the hood's top edges where no round is, the slopes' outer edges and
+    the rounds' ends there. Edges are chosen from the geometry at build time; each body's set is one feature,
+    OuterChamfer, its last. Not chamfered: joints between the pieces, holes and cutouts, the cavity, the groove (the
+    drawing's notes ask only a deburr there)."""
+    comps = {b["comp"].name for b in made.values()}
+    for name, body in made.items():
+        b = body["comp"].bRepBodies.item(0)
+        outside = {}
+        edges = adsk.core.ObjectCollection.create()
+        for e in b.edges:
+            fs = [e.faces.item(k) for k in range(e.faces.count)]
+            if len(fs) != 2:
+                continue
+            if not all(outside.setdefault(f.tempId, outside_face(root, comps, f)) for f in fs):
+                continue
+            q = e.pointOnEdge
+            n1, n2 = (f.evaluator.getNormalAtPoint(q)[1] for f in fs)
+            if n1.dotProduct(n2) > 0.9:                                # smooth (a round's edge) or nearly flat
+                continue
+            m = n1.copy()
+            m.add(n2)
+            m.normalize()
+            probe = P3(q.x + m.x * 0.005, q.y + m.y * 0.005, q.z + m.z * 0.005)
+            if b.pointContainment(probe) != adsk.fusion.PointContainment.PointOutsidePointContainment:
+                continue                                               # a concave edge
+            edges.add(e)
+        if not edges.count:
+            continue
+        ch = body["comp"].features.chamferFeatures
+        inp = ch.createInput2()
+        inp.chamferEdgeSets.addEqualDistanceChamferEdgeSet(edges, VI("outer_chamfer"), True)
+        f = ch.add(inp)
+        f.name = "OuterChamfer"
+        print(f"{name}: OuterChamfer on {edges.count} edges")
+
+
 def build_new(app):
     doc = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
     design = adsk.fusion.Design.cast(app.activeProduct)
     design.designType = adsk.fusion.DesignTypes.ParametricDesignType
     design.fusionUnitsManager.distanceDisplayUnits = adsk.fusion.DistanceUnits.MillimeterDistanceUnits
     write_params(design, DATA, create=True)
-    root = design.rootComponent
-    for make in BODIES.values():
-        make(root, DATA["params"])
+    make_all(design.rootComponent, DATA["params"])
     return doc, design
 
 
@@ -836,8 +987,7 @@ def run(_context: str):
             print("parameter", line)
         for name in stale:
             print("PROBLEM the design has a parameter the scripts no longer give:", name)
-        for make in BODIES.values():
-            make(root, DATA["params"])
+        make_all(root, DATA["params"])
         save = lambda: doc.save(CFG["message"][:900])   # noqa: E731
         print("rebuilt Tub, NorthPanel and Lid")
     else:                                              # update
