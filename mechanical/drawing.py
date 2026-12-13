@@ -8,7 +8,9 @@ TechDraw is only the drawing engine here; it reads the STEP files and nothing el
 Every line is a projection or a section of the exported bodies (TechDraw.projectEx and Shape.slice), and
 every dimension is measured on those bodies: overall size from their bounding boxes, wall thicknesses from
 the sections, cutout and receptacle positions from the circles of their screw holes. Nothing is copied from
-the placement scripts or the parameter sheet, so a drawing cannot disagree with the model.
+the placement scripts or the parameter sheet, so a drawing cannot disagree with the model. The tapped holes'
+threads are not in a STEP file: build.py writes them from the design's hole features to build/holes.json, and
+the thread callouts and the thin three-quarter circles at each thread's nominal size come from there.
 
 Third-angle views, millimetres. Dimensions are measured from the case's outside front-left-bottom corner,
 as seen from outside on each face. The docs build has no FreeCAD, so the SVGs are committed: run this
@@ -31,6 +33,7 @@ OUT = ROOT / "docs" / "src" / "drawings" / "case"
 V = App.Vector
 
 pieces = {n: Part.read(str(BUILD / f"{n}.step")) for n in ("tub", "northpanel", "lid")}
+HOLES = json.loads((BUILD / "holes.json").read_text())     # the design's tapped holes (2026-12-13), from Fusion
 case = Part.makeCompound(list(pieces.values()))
 BB = case.BoundBox
 X0, Y0, Z0 = BB.XMin, BB.YMin, BB.ZMin                     # the outside front-left-bottom corner
@@ -104,6 +107,13 @@ class Sheet:
         a, b = 2.2, 0.7
         self.items.append(f'<path class="a" d="M{x:.2f},{y:.2f} L{x - a * dx - b * dy:.2f},{y - a * dy + b * dx:.2f} '
                           f'L{x - a * dx + b * dy:.2f},{y - a * dy - b * dx:.2f} Z"/>')
+
+    def thread(self, u, v, d):
+        """A tapped hole's thread seen end-on (ISO 6410): a thin three-quarter circle at the major diameter,
+        open in its upper right quarter."""
+        cx, cy = self.p(u, v)
+        r = d / 2 * self.s
+        self.items.append(f'<path class="d" d="M{cx:.2f},{cy - r:.2f} A{r:.2f},{r:.2f} 0 1 0 {cx + r:.2f},{cy:.2f}"/>')
 
     def line(self, x0, y0, x1, y1, cls="d"):
         self.items.append(f'<path class="{cls}" d="M{x0:.2f},{y0:.2f} L{x1:.2f},{y1:.2f}"/>')
@@ -214,18 +224,53 @@ OUT.mkdir(parents=True, exist_ok=True)
 written = []
 
 
-def view_sheet(view, scale, note, extra=None):
-    u, v, w, title = VIEWS[view]
-    t = turn(case, u, v, w)
+def view_sheet(view, scale, note, extra=None, shape=None, name=None, title=None):
+    u, v, w, view_title = VIEWS[view]
+    shape = shape or case
+    t = turn(shape, u, v, w)
     lo = t.BoundBox
-    vis, hid = project(case, view)
+    vis, hid = project(shape, view)
     sh = Sheet(lo.XLength, lo.YLength, scale)
     sh.path(vis, "o", lo)                               # hidden lines left out: the sections show the inside
     if extra:
         extra(sh, lo)
-    (OUT / f"case-{view}.svg").write_text(sh.svg(title, note), encoding="utf-8")
-    written.append(f"case-{view}.svg")
+    name = name or view
+    (OUT / f"case-{name}.svg").write_text(sh.svg(title or view_title, note), encoding="utf-8")
+    written.append(f"case-{name}.svg")
     return sh, lo
+
+
+# ---------------------------------------------------------------- tapped holes (from build/holes.json)
+def tapped_seen(view, bodies, lo):
+    """The tapped holes of these bodies that a view sees end-on (drilled away from the viewer): [(hole, u, v)],
+    (u, v) from the view's lower-left corner `lo`."""
+    u, v, w, _ = VIEWS[view]
+    out = []
+    for h in HOLES:
+        if h["body"] in bodies and sum(a * b for a, b in zip(h["direction"], w)) < -0.999:
+            for a in h["at"]:
+                p = turn(Part.Vertex(V(*a)), u, v, w).Point
+                out.append((h, p.x - lo.XMin, p.y - lo.YMin))
+    return out
+
+
+def callout(h, n=None):
+    """'16 × M4 × 0.7-6H, 5 deep; drill Ø3.3, 6 deep, 118° point' for a hole feature (n holes)."""
+    size = h["thread"].replace("x", " × ")
+    thread = f"{size}-{h['class']}, " + (f"{f(h['thread_length'])} deep" if h["thread_length"] else "full depth")
+    return (f"{n} × " if n else "") + f"{thread}; drill Ø{f(h['drill_d'])}, {f(h['depth'])} deep, {f(h['tip_angle'])}° point"
+
+
+def mark_threads(sh, seen):
+    """At the nominal size, as drawings show a thread (M4: 4 mm; Fusion's major_d is the 6H nut's, 4.11)."""
+    for h, u, v in seen:
+        sh.thread(u, v, float(h["thread"][1:].split("x")[0]))
+
+
+def same_holes(seen):
+    """One description of the hole features seen (they share a thread and depths, or the sheet says each)."""
+    kinds = {callout(h) for h, _, _ in seen}
+    return callout(seen[0][0], len(seen)) if len(kinds) == 1 else "; ".join(sorted(kinds))
 
 
 # TOP: overall size, the raised band and hood, the four receptacle holes (ordinates from the front-left corner).
@@ -244,10 +289,61 @@ def top_extra(sh, lo):
         cx, cy = sh.p(x - X0, y - Y0)
         sh.line(cx - 9, cy, cx + 9, cy, "h")
         sh.line(cx, cy - 9, cx, cy + 9, "h")
-    sh.text(*sh.p(W / 2, D * 0.62), "4 × Ø14.3 receptacle holes, each with 4 × M4 on an 18 mm square", "l")
+    seen = tapped_seen("top", ("Lid",), lo)
+    mark_threads(sh, seen)
+    x0, y0 = rec[0]                                    # the screw square, from the holes round the first receptacle
+    near = [(u, v) for _, u, v in seen if abs(u - (x0 - X0)) < 15 and abs(v - (y0 - Y0)) < 15]
+    side = max(u for u, _ in near) - min(u for u, _ in near)
+    dims["receptacle_holes"]["screw_square"] = round(side, 2)
+    dims["tapped_holes"] = {"lid_top": callout(seen[0][0], len(seen))}
+    sh.text(*sh.p(W / 2, D * 0.62), f"4 × Ø14.3 receptacle holes, each with 4 tapped holes on a {f(side)} mm square:", "l")
+    sh.text(*sh.p(W / 2, D * 0.62 - 5), callout(seen[0][0], len(seen)) + ", blind", "l")
 
 
 view_sheet("top", 1.0, "Lid on. Receptacle hole centres from the outside front-left corner.", top_extra)
+
+
+# TOP, LID OFF: the tapped holes for the lid's screws in the tops of the tub and the north panel.
+def open_extra(sh, lo):
+    W, D = lo.XLength, lo.YLength
+    seen = tapped_seen("top", ("Tub", "NorthPanel"), lo)
+    mark_threads(sh, seen)
+    us = sorted({round(u, 2) for _, u, _ in seen})
+    vs = sorted({round(v, 2) for _, _, v in seen})
+    sh.dim_h(0, W, 0, -16)
+    sh.dim_v(0, D, 0, -16)
+    sh.ordinate_u(us, D, D + 10)
+    sh.ordinate_v(vs, W, W + 8)
+    dims["tapped_holes"]["lid_screws"] = {"holes": same_holes(seen), "x_from_left": us, "y_from_front": vs}
+    sh.text(*sh.p(W / 2, D * 0.5), same_holes(seen) + ", blind", "l")
+
+
+view_sheet("top", 1.0, "Lid off: the lid screws' tapped holes in the tops of the tub and the north panel, "
+           "centres from the outside front-left corner.", open_extra,
+           shape=Part.makeCompound([pieces["tub"], pieces["northpanel"]]), name="top-open",
+           title="TOP, LID OFF, seen from above (front at the bottom)")
+
+
+# TUB FROM THE NORTH, panel off: the north panel's screws go into tapped holes in the tub's north end.
+def tub_north_extra(sh, lo):
+    W, H = lo.XLength, lo.YLength
+    seen = tapped_seen("back", ("Tub",), lo)
+    mark_threads(sh, seen)
+    us = sorted({round(u, 2) for _, u, _ in seen})
+    vs = sorted({round(v, 2) for _, _, v in seen})
+    sh.dim_h(0, W, 0, -14)
+    sh.dim_v(0, H, 0, -14)
+    sh.ordinate_u(us, H, H + 9)
+    sh.ordinate_v(vs, W, W + 8)
+    dims["tapped_holes"]["panel_screws"] = {"holes": same_holes(seen), "u_from_left_as_seen": us, "height_from_bottom": vs}
+    sh.text(*sh.p(W / 2, -7), same_holes(seen) + ", blind", "l")
+
+
+view_sheet("back", 1.0, "North panel off: its screws' tapped holes in the tub's north end, "
+           "centres as seen from the north; only the tub's last 12 mm, so the front wall does not show through.",
+           tub_north_extra, name="tub-north", title="TUB'S NORTH END, seen from the north, panel off",
+           shape=pieces["tub"].common(Part.makeBox(BB.XLength + 2, 12, BB.ZLength + 2,
+                                                   V(BB.XMin - 1, pieces["tub"].BoundBox.YMax - 12, BB.ZMin - 1))))
 
 
 # FRONT and NORTH PANEL: connector cutout axes, from the screw-hole pairs on each face.
@@ -393,8 +489,12 @@ NOTES = [
     "Sealing surfaces, Ra 0.8 µm (32 µin) or better, no tool marks across the groove: the groove's bottom and the lid's faces over it, slopes included.",
     "Sloped and curved faces (slopes, their R7 ends, the lid's cones and rounds) may be finished with a ball-end cutter, meeting note 4 where it applies.",
     "M4 × 0.7 threaded holes: countersink 90° to 4.3 mm at the entry.",
-    "Receptacle screw holes (16, in the lid's top round the four power receptacles): M4 × 0.7 blind, drill Ø3.3 × 6 deep, 5 mm full thread. Do not break through into the cavity.",
 ]
+_in = lambda body: sum(len(h["at"]) for h in HOLES if h["body"] == body)
+_kinds = sorted({callout(h) for h in HOLES})
+NOTES.append(f"Tapped holes, all blind ({sum(len(h['at']) for h in HOLES)}: {_in('Lid')} in the lid's top round the four "
+             f"power receptacles, {_in('Tub') + _in('NorthPanel')} in the tops and the north end of the tub and the north "
+             f"panel): {'; '.join(_kinds)}. Do not break through into the cavity.")
 import textwrap                                            # noqa: E402
 rows = [(f"{k}." if i == 0 else "", part) for k, line in enumerate(NOTES, 1) for i, part in enumerate(textwrap.wrap(line, 98))]
 sh = Sheet(178, 8 + 4.2 * len(rows) + 1.4 * len(NOTES), 1, margin=(4, 14, 4, 2))

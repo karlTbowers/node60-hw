@@ -26,12 +26,14 @@ Fusion's own drawing workspace.
 ```
 scripts/place_connectors.py, scripts/enclosure_geometry.py     the source of every position (unchanged)
         |
-mechanical/params.py            -> build/params.json           91 named lengths, enclosure frame, mm; the
+mechanical/params.py            -> build/params.json           95 named lengths, enclosure frame, mm; the
         |                                                      joint's own numbers are its JOINT table
 mechanical/build.py             -> the Fusion design           writes its user parameters, nothing else, through
         |   (fusion/model.py, sent by fusion/bridge.py         Fusion's local MCP server; saves a new version
         |    to Fusion's MCP server)                           only when a value changed
         |                       -> build/{tub,northpanel,lid}.step
+        |                       -> build/holes.json            the tapped holes' threads, depths and centres, from
+        |                                                      the hole features (a STEP file has no threads)
         |                       -> node60-enclosure.f3d (+ .f3d.json: the design's version it holds; committed)
 mechanical/build.py --board     -> node60-board (Fusion)       the production board (board_step.py's STEP, every
         |   (fusion/board.py)                                  part's model, no J402) as its own direct design,
@@ -151,6 +153,29 @@ Plus); then "Tapped in the aluminium" when asked):
   torque, less than full screw strength; the pad cannot grow down without closing on the busbar.
 - Not taken: steel wire thread inserts (harder threads for frequent removal; an extra part, and whether JLCCNC fits
   them is unchecked). The drawing's notes ask for the holes blind.
+
+## Tapped holes as Fusion hole features (2026-12-13)
+
+On the user's word ("turn those holes into the Fusion tapped hole features so the thread appears in Fusion and in
+the drawings"), every M4 hole a screw threads into is a Fusion hole feature (`tapped()` in `fusion/model.py`), not an
+extruded cut: 47 holes in six features, `ReceptacleThreads` (16, the lid's top), `LidThreadsHigh` and
+`LidThreadsLow` in the tub and the north panel (22, for the lid's screws) and `PanelThreads` (9, the tub's north end).
+
+- **Thread:** ISO metric M4 × 0.7, class 6H, right hand, cosmetic (not modelled), `thread_len` (5 mm) from the face.
+  The length is Claude's: 1 mm short of the drilled depth, as the receptacle holes had it; the lid-screw and
+  panel-screw holes were called 6 mm of thread before, on a 6 mm hole.
+- **Drill:** Ø3.3 (`tap_d`) to the shoulder at `thread` (6 mm) or `rec_hole` (6 mm), with the drill's 118° point
+  below, about 1 mm more. Fusion draws a tapped hole at the class's mean minor diameter, **3.332 mm**, whatever
+  diameter it is given, so the bodies' holes are 0.032 mm wider than before; the reference (`joint.py`'s `tap()`)
+  has the same diameter and point, and the bodies match it with no unshared volume.
+- **Metal under the points:** 1.0 mm under each receptacle hole's point (2 mm under its shoulder).
+- **Drawings:** a STEP file carries no cosmetic thread, so `build.py` writes the hole features to
+  `build/holes.json` and `drawing.py` draws, from it, a thin three-quarter circle at the nominal size (Ø4) round each
+  hole seen end-on (ISO 6410) and the callouts: on the top view, on two new sheets (`case-top-open.svg`, the lid off;
+  `case-tub-north.svg`, the tub from the north) with each hole's position, and in the machining notes.
+- For a 3D print, the same 3.33 mm holes can be tapped M4 in PETG or PLA. Heat-set inserts would need about Ø4.6
+  with 3 mm of wall (JLC3DP): a print version of its own, not made.
+- A drill point's tip is an edge with no curve in Fusion's API, so the scripts that walk a body's edges skip it.
 
 ## Unused outputs: dummy plugs, not plates (2026-12-12)
 

@@ -11,7 +11,7 @@ import d from '../../../../drawings/case/case-dimensions.json';
 export const f = (v) => Number(v.toFixed(2));
 export const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 
-The case round enclosure version 15's board (<Ref id="DEC-032" />): tub, lid and removable north panel, **{d.outside.map(f).join(' × ')} mm outside**. Every line and dimension below is drawn and measured on the Fusion model's own STEP exports (the design is kept as `mechanical/node60-enclosure.f3d`), so the drawings and the model cannot disagree; they were last drawn on {d.exported}. **[Open the case in 3D](../../../mockups/node60-case.html).**
+The case round enclosure version 15's board (<Ref id="DEC-032" />): tub, lid and removable north panel, **{d.outside.map(f).join(' × ')} mm outside**. Every line and dimension below is drawn and measured on the Fusion model's own STEP exports (the tapped holes' threads, which a STEP file does not carry, on its hole features) (the design is kept as `mechanical/node60-enclosure.f3d`), so the drawings and the model cannot disagree; they were last drawn on {d.exported}. **[Open the case in 3D](../../../mockups/node60-case.html).**
 
 Dimensions are millimetres from the case's outside front-left-bottom corner, as seen from outside on each face. Third-angle views.
 
@@ -26,12 +26,17 @@ Dimensions are millimetres from the case's outside front-left-bottom corner, as 
 | Output cutout axes | {d.tub_cutout_axes.u_from_left_as_seen.join(', ')} mm from the left, {d.tub_cutout_axes.height_from_bottom[0]} mm up |
 | T1S cutout axes | {d.northpanel_cutout_axes.u_from_left_as_seen.join(', ')} mm from the left as seen from the north, {d.northpanel_cutout_axes.height_from_bottom[0]} mm up |
 | Receptacle holes | Ø{d.receptacle_holes.d} at x {d.receptacle_holes.x_from_left.join(', ')} and y {d.receptacle_holes.y_from_front.join(', ')} from the front-left corner |
+| Tapped holes, lid's top | {d.tapped_holes.lid_top}, on a {d.receptacle_holes.screw_square} mm square round each receptacle |
+| Tapped holes for the lid | {d.tapped_holes.lid_screws.holes} |
+| Tapped holes for the north panel | {d.tapped_holes.panel_screws.holes} |
 
 <Aside type="caution" title="Not ready to make">
-The lid's gasket is designed (a 1.78 mm O-ring cord in a groove in the wall tops, 2.65 × 1.32 mm; see DEC-032). Not designed yet: the seal between the north panel and the tub and where it meets the lid's gasket, masking the groove from the anodize, tolerances, screw head recesses, how the board is held, a vent and the mounting. A drawing for JLCCNC (threads, tolerances, finish) comes after those.
+The lid's gasket is designed (a 1.78 mm O-ring cord in a groove in the wall tops, 2.65 × 1.32 mm; see DEC-032). Not designed yet: the seal between the north panel and the tub and where it meets the lid's gasket, masking the groove from the anodize, tolerances, screw head recesses, how the board is held, a vent and the mounting. A drawing for JLCCNC (tolerances, finish) comes after those; the threads are on these sheets since 2026-12-13.
 </Aside>
 
-<CaseDrawing name="case-top" caption="Top, lid on: the raised band over the outputs, the T1S hood with its sloped shoulders, and the four receptacle holes." />
+<CaseDrawing name="case-top" caption="Top, lid on: the raised band over the outputs, the T1S hood with its sloped shoulders, the four receptacle holes and the receptacles' tapped holes." />
+<CaseDrawing name="case-top-open" caption="Top, lid off: the tapped holes for the lid's screws in the tops of the tub and the north panel." />
+<CaseDrawing name="case-tub-north" caption="The tub from the north, north panel off: the tapped holes for the panel's screws." />
 <CaseDrawing name="case-front" caption="Front: the six output connector cutouts in the 14.8 mm front wall." />
 <CaseDrawing name="case-back" caption="North panel, seen from the north: the two T1S connector cutouts." />
 <CaseDrawing name="case-right" caption="Right side: the raised band, the 45° sloped shoulder down to the low lid, and the north panel at the right." />

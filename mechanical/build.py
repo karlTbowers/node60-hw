@@ -128,6 +128,7 @@ def main(argv):
     data = json.loads((MECH / "build" / "params.json").read_text())
     cfg = {"mode": mode, "project": PROJECT, "folder": FOLDER, "document": save_as or DOCUMENT,
            "step": {n: str(step_dir / f"{n.lower()}.step") for n in BODIES},
+           "holes": str(step_dir / "holes.json"),
            "f3d": None if mode == "scratch" or save_as else str(F3D), "close": mode == "scratch",
            "f3d_version": json.loads(F3D_VERSION.read_text())["version"] if F3D_VERSION.exists() and F3D.exists() else None}
     if mode == "rebuild":

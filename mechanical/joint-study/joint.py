@@ -21,6 +21,7 @@ Every number not taken from scripts/enclosure_geometry.py is Claude's choice for
 R, D, the screw places, the groove, the lip, the pockets.
 """
 import json
+import math
 import os
 import sys
 from pathlib import Path
@@ -63,6 +64,17 @@ def box(x0, x1, y0, y1, z0, z1):
 
 def cyl(d, h, at, axis):
     return Part.makeCylinder(d / 2, h, V(*at), V(*axis))
+
+
+TAP_MODEL = 3.332     # the model's M4 tapped holes: Fusion draws M4x0.7 6H at its mean minor diameter, not tap_d
+
+
+def tap(h, at, axis):
+    """A blind M4 tapped hole as the model has it (2026-12-13, Fusion hole features): TAP_MODEL across, h from `at`
+    (the shoulder) out along `axis` to the face, and the drill's 118 degree point beyond the shoulder."""
+    r = TAP_MODEL / 2
+    point = Part.makeCone(r, 0, r / math.tan(math.radians(59)), V(*at), V(*axis) * -1)
+    return cyl(TAP_MODEL, h, at, axis).fuse(point)
 
 
 def fuse(parts):
@@ -158,12 +170,12 @@ def tub(version, flat=False):
             s = s.cut(k)
     for x, y, z in LID_SCREWS:
         if y < Y:
-            s = s.cut(cyl(TAP, D, (x, y, z - D), (0, 0, 1)))
+            s = s.cut(tap(D, (x, y, z - D), (0, 0, 1)))
     for x, z in PANEL_SCREWS:
         if z > 0 or not flat:
-            s = s.cut(cyl(TAP, D, (x, YN - D, z), (0, 1, 0)))
+            s = s.cut(tap(D, (x, YN - D, z), (0, 1, 0)))
     for x, z in FLAT_SCREWS if flat else []:
-        s = s.cut(cyl(TAP, D, (x, YN - D, z), (0, 1, 0)))
+        s = s.cut(tap(D, (x, YN - D, z), (0, 1, 0)))
     return s.removeSplitter()
 
 
@@ -182,7 +194,7 @@ def panel(version, flat=False):
             s = s.cut(k)
     for x, y, z in LID_SCREWS:
         if y > Y:
-            s = s.cut(cyl(TAP, D, (x, y, z - D), (0, 0, 1)))
+            s = s.cut(tap(D, (x, y, z - D), (0, 0, 1)))
     for x, z in PANEL_SCREWS:
         if z > 0 or not flat:
             s = s.cut(cyl(CLEAR, y1 - YN, (x, YN, z), (0, 1, 0)))
@@ -221,7 +233,7 @@ def lid(version, flush=False, groove=True):
         h = S["cutout_types"][c["type"]]["screw_square"] / 2      # the receptacle's screws: blind tapped holes
         for dx in (-h, h):
             for dy in (-h, h):
-                s = s.cut(cyl(TAP, J["rec_hole"], (c["x"] + dx, c["y"] + dy, LOW - J["rec_hole"]), (0, 0, 1)))
+                s = s.cut(tap(J["rec_hole"], (c["x"] + dx, c["y"] + dy, LOW - J["rec_hole"]), (0, 0, 1)))
     # Gasket groove over the middle of the wall, on each level run of the joint (the four steps
     # between the levels are not designed: the groove just stops at them).
     g0, g1 = (W - GROOVE_W) / 2, (W + GROOVE_W) / 2
