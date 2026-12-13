@@ -1,6 +1,6 @@
 {
  "facts": {
-  "exported": "2026-12-12",
+  "exported": "2026-12-13",
   "version": "v15",
   "outside_mm": [
    253.7,
@@ -10,10 +10,10 @@
   "volume_cm3": {
    "tub": 424.3,
    "northpanel": 96.2,
-   "lid": 166.5
+   "lid": 170.5
   },
-  "volume_total_cm3": 687.1,
-  "mass_kg_6061": 1.86,
+  "volume_total_cm3": 691.1,
+  "mass_kg_6061": 1.87,
   "walls_mm": {
    "sides": 11.0,
    "front": 14.8,
@@ -238,12 +238,12 @@
    "piece": "lid",
    "positions": [
     694416,
-    71574
+    74715
    ],
-   "triangles": 47816,
+   "triangles": 49910,
    "indices": [
-    980712,
-    143448
+    993276,
+    149730
    ]
   },
   {
@@ -252,12 +252,12 @@
    "color": "#1f6b45",
    "piece": "board",
    "positions": [
-    1554504,
+    1592196,
     3984
    ],
    "triangles": 2836,
    "indices": [
-    1570440,
+    1608132,
     8508
    ]
   },
@@ -267,12 +267,12 @@
    "color": "#b87333",
    "piece": "board",
    "positions": [
-    1604472,
+    1642164,
     13560
    ],
    "triangles": 9048,
    "indices": [
-    1658712,
+    1696404,
     27144
    ]
   },
@@ -282,12 +282,12 @@
    "color": "#9aa0a6",
    "piece": "board",
    "positions": [
-    1767288,
+    1804980,
     72654
    ],
    "triangles": 48392,
    "indices": [
-    2057904,
+    2095596,
     145176
    ]
   },
@@ -297,12 +297,12 @@
    "color": "#23262a",
    "piece": "board",
    "positions": [
-    2638608,
+    2676300,
     9216
    ],
    "triangles": 4608,
    "indices": [
-    2675472,
+    2713164,
     13824
    ]
   }

@@ -191,6 +191,15 @@ def panel(version, flat=False):
     return s.removeSplitter()
 
 
+def pad(c):
+    """The screw pad under the low plate at receptacle c: a square over its screw square, corners rounded to the old
+    bosses' radius, as deep as they were."""
+    h = S["cutout_types"][c["type"]]["screw_square"] / 2 + geo.BOSS_D / 2
+    z1 = SEAT
+    b = box(c["x"] - h, c["x"] + h, c["y"] - h, c["y"] + h, z1 - geo.BOSS_H, z1)
+    return b.makeFillet(geo.BOSS_D / 2, [e for e in b.Edges if abs(e.Vertexes[0].Point.z - e.Vertexes[1].Point.z) > 1e-6])
+
+
 def lid(version, flush=False, groove=True):
     x0, x1, y0, y1 = -R, X + R, YF if flush else -R, YNO if flush else Y + R
     s = fuse([box(x0, x1, y0, y1, SEAT, LOW),
@@ -198,7 +207,7 @@ def lid(version, flush=False, groove=True):
               box(HX0, HX1, HY0, y1, SEAT, HOOD["z"])])
     s = s.cut(box(x0, x1, y0, BY, SEAT, SEAT_HI))                       # under the band
     s = s.cut(box(HX0 + RISER, HX1 - RISER, HY0 + RISER, y1, SEAT, SEAT_HI))        # under the hood
-    bosses = [cyl(geo.BOSS_D, geo.BOSS_H, (b["x"], b["y"], b["z0"]), (0, 0, 1)) for b in S["bosses"]]
+    bosses = [pad(c) for c in TOP]       # one screw pad per receptacle (2026-12-13; four Ø8 columns until then)
     add = bosses
     if version == "step":
         z = SEAT - LIP_H
@@ -209,6 +218,10 @@ def lid(version, flush=False, groove=True):
     s = fuse([s] + add)
     for c in TOP:
         s = s.cut(cyl(S["cutout_types"][c["type"]]["d"], 60, (c["x"], c["y"], 0), (0, 0, 1)))
+        h = S["cutout_types"][c["type"]]["screw_square"] / 2      # the receptacle's screws: blind tapped holes
+        for dx in (-h, h):
+            for dy in (-h, h):
+                s = s.cut(cyl(TAP, J["rec_hole"], (c["x"] + dx, c["y"] + dy, LOW - J["rec_hole"]), (0, 0, 1)))
     # Gasket groove over the middle of the wall, on each level run of the joint (the four steps
     # between the levels are not designed: the groove just stops at them).
     g0, g1 = (W - GROOVE_W) / 2, (W + GROOVE_W) / 2

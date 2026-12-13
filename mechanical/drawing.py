@@ -393,6 +393,7 @@ NOTES = [
     "Sealing surfaces, Ra 0.8 µm (32 µin) or better, no tool marks across the groove: the groove's bottom and the lid's faces over it, slopes included.",
     "Sloped and curved faces (slopes, their R7 ends, the lid's cones and rounds) may be finished with a ball-end cutter, meeting note 4 where it applies.",
     "M4 × 0.7 threaded holes: countersink 90° to 4.3 mm at the entry.",
+    "Receptacle screw holes (16, in the lid's top round the four power receptacles): M4 × 0.7 blind, drill Ø3.3 × 6 deep, 5 mm full thread. Do not break through into the cavity.",
 ]
 import textwrap                                            # noqa: E402
 rows = [(f"{k}." if i == 0 else "", part) for k, line in enumerate(NOTES, 1) for i, part in enumerate(textwrap.wrap(line, 98))]

@@ -56,6 +56,10 @@ JOINT = {
                              # band's riser 0.20 mm behind the output connectors; thinner leaves 0.5 mm, outside unchanged
     "lip_t": 2.0,            # locating lip under the lid, inside the walls (C)
     "lip_h": 2.5,
+    "rec_hole": 6.0,         # the receptacles' M4 screw holes, blind in the lid's screw pads (user, 2026-12-13: tapped in
+                             # the aluminium, no way through into the cavity): drilled 3.3 this deep from the lid's top,
+                             # 5 mm of full thread; pad and plate are 8 mm, so 2 mm of floor, about 1 mm under the drill's
+                             # point (Claude's figures)
     "outer_chamfer": 0.5,    # 45 degree chamfer on every sharp outside edge of the closed case (user, 2026-12-12: "the
                              # notes plus 0.5 mm chamfers in the model", for machining and the anodize); 0.5 is the most
                              # the north panel takes: its side screws' heads come within 0.5 mm of the side faces

@@ -581,14 +581,15 @@ def create_lid(root, p):
     s.rect("inside", HX0, HX1, "(params.hood_y0 + params.riser_t)", f"{YNO} + 1 mm")
     feature(body, "Pocket", "HoodInside", s, "params.hood_z - params.low_z")
 
-    # Screw bosses under the low plate: four per receptacle, on its screw square.
-    s = Sk(c, "BossSketch", SEAT, p)
+    # A screw pad under the low plate at each receptacle (user, 2026-12-13: "one solid shape for all 4 screw bosses
+    # instead of 4 individual columns"): a square over the screw square with rounded corners, reaching as far as the
+    # four Ø boss_d columns it replaces did, boss_h deep; the receptacle's hole goes through its middle.
+    s = Sk(c, "ReceptaclePadSketch", SEAT, p)
     for ref in RECEPTACLES:
-        for sx, tx in (("-", "w"), ("+", "e")):
-            for sy, ty in (("-", "s"), ("+", "n")):
-                s.circle(f"{ref}_{ty}{tx}", f"params.{ref}_x {sx} params.rec_square / 2",
-                         f"params.{ref}_y {sy} params.rec_square / 2", "params.boss_d")
-    feature(body, "Pad", "Bosses", s, "params.boss_h", Reversed=True)
+        h = "(params.rec_square / 2 + params.boss_d / 2)"
+        s.rrect(ref, f"(params.{ref}_x - {h})", f"(params.{ref}_x + {h})", f"(params.{ref}_y - {h})",
+                f"(params.{ref}_y + {h})", "(params.boss_d / 2)", "(params.boss_d / 2)")
+    feature(body, "Pad", "ReceptaclePads", s, "params.boss_h", Reversed=True)
 
     # Locating lip: inside the two side walls north of the band, and inside the north panel either
     # side of the hood. Under the band and the hood the connectors leave no room for one.
@@ -609,6 +610,12 @@ def create_lid(root, p):
     for ref in RECEPTACLES:
         s.circle(ref, f"params.{ref}_x", f"params.{ref}_y", "params.rec_d")
     feature(body, "Pocket", "ReceptacleHoles", s, Type=THROUGH)
+    # The receptacles' four M4 screws go into blind tapped holes in the pads (user, 2026-12-13: no path for water
+    # into the cavity; "Tapped in the aluminium"): drilled tap_d from the lid's top, rec_hole deep, so 5 mm of full
+    # thread and metal left under the drill's point.
+    where = [(f"{ref}_{ty}{tx}", f"(params.{ref}_x {sx} params.rec_square / 2)", f"(params.{ref}_y {sy} params.rec_square / 2)")
+             for ref in RECEPTACLES for sx, tx in (("-", "w"), ("+", "e")) for sy, ty in (("-", "s"), ("+", "n"))]
+    holes(body, p, "ReceptacleThreads", "params.low_z", where, "params.tap_d", "params.rec_hole")
 
     # Sloped shoulders (see FreeCAD's model.py for the reasoning).
     TOP, LOW = "params.front_z", "params.low_z"
