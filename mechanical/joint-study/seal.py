@@ -35,8 +35,8 @@ TOP = j.BAND["z"]
 assert j.HOOD["z"] == TOP
 G0, G1, GD = (W - j.GROOVE_W) / 2, (W + j.GROOVE_W) / 2, j.GROOVE_D
 
-HIP = j.J["hip_run"]                        # the blocks' hips, 60 degrees
-RUN_S, RUN_H = j.J["slope_side_run"], j.J["slope_hood_run"]     # mechanical/params.py: 45 and 50 degrees
+HIP = j.J["hip_run"]                        # the side cones' reach away from their slopes (a 60 degree hip's run)
+RUN_S, RUN_H = j.J["slope_side_run"], j.J["slope_hood_run"]     # mechanical/params.py: 45 and 60 degrees (50 beside the hood until 2026-12-11)
 SIDE_DEG, HOOD_DEG = (round(math.degrees(math.atan((HI - SEAT) / r)), 1) for r in (RUN_S, RUN_H))
 
 HOOD_SOUTH = 14.4                          # hood-panel: the hood this much longer to the south, to slide over the
@@ -63,49 +63,207 @@ def one(s):
 
 
 # ---------------------------------------------------------------- slope
+KR, KM, LKR = j.J["knee_r"], j.J["knee_m"], j.J["lid_knee_r"]                # the knees' radius; how far the knee profiles reach past them
+GW, GDP, GL = j.J["groove_w"], j.J["groove_d"], j.J["groove_land"]      # the gasket groove (2026-12-12)
+CR = j.J["cavity_r"]
+
+
+def rounded(pts, radii):
+    """A closed polygon [(u, v)] with corner k rounded to radii[k], convex or not, as edges in (u, v): lines and
+    arcs. The arc of a corner meets both sides at the same distance from it and is tangent to both."""
+    import FreeCAD as App  # noqa: F401
+    n, out, ends = len(pts), [], []
+    for k, (u, v) in enumerate(pts):
+        if k not in radii:
+            ends.append(((u, v), (u, v), None))
+            continue
+        r = radii[k]
+        (pu, pv), (nu, nv) = pts[k - 1], pts[(k + 1) % n]
+        a = (pu - u, pv - v)
+        b = (nu - u, nv - v)
+        la, lb = math.hypot(*a), math.hypot(*b)
+        a, b = (a[0] / la, a[1] / la), (b[0] / lb, b[1] / lb)
+        half = math.acos(max(-1.0, min(1.0, a[0] * b[0] + a[1] * b[1]))) / 2
+        tl = r / math.tan(half)
+        bis = (a[0] + b[0], a[1] + b[1])
+        lbis = math.hypot(*bis)
+        bis = (bis[0] / lbis, bis[1] / lbis)
+        c = (u + bis[0] * r / math.sin(half), v + bis[1] * r / math.sin(half))
+        mid = (c[0] - bis[0] * r, c[1] - bis[1] * r)
+        ends.append(((u + a[0] * tl, v + a[1] * tl), (u + b[0] * tl, v + b[1] * tl), mid))
+    for k in range(n):
+        t1, t2, mid = ends[k]
+        if mid is not None:
+            out.append(("arc", t1, mid, t2))
+        out.append(("line", t2, ends[(k + 1) % n][0]))
+    return out
+
+
+def face(edges, to3d):
+    es = []
+    for e in edges:
+        if e[0] == "line":
+            if math.dist(e[1], e[2]) > 1e-9:
+                es.append(Part.LineSegment(to3d(*e[1]), to3d(*e[2])).toShape())
+        else:
+            es.append(Part.Arc(to3d(*e[1]), to3d(*e[2]), to3d(*e[3])).toShape())
+    return Part.Face(Part.Wire(Part.__sortEdges__(es)))
+
+
+def yz(x0, x1, edges):
+    return face(edges, lambda u, v: V(x0, u, v)).extrude(V(x1 - x0, 0, 0))
+
+
+def xz(y0, y1, edges):
+    return face(edges, lambda u, v: V(u, y0, v)).extrude(V(0, y1 - y0, 0))
+
+
+def knee(a, sg, run):
+    """The wall top's section across a slope from (a, HI) down to (a + sg run, SEAT), knees rounded to KR,
+    reaching KM past each sharp corner and 1 mm below SEAT (as fusion/model.py's knee())."""
+    low = a + sg * run
+    pts = [(a - sg * KM, SEAT - 1), (a - sg * KM, HI), (a, HI), (low, SEAT), (low + sg * KM, SEAT), (low + sg * KM, SEAT - 1)]
+    return rounded(pts, {2: KR, 3: KR})
+
+
+def groove_band(u0, u1, slopes):
+    """The groove along a straight run in its own plane: the wall top's sharp section moved down by GDP across
+    each surface, its corners rounded about the same centres as the wall top's (KR - GDP over a crest, KR + GDP
+    in a hollow), closed 1 mm above HI. Built here from the offset lines' intersections, not from the
+    tangent lengths fusion/model.py takes from mechanical/params.py."""
+    pts, radii = [(u0, HI + 1)], {}
+    level = HI if slopes[0][1] > 0 else SEAT
+    pts.append((u0, level - GDP))
+    for a, sg, run in slopes:
+        theta = math.atan2(HI - SEAT, run)
+        k = GDP * (1 - math.cos(theta)) / math.sin(theta)        # the offset corner's shift along the flat
+        hi_c, lo_c = (a - sg * k, HI - GDP), (a + sg * run - sg * k, SEAT - GDP)
+        for c, r in ((hi_c, KR - GDP), (lo_c, KR + GDP)) if sg > 0 else ((lo_c, KR + GDP), (hi_c, KR - GDP)):
+            radii[len(pts)] = r
+            pts.append(c)
+    level = HI if slopes[-1][1] < 0 else SEAT
+    pts += [(u1, level - GDP), (u1, HI + 1)]
+    return rounded(pts, radii)
+
+
+def rring(x0, x1, y0, y1, r, z0, z1):
+    """A box with its four upright edges rounded to r."""
+    b = j.box(x0, x1, y0, y1, z0, z1)
+    return b.makeFillet(r, [e for e in b.Edges if abs(e.Vertexes[0].Point.z - e.Vertexes[1].Point.z) > 1e-6])
+
+
+def corner_fill(x0, y0, su, sv, z0, z1):
+    """What rounds a square inside corner at (x0, y0) to CR: the corner's sides run toward su, sv."""
+    sq = j.box(min(x0, x0 + su * CR), max(x0, x0 + su * CR), min(y0, y0 + sv * CR), max(y0, y0 + sv * CR), z0, z1)
+    return sq.cut(j.cyl(2 * CR, z1 - z0 + 2, (x0 + su * CR, y0 + sv * CR, z0 - 1), (0, 0, 1)))
+
+
+def gasket_groove():
+    """The groove the cord lies in, round the case in the tops of the tub and the north panel (2026-12-12):
+    GL from the cavity, GW wide, GDP deep across the surface; corners in plan about the cavity's (CR + GL inside,
+    CR + GL + GW outside)."""
+    gi, go = W - GL, W - GL - GW
+    ri, ro = CR + GL, CR + GL + GW
+    yi, yo = YN + GL, YN + GL + GW
+    hi_ring = rring(go, X - go, go, yo, ro, HI - GDP, HI + 1).cut(rring(gi, X - gi, gi, yi, ri, 0, 100))
+    sides = [yz(go, gi, groove_band(W + CR, YN - CR, [(j.BAND["y1"], 1, RUN_S)])),
+             yz(X - gi, X - go, groove_band(W + CR, YN - CR, [(j.BAND["y1"], 1, RUN_S)]))]
+    north = xz(yi, yo, groove_band(W + CR, X - W - CR, [(HX0, -1, RUN_H), (HX1, 1, RUN_H)]))
+    corners = []
+    for cx, qx in ((W + CR, -1), (X - W - CR, 1)):
+        cy = YN - CR
+        ring = j.cyl(2 * ro, GDP + 1, (cx, cy, SEAT - GDP), (0, 0, 1)).cut(j.cyl(2 * ri, GDP + 3, (cx, cy, SEAT - GDP - 1), (0, 0, 1)))
+        quad = j.box(min(cx, cx + qx * 20), max(cx, cx + qx * 20), cy, cy + 20, SEAT - GDP, SEAT)
+        corners.append(ring.common(quad))
+    g = hi_ring
+    for s in sides + [north] + corners:
+        g = g.fuse(s)
+    return g
+
+
 def slope():
     """The chosen case. Since the user's machining review of 2026-12-09: each slope starts at the outer edge
-    of the band or the hood, so its top runs on from theirs with no ledge; the lid's block over each slope is
-    hipped (it also slopes away along the other axis) so no square end is left; the band's and the hood's top
-    edges are chamfered."""
-    tub, panel, lid = j.tub("thick", True), j.panel("thick", True), j.lid("step", True)
+    of the band or the hood, so its top runs on from theirs with no ledge; the lid's block over each slope was
+    hipped (it also sloped away along the other axis) so no square end is left, and since 2026-12-12 ends in a
+    quarter cone instead (cone(); user: "Option 2 is plan of record"); the band's and the hood's top
+    edges were chamfered. Since 2026-12-12 the knees of each slope are rounded (KR), the north panel rounds the
+    cavity's north corners (CR), the gasket groove is in the tub and the panel (gasket_groove()), the lid's top
+    is rounded where the raised parts meet the slopes and the low lid, which is left sharp here: the model rounds
+    those edges with one Fusion fillet (lid_round_points()), which checks/against_reference.py allows for."""
+    tub, panel, lid = j.tub("thick", True), j.panel("thick", True), j.lid("step", True, groove=False)
     A = j.BAND["y1"]                                              # side walls: the high seat ends at the band's outer face
-    C = j.J["edge_chamfer"]
     sides = ((-R, W, 2 * W, 1), (X - W, X + R, X - 2 * W, -1))    # wall x range; the block's inner edge; the way inward
     for a, b, _, _ in sides:
-        tub = tub.fuse(j.box(a, b, BY, A, SEAT, HI)).fuse(prism_yz([(A, SEAT), (A, HI), (A + RUN_S, SEAT)], a, b))
+        tub = tub.cut(j.box(a, b, A - KM, YN + 1, SEAT, HI + 1)).fuse(yz(a, b, knee(A, 1, RUN_S)))
+    for x, y, z in j.LID_SCREWS:                                  # the knees reach over the threads at lid_screw_y2
+        if y < Y:
+            tub = tub.cut(j.cyl(j.TAP, j.D, (x, y, z - j.D), (0, 0, 1)))
     hood = ((HX0, -1), (HX1, 1))                                  # hood's outer faces, the way outward
     for x, d in hood:
-        panel = panel.fuse(j.box(min(x, x - d * RISER), max(x, x - d * RISER), YN, YNO, SEAT, HI))
-        panel = panel.fuse(prism_xz([(x, SEAT), (x, HI), (x + d * RUN_H, SEAT)], YN, YNO))
-    quad_s = [(A, SEAT), (A + RUN_S, SEAT), (A + RUN_S, LOW), (A, TOP)]
-    for a, b, e, d in sides:
-        x0, x1 = min(a, e + d * HIP), max(b, e + d * HIP)
-        block = prism_yz(quad_s, x0, x1)
-        block = block.cut(prism_xz([(e, TOP), (e + d * HIP, LOW), (e + d * HIP, TOP + 1), (e, TOP + 1)], A, A + RUN_S))
-        lid = lid.fuse(block)
-    ys = YN - W - HIP                                           # the hood blocks' hips start here
+        panel = panel.cut(j.box(min(x - d * KM, x + d * (RUN_H + KM)), max(x - d * KM, x + d * (RUN_H + KM)), YN, YNO, SEAT, HI + 1))
+        panel = panel.fuse(xz(YN, YNO, knee(x, d, RUN_H)))
+    for x0, su in ((W, 1), (X - W, -1)):                          # the cavity's north corners, rounded by the panel
+        panel = panel.fuse(corner_fill(x0, YN, su, -1, W, SEAT))
+    for a, b, e, d in sides:                                      # each block ends in a quarter cone (user,
+        lid = lid.fuse(prism_yz([(A, SEAT), (A + RUN_S, SEAT), (A + RUN_S, LOW), (A, TOP)], min(a, e), max(b, e)))   # 2026-12-12)
     for x, d in hood:
-        block = prism_xz([(x, SEAT), (x + d * RUN_H, SEAT), (x + d * RUN_H, LOW), (x, TOP)], ys, YNO)
-        block = block.cut(prism_yz([(ys, LOW), (ys, TOP + 1), (YN - W, TOP + 1), (YN - W, TOP)], min(x, x + d * RUN_H), max(x, x + d * RUN_H)))
-        lid = lid.fuse(block)
+        lid = lid.fuse(prism_xz([(x, SEAT), (x + d * RUN_H, SEAT), (x + d * RUN_H, LOW), (x, TOP)], YN - W, YNO))
+    for c in cones():
+        lid = lid.fuse(cone(*c))
+    for x, y, z in j.LID_SCREWS:                                  # the blocks reach over the screw holes beside them
+        lid = lid.cut(j.cyl(j.CLEAR, 100, (x, y, -10), (0, 0, 1)))
+    for a, b, _, _ in sides:                                      # the lid down to the knees' rounds, under the band
+        lid = lid.fuse(j.box(a, b, A - KM, BY, SEAT, HI))
+    for x, d in hood:                                             # and under the hood
+        lid = lid.fuse(j.box(min(x - d * RISER, x - d * KM), max(x - d * RISER, x - d * KM), YN, YNO, SEAT, HI))
     lid = lid.cut(tub).cut(panel)
-    for a, b in ((G0, G1), (X - G1, X - G0)):                     # the groove runs on to the slope and up it
-        lid = lid.cut(j.box(a, b, BY, A, HI, HI + GD))
-        lid = lid.cut(prism_yz([(A, HI), (A + RUN_S, SEAT), (A + RUN_S, SEAT + GD), (A, HI + GD)], a, b))
-    for x, d in hood:
-        lid = lid.cut(j.box(min(x, x - d * RISER), max(x, x - d * RISER), Y - G1, Y - G0, HI, HI + GD))
-        lid = lid.cut(prism_xz([(x, HI), (x + d * RUN_H, SEAT), (x + d * RUN_H, SEAT + GD), (x, HI + GD)], Y - G1, Y - G0))
-    lid = lid.cut(prism_yz([(A - C, TOP), (A, TOP), (A, TOP - C)], 2 * W, X - 2 * W))            # band's north edge
-    lid = lid.cut(prism_yz([(HY0, TOP - C), (HY0, TOP), (HY0 + C, TOP)], HX0, HX1))               # hood's south edge
-    for x, d in hood:                                                                             # hood's side edges
-        lid = lid.cut(prism_xz([(x, TOP - C), (x, TOP), (x - d * C, TOP)], HY0, YN - W))
     # Inside corner radii (user, 2026-12-09: "Yes, add radii"): the hood's inside corners here; the connector
     # cutouts' are in joint.keyed().
     tub, panel, lid = one(tub), one(panel), one(lid)
     tub = fillet(tub, [(W, W), (X - W, W)], 2, j.J["cavity_r"])              # the cavity's two front corners
     lid = fillet(lid, [(HX0 + RISER, HY0 + RISER), (HX1 - RISER, HY0 + RISER)], 2, j.J["inside_r"], zmax=HI + 0.01)
-    return {"Tub": one(tub), "NorthPanel": one(panel), "Lid": one(lid)}, len(j.LID_SCREWS)
+    g = gasket_groove()
+    return {"Tub": one(tub.cut(g)), "NorthPanel": one(panel.cut(g)), "Lid": one(lid)}, len(j.LID_SCREWS)
+
+
+def cones():
+    """The four quarter cones that end the lid's sloped blocks: (cx, cy, su, sv, ru, rv) as cone() takes them; the
+    side walls' (beside the band) first, then the hood's."""
+    A, yn = j.BAND["y1"], YN - W
+    return [(2 * W, A, 1, 1, HIP, RUN_S), (X - 2 * W, A, -1, 1, HIP, RUN_S),
+            (HX0, yn, -1, -1, RUN_H, RUN_H), (HX1, yn, 1, -1, RUN_H, RUN_H)]
+
+
+def cone(cx, cy, su, sv, ru, rv):
+    """The quarter cone that ends a sloped block: apex at (cx, cy) on the band's top, base on the low lid's top a
+    quarter ellipse about the point under it, radius ru along x toward su and rv along y toward sv."""
+    if abs(ru - rv) < 1e-9:
+        base = Part.Circle(V(cx, cy, LOW), V(0, 0, 1), ru).toShape()
+    else:                                                         # Part.Ellipse(major vertex, minor vertex, centre)
+        pu, pv = V(cx + ru, cy, LOW), V(cx, cy + rv, LOW)
+        base = Part.Ellipse(*((pu, pv) if ru > rv else (pv, pu)), V(cx, cy, LOW)).toShape()
+    c = Part.makeLoft([Part.Wire(base), Part.Vertex(V(cx, cy, TOP))], True, True)   # not a scaled cone: its base
+    # face turns into a B-spline, and the lid fused with it is not a valid solid
+    quad = j.box(min(cx, cx + su * (ru + 1)), max(cx, cx + su * (ru + 1)),
+                 min(cy, cy + sv * (rv + 1)), max(cy, cy + sv * (rv + 1)), LOW - 1, TOP + 1)
+    return c.common(quad)
+
+
+def lid_round_points():
+    """[(radius, [a point on each lid edge rounded at that radius])] for the one Fusion fillet that rounds the lid's
+    outside (tangent chains followed), as fusion/model.py's lid_rounds() lists them. For checks/against_reference.py."""
+    A, mid, HP_, RS, RH = j.BAND["y1"], (TOP + LOW) / 2, HIP, RUN_S, RUN_H
+    yn, yno = YN - W, YNO
+    ys = yn - RH                                                  # the hood's cones end here
+    hx0, hx1, hy0 = HX0, HX1, HY0
+    knees = [((-R + 2 * W) / 2, A, TOP), (X + (R - 2 * W) / 2, A, TOP), (hx0, (yn + yno) / 2, TOP), (hx1, (yn + yno) / 2, TOP),
+             ((-R + 2 * W) / 2, A + RS, LOW), (X + (R - 2 * W) / 2, A + RS, LOW),
+             (hx0 - RH, (yn + yno) / 2, LOW), (hx1 + RH, (yn + yno) / 2, LOW)]
+    pts = [(X / 2, A, TOP), (hx0, (hy0 + yn) / 2, TOP), (hx1, (hy0 + yn) / 2, TOP), ((hx0 + hx1) / 2, hy0, TOP),
+           (hx0, hy0, mid), (hx1, hy0, mid),
+           (2 * W + HP_ / 2, A, mid), (X - 2 * W - HP_ / 2, A, mid), (hx0, (ys + yn) / 2, mid), (hx1, (ys + yn) / 2, mid),
+           (X / 2, A, LOW), (hx0, (hy0 + ys) / 2, LOW), (hx1, (hy0 + ys) / 2, LOW), ((hx0 + hx1) / 2, hy0, LOW)]
+    return [(LKR, knees), (j.J["top_round_r"], pts)]
 
 
 def fillet(shape, pts, axis, r, zmax=None):

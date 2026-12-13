@@ -28,7 +28,7 @@ Dimensions are millimetres from the case's outside front-left-bottom corner, as 
 | Receptacle holes | Ø{d.receptacle_holes.d} at x {d.receptacle_holes.x_from_left.join(', ')} and y {d.receptacle_holes.y_from_front.join(', ')} from the front-left corner |
 
 <Aside type="caution" title="Not ready to make">
-Not designed yet: the gasket and the two north corners where the panel's seal meets the lid's, the threads or inserts and their callouts, tolerances, screw head recesses, how the board is held, a vent and the mounting. A drawing for JLCCNC (threads, tolerances, finish) comes after those.
+The lid's gasket is designed (a 1.78 mm O-ring cord in a groove in the wall tops, 2.65 × 1.32 mm; see DEC-032). Not designed yet: the seal between the north panel and the tub and where it meets the lid's gasket, masking the groove from the anodize, thread depth callouts, tolerances, screw head recesses, how the board is held, a vent and the mounting. A drawing for JLCCNC (threads, tolerances, finish) comes after those.
 </Aside>
 
 <CaseDrawing name="case-top" caption="Top, lid on: the raised band over the outputs, the T1S hood with its sloped shoulders, and the four receptacle holes." />
@@ -37,3 +37,11 @@ Not designed yet: the gasket and the two north corners where the panel's seal me
 <CaseDrawing name="case-right" caption="Right side: the raised band, the 45° sloped shoulder down to the low lid, and the north panel at the right." />
 <CaseDrawing name="case-section-aa" caption="Section A-A, north-south through the middle: front wall, floor, north panel, low lid, band and hood." />
 <CaseDrawing name="case-section-bb" caption="Section B-B, east-west north of the band: side walls, floor, the low lid with its locating lip, and two receptacle holes." />
+
+## Notes for machining
+
+The case is machined from aluminium on a CNC machine and black anodized. Its outer edges are chamfered 0.5 × 45° in the model (2026-12-12); the rest goes on the drawing as notes:
+
+<ol>{d.notes.map((n) => <li>{n}</li>)}</ol>
+
+<CaseDrawing name="case-notes" caption="The same notes as a drawing sheet." />

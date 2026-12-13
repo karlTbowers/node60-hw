@@ -113,7 +113,7 @@ facts = {
     "volume_total_cm3": round(sum(vol.values()), 1),
     "mass_kg_6061": round(sum(vol.values()) * 2.70 / 1000, 2),
     "walls_mm": {"sides": p["wall"] + p["rim"], "front": p["front_wall_t"], "north": p["north_wall_t"], "floor": p["floor_t"], "lid": p["lid_t"]},
-    "lid_screws": 19, "panel_screws": 9, "screw": "M4",
+    "lid_screws": 22, "panel_screws": 9, "screw": "M4",
     "slopes_deg": {"side walls": params_py.SLOPE_SIDE_DEG, "beside the hood": params_py.SLOPE_HOOD_DEG},
     "board_mm": [round(B["x1"] - B["x0"], 1), round(B["y1"] - B["y0"], 1), round(B["z1"] - B["z0"], 1)],
     "inside_unchanged_from": "enclosure version 15",

@@ -115,9 +115,11 @@ TOP = [c for c in S["cutouts"] if c["face"] == "top"]
 # Lid screws (x, y, seat height), on the rim's centre line R/2 outside the walls.
 mids = [(FRONT[i]["x"] + FRONT[i + 1]["x"]) / 2 for i in range(len(FRONT) - 1)]
 LID_SCREWS = ([(x, -R / 2, SEAT_HI) for x in [-R / 2, *mids, X + R / 2]]
-              + [(x, y, z) for x in (-R / 2, X + R / 2) for y, z in ((J["lid_screw_y1"], SEAT_HI), (J["lid_screw_y2"], SEAT), (J["lid_screw_y3"], SEAT), (J["lid_screw_y4"], SEAT))]
-              + [(J["lid_screw_north_x"], Y + R / 2, SEAT), (X - J["lid_screw_north_x"], Y + R / 2, SEAT),
-                 ((HX0 + HX1) / 2 - J["lid_screw_hood_dx"], Y + R / 2, SEAT_HI), ((HX0 + HX1) / 2 + J["lid_screw_hood_dx"], Y + R / 2, SEAT_HI)])
+              + [(x, y, z) for x in (-R / 2, X + R / 2) for y, z in ((J["lid_screw_y1"], SEAT_HI), (J["lid_screw_y2"], SEAT), (J["lid_screw_y3"], SEAT))]
+              + [(x, Y + R / 2, SEAT) for x in (-R / 2, X + R / 2,                       # the north corners (2026-12-12)
+                                                J["lid_screw_north_x1"], X - J["lid_screw_north_x1"],
+                                                J["lid_screw_north_x2"], X - J["lid_screw_north_x2"])]
+              + [((HX0 + HX1) / 2 + d * J["lid_screw_hood_dx"], Y + R / 2, SEAT_HI) for d in (-1, 0, 1)])
 # North panel screws (x, z), horizontal, into the wall ends and the rib under the floor's north edge.
 PANEL_SCREWS = ([(x, z) for x in (-R / 2, X + R / 2) for z in (J["panel_screw_z1"], J["panel_screw_z2"])]
                 + [(x, -R / 2) for x in (J["panel_screw_x1"], J["panel_screw_x2"], X / 2, X - J["panel_screw_x2"], X - J["panel_screw_x1"])])
@@ -189,7 +191,7 @@ def panel(version, flat=False):
     return s.removeSplitter()
 
 
-def lid(version, flush=False):
+def lid(version, flush=False, groove=True):
     x0, x1, y0, y1 = -R, X + R, YF if flush else -R, YNO if flush else Y + R
     s = fuse([box(x0, x1, y0, y1, SEAT, LOW),
               box(x0, x1, y0, BAND["y1"], SEAT, BAND["z"]),
@@ -214,7 +216,8 @@ def lid(version, flush=False):
     low = box(x0, x1, BAND["y1"], y1, SEAT, SEAT + GROOVE_D).cut(box(HX0, HX1, HY0, y1, 0, 100))
     high = fuse([box(x0, x1, y0, BY, SEAT_HI, SEAT_HI + GROOVE_D),
                  box(HX0 + RISER, HX1 - RISER, HY0 + RISER, y1, SEAT_HI, SEAT_HI + GROOVE_D)])
-    s = s.cut(ring.common(low)).cut(ring.common(high))
+    if groove:                                     # the study's lid groove; seal.slope() has the gasket's own
+        s = s.cut(ring.common(low)).cut(ring.common(high))
     for x, y, z in LID_SCREWS:
         s = s.cut(cyl(CLEAR, LT, (x, y, z), (0, 0, 1)))
     return s.removeSplitter()

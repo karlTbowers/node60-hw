@@ -5,10 +5,11 @@ to 2026-12-11), as the design `node60-enclosure` in the Fusion project "Default 
 copy in this repo as `node60-enclosure.f3d`. Every dimension that depends on the board comes from the placement
 scripts, never typed in.
 
-Status (2026-12-11): **tub, north panel and lid are modelled, with the joint the user chose** (walls
+Status (2026-12-12): **tub, north panel and lid are modelled, with the joint the user chose** (walls
 8 mm thicker outward, the front and north walls flush with their connectors' ends, floor 8 mm, a
 locating lip, M4 screws, sloped shoulders where the lid's seat changes level; outside
-253.7 × 138.7 × 49.7 mm, 691 cm³ of aluminium, about 1.9 kg).
+253.7 × 138.7 × 49.7 mm, 688 cm³ of aluminium, about 1.9 kg), **and the lid's gasket groove** (see
+"The gasket").
 Nothing here is ready to print or machine: see "What is not designed yet".
 
 **Moved from FreeCAD to Fusion on 2026-12-11.** `fusion/model.py` is a port of the FreeCAD script, feature for
@@ -25,7 +26,7 @@ Fusion's own drawing workspace.
 ```
 scripts/place_connectors.py, scripts/enclosure_geometry.py     the source of every position (unchanged)
         |
-mechanical/params.py            -> build/params.json           84 named lengths, enclosure frame, mm; the
+mechanical/params.py            -> build/params.json           91 named lengths, enclosure frame, mm; the
         |                                                      joint's own numbers are its JOINT table
 mechanical/build.py             -> the Fusion design           writes its user parameters, nothing else, through
         |   (fusion/model.py, sent by fusion/bridge.py         Fusion's local MCP server; saves a new version
@@ -42,6 +43,8 @@ mechanical/checks/against_reference.py (freecadcmd)            each body against
         |                                                      seal.py); no unshared volume is allowed
 mechanical/board_step.py        -> build/joint/board.step      the board with its part models, as a production
         |                                                      board: without scripts/bench_only_parts.txt (J402)
+mechanical/checks/gasket.py (freecadcmd)                       the groove as the cord sees it: gland depth round the
+        |                                                      whole loop, the lid on the wall tops, the loop's length
 mechanical/joint-study/check_fit.py                            the pieces against the board and every part's
                                                                3D model, in place and on the way in
 mechanical/drawing.py           -> docs/src/drawings/case/     dimensioned views and sections of the case, drawn and
@@ -57,7 +60,161 @@ python3 mechanical/build.py --board          # after a board change: the board d
 python3 mechanical/build.py                  # after a placement change: parameters, model, STEP, check
 python3 mechanical/tests/test_hand_edit.py   # do hand-made features survive a parameter change?
 python3 mechanical/build.py --scratch rim=10 --step-dir mechanical/build/x   # a what-if in a new, unsaved design
+python3 mechanical/build.py --rebuild REV "why"   # only on the user's word, for a change beyond parameters
+python3 mechanical/build.py --save-as NAME     # a design of its own beside node60-enclosure, to try things in by hand
+freecadcmd mechanical/checks/gasket.py       # after a build: the groove round the whole loop
 ```
+
+## The lid's outside (2026-12-12)
+
+The user asked for the lid's top to have "smooth curves just like you just made the wall slopes", then pointed
+at the places where the new rounds met the 2 mm chamfers and the hips ("make these areas look better and
+smoother", "also that area"). The lid's outside is now rounded by one Fusion fillet, `TopRounds`, the last
+feature of the lid:
+
+- **R7** (`lid_knee_r`, the wall's radius) on each slope's upper edge and its foot, on the lid's top;
+- **R4** (`top_round_r`) on the band's and the hood's top edges (the 2 mm chamfers are gone), the hood's two
+  outer corners, the edges where each block's cone meets the band's riser or the hood's side, and the feet of
+  the band and the hood on the low lid. 4 mm is the largest Fusion made there with the hipped blocks: at 5 mm
+  it failed where the rounds met.
+
+**Cone corners (user, 2026-12-12: "Option 2 is plan of record").** Each lid block over a slope ended in a
+60° hip until then (version 9 of the design). The user drew "a simpler smooth blended corner" and three
+versions were built side by side; the user kept two as designs of their own to try things in by hand
+(`node60-lid-option-1`, the hips, and `node60-lid-option-2`, the cones, in the same Fusion folder, each with
+the board linked; scripts never write them) and chose the cones. Each block now ends in a quarter cone
+(`block_cones()`): apex at the slope's top corner, base on the low lid a quarter ellipse reaching the slope's
+run along the slope (so the cone meets the slope's end tangent, with no edge) and `hip_run` (the 60° hip's
+reach) away from it; beside the hood, where both are 60°, a quarter circle. The cone's footprint is the old
+hip's, so every clearance is as before. Each slope's foot runs on round its cone in the R7 chain. The base
+sketches hold their ellipse by its axes, centre and two radii, all expressions on the parameters (an ellipse
+needs its major radius the larger: if `hip_run` ever passes `slope_side_run` the side sketches must swap
+them). The third version, the hood's slopes run the hood's whole length, was not kept: it cut 115 mm³ into a
+north-pointing battery plug.
+
+One fillet, so Fusion blends the corners where the rounds meet. Each slope's foot was first a round in the
+lid block's section (version 7, 8), where the hip's edge ran out to a point along it; as part of the fillet
+its corner with the hip blended like any other. The lid stays as thick across each slope as before (2.83 mm at
+45°, 2.0 mm at 60°); the rounds change no clearance (the nearest cable stays 3.09 mm off, the connectors as
+before) and nothing under the lid. FreeCAD cannot follow Fusion's corner blends, so the reference leaves these
+edges sharp and `checks/against_reference.py` allows the lid's difference within each rounded edge's radius
+(+0.3 mm), or twice that round a corner where three or more meet; on 2026-12-12, 0.0002 mm³ lay elsewhere
+with the hips, none with the cones. FreeCAD's booleans fail between two copies of the same cone (they took
+the whole lid with them), so the check compares the lid outside a box over each cone's footprint as before,
+and inside each box on its own (to 0.01 mm there); a leftover piece the rounds' tubes fail to cut is measured
+point by point against the rounded edges; and inside the boxes every point sampled on either lid's surface
+away from a rounded edge must lie on the other's surface, since the corners' allowance covers nearly all of
+the small hood cones (checked by running it on the hipped lid of option 1: it fails, 293 points off, the
+worst 4.7 mm at the hood).
+`model.py` finds the edges by a point on each (`lid_rounds()`), from the values at build time. The hand-edit
+test's stand-in fillet moved to the lid's two front corners, since the hood's outer corners are the script's
+now.
+
+## Machining: outer chamfers and notes (2026-12-12)
+
+The case is machined from aluminium (JLCCNC). On the user's word ("the notes plus 0.5 mm chamfers in the model",
+after asking whether more chamfers or rounds would make it easier to machine; Claude's answer: no more 3D rounds,
+they are what costs most, but notes and a plain edge break help):
+
+- **`OuterChamfer`**, the last feature of each body: 0.5 × 45° (`outer_chamfer`) on every sharp, convex edge
+  between two faces that look out of the closed case: the box's bottom and upright corners, the band's and the
+  hood's top edges where no round is, the slopes' outer edges and the rounds' ends there (5 edges on the tub, 5
+  on the panel, 24 on the lid on 2026-12-12). A face looks out when a ray along its normal from every point of a
+  7 × 7 grid on it meets none of the three bodies (`outside_face()`: one point was not enough, a wall top under
+  the lid sees the sky through a screw's clearance hole). So joints between the pieces, holes and cutouts, the
+  cavity and the groove are not chamfered. 0.5 mm is the most the north panel takes: its side screws' heads come
+  within 0.5 mm of the side faces (and the outer lid screws' heads within 0.5 mm of the lid's sides).
+- **Notes** (`drawing.py`'s `NOTES`, on the sheet `case-notes.svg` and on the site's case page): break all other
+  sharp edges 0.2 to 0.5 mm; the groove's edges deburred only, 0.1 mm at most; the groove's bottom corners R0.1 to
+  R0.4; the sealing surfaces (groove bottom, the lid's faces over it) Ra 0.8 µm (Parker: 32 µin for static seals);
+  ball-end finishing allowed on the slopes, cones and rounds; M4 threads countersunk 90° to 4.3 mm. The groove
+  radius is from Parker's face-groove table as others reproduce it (Parker's own PDF refused the fetch), not read
+  on Parker's page.
+- **Checked:** `checks/against_reference.py` finds the chamfered edges on the reference by the same rule
+  independently and allows each body's difference within 0.8 mm of them; every lid screw head sits on a flat
+  seat (the outer ones lose 2 % of a 7.6 mm disc to the chamfer, outside a 7 mm head); the hand-edit test's
+  stand-in fillet moved to the lid's four receptacle holes, since the lid's front corners are chamfered now.
+
+## Unused outputs: dummy plugs, not plates (2026-12-12)
+
+The user asked whether a user could close an unused output with an O-ring sealed block-off plate on the front
+wall; after a rough check the user chose dummy plugs ("we will use dummy plugs"): an AT06-2S housing with its
+wedgelock and a sealing plug in each cavity (see the site's harness page). The check, for the record (scripts in
+the session's scratchpad, not kept; Claude's layouts, the AT06 plug models were not at hand so a neighbour's plug
+was taken as its cutout):
+
+- **One port (OUT3):** a 49.1 × 29.5 × 4 mm plate, the O-ring groove in the plate (the lid gasket's 1.78 mm cord
+  and 2.65 × 1.32 mm groove, ring AS568-027, 29.74 mm inside) round the cutout and the header's two flange holes
+  (the ring cannot pass between them: 1.65 mm), four M3 screws into new tapped holes 6 mm deep, each with more
+  than 2 mm of metal to anything else; 3.65 mm from the neighbours' cutouts. Fits only if the headers' flange
+  screws have no heads on the outside face: those would sit across the ring and under the plate's edges.
+- **Two neighbouring ports, one plate:** 86.4 × 33.9 mm, one ring round both (about 53.4 mm inside, AS568-035
+  by memory), five M3 screws (none possible above the ring: the lid joint); 6 mm thick, since by a beam estimate
+  4 mm could bow 0.17 mm over the 80 mm top span and leave 16 % squeeze.
+- **Separate plates on neighbouring ports:** do not fit. At 37.3 mm pitch each plate can be 36.8 mm wide; the ring
+  round the flange holes needs 38.6 mm with the 1.78 mm cord (a 1.0 mm cord would fit, 36 mm), and there is no
+  room for screws beside or above the ring, only below it or through the header's own flange holes.
+
+## The gasket (2026-12-12)
+
+The user asked whether the case has an IP67 gasket groove like the one in AY Solar Box's article "How to
+design an IP67 gasket groove for outdoor aluminum enclosures"; it had a placeholder in the lid that failed
+the article's squeeze and fill ranges on the slopes. The user had it designed ("Yes"), then had the design
+rebuilt with it ("Yes", version 6 of `node60-enclosure`). Every figure is Claude's, from Parker's O-Ring
+Handbook ORD 5700, Design Chart 4-2 (face seal glands, AS568 -0xx), and its rule that a groove's inside
+corner radius be at least three times the cord.
+
+- **Cord:** 1.78 ± 0.08 mm, silicone 70 Shore A suggested (−55 °C and lower to +200 °C; EPDM also covers
+  −40 to +125 °C but swells in oil). No standard ring fits: AS568 -0xx ends at 133 mm inside diameter. The
+  ring is cord joined into a loop (vulcanised or bonded) about 729 mm on its centre line, or a moulded
+  ring of about 228 mm inside diameter, from an O-ring supplier; not chosen or priced yet.
+- **Groove:** in the tops of the tub and the north panel, not the lid: the cord lies in it under gravity
+  while the lid goes on, and under the slopes there is wall to cut it into (the lid's strip over a 60°
+  slope is 2.0 mm thick across it). 2.65 mm wide (`groove_w`, Parker 2.57 to 2.72), 1.32 mm deep across
+  the surface (`groove_d`, Parker 1.27 to 1.37), also on the slopes; 1 mm of metal between it and the
+  cavity (`groove_land`) and 1.35 mm between it and the lid screws' threads. Squeeze 26 % nominal,
+  19 to 32 % at the cord's and the groove's tolerances (±0.05 mm assumed); fill 71 % nominal, 82 % at the
+  tightest, 86 % at +125 °C with silicone (the article asks 60 to 85 %).
+- **The lid lands metal on metal** beside the groove, so the groove's depth sets the squeeze. Between
+  screws (up to 42 mm apart along the gasket since the 22-screw layout, 67 mm before) the cord's force bends
+  the 4 mm lid by well under 0.01 mm by beam arithmetic: the article's warning about screw spacing does not
+  bite here.
+- **Lid screws, 22 since 2026-12-12** (user: "Yes, apply it", after Claude's review of the 19 for the seal;
+  positions Claude's): the two front corners and five between the output connectors as before; on each side
+  wall y 20 (under the band, before the slope), 54 (past it) and 84; one at each north corner, new; on the
+  north panel x 27 and 58 from each side (58 just before the hood's slope); under the hood one in the middle
+  and one 32.35 mm either side. Force does not set the count (the cord pushes back with roughly 500 to
+  1,200 N round the loop, against 2 kN or more from one tightened M4): even spacing does, 18 to 42 mm along
+  the gasket (33 mean) where it was 10 to 67, so a slightly warped lid is pulled flat all round. Two faults
+  of the 19 are gone with it: the hood's two screws at x 94.85 and 142.85 stood over the T1S connectors'
+  keys, their threads ending 0.015 mm above the cutouts; and the north corners had none. The panel's upper
+  side screws dropped from z 14 to 10 (`panel_screw_z2`) to pass under the corner screws' threads.
+- **Slopes:** the wall top's two knees on each slope are rounded to R7 (`knee_r`), and the lid's seat
+  with them, so the groove's bottom bends at 5.68 mm over a crest and 8.32 mm in a hollow, about the same
+  centres: the gland depth stays 1.32 mm through them. Where a knee's round runs in under the band's or the
+  hood's hollow, the lid is filled down to it (`KneeFill`). The lid screws at `lid_screw_y2` moved from
+  y 52 to 54 for it (the round ends at y 51.45).
+- **Corners in plan:** R5.5 inside, R8.15 outside, about the cavity's corner centres. The tub's front
+  cavity corners were R4.5 already; the two north ones, where the tub's walls meet the north panel, were
+  square, so the panel now carries a fill in each (`CornerFill`, R4.5, floor to the low seat) and the lid's
+  lip follows (`LipCorners`). The panel goes on after the board is in, so the fills never meet it on the way.
+- **Where it is cut:** the front run and its corners level under the band (`GrooveRing`), each side wall's
+  run in its own plane over its slope (`GrooveSideWest`, `GrooveSideEast`), the north run along the panel
+  over both hood slopes (`GrooveNorth`), and the two north corners from both the tub and the panel
+  (`GrooveCorners`): the groove crosses the tub-panel joint at each side wall.
+- **Checked:** the Fusion bodies match `joint-study/seal.py`'s reference (built from the sharp profiles
+  rounded by its own arithmetic) with 0 mm³ unshared; `checks/gasket.py` walks the centre line in 1,382
+  steps and finds the groove bottom 1.3200 mm from the lid at every one, slopes and knees included, the
+  lid on the wall tops beside it with no gap, and no two bodies overlapping; the board and the panel go in
+  as before (`check_fit.py`), the connectors' clearances are unchanged, the hand-edit test passes.
+- **From JLC (subagent, 2026-12-12, sites read only):** no JLC company dispenses a gasket (cure-in-place
+  or formed-in-place) or fits O-rings. JLCMC sells moulded O-rings, at about 230 mm inside diameter only
+  5.3 and 7 mm sections in NBR (−20 °C), FKM (−10 °C) or EPDM (+120 °C), and silicone (−40 to +200 °C)
+  only in small sizes; no cord. JLC3DP prints TPU (95A) and PEBA (85A) with ±0.3 mm and no temperature or
+  compression-set data: for fit prototypes (a loop that follows the slopes), not for the seal. JLCCNC
+  has no masking option: the groove and the faces the cord and the lid meet must be marked bare on the
+  2D drawing and confirmed before ordering, or left anodized (its pages say threads below M5 are left
+  bare, so the M4 threads will be).
 
 Fusion must be running, signed in, with its MCP server on: **Preferences > General > API > Fusion MCP Server**
 (port 27182). `fusion/bridge.py` speaks that server's protocol directly (`python3 mechanical/fusion/bridge.py
@@ -109,6 +266,11 @@ translation into the enclosure frame: the PCB body's lowest corner to the board 
   typed into a sketch stays where it is when a connector moves. The scripted sketches' dimensions are named
   `<sketch>_<point>` (for example `BlockSketch_block_x0`) and their expressions use only user parameters.
 - A new parameter is added in `params.py`; the next build adds it to the design.
+- **A change beyond parameters** (new features, as the gasket groove of 2026-12-12) is made in
+  `fusion/model.py` and reaches the design only on the user's word, through `build.py --rebuild REV "why"`. It
+  refuses if the design holds anything that model.py at git revision `REV` does not make (a hand-made feature):
+  it builds that version in a scratch design and compares the names. Then it deletes Tub, NorthPanel and Lid,
+  builds them again, keeps the board's link and saves a new version; the version before stays in Fusion's history.
 - After saving a hand edit in Fusion, run `build.py` so `node60-enclosure.f3d` follows (it is written again only
   when the design's version has moved on: Fusion writes a different archive on every export, even of an
   unchanged design) and commit it.
@@ -138,18 +300,23 @@ Three components (Tub, NorthPanel, Lid), one body each, every dimension an expre
   low level up to the band's (on each side wall, north of the band) and up to the hood's (on the
   north panel, either side of the hood), the wall slopes and the lid lies on it as a 4 mm strip, with
   a fin joining the strip to the low plate; the gasket groove runs up each slope, so it is one loop.
-  45° on the side walls (20.5 mm long), 50° beside the hood (17.2 mm), in `params.py`. 60° on all
+  45° on the side walls (20.5 mm long), 60° beside the hood (11.8 mm; 50° and 17.2 mm until the user's
+  word of 2026-12-11, to bring the slopes 5.35 mm closer to the T1S connectors), in `params.py`. 60° on all
   four was modelled for the machining review and dropped by the user the same day ("let's not use
-  the 60 degree slopes"); that model is `build/node60-enclosure.slopes-60.FCStd`. The side-wall lid screws at y 40 moved to y 52, off the slope.
+  the 60 degree slopes"); that model is `build/node60-enclosure.slopes-60.FCStd`. At 60° beside the hood
+  the lid's block there moved in with the slope: a battery cable going north now clears it by 3.09 mm
+  (2.25 at 50°), the nearest any plug or cable comes to the case. The side-wall lid screws at y 40 moved to y 52, off the slope.
 - **Machining review (user, 2026-12-09, on a marked-up picture):** each slope now starts at the outer
   edge of the band or the hood, so its top runs on from theirs with no ledge; the lid's block over a
   slope is hipped (it slopes away on its other side too: toward the middle at the band's ends,
-  toward the south beside the hood), so no square end or upright inside corner is left. The hips
+  toward the south beside the hood; a quarter cone since 2026-12-12, see "The lid's outside"), so no square
+  end or upright inside corner is left. The hips
   are 60° (`HIP_DEG`, Claude's): at 45° the blocks at the band's ends cut 20 mm³ into a battery
   plug pointing outward; at 60° that plug is 3.9 mm clear. With the slope starting at the hood's
   outer face, a battery cable going north passes 2.25 mm from the block beside the hood (3.09 mm
   before; the rule for cables is 2 mm, the cable an assumed 11 mm); the band's
-  north edge and the hood's south and side edges have a 2 mm chamfer. Not possible as asked: a full
+  north edge and the hood's south and side edges had a 2 mm chamfer (rounded since 2026-12-12, see "The lid's
+  outside"). Not possible as asked: a full
   slope along the band (the battery receptacles' flanges sit 2.3 mm behind it), full-length slopes on
   the hood's sides (a battery plug pointing north is in the way), and shortening the band or the
   tall sections (the connectors fill them). Inside corner radii are still to come.
@@ -157,8 +324,10 @@ Three components (Tub, NorthPanel, Lid), one body each, every dimension an expre
 Not designed, so not modelled:
 
 - the threads themselves (tapped, or inserts in a printed part) and screw head recesses;
-- the gasket itself and the two north corners where the panel's seal meets the lid's (the four
-  vertical steps in its line are gone: sloped shoulders); the hard stop that sets the lid's height against the receptacles;
+- the seal between the north panel and the tub, and where it meets the lid's gasket at the two north
+  corners (along the floor's edge there is only 2 mm between the panel's screws and the cavity floor,
+  too little for a groove inside them); the ring itself (supplier, material, joint); masking the groove
+  and its faces from the anodize;
 - how the board is held (it has no mounting holes); a vent; mounting to the vehicle;
 - every radius. JLCCNC asks an inside radius of at least depth / 10 + 0.5 mm.
 
@@ -253,7 +422,7 @@ inside and add material outside it (negative x, y, z in the enclosure frame).
 | `thick` | the rim carried down to the floor: walls 11 mm, relieved to 3 mm in a pocket round each connector | the same | 434 |
 | `step` | `rim`, plus a 2 × 2.5 mm lip under the lid that drops inside the side walls and the north panel | the same | 347 |
 
-Common to all three, each **Claude's choice for the study**: 19 M4 lid screws and 9 M4 panel
+Common to all three, each **Claude's choice for the study**: 19 M4 lid screws (22 since 2026-12-12) and 9 M4 panel
 screws on the rim's centre line; a 2 × 1.5 mm gasket groove in the lid over the middle of the
 wall; the north panel a plate over the ends of the side walls and floor, screwed horizontally
 into a column at each wall end and into an 8 mm rib under the floor's north edge (so the case
@@ -455,6 +624,6 @@ and the side walls, which the board's width sets.
   long thin cutter; or more room round the board (a placement change). A relief drilled into the
   corner does not work: it would cut the gasket's seat on the wall top or the output connector's
   seal face.
-- **Not modelled:** the valleys on top of the lid where a hipped block meets the band or the hood
-  (a ball cutter leaves its own radius there), and the gasket groove's corners (the cutter's path).
+- **Not modelled:** the gasket groove's corners (the cutter's path). (The valleys where a hipped block met
+  the band or the hood are rounded since 2026-12-12, and the blocks end in cones.)
 

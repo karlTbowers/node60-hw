@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 186.0 78.6" width="595" role="img" aria-label="NOTES"><rect width="100%" height="100%" fill="#ffffff"/><style>.o{fill:none;stroke:#1c2127;stroke-width:0.35;stroke-linejoin:round}.h{fill:none;stroke:#9aa1a9;stroke-width:0.18;stroke-dasharray:1.4 0.9}.x{fill:#c9ced4;stroke:#1c2127;stroke-width:0.3}.d{fill:none;stroke:#4b5563;stroke-width:0.16}.a{fill:#4b5563}.t{fill:#1c2127;font:2.6px ui-monospace,SFMono-Regular,Menlo,monospace}.l{fill:#4b5563;font:2.6px system-ui,-apple-system,sans-serif}.ttl{fill:#1c2127;font:600 3.4px system-ui,-apple-system,sans-serif}</style><text class="ttl" x="4" y="7">NOTES</text><text class="l" x="4" y="11.5">For the machined aluminium case, all three pieces.</text><text class="l" x="6.00" y="20.00" text-anchor="start">1.</text>
+<text class="l" x="10.00" y="20.00" text-anchor="start">Break all sharp edges 0.2 to 0.5 mm unless shown. The case's outer edges are chamfered 0.5 × 45°</text>
+<text class="l" x="6.00" y="24.20" text-anchor="start"></text>
+<text class="l" x="10.00" y="24.20" text-anchor="start">in the model.</text>
+<text class="l" x="6.00" y="29.80" text-anchor="start">2.</text>
+<text class="l" x="10.00" y="29.80" text-anchor="start">Gasket groove (tops of the tub and the north panel, slopes included): deburr its edges only, 0.1</text>
+<text class="l" x="6.00" y="34.00" text-anchor="start"></text>
+<text class="l" x="10.00" y="34.00" text-anchor="start">mm at most, no chamfer.</text>
+<text class="l" x="6.00" y="39.60" text-anchor="start">3.</text>
+<text class="l" x="10.00" y="39.60" text-anchor="start">Gasket groove: bottom corners R0.1 to R0.4 (a corner-radius cutter); width 2.65 and depth 1.32 mm,</text>
+<text class="l" x="6.00" y="43.80" text-anchor="start"></text>
+<text class="l" x="10.00" y="43.80" text-anchor="start">measured across the surface.</text>
+<text class="l" x="6.00" y="49.40" text-anchor="start">4.</text>
+<text class="l" x="10.00" y="49.40" text-anchor="start">Sealing surfaces, Ra 0.8 µm (32 µin) or better, no tool marks across the groove: the groove's</text>
+<text class="l" x="6.00" y="53.60" text-anchor="start"></text>
+<text class="l" x="10.00" y="53.60" text-anchor="start">bottom and the lid's faces over it, slopes included.</text>
+<text class="l" x="6.00" y="59.20" text-anchor="start">5.</text>
+<text class="l" x="10.00" y="59.20" text-anchor="start">Sloped and curved faces (slopes, their R7 ends, the lid's cones and rounds) may be finished with a</text>
+<text class="l" x="6.00" y="63.40" text-anchor="start"></text>
+<text class="l" x="10.00" y="63.40" text-anchor="start">ball-end cutter, meeting note 4 where it applies.</text>
+<text class="l" x="6.00" y="69.00" text-anchor="start">6.</text>
+<text class="l" x="10.00" y="69.00" text-anchor="start">M4 × 0.7 threaded holes: countersink 90° to 4.3 mm at the entry.</text></svg>
