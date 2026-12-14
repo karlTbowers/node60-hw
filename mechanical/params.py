@@ -111,7 +111,9 @@ UNDER = {
                              # board's edge: nothing hangs under the board within 3 mm of any edge (C). The tub's rails
                              # end at the joint; the panel carries the rest, on its own floor, round the board's
                              # north corners (since 2026-12-14)
-    "standoff_d": 7.0,       # posts at MH901 and MH902: the holes keep copper out of a 7.4 mm circle for a 7 mm post
+    "standoff_d": 5.5,       # posts at MH901 to MH904 (four since 2026-12-14, the board's holes moved): 7.0 until then, but
+                             # at Ø7 the posts at MH902 and MH904 touched the pin tails of J904 and J909 as the board
+                             # slides in (0.00 mm; 0.26 at Ø6); at Ø5.5 about 0.5 mm, 1.5 mm of wall round the M3 drill (C)
     "m3_depth": 8.0,         # M3 x 0.5 tapped hole in each post for the board's screw, drilled this deep (C)
     "m3_thread": 6.0,
     "pillar_w": 4.0,         # pillar A under each output switch's package (4.4 x 5.0 body), x by y (C)
@@ -125,7 +127,7 @@ UNDER = {
     "hpw_x0": -17.0, "hpw_x1": -1.75, "hpw_y1": 16.5,
     "hpe_x0": 2.05, "hpe_x1": 17.05, "hpe_y1": 22.25,
 }
-SUPPORTED = ("MH901", "MH902", "U601", "U701", "U801")      # footprints whose places the tub's features follow
+SUPPORTED = ("MH901", "MH902", "MH903", "MH904", "U601", "U701", "U801")      # footprints whose places the tub's features follow
 
 
 def geo_corner_r():

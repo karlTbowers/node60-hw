@@ -67,6 +67,18 @@ python3 mechanical/build.py --save-as NAME     # a design of its own beside node
 freecadcmd mechanical/checks/gasket.py       # after a build: the groove round the whole loop
 ```
 
+## Board posts at the four mounting holes (2026-12-14)
+
+The board's holes moved to a 200 × 70 mm rectangle and became four (see "The board in the assembly"); the tub's
+posts follow, one under each (`MOUNTS` in `fusion/model.py` and `joint-study/seal.py`; `SUPPORTED` in
+`params.py` reads their places from the board). They were Ø7 (the holes keep copper out of a 7.4 mm circle):
+at the new places the posts at MH902 and MH904 touched pin tails of J904 and J909, which hang about 1 mm under the
+board, as the board slides 15.1 mm south onto its place (0.00 mm; 0.26 mm at Ø6). They are **Ø5.5** now
+(`standoff_d`, Claude's figure), about 0.5 mm clear, with 1.5 mm of wall round the M3 drill (Ø2.5); the posts at
+MH901 and MH903 have 17 mm of room. `check_fit.py`: the board's slide clear at every step. The drawing's lid-off
+sheet gives the posts their own callout and centres (`drawing.py`'s `POSTS`); until then their M3 threads were
+counted with the lid screws'.
+
 ## The north panel's joint: one flat face (2026-12-14)
 
 The user saw that the north panel's corner fills (`CornerFill`, R4.5, from 2026-12-12) were not something a shop
@@ -82,7 +94,7 @@ over moving only the side walls' ends (an L-shaped joint with the floor left on 
   wall stubs ahead of the 12.9 mm plate. The corner fills stay, now joined to the panel's own wall stubs and floor:
   each arc's tangent point (y 109.5) is 1.5 mm inside the panel, and the two corners are machined in one piece
   with an end mill of 9 mm or less. 6 mm is Claude's figure: the arc and the groove's corner need more than
-  4.5 mm, and the tub's standoffs at MH901/MH903 (y 103.5, Ø7) end at y 107.
+  4.5 mm, and the tub's posts at MH901/MH903 (y 103.5, Ø5.5) end at y 106.25.
 - **The gasket groove** crosses the joint on each side wall's straight run, at right angles, 1.5 mm before its
   corner arc. The panel cuts that 1.5 mm and the two corner arcs (`GrooveSidesNorth`, `GrooveCorners`); the tub
   no longer cuts any of the corners. The groove itself is unchanged: `checks/gasket.py` finds 1.3200 mm gland depth
@@ -320,9 +332,12 @@ translation into the enclosure frame: the PCB body's lowest corner to the board 
   Don't edit `node60-board` by hand: the next `--board` replaces its content. Features in the enclosure design may
   reference the board's geometry, but a re-import gives Fusion new bodies, so such references may need picking
   again.
-- **The mounting holes are in it:** the PCB body has both 3.2 mm holes, MH901 at (220.35, 105.5) and MH902 at
-  (14.85, 36.5) in the enclosure frame ((256.5, 38.0) and (51.0, 107.0) on the board), printed by every `--board`
-  run. The posts and screw holes for them in the case floor are still not designed.
+- **The mounting holes are in it:** since 2026-12-14 the PCB body has the four 3.2 mm holes of the 200 × 70 mm
+  rectangle: MH901 (218.85, 103.5), MH902 (18.85, 33.5), MH903 (18.85, 103.5) and MH904 (218.85, 33.5) in the
+  enclosure frame ((255, 40), (55, 110), (55, 40), (255, 110) on the board), printed by every `--board` run.
+  Under each stands a post in the tub's floor with an M3 thread (`Standoffs`, `StandoffThreads`; see below).
+  Until 2026-12-14 it had two, MH901 at (220.35, 105.5) and MH902 at (14.85, 36.5). Re-imported on 2026-12-14:
+  `node60-board` version 3, linked into `node60-enclosure` version 18; Fusion's fit check: the eight seals only.
 - **Fit check (`fusion/board.py`, mode fit; read-only):** each of the 395 board bodies against the tub, north panel
   and lid with Fusion's own booleans. On 2026-12-11 the only overlaps were the eight wall connectors' seals, as
   `check_fit.py` found before: each AT13 154.9 mm³, 0.99 mm into the front wall's inside face (y 2.01 to 3.00), each

@@ -241,12 +241,17 @@ def view_sheet(view, scale, note, extra=None, shape=None, name=None, title=None)
 
 
 # ---------------------------------------------------------------- tapped holes (from build/holes.json)
-def tapped_seen(view, bodies, lo):
+POSTS = ("StandoffThreads",)        # the board's M3 posts in the tub's floor (2026-12-13), not screws for the case's pieces
+
+
+def tapped_seen(view, bodies, lo, features=None, skip=()):
     """The tapped holes of these bodies that a view sees end-on (drilled away from the viewer): [(hole, u, v)],
-    (u, v) from the view's lower-left corner `lo`."""
+    (u, v) from the view's lower-left corner `lo`; only the hole features named in `features` if given, none in `skip`."""
     u, v, w, _ = VIEWS[view]
     out = []
     for h in HOLES:
+        if features is not None and h["feature"] not in features or h["feature"] in skip:
+            continue
         if h["body"] in bodies and sum(a * b for a, b in zip(h["direction"], w)) < -0.999:
             for a in h["at"]:
                 p = turn(Part.Vertex(V(*a)), u, v, w).Point
@@ -306,7 +311,7 @@ view_sheet("top", 1.0, "Lid on. Receptacle hole centres from the outside front-l
 # TOP, LID OFF: the tapped holes for the lid's screws in the tops of the tub and the north panel.
 def open_extra(sh, lo):
     W, D = lo.XLength, lo.YLength
-    seen = tapped_seen("top", ("Tub", "NorthPanel"), lo)
+    seen = tapped_seen("top", ("Tub", "NorthPanel"), lo, skip=POSTS)
     mark_threads(sh, seen)
     us = sorted({round(u, 2) for _, u, _ in seen})
     vs = sorted({round(v, 2) for _, _, v in seen})
@@ -316,6 +321,14 @@ def open_extra(sh, lo):
     sh.ordinate_v(vs, W, W + 8)
     dims["tapped_holes"]["lid_screws"] = {"holes": same_holes(seen), "x_from_left": us, "y_from_front": vs}
     sh.text(*sh.p(W / 2, D * 0.5), same_holes(seen) + ", blind", "l")
+    posts = tapped_seen("top", ("Tub",), lo, features=POSTS)          # the board's posts: their own callout, centres
+    if posts:                                                          # written beside each, not on the lid's ordinates
+        mark_threads(sh, posts)
+        for _, u, v in posts:
+            sh.text(*sh.p(u + 5, v + 3), f"{f(u)}, {f(v)}", "l", "start")
+        dims["tapped_holes"]["board_posts"] = {"holes": same_holes(posts),
+                                               "at_from_front_left": sorted((round(u, 2), round(v, 2)) for _, u, v in posts)}
+        sh.text(*sh.p(W / 2, D * 0.5 - 5), "Board posts (x, y from the front-left corner): " + same_holes(posts) + ", blind", "l")
 
 
 view_sheet("top", 1.0, "Lid off: the lid screws' tapped holes in the tops of the tub and the north panel, "
@@ -490,11 +503,13 @@ NOTES = [
     "Sloped and curved faces (slopes, their R7 ends, the lid's cones and rounds) may be finished with a ball-end cutter, meeting note 4 where it applies.",
     "M4 × 0.7 threaded holes: countersink 90° to 4.3 mm at the entry.",
 ]
-_in = lambda body: sum(len(h["at"]) for h in HOLES if h["body"] == body)
-_kinds = sorted({callout(h) for h in HOLES})
+_in = lambda body, posts=False: sum(len(h["at"]) for h in HOLES if h["body"] == body and (h["feature"] in POSTS) == posts)
+_case = sorted({callout(h) for h in HOLES if h["feature"] not in POSTS})
+_posts = sorted({callout(h) for h in HOLES if h["feature"] in POSTS})
 NOTES.append(f"Tapped holes, all blind ({sum(len(h['at']) for h in HOLES)}: {_in('Lid')} in the lid's top round the four "
              f"power receptacles, {_in('Tub') + _in('NorthPanel')} in the tops and the north end of the tub and the north "
-             f"panel): {'; '.join(_kinds)}. Do not break through into the cavity.")
+             f"panel: {'; '.join(_case)}" + (f"; {_in('Tub', True)} in the board's posts on the tub's floor: {'; '.join(_posts)}"
+             if _posts else "") + "). Do not break through into the cavity.")
 import textwrap                                            # noqa: E402
 rows = [(f"{k}." if i == 0 else "", part) for k, line in enumerate(NOTES, 1) for i, part in enumerate(textwrap.wrap(line, 98))]
 sh = Sheet(178, 8 + 4.2 * len(rows) + 1.4 * len(NOTES), 1, margin=(4, 14, 4, 2))

@@ -563,6 +563,7 @@ def groove_corners(body, p):
 # ---------------------------------------------------------------- under the board (2026-12-13, "try it all")
 BZ = "params.board_z0"                                    # the board's underside
 SWITCHES = ("u601", "u701", "u801")
+MOUNTS = ("mh901", "mh902", "mh903", "mh904")          # the board's four M3 holes (2026-12-14)
 
 
 def under_board(body, p):
@@ -580,10 +581,10 @@ def under_board(body, p):
             f"(params.board_y0 + {lw})", f"({YN} + 4 mm)", r, r)                   # open to the north
     feature(body, "Pocket", "LedgeInside", s, f"{BZ} - {W}")
     s = Sk(c, "StandoffSketch", W, p)
-    for ref in ("mh901", "mh902"):
+    for ref in MOUNTS:
         s.circle(ref, f"params.{ref}_x", f"params.{ref}_y", "params.standoff_d")
     feature(body, "Pad", "Standoffs", s, f"{BZ} - {W}")
-    tapped(body, p, "StandoffThreads", BZ, [(ref, f"params.{ref}_x", f"params.{ref}_y") for ref in ("mh901", "mh902")],
+    tapped(body, p, "StandoffThreads", BZ, [(ref, f"params.{ref}_x", f"params.{ref}_y") for ref in MOUNTS],
            "params.m3_depth", thread=M3_THREAD, length="params.m3_thread", drill="2.5 mm")
     s = Sk(c, "PillarSketch", W, p)                                   # A: under each switch's package
     for u in SWITCHES:

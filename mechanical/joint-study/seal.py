@@ -66,6 +66,7 @@ def one(s):
 KR, KM, LKR = j.J["knee_r"], j.J["knee_m"], j.J["lid_knee_r"]                # the knees' radius; how far the knee profiles reach past them
 GW, GDP, GL = j.J["groove_w"], j.J["groove_d"], j.J["groove_land"]      # the gasket groove (2026-12-12)
 CR = j.J["cavity_r"]
+MOUNTS = ("mh901", "mh902", "mh903", "mh904")    # the board's four M3 holes (2026-12-14)
 YJ = YN - j.J["panel_inset"]                     # the tub-panel joint (2026-12-14: one flat face south of the corners)
 
 
@@ -237,7 +238,7 @@ def under_board(tub, panel):
     BZ, lw = P["board_z0"], P["ledge_w"]
     ring = j.box(W, X - W, W, YJ, W, BZ).cut(
         rring(P["board_x0"] + lw, P["board_x1"] - lw, P["board_y0"] + lw, YN + 4, P["board_r"] - lw, W - 1, BZ + 1))
-    add = [ring] + [j.cyl(P["standoff_d"], BZ - W, (P[f"{m}_x"], P[f"{m}_y"], W), (0, 0, 1)) for m in ("mh901", "mh902")]
+    add = [ring] + [j.cyl(P["standoff_d"], BZ - W, (P[f"{m}_x"], P[f"{m}_y"], W), (0, 0, 1)) for m in MOUNTS]
     y0 = P["board_y0"] + lw
     for u in ("u601", "u701", "u801"):
         x, y = P[f"{u}_x"], P[f"{u}_y"]
@@ -246,7 +247,7 @@ def under_board(tub, panel):
         add.append(j.box(x + P["hpe_x0"], x + P["hpe_x1"], y0, P["hpe_y1"], W, BZ - P["heat_pad_t"]))
     for a in add:
         tub = tub.fuse(a)
-    for m in ("mh901", "mh902"):
+    for m in MOUNTS:
         tub = tub.cut(j.tap(P["m3_depth"], (P[f"{m}_x"], P[f"{m}_y"], BZ - P["m3_depth"]), (0, 0, 1), d=j.M3_MODEL))
     panel = panel.fuse(j.box(W, X - W, YJ, YN, W, BZ).cut(                    # its own floor's ledge, round the
         rring(P["board_x0"] + lw, P["board_x1"] - lw, P["board_y0"] + lw, P["board_y1"] - lw,   # board's north corners
