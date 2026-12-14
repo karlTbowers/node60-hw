@@ -147,22 +147,23 @@ FZ = W - FLOOR                                     # the flat bottom, below vers
 FLAT_SCREWS = [(x, (W + FZ) / 2) for x, z in PANEL_SCREWS if z < 0]
 
 
-def tub(version, flat=False):
+def tub(version, flat=False, yn=YN):
+    """yn: where the tub ends, its north face (YN until 2026-12-14; seal.py passes the joint further south)."""
     ys = YF if flat else -R                                            # outside of the front wall
-    parts = [box(0, X, 0, YN, 0, W),                                   # floor
+    parts = [box(0, X, 0, yn, 0, W),                                   # floor
              box(0, X, 0, W, 0, SEAT_HI)]                              # front wall
     for x0, x1 in ((0, W), (X - W, X)):
-        parts += [box(x0, x1, 0, YN, 0, SEAT), box(x0, x1, 0, BY, 0, SEAT_HI)]
+        parts += [box(x0, x1, 0, yn, 0, SEAT), box(x0, x1, 0, BY, 0, SEAT_HI)]
     full = version == "thick"
     for x0, x1 in ((-R, 0), (X, X + R)):                               # outside the side walls
         parts += [box(x0, x1, ys, BY, 0 if full else SEAT_HI - D, SEAT_HI),
-                  box(x0, x1, BY, YN, 0 if full else SEAT - D, SEAT),
-                  box(x0, x1, YN - D, YN, FZ if flat else -R, SEAT)]                   # north opening: wall-end column
+                  box(x0, x1, BY, yn, 0 if full else SEAT - D, SEAT),
+                  box(x0, x1, yn - D, yn, FZ if flat else -R, SEAT)]                   # north opening: wall-end column
     parts.append(box(-R, X + R, ys, 0, 0 if full else SEAT_HI - D, SEAT_HI))     # outside the front wall
     if flat:
-        parts.append(box(-R, X + R, ys, YN, FZ, 0))                    # the floor, thicker downward
+        parts.append(box(-R, X + R, ys, yn, FZ, 0))                    # the floor, thicker downward
     else:
-        parts.append(box(-R, X + R, YN - D, YN, -R, 0))                # north opening: rib under the floor
+        parts.append(box(-R, X + R, yn - D, yn, -R, 0))                # north opening: rib under the floor
     s = fuse(parts)
     for c in FRONT:
         if full and not flat:
@@ -174,20 +175,24 @@ def tub(version, flat=False):
             s = s.cut(tap(D, (x, y, z - D), (0, 0, 1)))
     for x, z in PANEL_SCREWS:
         if z > 0 or not flat:
-            s = s.cut(tap(D, (x, YN - D, z), (0, 1, 0)))
+            s = s.cut(tap(D, (x, yn - D, z), (0, 1, 0)))
     for x, z in FLAT_SCREWS if flat else []:
-        s = s.cut(tap(D, (x, YN - D, z), (0, 1, 0)))
+        s = s.cut(tap(D, (x, yn - D, z), (0, 1, 0)))
     return s.removeSplitter()
 
 
-def panel(version, flat=False):
+def panel(version, flat=False, yj=YN):
+    """yj: where the panel starts, the joint (YN until 2026-12-14); south of YN it holds a strip of floor and walls
+    round the cavity's north end."""
     full = version == "thick"
     y1 = YNO if flat else Y + R if full else Y
-    parts = [box(-R, X + R, YN, y1, FZ if flat else -R, SEAT), box(HX0 + RISER, HX1 - RISER, YN, y1, SEAT, SEAT_HI)]
+    parts = [box(-R, X + R, yj, y1, FZ if flat else -R, SEAT), box(HX0 + RISER, HX1 - RISER, YN, y1, SEAT, SEAT_HI)]
     if not full:                                                       # rim along its top edge, for the lid screws
         parts += [box(-R, HX0 + RISER, Y, Y + R, SEAT - D, SEAT), box(HX1 - RISER, X + R, Y, Y + R, SEAT - D, SEAT),
                   box(HX0 + RISER, HX1 - RISER, Y, Y + R, SEAT_HI - D, SEAT_HI)]
     s = fuse(parts)
+    if yj < YN:                                                        # the cavity's north end
+        s = s.cut(box(W, X - W, yj - 1, YN, W, SEAT + 1))
     for c in BACK:
         if full and not flat:
             s = s.cut(pocket(c, Y, Y + R))
@@ -198,9 +203,9 @@ def panel(version, flat=False):
             s = s.cut(tap(D, (x, y, z - D), (0, 0, 1)))
     for x, z in PANEL_SCREWS:
         if z > 0 or not flat:
-            s = s.cut(cyl(CLEAR, y1 - YN, (x, YN, z), (0, 1, 0)))
+            s = s.cut(cyl(CLEAR, y1 - yj, (x, yj, z), (0, 1, 0)))
     for x, z in FLAT_SCREWS if flat else []:
-        s = s.cut(cyl(CLEAR, y1 - YN, (x, YN, z), (0, 1, 0)))
+        s = s.cut(cyl(CLEAR, y1 - yj, (x, yj, z), (0, 1, 0)))
     return s.removeSplitter()
 
 

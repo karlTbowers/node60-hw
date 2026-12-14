@@ -67,6 +67,39 @@ python3 mechanical/build.py --save-as NAME     # a design of its own beside node
 freecadcmd mechanical/checks/gasket.py       # after a build: the groove round the whole loop
 ```
 
+## The north panel's joint: one flat face (2026-12-14)
+
+The user saw that the north panel's corner fills (`CornerFill`, R4.5, from 2026-12-12) were not something a shop
+could make well: each fill sat on the tub's floor and against the tub's side wall and thinned to a feather edge
+where its arc met the wall, so the panel and the tub met on a curve. The user asked for the curve to move into
+the panel so the two meet on flat faces only, and chose to move the whole joint plane south ("Whole plane south")
+over moving only the side walls' ends (an L-shaped joint with the floor left on the tub).
+
+- **The joint:** the tub's floor and both side walls end in one flat face at y 108 (enclosure frame),
+  `panel_inset` = 6 mm south of the cavity's north face (y 114, which stays where it was). The panel starts there:
+  its plate, from the bottom to the low seat, now reaches 18.9 mm deep at the floor and the side walls, with the
+  cavity's north end pocketed out of it (`PanelCavity`), so it is a shallow tray: a 6 mm strip of floor and two
+  wall stubs ahead of the 12.9 mm plate. The corner fills stay, now joined to the panel's own wall stubs and floor:
+  each arc's tangent point (y 109.5) is 1.5 mm inside the panel, and the two corners are machined in one piece
+  with an end mill of 9 mm or less. 6 mm is Claude's figure: the arc and the groove's corner need more than
+  4.5 mm, and the tub's standoffs at MH901/MH903 (y 103.5, Ø7) end at y 107.
+- **The gasket groove** crosses the joint on each side wall's straight run, at right angles, 1.5 mm before its
+  corner arc. The panel cuts that 1.5 mm and the two corner arcs (`GrooveSidesNorth`, `GrooveCorners`); the tub
+  no longer cuts any of the corners. The groove itself is unchanged: `checks/gasket.py` finds 1.3200 mm gland depth
+  at all 1,382 points, the loop 728.6 mm as before.
+- **Screws:** the nine panel screws thread into the tub's new end face (`PanelThreads` at y 108, 6 mm deep as
+  before) through 18.9 mm of panel instead of 12.9 (clearance holes from the joint face), so each screw is 6 mm
+  longer: at most 23.9 mm under a flat head to stay inside the 5 mm of thread (the screws are not chosen yet). The lid screws are where they were; the north-corner ones are in the panel as before.
+- **Under the board:** the tub's ledge (the side rails under the board's edges) ends at the joint; the panel's
+  ledge (`LedgeNorth`, `LedgeNorthInside`) now stands on the panel's own floor and carries the rails' last 6 mm
+  round the board's north corners (R3, ledge_w under the board's R5 edge). `ledge_gap` and `ledge_lift`
+  (the rails' gap to the old fills and the old ledge's lift over the tub's floor) are gone.
+- **Checked:** the Fusion bodies match the reference (`joint-study/seal.py`, whose `joint.tub()` and `panel()`
+  take the joint's y) with 0 mm³ unshared beyond the 0.5 mm outer chamfers; the tub and the panel touch only in
+  the plane y 108; the panel goes on clear of the board at every step (`check_fit.py`); the connectors'
+  clearances are as before. The seal between the panel and the tub is still not designed; the flat joint face is
+  where it will go.
+
 ## The lid's outside (2026-12-12)
 
 The user asked for the lid's top to have "smooth curves just like you just made the wall slopes", then pointed
@@ -240,10 +273,12 @@ corner radius be at least three times the cord.
   cavity corners were R4.5 already; the two north ones, where the tub's walls meet the north panel, were
   square, so the panel now carries a fill in each (`CornerFill`, R4.5, floor to the low seat) and the lid's
   lip follows (`LipCorners`). The panel goes on after the board is in, so the fills never meet it on the way.
+  Since 2026-12-14 both corners are wholly in the panel (see "The north panel's joint: one flat face").
 - **Where it is cut:** the front run and its corners level under the band (`GrooveRing`), each side wall's
   run in its own plane over its slope (`GrooveSideWest`, `GrooveSideEast`), the north run along the panel
   over both hood slopes (`GrooveNorth`), and the two north corners from both the tub and the panel
-  (`GrooveCorners`): the groove crosses the tub-panel joint at each side wall.
+  (`GrooveCorners`): the groove crosses the tub-panel joint at each side wall. Since 2026-12-14 the corners
+  and the side runs' last 1.5 mm are the panel's alone (`GrooveSidesNorth`), the joint being on the straight.
 - **Checked:** the Fusion bodies match `joint-study/seal.py`'s reference (built from the sharp profiles
   rounded by its own arithmetic) with 0 mm³ unshared; `checks/gasket.py` walks the centre line in 1,382
   steps and finds the groove bottom 1.3200 mm from the lid at every one, slopes and knees included, the
@@ -332,7 +367,8 @@ Three components (Tub, NorthPanel, Lid), one body each, every dimension an expre
   cutout and flange-screw holes, through the full wall; M4 tap
   holes for the lid on the wall tops and for the north panel in the wall ends and the floor's edge.
 - **NorthPanel:** a 12.9 mm plate over the tub's north end, flush with the T1S connectors' latch
-  tabs, tall under the hood; the same cutouts
+  tabs, tall under the hood, and since 2026-12-14 a 6 mm strip of floor and wall stubs ahead of it, holding the
+  cavity's two north corners, so it meets the tub on one flat face at y 108; the same cutouts
   for the two T1S connectors; nine clearance holes; tap holes for the lid on its top.
 - **Lid:** 4 mm low plate, raised front band and T1S hood, receptacle holes and sixteen bosses as
   before; now reaching over the thick walls to their outer faces (the screws stay on the line 4 mm

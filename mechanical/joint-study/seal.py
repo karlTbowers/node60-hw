@@ -66,6 +66,7 @@ def one(s):
 KR, KM, LKR = j.J["knee_r"], j.J["knee_m"], j.J["lid_knee_r"]                # the knees' radius; how far the knee profiles reach past them
 GW, GDP, GL = j.J["groove_w"], j.J["groove_d"], j.J["groove_land"]      # the gasket groove (2026-12-12)
 CR = j.J["cavity_r"]
+YJ = YN - j.J["panel_inset"]                     # the tub-panel joint (2026-12-14: one flat face south of the corners)
 
 
 def rounded(pts, radii):
@@ -186,11 +187,12 @@ def slope():
     of the band or the hood, so its top runs on from theirs with no ledge; the lid's block over each slope was
     hipped (it also sloped away along the other axis) so no square end is left, and since 2026-12-12 ends in a
     quarter cone instead (cone(); user: "Option 2 is plan of record"); the band's and the hood's top
-    edges were chamfered. Since 2026-12-12 the knees of each slope are rounded (KR), the north panel rounds the
+    edges were chamfered. Since 2026-12-14 the tub ends at the joint YJ, south of the cavity's north corners,
+    which are wholly in the panel. Since 2026-12-12 the knees of each slope are rounded (KR), the north panel rounds the
     cavity's north corners (CR), the gasket groove is in the tub and the panel (gasket_groove()), the lid's top
     is rounded where the raised parts meet the slopes and the low lid, which is left sharp here: the model rounds
     those edges with one Fusion fillet (lid_round_points()), which checks/against_reference.py allows for."""
-    tub, panel, lid = j.tub("thick", True), j.panel("thick", True), j.lid("step", True, groove=False)
+    tub, panel, lid = j.tub("thick", True, yn=YJ), j.panel("thick", True, yj=YJ), j.lid("step", True, groove=False)
     A = j.BAND["y1"]                                              # side walls: the high seat ends at the band's outer face
     sides = ((-R, W, 2 * W, 1), (X - W, X + R, X - 2 * W, -1))    # wall x range; the block's inner edge; the way inward
     for a, b, _, _ in sides:
@@ -230,10 +232,10 @@ def slope():
 def under_board(tub, panel):
     """Under the board (2026-12-13, "try it all"; as model.py's under_board() and panel_ledge()): the ledge round
     the board's south, west and east edges, the standoffs with their M3 threads, pillar A under each output
-    switch and pads B beside it; the panel's ledge under the north edge."""
+    switch and pads B beside it, up to the joint; the panel's ledge under the north edge and its corners."""
     P = j.J
     BZ, lw = P["board_z0"], P["ledge_w"]
-    ring = j.box(W, X - W, W, YN - CR - P["ledge_gap"], W, BZ).cut(
+    ring = j.box(W, X - W, W, YJ, W, BZ).cut(
         rring(P["board_x0"] + lw, P["board_x1"] - lw, P["board_y0"] + lw, YN + 4, P["board_r"] - lw, W - 1, BZ + 1))
     add = [ring] + [j.cyl(P["standoff_d"], BZ - W, (P[f"{m}_x"], P[f"{m}_y"], W), (0, 0, 1)) for m in ("mh901", "mh902")]
     y0 = P["board_y0"] + lw
@@ -246,7 +248,9 @@ def under_board(tub, panel):
         tub = tub.fuse(a)
     for m in ("mh901", "mh902"):
         tub = tub.cut(j.tap(P["m3_depth"], (P[f"{m}_x"], P[f"{m}_y"], BZ - P["m3_depth"]), (0, 0, 1), d=j.M3_MODEL))
-    panel = panel.fuse(j.box(W, X - W, P["board_y1"] - lw, YN, W + P["ledge_lift"], BZ))
+    panel = panel.fuse(j.box(W, X - W, YJ, YN, W, BZ).cut(                    # its own floor's ledge, round the
+        rring(P["board_x0"] + lw, P["board_x1"] - lw, P["board_y0"] + lw, P["board_y1"] - lw,   # board's north corners
+              P["board_r"] - lw, W - 1, BZ + 1)))
     return tub.removeSplitter(), panel.removeSplitter()
 
 
