@@ -222,8 +222,32 @@ def slope():
     tub, panel, lid = one(tub), one(panel), one(lid)
     tub = fillet(tub, [(W, W), (X - W, W)], 2, j.J["cavity_r"])              # the cavity's two front corners
     lid = fillet(lid, [(HX0 + RISER, HY0 + RISER), (HX1 - RISER, HY0 + RISER)], 2, j.J["inside_r"], zmax=HI + 0.01)
+    tub, panel = under_board(tub, panel)
     g = gasket_groove()
     return {"Tub": one(tub.cut(g)), "NorthPanel": one(panel.cut(g)), "Lid": one(lid)}, len(j.LID_SCREWS)
+
+
+def under_board(tub, panel):
+    """Under the board (2026-12-13, "try it all"; as model.py's under_board() and panel_ledge()): the ledge round
+    the board's south, west and east edges, the standoffs with their M3 threads, pillar A under each output
+    switch and pads B beside it; the panel's ledge under the north edge."""
+    P = j.J
+    BZ, lw = P["board_z0"], P["ledge_w"]
+    ring = j.box(W, X - W, W, YN - CR - P["ledge_gap"], W, BZ).cut(
+        rring(P["board_x0"] + lw, P["board_x1"] - lw, P["board_y0"] + lw, YN + 4, P["board_r"] - lw, W - 1, BZ + 1))
+    add = [ring] + [j.cyl(P["standoff_d"], BZ - W, (P[f"{m}_x"], P[f"{m}_y"], W), (0, 0, 1)) for m in ("mh901", "mh902")]
+    y0 = P["board_y0"] + lw
+    for u in ("u601", "u701", "u801"):
+        x, y = P[f"{u}_x"], P[f"{u}_y"]
+        add.append(j.box(x - P["pillar_w"] / 2, x + P["pillar_w"] / 2, y - P["pillar_l"] / 2, y + P["pillar_l"] / 2, W, P["pillar_top"]))
+        add.append(j.box(x + P["hpw_x0"], x + P["hpw_x1"], y0, P["hpw_y1"], W, BZ - P["heat_pad_t"]))
+        add.append(j.box(x + P["hpe_x0"], x + P["hpe_x1"], y0, P["hpe_y1"], W, BZ - P["heat_pad_t"]))
+    for a in add:
+        tub = tub.fuse(a)
+    for m in ("mh901", "mh902"):
+        tub = tub.cut(j.tap(P["m3_depth"], (P[f"{m}_x"], P[f"{m}_y"], BZ - P["m3_depth"]), (0, 0, 1), d=j.M3_MODEL))
+    panel = panel.fuse(j.box(W, X - W, P["board_y1"] - lw, YN, W + P["ledge_lift"], BZ))
+    return tub.removeSplitter(), panel.removeSplitter()
 
 
 def cones():

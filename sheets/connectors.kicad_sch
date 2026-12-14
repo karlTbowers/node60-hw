@@ -1728,7 +1728,7 @@
 		)
 		(uuid "d40288b9-861e-459f-a179-086ab3ce68a5")
 	)
-	(text "MH901 north-east, MH902 south-west: M3, 3.2 mm non-plated, on no net,\nØ7.4 mm copper keep-out on the outer layers. Stencil locating pins and\nM3 screws into posts in the case floor (user, 2026-12-11)."
+	(text "MH901 north-east, MH902 south-west, MH903 north-west, MH904 south-east:\na 200 x 70 mm rectangle (user, 2026-12-14). M3, 3.2 mm non-plated, on no net,\nØ7.4 mm copper keep-out on the outer layers. Stencil locating pins and\nM3 screws into posts in the case floor (user, 2026-12-11)."
 		(exclude_from_sim no)
 		(at 323.85 93.98 0)
 		(effects
@@ -1990,6 +1990,262 @@
 			(project "node60"
 				(path "/55f51841-30a3-4965-b848-b796f60054d0/e572f86f-2725-4aae-a9c5-04dc01b6640e"
 					(reference "MH902")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Mechanical:MountingHole_3.2mm_M3_KeepOut_D7.4mm")
+		(at 386.08 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "fbb88ff7-0c12-4c96-95b8-901f1ec0fe26")
+		(property "Reference" "MH903"
+			(at 386.08 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_3.2mm_M3_KeepOut_D7.4mm"
+			(at 386.08 80.645 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "DropOut_MountingHole:MountingHole_3.2mm_M3_KeepOut_D7.4mm"
+			(at 386.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/MountingHole.py"
+			(at 386.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting hole, M3, 3.2 mm non-plated, 7.4 mm copper keep-out on the outer layers; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
+			(at 386.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DropOut"
+			(at 386.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MountingHole_3.2mm_M3_KeepOut_D7.4mm"
+			(at 386.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey_PN" "-"
+			(at 386.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "-"
+			(at 386.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "PCB hole only; nothing to order. Excluded from BOM and position files."
+			(at 386.08 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/e572f86f-2725-4aae-a9c5-04dc01b6640e"
+					(reference "MH903")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "DropOut_Mechanical:MountingHole_3.2mm_M3_KeepOut_D7.4mm")
+		(at 411.48 83.82 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "d3330ae8-4bb8-40ac-9062-727d3376b459")
+		(property "Reference" "MH904"
+			(at 411.48 78.74 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "MountingHole_3.2mm_M3_KeepOut_D7.4mm"
+			(at 411.48 80.645 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "DropOut_MountingHole:MountingHole_3.2mm_M3_KeepOut_D7.4mm"
+			(at 411.48 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://github.com/karlTbowers/dropout-kicad-library/blob/main/generators/custom/MountingHole.py"
+			(at 411.48 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Mounting hole, M3, 3.2 mm non-plated, 7.4 mm copper keep-out on the outer layers; a PCB feature with nothing to buy or place (excluded from BOM and position files)"
+			(at 411.48 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Manufacturer" "DropOut"
+			(at 411.48 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "MountingHole_3.2mm_M3_KeepOut_D7.4mm"
+			(at 411.48 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "DigiKey_PN" "-"
+			(at 411.48 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Mouser_PN" "-"
+			(at 411.48 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Notes" "PCB hole only; nothing to order. Excluded from BOM and position files."
+			(at 411.48 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(instances
+			(project "node60"
+				(path "/55f51841-30a3-4965-b848-b796f60054d0/e572f86f-2725-4aae-a9c5-04dc01b6640e"
+					(reference "MH904")
 					(unit 1)
 				)
 			)

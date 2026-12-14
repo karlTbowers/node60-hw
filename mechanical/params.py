@@ -95,6 +95,57 @@ JOINT = {
 }
 
 
+# Under the board (user, 2026-12-13: "Okay try it all", after the rough study of standoffs, a ring round the board,
+# pillars under the output switches and heat pads beside them). The board slides 15.1 mm south onto its place
+# with the north panel off, so anything rising from the floor must clear every bottom-side part that passes over
+# it on the way; the figures below are Claude's from that study's clearance map of the board's STEP (bottom-side
+# parts as bounding boxes, through-hole parts cut at the board).
+UNDER = {
+    "ledge_w": 2.0,          # the ring (side rails, front ledge, the north panel's ledge) reaches this far under the
+                             # board's edge: nothing hangs under the board within 3 mm of any edge (C)
+    "ledge_gap": 0.25,       # the tub's rails stop this far short of the panel's corner fills (C)
+    "ledge_lift": 0.5,       # the panel's ledge clears the floor by this as the panel slides on (C)
+    "standoff_d": 7.0,       # posts at MH901 and MH902: the holes keep copper out of a 7.4 mm circle for a 7 mm post
+    "m3_depth": 8.0,         # M3 x 0.5 tapped hole in each post for the board's screw, drilled this deep (C)
+    "m3_thread": 6.0,
+    "pillar_w": 4.0,         # pillar A under each output switch's package (4.4 x 5.0 body), x by y (C)
+    "pillar_l": 4.6,
+    "pillar_top": 7.0,       # C607/C707/C807 (underside z 7.29) pass over the pillar as the board slides in: 0.29 below
+                             # them; the package's underside is at z 7.89, so the thermal pad is 0.89 mm when seated (C)
+    "heat_pad_t": 0.5,       # B: the floor pads beside each switch stop this far under the board, for a thermal pad
+                             # compressed to 0.5 mm (C)
+    # B's pads, from each switch's centre (x) and up from the front ledge (y): the largest rectangles with 1 mm to
+    # every part, seated and on the slide (C)
+    "hpw_x0": -17.0, "hpw_x1": -1.75, "hpw_y1": 16.5,
+    "hpe_x0": 2.05, "hpe_x1": 17.05, "hpe_y1": 22.25,
+}
+SUPPORTED = ("MH901", "MH902", "U601", "U701", "U801")      # footprints whose places the tub's features follow
+
+
+def geo_corner_r():
+    from place_connectors import CORNER_R                  # the board outline's corner radius
+    return CORNER_R
+
+
+def board_places(s):
+    """The places of SUPPORTED on the board, in the enclosure frame: read from node60.kicad_pcb. KiCad's y runs
+    south; the Edge.Cuts outline's north-west corner is the board's (x0, y1) in the enclosure frame."""
+    text = (ROOT / "node60.kicad_pcb").read_text()
+    edge = [b for b in text.split("\n\t(gr_rect")[1:] if '(layer "Edge.Cuts")' in b.split("\n\t)", 1)[0]]
+    assert len(edge) == 1, "the outline is no longer one rectangle"
+    kx, ky = (float(v) for v in edge[0].split("(start ", 1)[1].split(")", 1)[0].split())
+    b, out = s["board"], {}
+    for block in text.split("\n\t(footprint ")[1:]:
+        if '(property "Reference" "' not in block:
+            continue
+        ref = block.split('(property "Reference" "', 1)[1].split('"', 1)[0]
+        if ref in SUPPORTED:
+            x, y = (float(v) for v in block.split("\n\t\t(at ", 1)[1].split(")", 1)[0].split()[:2])
+            out[ref] = (x - kx + b["x0"], b["y1"] - (y - ky))
+    assert set(out) == set(SUPPORTED), f"not on the board: {set(SUPPORTED) - set(out)}"
+    return out
+
+
 # Sloped shoulders (user, 2026-12-09: "Sloped shoulders"): where the lid's seat steps from the low level up to
 # the band's and the hood's, wall and lid slope, so the gasket runs through and the lid screws squeeze it.
 # Degrees from the horizontal, Claude's figures from the seal study: 45 on the side walls, 50 beside the hood (60 since 2026-12-11).
@@ -132,6 +183,12 @@ def params(version):
     assert front["x0"] == 0 and front["y0"] == 0 and front["x1"] == p["outside_x"], "front band no longer spans the width"
     assert hood["y1"] == p["outside_y"], "hood no longer reaches the back wall"
     p.update(JOINT)
+    b = s["board"]
+    p.update({"board_x0": b["x0"], "board_x1": b["x1"], "board_y0": b["y0"], "board_y1": b["y1"], "board_z0": b["z0"],
+              "board_r": geo_corner_r()})
+    p.update(UNDER)
+    for ref, (x, y) in board_places(s).items():
+        p[f"{ref.lower()}_x"], p[f"{ref.lower()}_y"] = x, y
     rise = front["z"] - s["outside"]["z"]                # low seat to the band's seat
     assert abs(hood["z"] - front["z"]) < 1e-9, "band and hood are no longer the same height: the hood's slope needs its own rise"
     p["slope_side_run"] = rise / math.tan(math.radians(SLOPE_SIDE_DEG))    # the slope's length in plan

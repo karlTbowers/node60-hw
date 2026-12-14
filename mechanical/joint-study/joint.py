@@ -67,14 +67,15 @@ def cyl(d, h, at, axis):
 
 
 TAP_MODEL = 3.332     # the model's M4 tapped holes: Fusion draws M4x0.7 6H at its mean minor diameter, not tap_d
+M3_MODEL = 2.529      # and M3x0.5 6H (the standoffs' threads, 2026-12-13)
 
 
-def tap(h, at, axis):
-    """A blind M4 tapped hole as the model has it (2026-12-13, Fusion hole features): TAP_MODEL across, h from `at`
-    (the shoulder) out along `axis` to the face, and the drill's 118 degree point beyond the shoulder."""
-    r = TAP_MODEL / 2
+def tap(h, at, axis, d=TAP_MODEL):
+    """A blind tapped hole as the model has it (2026-12-13, Fusion hole features): d across (M4 by default), h from
+    `at` (the shoulder) out along `axis` to the face, and the drill's 118 degree point beyond the shoulder."""
+    r = d / 2
     point = Part.makeCone(r, 0, r / math.tan(math.radians(59)), V(*at), V(*axis) * -1)
-    return cyl(TAP_MODEL, h, at, axis).fuse(point)
+    return cyl(d, h, at, axis).fuse(point)
 
 
 def fuse(parts):

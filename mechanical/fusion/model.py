@@ -449,9 +449,11 @@ def holes(body, p, name, at, where, d, length=None, plane="XY", **props):
 # M4 x 0.7, class 6H, right hand: Fusion's thread table (ISO Metric profile). Fusion draws the hole at the class's
 # mean minor diameter, 3.332 mm, whatever diameter the input gives; the drill (tap_d) is 3.3.
 TAP_THREAD = ("ISO Metric profile", "M4x0.7", "6H")
+M3_THREAD = ("ISO Metric profile", "M3x0.5", "6H")      # the board's screws into the standoffs (2026-12-13)
 
 
-def tapped(body, p, name, at, where, depth, plane="XY", Reversed=False):
+def tapped(body, p, name, at, where, depth, plane="XY", Reversed=False, thread=None, length="params.thread_len",
+           drill="params.tap_d"):
     """Blind M4 tapped holes (user, 2026-12-13): one Fusion hole feature, tapped with a cosmetic thread thread_len
     long from the face, drilled `depth` to the shoulder with the drill's 118 degree point below. The holes sit at
     sketch points held by the parameters and go the way holes() would pocket them."""
@@ -464,12 +466,13 @@ def tapped(body, p, name, at, where, depth, plane="XY", Reversed=False):
     nrm = Sk.NORMAL[plane]
     along = tuple((1 if Reversed else -1) * c for c in nrm)          # as feature("Pocket", Reversed=...) cuts
     hf = body["comp"].features.holeFeatures
-    inp = hf.createSimpleInput(VI(fx("params.tap_d")))
+    thread = thread or TAP_THREAD
+    inp = hf.createSimpleInput(VI(fx(drill)))
     assert inp.setPositionBySketchPoints(pts), f"{name}: hole positions refused"
     assert inp.setDistanceExtent(VI(fx(depth))), f"{name}: depth refused"
-    assert inp.setToTappedHole(adsk.fusion.ThreadInfo.create(False, True, *TAP_THREAD, True)), f"{name}: no {TAP_THREAD}"
+    assert inp.setToTappedHole(adsk.fusion.ThreadInfo.create(False, True, *thread, True)), f"{name}: no {thread}"
     inp.isModeled = False
-    inp.setLengthAndOffset(VI(fx("params.thread_len")), VI("0 mm"))
+    inp.setLengthAndOffset(VI(fx(length)), VI("0 mm"))
     inp.isDefaultDirection = direction(s, along) == NEG              # a hole's own way is against the sketch's normal
     inp.participantBodies = [body["body"]]
     f = hf.add(inp)
@@ -531,6 +534,7 @@ def create_tub(root, p):
     # The cavity's two front corners (its other two are at the north panel); the board's corners are rounded for it.
     upright_radius(body, "CavityRadius", "params.cavity_r", 1e9,
                    [(p["wall"], p["wall"]), (p["outside_x"] - p["wall"], p["wall"])])
+    under_board(body, p)
     # The gasket groove: the front run and its two corners level under the band, each side wall's run in its own
     # plane over the slope, and the north corners (shared with the north panel) level under the low lid.
     s = Sk(c, "GrooveRingSketch", HI, p)
@@ -554,6 +558,55 @@ def groove_corners(body, p):
     s.sector("west", f"({W} + params.cavity_r)", cy, GRI, GRO, 1)
     s.sector("east", f"({X} - {W} - params.cavity_r)", cy, GRI, GRO, 0)
     feature(body, "Pocket", "GrooveCorners", s, "params.groove_d")
+
+
+# ---------------------------------------------------------------- under the board (2026-12-13, "try it all")
+BZ = "params.board_z0"                                    # the board's underside
+SWITCHES = ("u601", "u701", "u801")
+
+
+def under_board(body, p):
+    """What the tub holds up under the board: a ledge round its south, west and east edges (the north edge's is on
+    the panel), a standoff with an M3 thread at each mounting hole, a pillar under each output switch's package
+    (A) and a pad either side of it under the board's copper (B). Everything clears the board's bottom-side parts
+    as it slides 15.1 mm south onto its place (see params.py's UNDER)."""
+    c = body["comp"]
+    lw, r = "params.ledge_w", "(params.board_r - params.ledge_w)"
+    s = Sk(c, "LedgeSketch", W, p)                                    # the cavity's floor, up to the board; it stops
+    s.rect("ledge", W, f"({X} - {W})", W, f"({YN} - params.cavity_r - params.ledge_gap)")   # short of the panel's
+                                                                                          # corner fills
+    feature(body, "Pad", "Ledge", s, f"{BZ} - {W}")
+    s = Sk(c, "LedgeInsideSketch", BZ, p)                             # all but ledge_w under the board's edges,
+    s.rrect("inside", f"(params.board_x0 + {lw})", f"(params.board_x1 - {lw})",   # its corners round the board's
+            f"(params.board_y0 + {lw})", f"({YN} + 4 mm)", r, r)                   # open to the north
+    feature(body, "Pocket", "LedgeInside", s, f"{BZ} - {W}")
+    s = Sk(c, "StandoffSketch", W, p)
+    for ref in ("mh901", "mh902"):
+        s.circle(ref, f"params.{ref}_x", f"params.{ref}_y", "params.standoff_d")
+    feature(body, "Pad", "Standoffs", s, f"{BZ} - {W}")
+    tapped(body, p, "StandoffThreads", BZ, [(ref, f"params.{ref}_x", f"params.{ref}_y") for ref in ("mh901", "mh902")],
+           "params.m3_depth", thread=M3_THREAD, length="params.m3_thread", drill="2.5 mm")
+    s = Sk(c, "PillarSketch", W, p)                                   # A: under each switch's package
+    for u in SWITCHES:
+        x, y = f"params.{u}_x", f"params.{u}_y"
+        s.rect(u, f"({x} - params.pillar_w / 2)", f"({x} + params.pillar_w / 2)",
+               f"({y} - params.pillar_l / 2)", f"({y} + params.pillar_l / 2)")
+    feature(body, "Pad", "Pillars", s, f"params.pillar_top - {W}")
+    s = Sk(c, "HeatPadSketch", W, p)                                  # B: beside each switch, from the front ledge
+    y0 = f"(params.board_y0 + {lw})"
+    for u in SWITCHES:
+        x = f"params.{u}_x"
+        s.rect(f"{u}_w", f"({x} + params.hpw_x0)", f"({x} + params.hpw_x1)", y0, "params.hpw_y1")
+        s.rect(f"{u}_e", f"({x} + params.hpe_x0)", f"({x} + params.hpe_x1)", y0, "params.hpe_y1")
+    feature(body, "Pad", "HeatPads", s, f"{BZ} - params.heat_pad_t - {W}")
+
+
+def panel_ledge(body, p):
+    """The ledge under the board's north edge, on the north panel, which goes on after the board."""
+    lw = "params.ledge_w"
+    s = Sk(body["comp"], "LedgeNorthSketch", f"({W} + params.ledge_lift)", p)
+    s.rect("ledge", W, f"({X} - {W})", f"(params.board_y1 - {lw})", YN)          # joins the corner fills
+    feature(body, "Pad", "LedgeNorth", s, f"{BZ} - {W} - params.ledge_lift")
 
 
 # ---------------------------------------------------------------- the north panel
@@ -583,6 +636,7 @@ def create_panel(root, p):
                                        ("params.hood_x1", "+", RH, "params.knee_t_hood", "params.groove_k_hood")]))
     feature(body, "Pocket", "GrooveNorth", s, "params.groove_w")
     groove_corners(body, p)
+    panel_ledge(body, p)
     return body
 
 

@@ -23,7 +23,7 @@ TOP_TEXTS = [  # text, x, y, height, stroke, horizontal, vertical, angle
     ("Serial No.:", X, 52.25, 1.5, 0.22, LEFT, VC, 0),
     ("QC Passed", X, 57.65, 1.5, 0.22, LEFT, VC, 0),
     ("AWAKE", 261.4, 46.2, 1.2, 0.18, CENTER, VC, 0),      # D401 (with R438): 3V3_MAIN is up
-    ("STATUS", 251.9, 46.2, 1.2, 0.18, CENTER, VC, 0),     # D402: LED_STATUS, firmware
+    ("STATUS", 250.7, 46.2, 1.2, 0.18, CENTER, VC, 0),     # D402: LED_STATUS, firmware (D402 1.2 mm west of MH901, 2026-12-14)
     ("1", 223.9, 53.115, 1.2, 0.18, CENTER, VC, 0),        # J401 pin 1 (3V3_MAIN), the north-east pad
     ("1", 227.75, 48.2, 1.2, 0.18, CENTER, VC, 0),         # J402 pin 1 (GND, the FTDI cable's black wire), south-west
     ("FTDI", 237.7, 52.0, 1.2, 0.18, CENTER, VC, 0),       # J402's south row: the TTL-232R-3V3 cable
