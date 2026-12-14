@@ -33,6 +33,7 @@ sys.path.insert(0, str(MECH / "fusion"))
 import bridge  # noqa: E402
 
 FREECADCMD = "/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd"
+KICAD_PY = "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"   # has pcbnew
 PROJECT, FOLDER, DOCUMENT = "Default Project", "Node60", "node60-enclosure"     # where the design lives in Fusion
 BOARD = "node60-board"                            # the production board's design, linked into DOCUMENT
 F3D = MECH / "node60-enclosure.f3d"
@@ -59,12 +60,17 @@ def board():
     sys.path.insert(0, str(MECH.parent / "scripts"))
     import enclosure_geometry as geo
     subprocess.run([sys.executable, MECH / "board_step.py"], check=True)
+    subprocess.run([sys.executable, MECH / "params.py"], check=True, capture_output=True)
+    subprocess.run([KICAD_PY, MECH / "exposed_copper.py"], check=True)              # the test points, as copper
+    subprocess.run([FREECADCMD, MECH / "testpoints_step.py"], check=True, env={**os.environ, "LC_ALL": "en_US.UTF-8",
+                   "LANG": "en_US.UTF-8", "PYTHONUTF8": "1"}, stdout=subprocess.DEVNULL)
     b = geo.spec(geo.CURRENT)["board"]
     src = (MECH / "fusion" / "board.py").read_text()
     out = []
     for mode in ("board", "link", "fit"):
         cfg = {"mode": mode, "project": PROJECT, "folder": FOLDER, "board": BOARD, "document": DOCUMENT,
-               "step": str(MECH / "build" / "joint" / "board.step"), "corner": (b["x0"], b["y0"], b["z0"])}
+               "step": str(MECH / "build" / "joint" / "board.step"), "corner": (b["x0"], b["y0"], b["z0"]),
+               "testpoints": str(MECH / "build" / "joint" / "testpoints.step")}
         try:
             text = bridge.run(src.replace("__CFG__", repr(cfg), 1), read_only=mode == "fit")
         except bridge.FusionError as e:

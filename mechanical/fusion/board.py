@@ -96,6 +96,12 @@ def board(app):
                     for f in pcb.faces if f.geometry.surfaceType == adsk.core.SurfaceTypes.CylinderSurfaceType
                     and abs(f.geometry.radius / CM - 1.6) < 0.01})
     print(f"board: 3.2 mm holes in the PCB at (enclosure frame) {holes}")
+    if CFG.get("testpoints"):                               # the test points' copper (testpoints_step.py), already in
+        tp = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())      # the enclosure frame
+        tp.component.name = "TestPoints"
+        assert im.importToTarget(im.createSTEPImportOptions(CFG["testpoints"]), tp.component), "test point import failed"
+        n = sum(o.bRepBodies.count for o in tp.component.allOccurrences) + tp.component.bRepBodies.count
+        print(f"board: {n} test points (exposed copper, 0.05 mm) in component TestPoints")
     before = 0 if new else doc.dataFile.versionNumber
     if new:
         doc.saveAs(CFG["board"], folder, "Production board from mechanical/board_step.py (kicad-cli, without bench-only parts)", "")
