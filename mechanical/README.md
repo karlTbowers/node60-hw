@@ -336,7 +336,8 @@ translation into the enclosure frame: the PCB body's lowest corner to the board 
   rectangle: MH901 (218.85, 103.5), MH902 (18.85, 33.5), MH903 (18.85, 103.5) and MH904 (218.85, 33.5) in the
   enclosure frame ((255, 40), (55, 110), (55, 40), (255, 110) on the board), printed by every `--board` run.
   Under each stands a post in the tub's floor with an M3 thread (`Standoffs`, `StandoffThreads`; see below).
-  Until 2026-12-14 it had two, MH901 at (220.35, 105.5) and MH902 at (14.85, 36.5).
+  Until 2026-12-14 it had two, MH901 at (220.35, 105.5) and MH902 at (14.85, 36.5). Re-imported on 2026-12-14:
+  `node60-board` version 3, linked into `node60-enclosure` version 18; Fusion's fit check: the eight seals only.
 - **Fit check (`fusion/board.py`, mode fit; read-only):** each of the 395 board bodies against the tub, north panel
   and lid with Fusion's own booleans. On 2026-12-11 the only overlaps were the eight wall connectors' seals, as
   `check_fit.py` found before: each AT13 154.9 mm³, 0.99 mm into the front wall's inside face (y 2.01 to 3.00), each
