@@ -1,5 +1,5 @@
 {
- "exported": "2026-12-13",
+ "exported": "2026-12-14",
  "outside": [
   253.7,
   138.7,
@@ -22,9 +22,10 @@
  "tapped_holes": {
   "lid_top": "16 \u00d7 M4 \u00d7 0.7-6H, 5 deep; drill \u00d83.3, 6 deep, 118\u00b0 point",
   "lid_screws": {
-   "holes": "22 \u00d7 M4 \u00d7 0.7-6H, 5 deep; drill \u00d83.3, 6 deep, 118\u00b0 point",
+   "holes": "M3 \u00d7 0.5-6H, 6 deep; drill \u00d82.5, 8 deep, 118\u00b0 point; M4 \u00d7 0.7-6H, 5 deep; drill \u00d83.3, 6 deep, 118\u00b0 point",
    "x_from_left": [
     4.0,
+    26.85,
     35.0,
     52.25,
     66.0,
@@ -36,13 +37,16 @@
     187.7,
     201.45,
     218.7,
+    226.85,
     249.7
    ],
    "y_from_front": [
     7.8,
     31.8,
+    45.3,
     65.8,
     95.8,
+    115.3,
     132.8
    ]
   },
@@ -103,6 +107,6 @@
   "Sealing surfaces, Ra 0.8 \u00b5m (32 \u00b5in) or better, no tool marks across the groove: the groove's bottom and the lid's faces over it, slopes included.",
   "Sloped and curved faces (slopes, their R7 ends, the lid's cones and rounds) may be finished with a ball-end cutter, meeting note 4 where it applies.",
   "M4 \u00d7 0.7 threaded holes: countersink 90\u00b0 to 4.3 mm at the entry.",
-  "Tapped holes, all blind (47: 16 in the lid's top round the four power receptacles, 31 in the tops and the north end of the tub and the north panel): M4 \u00d7 0.7-6H, 5 deep; drill \u00d83.3, 6 deep, 118\u00b0 point. Do not break through into the cavity."
+  "Tapped holes, all blind (49: 16 in the lid's top round the four power receptacles, 33 in the tops and the north end of the tub and the north panel): M3 \u00d7 0.5-6H, 6 deep; drill \u00d82.5, 8 deep, 118\u00b0 point; M4 \u00d7 0.7-6H, 5 deep; drill \u00d83.3, 6 deep, 118\u00b0 point. Do not break through into the cavity."
  ]
 }

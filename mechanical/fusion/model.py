@@ -372,7 +372,8 @@ SEAT = "(params.low_z - params.lid_t)"            # wall top under the low lid
 HI = "(params.front_z - params.lid_t)"            # wall top under the band
 HIH = "(params.hood_z - params.lid_t)"            # north panel's top under the hood
 BY = "(params.front_y1 - params.riser_t)"         # the band's riser is y BY to front_y1
-YN = "(params.outside_y - params.wall)"           # the tub ends here; the north panel starts
+YN = "(params.outside_y - params.wall)"           # the cavity's north face, the north panel's inside face
+YJ = f"({YN} - params.panel_inset)"               # the tub ends here in one flat face; the north panel starts
 FZ = "(params.wall - params.floor_t)"             # the flat bottom
 XR, NR = f"({X} + {R})", f"(-{R})"
 YF = "(params.wall - params.front_wall_t)"        # the front wall's outer face, flush with the output connectors
@@ -515,7 +516,7 @@ def create_tub(root, p):
     body = new_body(root, "Tub")
     c = body["comp"]
     s = Sk(c, "BlockSketch", FZ, p)
-    s.rect("block", NR, XR, YF, YN)
+    s.rect("block", NR, XR, YF, YJ)
     feature(body, "Pad", "Block", s, f"{HI} - {FZ}")
     s = Sk(c, "LowTopSketch", HI, p)                        # north of the band the walls stop under the low lid
     s.rect("low", f"{NR} - 1 mm", f"{XR} + 1 mm", f"({A} - params.knee_m)", f"{YN} + 1 mm")
@@ -530,13 +531,13 @@ def create_tub(root, p):
     connector(body, p, OUTPUTS, "at13", YF, W, False)
     tapped(body, p, "LidThreadsHigh", HI, lid_screws("hi"), "params.thread")
     tapped(body, p, "LidThreadsLow", SEAT, lid_screws("low"), "params.thread")
-    tapped(body, p, "PanelThreads", YN, panel_screws(), "params.thread", "XZ", Reversed=True)
+    tapped(body, p, "PanelThreads", YJ, panel_screws(), "params.thread", "XZ", Reversed=True)
     # The cavity's two front corners (its other two are at the north panel); the board's corners are rounded for it.
     upright_radius(body, "CavityRadius", "params.cavity_r", 1e9,
                    [(p["wall"], p["wall"]), (p["outside_x"] - p["wall"], p["wall"])])
     under_board(body, p)
-    # The gasket groove: the front run and its two corners level under the band, each side wall's run in its own
-    # plane over the slope, and the north corners (shared with the north panel) level under the low lid.
+    # The gasket groove: the front run and its two corners level under the band, and each side wall's run in its own
+    # plane over the slope, up to the joint; the north panel cuts the rest (its two corners are wholly in the panel).
     s = Sk(c, "GrooveRingSketch", HI, p)
     s.rrect("outer", GO, f"({X} - {GO})", GO, f"({YN} + {GL} + {GW})", GRO, GRO)
     s.rrect("inner", GI, f"({X} - {GI})", GI, f"({YN} + {GL})", GRI, GRI)
@@ -546,13 +547,12 @@ def create_tub(root, p):
         s.filleted("groove", *groove_band(f"({W} + params.cavity_r)", f"({YN} - params.cavity_r)",
                                           [(A, "+", RS, "params.knee_t_side", "params.groove_k_side")]))
         feature(body, "Pocket", f"GrooveSide{name}", s, "params.groove_w", Reversed=rev)
-    groove_corners(body, p)
     return body
 
 
 def groove_corners(body, p):
     """The groove's two north corners, level under the low lid: quarter rings about the cavity's north corners,
-    which the north panel rounds (CornerFill). Cut from the tub and from the panel alike."""
+    which the north panel rounds (CornerFill). Wholly in the panel since the joint moved south (2026-12-14)."""
     s = Sk(body["comp"], "GrooveCornersSketch", SEAT, p)
     cy = f"({YN} - params.cavity_r)"
     s.sector("west", f"({W} + params.cavity_r)", cy, GRI, GRO, 1)
@@ -569,12 +569,11 @@ def under_board(body, p):
     """What the tub holds up under the board: a ledge round its south, west and east edges (the north edge's is on
     the panel), a standoff with an M3 thread at each mounting hole, a pillar under each output switch's package
     (A) and a pad either side of it under the board's copper (B). Everything clears the board's bottom-side parts
-    as it slides 15.1 mm south onto its place (see params.py's UNDER)."""
+    as it slides 15.1 mm south onto its place (see params.py's UNDER). The tub's ledge ends at the joint (YJ)."""
     c = body["comp"]
     lw, r = "params.ledge_w", "(params.board_r - params.ledge_w)"
-    s = Sk(c, "LedgeSketch", W, p)                                    # the cavity's floor, up to the board; it stops
-    s.rect("ledge", W, f"({X} - {W})", W, f"({YN} - params.cavity_r - params.ledge_gap)")   # short of the panel's
-                                                                                          # corner fills
+    s = Sk(c, "LedgeSketch", W, p)                                    # the cavity's floor, up to the board, as far
+    s.rect("ledge", W, f"({X} - {W})", W, YJ)                         # as the tub goes
     feature(body, "Pad", "Ledge", s, f"{BZ} - {W}")
     s = Sk(c, "LedgeInsideSketch", BZ, p)                             # all but ledge_w under the board's edges,
     s.rrect("inside", f"(params.board_x0 + {lw})", f"(params.board_x1 - {lw})",   # its corners round the board's
@@ -602,20 +601,28 @@ def under_board(body, p):
 
 
 def panel_ledge(body, p):
-    """The ledge under the board's north edge, on the north panel, which goes on after the board."""
-    lw = "params.ledge_w"
-    s = Sk(body["comp"], "LedgeNorthSketch", f"({W} + params.ledge_lift)", p)
-    s.rect("ledge", W, f"({X} - {W})", f"(params.board_y1 - {lw})", YN)          # joins the corner fills
-    feature(body, "Pad", "LedgeNorth", s, f"{BZ} - {W} - params.ledge_lift")
+    """The ledge under the board's north edge and the ends of its side rails, on the north panel's own floor (the
+    panel goes on after the board): ledge_w under the board's edges, round its north corners."""
+    lw, r = "params.ledge_w", "(params.board_r - params.ledge_w)"
+    s = Sk(body["comp"], "LedgeNorthSketch", W, p)
+    s.rect("ledge", W, f"({X} - {W})", YJ, YN)                                    # joins the corner fills
+    feature(body, "Pad", "LedgeNorth", s, f"{BZ} - {W}")
+    s = Sk(body["comp"], "LedgeNorthInsideSketch", BZ, p)
+    s.rrect("inside", f"(params.board_x0 + {lw})", f"(params.board_x1 - {lw})",
+            f"(params.board_y0 + {lw})", f"(params.board_y1 - {lw})", r, r)
+    feature(body, "Pocket", "LedgeNorthInside", s, f"{BZ} - {W}")
 
 
 # ---------------------------------------------------------------- the north panel
 def create_panel(root, p):
     body = new_body(root, "NorthPanel")
     c = body["comp"]
-    s = Sk(c, "PlateSketch", FZ, p)
-    s.rect("plate", NR, XR, YN, YNO)
+    s = Sk(c, "PlateSketch", FZ, p)                         # from the joint: the plate and a strip of floor and walls
+    s.rect("plate", NR, XR, YJ, YNO)
     feature(body, "Pad", "Plate", s, f"{SEAT} - {FZ}")
+    s = Sk(c, "PanelCavitySketch", SEAT, p)                 # the cavity's north end, open to the south and the top
+    s.rect("cavity", W, f"({X} - {W})", f"({YJ} - 1 mm)", YN)
+    feature(body, "Pocket", "PanelCavity", s, f"{SEAT} - {W}")
     s = Sk(c, "TallSketch", SEAT, p)                        # under the hood it stands to the hood's cap
     s.rect("tall", "(params.hood_x0 + params.knee_m)", "(params.hood_x1 - params.knee_m)", YN, YNO)
     feature(body, "Pad", "Tall", s, f"{HIH} - {SEAT}")
@@ -627,7 +634,7 @@ def create_panel(root, p):
     corner_fills(s)
     feature(body, "Pad", "CornerFill", s, f"{SEAT} - {W}")
     connector(body, p, T1S, "atm13", YNO, YN, True)
-    holes(body, p, "ScrewHoles", YN, panel_screws(), "params.clear_d", None, "XZ", Type=THROUGH)
+    holes(body, p, "ScrewHoles", YJ, panel_screws(), "params.clear_d", None, "XZ", Type=THROUGH)
     tapped(body, p, "LidThreadsLow", SEAT, lid_screws("panel_low"), "params.thread")
     tapped(body, p, "LidThreadsHigh", HIH, lid_screws("panel_hi"), "params.thread")
     s = Sk(c, "GrooveNorthSketch", f"({YN} + {GL})", p, "XZ")     # the groove along the panel, over both slopes
@@ -636,6 +643,10 @@ def create_panel(root, p):
                                        ("params.hood_x1", "+", RH, "params.knee_t_hood", "params.groove_k_hood")]))
     feature(body, "Pocket", "GrooveNorth", s, "params.groove_w")
     groove_corners(body, p)
+    s = Sk(c, "GrooveSidesNorthSketch", SEAT, p)            # each side run from the joint to its corner, level
+    s.rect("west", GO, GI, f"({YJ} - 1 mm)", f"({YN} - params.cavity_r)")
+    s.rect("east", f"({X} - {GI})", f"({X} - {GO})", f"({YJ} - 1 mm)", f"({YN} - params.cavity_r)")
+    feature(body, "Pocket", "GrooveSidesNorth", s, "params.groove_d")
     panel_ledge(body, p)
     return body
 

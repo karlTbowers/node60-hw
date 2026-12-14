@@ -68,6 +68,12 @@ JOINT = {
                              # the north panel takes: its side screws' heads come within 0.5 mm of the side faces
     "cutout_small_r": 1.5,   # the connector cutouts' small inside corners (C): Amphenol's drawings give R0.76 and
                              # R0.80 for a thin panel; through 13 to 15 mm of wall that needs a cutter no one has
+    "panel_inset": 6.0,      # the tub-panel joint, this far south of the cavity's north face (user, 2026-12-14: "Whole
+                             # plane south"): the tub's floor and walls end in one flat face at y 108 and the panel takes
+                             # a 6 mm strip (floor and wall stubs) with the cavity's two north corners machined in it, so
+                             # no curve or feather edge meets the joint; 1.5 mm of straight wall and groove past the
+                             # corners' tangent points (C). Until then the joint was at the cavity's face and the panel's
+                             # corner fills sat on the tub's floor and against its walls, thinning to nothing.
     "cavity_r": 4.5,         # the tub's two front cavity corners (C): 37.7 mm deep, JLCCNC's depth / 10 + 0.5 asks
                              # R4.3; the board's corners are R5 for it (placement/2026-12-10-board-corners)
     "inside_r": 3.0,         # inside corners elsewhere (C): a 6 mm cutter. So far: the hood's two inside corners
@@ -102,9 +108,9 @@ JOINT = {
 # parts as bounding boxes, through-hole parts cut at the board).
 UNDER = {
     "ledge_w": 2.0,          # the ring (side rails, front ledge, the north panel's ledge) reaches this far under the
-                             # board's edge: nothing hangs under the board within 3 mm of any edge (C)
-    "ledge_gap": 0.25,       # the tub's rails stop this far short of the panel's corner fills (C)
-    "ledge_lift": 0.5,       # the panel's ledge clears the floor by this as the panel slides on (C)
+                             # board's edge: nothing hangs under the board within 3 mm of any edge (C). The tub's rails
+                             # end at the joint; the panel carries the rest, on its own floor, round the board's
+                             # north corners (since 2026-12-14)
     "standoff_d": 7.0,       # posts at MH901 and MH902: the holes keep copper out of a 7.4 mm circle for a 7 mm post
     "m3_depth": 8.0,         # M3 x 0.5 tapped hole in each post for the board's screw, drilled this deep (C)
     "m3_thread": 6.0,
