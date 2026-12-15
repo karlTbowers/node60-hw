@@ -63,11 +63,13 @@ def open_design(app, folder, name):
 
 def board(app):
     folder = folder_of(app)
-    doc = open_design(app, folder, CFG["board"])
-    new = doc is None
-    if new:
-        doc = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
-    elif doc.isModified:
+    f = data_file(folder, CFG["board"])
+    new = f is None
+    # Always a fresh tab (2026-12-15): with node60-enclosure open Fusion lists the board twice, once for the
+    # enclosure's link, and an import into that copy never saved (the save showed no new version, the tab stayed
+    # modified and offered only Save As; seen 2026-12-14 and 2026-12-15). A tab opened here saves normally.
+    doc = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType) if new else app.documents.open(f, True)
+    if doc.isModified:
         raise RuntimeError(f"{CFG['board']} has unsaved changes in Fusion: save or discard them first")
     design = adsk.fusion.Design.cast(doc.products.itemByProductType("DesignProductType"))
     if new:
@@ -96,6 +98,12 @@ def board(app):
                     for f in pcb.faces if f.geometry.surfaceType == adsk.core.SurfaceTypes.CylinderSurfaceType
                     and abs(f.geometry.radius / CM - 1.6) < 0.01})
     print(f"board: 3.2 mm holes in the PCB at (enclosure frame) {holes}")
+    if CFG.get("testpoints"):                               # the test points' copper (testpoints_step.py), already in
+        tp = root.occurrences.addNewComponent(adsk.core.Matrix3D.create())      # the enclosure frame
+        tp.component.name = "TestPoints"
+        assert im.importToTarget(im.createSTEPImportOptions(CFG["testpoints"]), tp.component), "test point import failed"
+        n = sum(o.bRepBodies.count for o in tp.component.allOccurrences) + tp.component.bRepBodies.count
+        print(f"board: {n} test points (exposed copper, 0.05 mm) in component TestPoints")
     before = 0 if new else doc.dataFile.versionNumber
     if new:
         doc.saveAs(CFG["board"], folder, "Production board from mechanical/board_step.py (kicad-cli, without bench-only parts)", "")

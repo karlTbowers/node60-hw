@@ -111,9 +111,20 @@ UNDER = {
                              # board's edge: nothing hangs under the board within 3 mm of any edge (C). The tub's rails
                              # end at the joint; the panel carries the rest, on its own floor, round the board's
                              # north corners (since 2026-12-14)
-    "standoff_d": 5.5,       # posts at MH901 to MH904 (four since 2026-12-14, the board's holes moved): 7.0 until then, but
-                             # at Ø7 the posts at MH902 and MH904 touched the pin tails of J904 and J909 as the board
-                             # slides in (0.00 mm; 0.26 at Ø6); at Ø5.5 about 0.5 mm, 1.5 mm of wall round the M3 drill (C)
+    # The two side blocks (user, 2026-12-14: "2 larger solid structures" in place of the four posts, for less to
+    # machine, more joint face between tub and north panel, and less air inside): solid from the floor to the
+    # board's underside along each side wall, from block_y0 to the north panel's inside face, the panel holding the
+    # last panel_inset of each; all four mounting holes in them. The outline is the user's (2026-12-14, a sketch:
+    # about 23 mm wide, from y 27.5), reached by leaving the output headers' #4-20 board screws out (user,
+    # 2026-12-14: "Leave them out") and moving C606 and C805 out of the strips the blocks sweep (the user's edit).
+    "block_w": 23.0,         # from the side wall's inside face (user's sketch); J904 pin 2 and J909 pin 1 pass 1.5 mm
+                             # beside the blocks as the board slides in
+    "block_y0": 27.5,        # the blocks' south face (user's sketch)
+    "block_r": 1.5,          # inside corners of the blocks, upright, where each meets the north ledge (C)
+    "tail_pitch": 5.40,      # AT13-2P-BM04 pin pitch (Amphenol C-AT13-2P-BMXX): J909 pin 2 from its footprint origin
+    "tail_slot_w": 3.6,      # a slot in each block's top for the pin tail that passes over it (J904 pin 1, J909 pin
+    "tail_slot_d": 2.0,      # 2): Ø1.58 tails 1.04 mm under the board in the model, 1.5 at the drawing's longest
+                             # (3.1 ± 0.4 mm pin), so 1.0 mm round and 0.5 under (C)
     "m3_depth": 8.0,         # M3 x 0.5 tapped hole in each post for the board's screw, drilled this deep (C)
     "m3_thread": 6.0,
     "pillar_w": 4.0,         # pillar A under each output switch's package (4.4 x 5.0 body), x by y (C)
@@ -124,10 +135,13 @@ UNDER = {
                              # compressed to 0.5 mm (C)
     # B's pads, from each switch's centre (x) and up from the front ledge (y): the largest rectangles with 1 mm to
     # every part, seated and on the slide (C)
-    "hpw_x0": -17.0, "hpw_x1": -1.75, "hpw_y1": 16.5,
-    "hpe_x0": 2.05, "hpe_x1": 17.05, "hpe_y1": 22.25,
+    # Since 2026-12-14 (user: the output connectors' pins go through the board, "we should not be pressing on them")
+    # each pad keeps 1.0 mm from the connectors' through-hole pads in place: hpw_y1 16.5 -> 15.85 (J904/J906/J908 pads
+    # start at y 16.85), hpe_x1 17.05 -> 15.95 (J905/J907/J909 pin 1 pads start 16.0 to 17.05 east of the switch)
+    "hpw_x0": -17.0, "hpw_x1": -1.75, "hpw_y1": 15.85,
+    "hpe_x0": 2.05, "hpe_x1": 15.95, "hpe_y1": 22.25,
 }
-SUPPORTED = ("MH901", "MH902", "MH903", "MH904", "U601", "U701", "U801")      # footprints whose places the tub's features follow
+SUPPORTED = ("MH901", "MH902", "MH903", "MH904", "U601", "U701", "U801", "J904", "J909")      # footprints whose places the tub's features follow
 
 
 def geo_corner_r():
@@ -195,6 +209,7 @@ def params(version):
     p.update({"board_x0": b["x0"], "board_x1": b["x1"], "board_y0": b["y0"], "board_y1": b["y1"], "board_z0": b["z0"],
               "board_r": geo_corner_r()})
     p.update(UNDER)
+    p["slide"] = s["insert"]["main_travel"]              # the board's slide south onto its place, the panel off
     for ref, (x, y) in board_places(s).items():
         p[f"{ref.lower()}_x"], p[f"{ref.lower()}_y"] = x, y
     rise = front["z"] - s["outside"]["z"]                # low seat to the band's seat

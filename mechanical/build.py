@@ -16,6 +16,10 @@ mechanical/fusion/model.py.
                                                  # model.py at git revision REV makes (no hand-made feature);
                                                  # REV may also be a folder holding fusion/model.py and params.py
 
+Every run starts by discarding unsaved changes in node60-enclosure and node60-board (fusion/clean.py; user,
+2026-12-15: always start from a clean state, without asking), so a design that was only looked at does not
+stop the build.
+
 The design is edited by hand and by script; this only ever writes its user parameters. Exports go to
 build/{tub,northpanel,lid}.step (or --step-dir) and, for the design itself, node60-enclosure.f3d with
 node60-enclosure.f3d.json (the design's version it holds), both committed; the archive is written again only
@@ -33,6 +37,7 @@ sys.path.insert(0, str(MECH / "fusion"))
 import bridge  # noqa: E402
 
 FREECADCMD = "/Applications/FreeCAD.app/Contents/Resources/bin/freecadcmd"
+KICAD_PY = "/Applications/KiCad/KiCad.app/Contents/Frameworks/Python.framework/Versions/Current/bin/python3"   # has pcbnew
 PROJECT, FOLDER, DOCUMENT = "Default Project", "Node60", "node60-enclosure"     # where the design lives in Fusion
 BOARD = "node60-board"                            # the production board's design, linked into DOCUMENT
 F3D = MECH / "node60-enclosure.f3d"
@@ -53,18 +58,34 @@ def check(step_dir):
     return "reference: ok" in r.stdout
 
 
+def clean():
+    """Discard unsaved changes in the designs the scripts write (user, 2026-12-15), before anything else."""
+    src = (MECH / "fusion" / "clean.py").read_text()
+    cfg = {"names": [DOCUMENT, BOARD], "folder": FOLDER}
+    try:
+        print(bridge.run(src.replace("__CFG__", repr(cfg), 1)), flush=True)
+    except bridge.FusionError as e:
+        print(e)
+        sys.exit("Fusion run failed (clean)")
+
+
 def board():
     """The board after a placement change: KiCad's STEP (board_step.py), a new version of the board design, the
     enclosure's link moved to it, then every board body against the case."""
     sys.path.insert(0, str(MECH.parent / "scripts"))
     import enclosure_geometry as geo
     subprocess.run([sys.executable, MECH / "board_step.py"], check=True)
+    subprocess.run([sys.executable, MECH / "params.py"], check=True, capture_output=True)
+    subprocess.run([KICAD_PY, MECH / "exposed_copper.py"], check=True)              # the test points, as copper
+    subprocess.run([FREECADCMD, MECH / "testpoints_step.py"], check=True, env={**os.environ, "LC_ALL": "en_US.UTF-8",
+                   "LANG": "en_US.UTF-8", "PYTHONUTF8": "1"}, stdout=subprocess.DEVNULL)
     b = geo.spec(geo.CURRENT)["board"]
     src = (MECH / "fusion" / "board.py").read_text()
     out = []
     for mode in ("board", "link", "fit"):
         cfg = {"mode": mode, "project": PROJECT, "folder": FOLDER, "board": BOARD, "document": DOCUMENT,
-               "step": str(MECH / "build" / "joint" / "board.step"), "corner": (b["x0"], b["y0"], b["z0"])}
+               "step": str(MECH / "build" / "joint" / "board.step"), "corner": (b["x0"], b["y0"], b["z0"]),
+               "testpoints": str(MECH / "build" / "joint" / "testpoints.step")}
         try:
             text = bridge.run(src.replace("__CFG__", repr(cfg), 1), read_only=mode == "fit")
         except bridge.FusionError as e:
@@ -111,6 +132,7 @@ def _listing(design):
 
 
 def main(argv):
+    clean()
     if "--board" in argv:
         return board()
     mode = ("create" if "--create" in argv else "scratch" if "--scratch" in argv
