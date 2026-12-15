@@ -238,7 +238,7 @@ def under_board(tub, panel):
     BZ, lw = P["board_z0"], P["ledge_w"]
     ring = j.box(W, X - W, W, YJ, W, BZ).cut(
         rring(P["board_x0"] + lw, P["board_x1"] - lw, P["board_y0"] + lw, YN + 4, P["board_r"] - lw, W - 1, BZ + 1))
-    add = [ring] + [j.cyl(P["standoff_d"], BZ - W, (P[f"{m}_x"], P[f"{m}_y"], W), (0, 0, 1)) for m in MOUNTS]
+    add = [ring]
     y0 = P["board_y0"] + lw
     for u in ("u601", "u701", "u801"):
         x, y = P[f"{u}_x"], P[f"{u}_y"]
@@ -247,11 +247,24 @@ def under_board(tub, panel):
         add.append(j.box(x + P["hpe_x0"], x + P["hpe_x1"], y0, P["hpe_y1"], W, BZ - P["heat_pad_t"]))
     for a in add:
         tub = tub.fuse(a)
+    bw, y0, h = P["block_w"], P["block_y0"], P["standoff_d"] / 2          # the side blocks (2026-12-14), after the ledge
+    blocks = [j.box(W, W + bw, y0, YJ, W, BZ), j.box(X - W - bw, X - W, y0, YJ, W, BZ)]
+    for m in ("mh902", "mh904"):
+        x, y = P[f"{m}_x"], P[f"{m}_y"]
+        blocks += [j.box(x - h, x + h, y, y0, W, BZ), j.cyl(2 * h, BZ - W, (x, y, W), (0, 0, 1))]
+    for b in blocks:
+        tub = tub.fuse(b)
+    tub = fillet(tub.removeSplitter(), [(P[f"{m}_x"] + d * h, y0) for m in ("mh902", "mh904") for d in (-1, 1)], 2,
+                 P["block_r"], zmax=BZ + 0.01)
     for m in MOUNTS:
         tub = tub.cut(j.tap(P["m3_depth"], (P[f"{m}_x"], P[f"{m}_y"], BZ - P["m3_depth"]), (0, 0, 1), d=j.M3_MODEL))
     panel = panel.fuse(j.box(W, X - W, YJ, YN, W, BZ).cut(                    # its own floor's ledge, round the
         rring(P["board_x0"] + lw, P["board_x1"] - lw, P["board_y0"] + lw, P["board_y1"] - lw,   # board's north corners
               P["board_r"] - lw, W - 1, BZ + 1)))
+    bw = P["block_w"]
+    panel = panel.fuse(j.box(W, W + bw, YJ, YN, W, BZ)).fuse(j.box(X - W - bw, X - W, YJ, YN, W, BZ)).removeSplitter()
+    yl = P["board_y1"] - lw
+    panel = fillet(panel, [(W + bw, yl), (X - W - bw, yl)], 2, P["block_r"], zmax=BZ + 0.01)
     return tub.removeSplitter(), panel.removeSplitter()
 
 

@@ -580,10 +580,7 @@ def under_board(body, p):
     s.rrect("inside", f"(params.board_x0 + {lw})", f"(params.board_x1 - {lw})",   # its corners round the board's
             f"(params.board_y0 + {lw})", f"({YN} + 4 mm)", r, r)                   # open to the north
     feature(body, "Pocket", "LedgeInside", s, f"{BZ} - {W}")
-    s = Sk(c, "StandoffSketch", W, p)
-    for ref in MOUNTS:
-        s.circle(ref, f"params.{ref}_x", f"params.{ref}_y", "params.standoff_d")
-    feature(body, "Pad", "Standoffs", s, f"{BZ} - {W}")
+    side_blocks(body, p)
     tapped(body, p, "StandoffThreads", BZ, [(ref, f"params.{ref}_x", f"params.{ref}_y") for ref in MOUNTS],
            "params.m3_depth", thread=M3_THREAD, length="params.m3_thread", drill="2.5 mm")
     s = Sk(c, "PillarSketch", W, p)                                   # A: under each switch's package
@@ -601,6 +598,27 @@ def under_board(body, p):
     feature(body, "Pad", "HeatPads", s, f"{BZ} - params.heat_pad_t - {W}")
 
 
+SOUTH = ("mh902", "mh904")                                # the holes south of the blocks, each in a tongue
+
+
+def side_blocks(body, p):
+    """The two blocks along the side walls (user, 2026-12-14), from block_y0 to the joint, with a tongue to each
+    south hole; their inside corners rounded to block_r. The panel holds their last panel_inset (panel_ledge())."""
+    c = body["comp"]
+    bw, y0, r = "params.block_w", "params.block_y0", "(params.standoff_d / 2)"
+    s = Sk(c, "SideBlocksSketch", W, p)
+    s.rect("west", W, f"({W} + {bw})", y0, YJ)
+    s.rect("east", f"({X} - {W} - {bw})", f"({X} - {W})", y0, YJ)
+    for ref in SOUTH:
+        x, y = f"params.{ref}_x", f"params.{ref}_y"
+        s.rect(ref, f"({x} - {r})", f"({x} + {r})", y, y0)
+        s.circle(f"{ref}_end", x, y, "params.standoff_d")
+    feature(body, "Pad", "SideBlocks", s, f"{BZ} - {W}")
+    h = p["standoff_d"] / 2
+    upright_radius(body, "SideBlockRadius", "params.block_r", p["board_z0"] + 0.01,
+                   [(p[f"{ref}_x"] + d * h, p["block_y0"]) for ref in SOUTH for d in (-1, 1)])
+
+
 def panel_ledge(body, p):
     """The ledge under the board's north edge and the ends of its side rails, on the north panel's own floor (the
     panel goes on after the board): ledge_w under the board's edges, round its north corners."""
@@ -612,6 +630,14 @@ def panel_ledge(body, p):
     s.rrect("inside", f"(params.board_x0 + {lw})", f"(params.board_x1 - {lw})",
             f"(params.board_y0 + {lw})", f"(params.board_y1 - {lw})", r, r)
     feature(body, "Pocket", "LedgeNorthInside", s, f"{BZ} - {W}")
+    bw = "params.block_w"                                                         # the side blocks' last panel_inset
+    s = Sk(body["comp"], "SideBlocksNorthSketch", W, p)
+    s.rect("west", W, f"({W} + {bw})", YJ, YN)
+    s.rect("east", f"({X} - {W} - {bw})", f"({X} - {W})", YJ, YN)
+    feature(body, "Pad", "SideBlocksNorth", s, f"{BZ} - {W}")
+    yl = p["board_y1"] - p["ledge_w"]                                             # where each meets the north ledge
+    upright_radius(body, "SideBlockNorthRadius", "params.block_r", p["board_z0"] + 0.01,
+                   [(p["wall"] + p["block_w"], yl), (p["outside_x"] - p["wall"] - p["block_w"], yl)])
 
 
 # ---------------------------------------------------------------- the north panel

@@ -111,9 +111,18 @@ UNDER = {
                              # board's edge: nothing hangs under the board within 3 mm of any edge (C). The tub's rails
                              # end at the joint; the panel carries the rest, on its own floor, round the board's
                              # north corners (since 2026-12-14)
-    "standoff_d": 5.5,       # posts at MH901 to MH904 (four since 2026-12-14, the board's holes moved): 7.0 until then, but
-                             # at Ø7 the posts at MH902 and MH904 touched the pin tails of J904 and J909 as the board
-                             # slides in (0.00 mm; 0.26 at Ø6); at Ø5.5 about 0.5 mm, 1.5 mm of wall round the M3 drill (C)
+    "standoff_d": 5.5,       # the tongue that carries each south hole (MH902, MH904) out of its block, and its round end:
+                             # Ø7 posts touched the pin tails of J904 and J909 as the board slides in; at 5.5 about
+                             # 0.5 mm, 1.5 mm of wall round the M3 drill (C). Four round posts until 2026-12-14.
+    # The two side blocks (user, 2026-12-14: "2 larger solid structures" in place of the four posts, for less to
+    # machine, more joint face between tub and north panel, and less air inside): solid from the floor to the
+    # board's underside along each side wall, from block_y0 to the north panel's inside face, the panel holding the
+    # last panel_inset of each; MH901/MH903 in them, MH902/MH904 in a tongue to the south.
+    "block_w": 29.8,         # from the side wall's inside face: 1.0 mm short of the REDCUBE terminals' pads (J911 west,
+                             # J902 east, x 33.8 and 203.9), the same on both sides (C)
+    "block_y0": 39.6,        # the blocks' south face: 1.0 mm past where C805 ends as the board slides in (y 23.48 +
+                             # 15.1); J904's and J909's pins end 4.3 mm short of it, C606 7.1 (C)
+    "block_r": 1.5,          # inside corners of the blocks, upright (C, cutout_small_r's figure)
     "m3_depth": 8.0,         # M3 x 0.5 tapped hole in each post for the board's screw, drilled this deep (C)
     "m3_thread": 6.0,
     "pillar_w": 4.0,         # pillar A under each output switch's package (4.4 x 5.0 body), x by y (C)
@@ -124,8 +133,11 @@ UNDER = {
                              # compressed to 0.5 mm (C)
     # B's pads, from each switch's centre (x) and up from the front ledge (y): the largest rectangles with 1 mm to
     # every part, seated and on the slide (C)
-    "hpw_x0": -17.0, "hpw_x1": -1.75, "hpw_y1": 16.5,
-    "hpe_x0": 2.05, "hpe_x1": 17.05, "hpe_y1": 22.25,
+    # Since 2026-12-14 (user: the output connectors' pins go through the board, "we should not be pressing on them")
+    # each pad keeps 1.0 mm from the connectors' through-hole pads in place: hpw_y1 16.5 -> 15.85 (J904/J906/J908 pads
+    # start at y 16.85), hpe_x1 17.05 -> 15.95 (J905/J907/J909 pin 1 pads start 16.0 to 17.05 east of the switch)
+    "hpw_x0": -17.0, "hpw_x1": -1.75, "hpw_y1": 15.85,
+    "hpe_x0": 2.05, "hpe_x1": 15.95, "hpe_y1": 22.25,
 }
 SUPPORTED = ("MH901", "MH902", "MH903", "MH904", "U601", "U701", "U801")      # footprints whose places the tub's features follow
 

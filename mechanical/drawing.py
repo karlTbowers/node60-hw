@@ -241,7 +241,7 @@ def view_sheet(view, scale, note, extra=None, shape=None, name=None, title=None)
 
 
 # ---------------------------------------------------------------- tapped holes (from build/holes.json)
-POSTS = ("StandoffThreads",)        # the board's M3 posts in the tub's floor (2026-12-13), not screws for the case's pieces
+POSTS = ("StandoffThreads",)        # the board's M3 screws into the side blocks (posts until 2026-12-14), not the case's
 
 
 def tapped_seen(view, bodies, lo, features=None, skip=()):
@@ -328,7 +328,7 @@ def open_extra(sh, lo):
             sh.text(*sh.p(u + 5, v + 3), f"{f(u)}, {f(v)}", "l", "start")
         dims["tapped_holes"]["board_posts"] = {"holes": same_holes(posts),
                                                "at_from_front_left": sorted((round(u, 2), round(v, 2)) for _, u, v in posts)}
-        sh.text(*sh.p(W / 2, D * 0.5 - 5), "Board posts (x, y from the front-left corner): " + same_holes(posts) + ", blind", "l")
+        sh.text(*sh.p(W / 2, D * 0.5 - 5), "Board screws in the side blocks (x, y from the front-left corner): " + same_holes(posts) + ", blind", "l")
 
 
 view_sheet("top", 1.0, "Lid off: the lid screws' tapped holes in the tops of the tub and the north panel, "
@@ -508,7 +508,7 @@ _case = sorted({callout(h) for h in HOLES if h["feature"] not in POSTS})
 _posts = sorted({callout(h) for h in HOLES if h["feature"] in POSTS})
 NOTES.append(f"Tapped holes, all blind ({sum(len(h['at']) for h in HOLES)}: {_in('Lid')} in the lid's top round the four "
              f"power receptacles, {_in('Tub') + _in('NorthPanel')} in the tops and the north end of the tub and the north "
-             f"panel: {'; '.join(_case)}" + (f"; {_in('Tub', True)} in the board's posts on the tub's floor: {'; '.join(_posts)}"
+             f"panel: {'; '.join(_case)}" + (f"; {_in('Tub', True)} for the board's screws in the side blocks: {'; '.join(_posts)}"
              if _posts else "") + "). Do not break through into the cavity.")
 import textwrap                                            # noqa: E402
 rows = [(f"{k}." if i == 0 else "", part) for k, line in enumerate(NOTES, 1) for i, part in enumerate(textwrap.wrap(line, 98))]

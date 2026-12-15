@@ -67,6 +67,28 @@ python3 mechanical/build.py --save-as NAME     # a design of its own beside node
 freecadcmd mechanical/checks/gasket.py       # after a build: the groove round the whole loop
 ```
 
+## Two side blocks in place of the four posts (2026-12-14)
+
+The user asked for "2 larger solid structures" along the side walls in place of the four posts: less to machine out
+of the tub and the north panel, more face where the two meet, and less air inside the case against moisture. Each
+block is solid from the floor to the board's underside along its side wall (`SideBlocks` in the tub,
+`SideBlocksNorth` in the panel, which holds the last `panel_inset` of each, so the joint face at y 108 gains both
+blocks' sections):
+
+- **Width `block_w` 29.8 mm** from the side wall's inside face, 1.0 mm short of the REDCUBE terminals' pads (J911
+  west, J902 east), the same both sides; wider than the user's sketch (about 22 mm), for the user's three reasons.
+- **South face `block_y0` y 39.6:** the board slides 15.1 mm south onto its place, and C805 (east) hangs under it to
+  y 23.48, so it passes to y 38.6; J904's and J909's pins pass to 35.25, C606 (west) to 32.5. MH901 and MH903 are
+  in the blocks; MH902 and MH904 (y 33.5) each in a tongue 5.5 mm wide (`standoff_d`) with a round end, south of
+  the block, which clears J904's and J909's pin tails by about 0.5 mm as before. Inside corners R1.5 (`block_r`).
+  All these figures are Claude's.
+- **The heat pads** keep 1.0 mm from the output connectors' through-hole pads (user: their pins go through the
+  board, "we should not be pressing on them"): `hpw_y1` 16.5 -> 15.85, `hpe_x1` 17.05 -> 15.95.
+- **Contact:** where the board sits, the blocks press no copper on a net; they cover the two bottom fiducials
+  FID904 and FID905 (no net, needed only for assembly). On the way in, TP404, TP802, J904 pin 1 and J909 pin 2 pass
+  over them, which the user does not mind (the board is not powered then); TP605, TP705 and TP805 lie under the
+  heat pads' thermal pads, which do not conduct (user: fine).
+
 ## Test points and exposed copper under the board (2026-12-14)
 
 The user asked for the test points to be modelled, to be sure the posts do not sit on a test point's exposed copper.
@@ -82,7 +104,8 @@ kicad-cli's STEP has no pads and the 1 mm test pads have no 3D model, so they di
   thermal pads 0.5 mm below it; in place, and over the 15.1 mm slide in for the posts and the ledge, which the
   board rests on as it slides.
 
-Result on `540c589`'s board: **no post or ledge sits on a test point.** Open, the user's to decide:
+Result on `540c589`'s board with the four posts: **no post or ledge sat on a test point.** Found, and settled by
+the user the same day (see "Two side blocks"):
 - **TP605, TP705, TP805** (OUT2, OUT4, OUT6) lie inside the heat pads beside the output switches, under the
   thermal pad.
 - **J904 pin 1 (OUT1) and J909 pin 2 (GND)**: their through-hole pads pass over the posts at MH902 and MH904 as
