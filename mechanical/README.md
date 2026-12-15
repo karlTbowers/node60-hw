@@ -67,6 +67,28 @@ python3 mechanical/build.py --save-as NAME     # a design of its own beside node
 freecadcmd mechanical/checks/gasket.py       # after a build: the groove round the whole loop
 ```
 
+## Test points and exposed copper under the board (2026-12-14)
+
+The user asked for the test points to be modelled, to be sure the posts do not sit on a test point's exposed copper.
+kicad-cli's STEP has no pads and the 1 mm test pads have no 3D model, so they did not show at all.
+
+- **`exposed_copper.py`** (KiCad's own Python, for pcbnew) writes `build/joint/exposed_bottom.json`: every plated
+  pad open in B.Mask, as its mask opening in the enclosure frame (980 on the board of `540c589`, 73 of them test
+  points), and the top's five test points.
+- **`testpoints_step.py`** (freecadcmd) makes each test point a 0.05 mm copper body named by its reference;
+  `build.py --board` imports them into `node60-board` as the component `TestPoints` (version 4: 473 bodies).
+- **`checks/board_contact.py`** (freecadcmd, after `build.py` and `build.py --board`) compares every opening with
+  the tub's faces that meet the board: the posts and the ledge at its underside, the heat pads through their
+  thermal pads 0.5 mm below it; in place, and over the 15.1 mm slide in for the posts and the ledge, which the
+  board rests on as it slides.
+
+Result on `540c589`'s board: **no post or ledge sits on a test point.** Open, the user's to decide:
+- **TP605, TP705, TP805** (OUT2, OUT4, OUT6) lie inside the heat pads beside the output switches, under the
+  thermal pad.
+- **J904 pin 1 (OUT1) and J909 pin 2 (GND)**: their through-hole pads pass over the posts at MH902 and MH904 as
+  the board slides in (the pins themselves clear by about 0.5 mm).
+- The output connectors' pads touch the heat pads' outlines (J905 pin 1, J907 pin 1, J909 pin 1 at 0.000 mm).
+
 ## Board posts at the four mounting holes (2026-12-14)
 
 The board's holes moved to a 200 × 70 mm rectangle and became four (see "The board in the assembly"); the tub's
