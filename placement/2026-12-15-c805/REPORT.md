@@ -29,3 +29,11 @@ user had moved C606, the same part at J904, but C805 had not moved on the saved 
 | Slide over the side blocks (reference tub, 0.25 mm steps over 15.1 mm) | C805 hits at 4.25 mm | nothing hits; the corner pin tails pass at 0.96 mm, C805 further off |
 
 `prove_rules.py` was not re-run: no rule and no rule area changed.
+
+## After merging main (2026-12-15)
+
+Main had gained the other session's re-route of the east-edge In2 bundle round MH904 (`placement/2026-12-15-east-in2/`),
+on a board with C805 still in its old place. The merge takes main's board and runs `move_c805.py` on it again.
+On the merged board, DRC gives 0 errors, 0 unconnected, the 16 silk-edge warnings and parity 19. Every footprint is
+where it is on the board imported into Fusion as `node60-board` version 5, so that import still holds.
+Supply paths on the merged board (`measure_paths.sh`): OUT6 U801 to J909 0.854 mΩ (main 0.848), every other path as on main.
