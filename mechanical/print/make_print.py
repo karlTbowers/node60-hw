@@ -13,6 +13,8 @@ Writes mechanical/build/print/ (not committed; run again after the model or the 
                             reach 4 mm and 2.5 mm below it) and inside the band and the hood
     board.stl        green  the board, bottom down; top side only (see board())
 
+and the printed board's STEP to mechanical/step/fit-model-board.step, which is committed.
+
 The case pieces are the Fusion bodies as exported, holes at tap-drill size (M4 3.3 mm, M3 2.5 mm), for screws
 driven straight into the PLA. Every piece keeps the enclosure frame in x and y, moved to stand on z 0.
 """
@@ -107,4 +109,6 @@ mesh(panel, "northpanel", rot=((1, 0, 0), -90))        # outer (north) face down
 mesh(lid, "lid")
 b = board(tub, panel)
 b.exportStep(str(OUT / "board.step"))     # for checks/print_fit.py
+(MECH / "step").mkdir(exist_ok=True)
+b.exportStep(str(MECH / "step" / "fit-model-board.step"))     # committed (user, 2026-12-15)
 mesh(b, "board")

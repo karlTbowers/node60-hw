@@ -21,13 +21,14 @@ Every run starts by discarding unsaved changes in node60-enclosure and node60-bo
 stop the build.
 
 The design is edited by hand and by script; this only ever writes its user parameters. Exports go to
-build/{tub,northpanel,lid}.step (or --step-dir) and, for the design itself, node60-enclosure.f3d with
+build/{tub,northpanel,lid}.step (or --step-dir; copied to step/, which is committed) and, for the design itself, node60-enclosure.f3d with
 node60-enclosure.f3d.json (the design's version it holds), both committed; the archive is written again only
 when the version in Fusion has moved on, since Fusion never writes the same archive twice. Each body is then checked against its reference solid (checks/against_reference.py, run with
 freecadcmd: FreeCAD is still the geometry kernel for the checks and the drawings, not the model).
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -43,6 +44,7 @@ BOARD = "node60-board"                            # the production board's desig
 F3D = MECH / "node60-enclosure.f3d"
 F3D_VERSION = MECH / "node60-enclosure.f3d.json"      # which version of the design F3D holds
 BODIES = ("Tub", "NorthPanel", "Lid")
+STEP = MECH / "step"                                # the case's STEP, committed (build/ is not)
 
 
 def fusion_source(data, cfg):
@@ -170,6 +172,11 @@ def main(argv):
         print("reference check skipped: parameters are overridden")
     elif not check(step_dir):
         sys.exit("the model differs from its reference solids")
+    elif mode != "scratch" and not save_as:                     # the committed copies (user, 2026-12-15)
+        STEP.mkdir(exist_ok=True)
+        for n in BODIES:
+            shutil.copyfile(step_dir / f"{n.lower()}.step", STEP / f"{n.lower()}.step")
+        print(f"copied the three bodies' STEP to {STEP.relative_to(MECH.parent)}/")
     if sets:
         subprocess.run([sys.executable, MECH / "params.py"], check=True, capture_output=True)   # the real parameters back
 
