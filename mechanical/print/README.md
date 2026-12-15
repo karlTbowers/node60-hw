@@ -1,0 +1,67 @@
+# Fit model on the H2D (2026-12-15)
+
+A full-size fit model of the case and the board, printed at home on the user's Bambu Lab H2D. The case is in black
+PLA and the board with its connectors in green PLA, using the 0.4 mm nozzle. The user decided: the board model
+carries its top side only, screws self-tap into the PLA, the parts go straight to full size with no test coupons,
+and no printer MCP is used for now.
+
+```
+freecadcmd mechanical/print/make_print.py    # after build.py and board_step.py: STLs in mechanical/build/print/
+freecadcmd mechanical/print/print_fit.py     # the printed board against the case: in place, slide, panel
+```
+
+| File | Colour | On the plate | Size, mm | Supports |
+|---|---|---|---|---|
+| `tub.stl` | black | floor down | 253.7 × 119.8 × 45.7 | in the six front-wall cutouts only |
+| `northpanel.stl` | black | on its outer (north) face | 253.7 × 45.7 × 18.9 | none expected |
+| `lid.stl` | black | right side up | 253.7 × 138.7 × 28.5 | under the low plate (the receptacle pads hang 4 mm below it and the lip 2.5 mm), inside the band and the hood |
+| `board.stl` | green | bottom down | 230.0 × 138.7 × 30.5 | under the connector shrouds past the board's front and north edges |
+
+Each piece is one print on its own plate. The H2D takes 325 × 320 mm with one nozzle, so every piece fits.
+
+## Suggested settings (Bambu Studio, 0.4 mm nozzle, PLA)
+
+- **Layers:** 0.20 mm.
+- **Walls:** 4. Around a 3.3 mm hole that is about 1.8 mm of solid PLA for a screw to cut into.
+- **Top and bottom shells:** 5 layers. **Infill:** 15 %, gyroid.
+- **Supports:** tree (auto), applied where the table says. Paint the supports by hand if the slicer adds them to the gasket groove or the screw holes.
+- **Brim:** about 5 mm on the tub and the lid. Their long, flat floors can lift at the corners.
+- **Elephant-foot compensation:** on. The tub's floor and the board's bottom sit on mating faces.
+
+A 0.2 mm nozzle is not needed. The smallest features that matter are 2.5 to 3.3 mm holes, the 2.65 mm gasket
+groove and 2.5 mm risers, all well within a 0.4 mm nozzle. A 0.2 mm nozzle would take several times longer and
+would not make the fit any more accurate.
+
+## What the model changes from the design
+
+- **Case:** the Fusion bodies exactly as exported. The tapped holes are at drill size: M4 3.3 mm and the board's
+  M3 2.5 mm, for screws driven straight in.
+- **Board:**
+  - A 230 × 110 × 1.93 mm slab with R5 corners and the four Ø3.2 holes, carrying every top-side part from KiCad's
+    STEP that stands 1 mm or more above the board.
+  - Each connector's seal is cut 0.3 mm short of its wall. In the model the seals reach about 1 mm into the wall,
+    and a printed seal does not compress.
+  - The 0.08 mm gap under each busbar is filled.
+  - J401 is one block the size of its outline, since its pins are 0.4 mm wide.
+  - Nothing under the board: the underside's clearances are checked in CAD (`check_fit.py`, `board_contact.py`).
+- **Not modelled:** the SurLok receptacles in the lid, cables and plugs.
+
+## What to check on the bench
+
+1. **Board into the tub:** lower it about 15 mm north of its place and slide it south until the shrouds come
+   through the front-wall cutouts. It then rests on the ledge and the side blocks. The holes should line up with
+   the M3 holes in the blocks.
+2. **North panel:** slide it on over the T1S shrouds. It should meet the tub's end face flat at the joint.
+3. **Lid:** drop it on. It should clear the connectors (1.6 mm above the outputs, 1.0 mm above the T1S), the
+   busbars and J401.
+4. **Measure with calipers:**
+   - cavity inside width 231.7 mm against the board's 230.0;
+   - board depth 110.0;
+   - output connector pitch 37.3;
+   - hole pattern 210 × 70.
+
+   PLA shrinks by up to a few tenths of a percent, about 0.5 to 1 mm over 250 mm, which is the same size as the
+   0.85 mm side gap. If the board binds, compare the measurements before changing the design.
+
+Screws: M4 countersunk 90° for the lid and the panel, and M3 for the board. For a fit model, a few at the corners
+are enough. Panel screws pass through 18.9 mm of panel before their 5 mm of thread.
