@@ -193,6 +193,53 @@ class Sk:
         self.dim(0, c.centerSketchPoint, x, f"{name}_x")
         self.dim(1, c.centerSketchPoint, y, f"{name}_y")
 
+    def scurve(self, name, xw, xe, yn, yt, xl, yb, r2):
+        """A side block's outline (2026-12-15), mirrored for the east block: from (xw, yn) along yn to the block's
+        inner face xe, down it to yt, then one S-curve with no corner, a convex arc and a concave arc of radius r2,
+        tangent to each other, ending vertical on the ledge's inside face xl at yb; back to xw 1 mm below yb (that
+        corner lies in the ledge). Held by the arcs' tangency, not by their centres: the dimensions are the straight
+        sides' places, yt, yb and r2, and the convex radius follows. Points are drawn where the geometry falls
+        (from the same numbers, see joint-study/seal.py's block_curve) so the solver keeps the S, not another
+        branch."""
+        XW, XE, YN, YT, XL, YB, R2 = (self.val(e) for e in (xw, xe, yn, yt, xl, yb, r2))
+        dxv, dyv = abs(XE - XL), YT - YB
+        R1 = (dxv * dxv + dyv * dyv) / (2 * dxv) - R2
+        sg = 1 if XE > XL else -1                         # +1 west block (inner face east of the ledge), -1 east
+        c1, c2 = (XE - sg * R1, YT), (XL + sg * R2, YB)
+        L = math.dist(c1, c2)
+        tp = (c1[0] + (c2[0] - c1[0]) * R1 / L, c1[1] + (c2[1] - c1[1]) * R1 / L)
+        on = lambda c, r, a: (c[0] + r * math.cos(a), c[1] + r * math.sin(a))      # noqa: E731
+        a1 = math.atan2(tp[1] - c1[1], tp[0] - c1[0])
+        a1s = 0.0 if sg == 1 else math.pi
+        a2 = math.atan2(tp[1] - c2[1], tp[0] - c2[0])
+        a2e = math.pi if sg == 1 else 0.0
+        mid = lambda a, b: (a + b) / 2 if abs(a - b) <= math.pi else (a + b) / 2 + math.pi   # noqa: E731
+        lines, arcs, gc = self.s.sketchCurves.sketchLines, self.s.sketchCurves.sketchArcs, self.s.geometricConstraints
+        top = lines.addByTwoPoints(self.pt(XW, YN), self.pt(XE, YN))
+        face = lines.addByTwoPoints(top.endSketchPoint, self.pt(XE, YT))
+        arc1 = arcs.addByThreePoints(face.endSketchPoint, self.pt(*on(c1, R1, mid(a1s, a1))), self.pt(*tp))
+        end1 = arc1.endSketchPoint if arc1.endSketchPoint.geometry.distanceTo(self.pt(*tp)) < arc1.startSketchPoint.geometry.distanceTo(self.pt(*tp)) else arc1.startSketchPoint
+        arc2 = arcs.addByThreePoints(end1, self.pt(*on(c2, R2, mid(a2, a2e))), self.pt(XL, YB))
+        e2 = self.pt(XL, YB)
+        end2 = arc2.endSketchPoint if arc2.endSketchPoint.geometry.distanceTo(e2) < arc2.startSketchPoint.geometry.distanceTo(e2) else arc2.startSketchPoint
+        drop = lines.addByTwoPoints(end2, self.pt(XL, YB - 1))
+        foot = lines.addByTwoPoints(drop.endSketchPoint, self.pt(XW, YB - 1))
+        back = lines.addByTwoPoints(foot.endSketchPoint, top.startSketchPoint)
+        for ln, du, dv in ((top, 1, 0), (face, 0, 1), (drop, 0, 1), (foot, 1, 0), (back, 0, 1)):
+            self.hv(ln, du, dv)
+        gc.addTangent(face, arc1)
+        gc.addTangent(arc1, arc2)
+        gc.addTangent(arc2, drop)
+        self.dim(0, top.startSketchPoint, xw, f"{name}_xw")
+        self.dim(1, top.startSketchPoint, yn, f"{name}_yn")
+        self.dim(0, top.endSketchPoint, xe, f"{name}_xe")
+        self.dim(1, face.endSketchPoint, yt, f"{name}_yt")
+        self.dim(0, drop.startSketchPoint, xl, f"{name}_xl")
+        self.dim(1, drop.startSketchPoint, yb, f"{name}_yb")
+        self.dim(1, drop.endSketchPoint, f"({yb} - 1 mm)", f"{name}_yd")
+        d = self.s.sketchDimensions.addRadialDimension(arc2, self.pt(*on(c2, R2 + 1, mid(a2, a2e))))
+        self.param(d, fx(r2), f"{name}_r2")
+
     def hv(self, line, du, dv):
         """Hold a line that runs along model u (dv == 0) or v (du == 0) level with that axis."""
         on_sketch_x = self.map[self.AXES[self.plane][0 if dv == 0 else 1]][0] == 0
@@ -598,27 +645,19 @@ def under_board(body, p):
     feature(body, "Pad", "HeatPads", s, f"{BZ} - params.heat_pad_t - {W}")
 
 
-TAILS = (("west", "params.j904_x", "params.j904_y"),                      # J904 pin 1 and J909 pin 2: the pin
-         ("east", "(params.j909_x + params.tail_pitch)", "params.j909_y"))  # tails that pass over the blocks
-
-
 def side_blocks(body, p):
-    """The two blocks along the side walls (user, 2026-12-14), from block_y0 to the joint, MH902/MH904 inside them
-    since the user's outline of 2026-12-14 (no tongues). A slot down from the top of each for the pin tail of
-    J904 pin 1 (west) and J909 pin 2 (east) as the board slides in, ending in a round at the tail's start. The
-    panel holds the blocks' last panel_inset (panel_ledge())."""
+    """The two blocks along the side walls (user, 2026-12-14), to the joint, MH901 to MH904 inside them. Since
+    2026-12-15 (user: "simplify this shape a little bit and smooth out the corners") each ends to the south in one
+    S-curve with no corner (Sk.scurve: from the block's inner face at block_top into the ledge's inside face at
+    block_foot), and the pin tails of J904 pin 1 and J909 pin 2 pass south of it, so the blocks have no slot.
+    The panel holds the blocks' last panel_inset (panel_ledge())."""
     c = body["comp"]
-    bw, y0 = "params.block_w", "params.block_y0"
+    bw, lw = "params.block_w", "params.ledge_w"
+    yt, yb, r2 = "params.block_top", "params.block_foot", "params.block_fillet"
     s = Sk(c, "SideBlocksSketch", W, p)
-    s.rect("west", W, f"({W} + {bw})", y0, YJ)
-    s.rect("east", f"({X} - {W} - {bw})", f"({X} - {W})", y0, YJ)
+    s.scurve("west", W, f"({W} + {bw})", YJ, yt, f"(params.board_x0 + {lw})", yb, r2)
+    s.scurve("east", f"({X} - {W})", f"({X} - {W} - {bw})", YJ, yt, f"(params.board_x1 - {lw})", yb, r2)
     feature(body, "Pad", "SideBlocks", s, f"{BZ} - {W}")
-    s = Sk(c, "TailSlotsSketch", BZ, p)
-    for name, x, y in TAILS:
-        h, end = "(params.tail_slot_w / 2)", f"({y} + params.slide)"
-        s.rect(name, f"({x} - {h})", f"({x} + {h})", f"({y0} - 0.5 mm)", end)
-        s.circle(f"{name}_end", x, end, "params.tail_slot_w")
-    feature(body, "Pocket", "TailSlots", s, "params.tail_slot_d")
 
 
 def panel_ledge(body, p):
