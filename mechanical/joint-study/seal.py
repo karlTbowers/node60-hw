@@ -230,6 +230,40 @@ def slope():
     return {"Tub": one(tub.cut(g)), "NorthPanel": one(panel.cut(g)), "Lid": one(lid)}, len(j.LID_SCREWS)
 
 
+
+def block_curve(P):
+    """The S-curve that ends each side block (2026-12-15), west side, as model.py's side_blocks() draws it: from the
+    block's inner face (xe, block_top) a convex arc, then a concave arc of block_fillet into the ledge's inside face
+    (xl, block_foot), tangent to each other and vertical at both ends. Returns xe, xl, R1, c1, c2 and the point where
+    the arcs meet."""
+    xe, xl = W + P["block_w"], P["board_x0"] + P["ledge_w"]
+    yt, yb, r2 = P["block_top"], P["block_foot"], P["block_fillet"]
+    dx, dy = xe - xl, yt - yb
+    r1 = (dx * dx + dy * dy) / (2 * dx) - r2                                # |c1 c2| = r1 + r2
+    c1, c2 = (xe - r1, yt), (xl + r2, yb)
+    L = math.dist(c1, c2)
+    tp = (c1[0] + (c2[0] - c1[0]) * r1 / L, c1[1] + (c2[1] - c1[1]) * r1 / L)
+    return xe, xl, r1, c1, c2, tp
+
+
+def side_block(P, side):
+    """One side block as a solid: side 1 west, -1 east (mirrored about the case's centre line)."""
+    xe, xl, r1, c1, c2, tp = block_curve(P)
+    yt, yb, r2, BZ = P["block_top"], P["block_foot"], P["block_fillet"], P["board_z0"]
+    m = (lambda x: x) if side == 1 else (lambda x: X - x)
+    V = lambda x, y: App.Vector(m(x), y, W)                                 # noqa: E731
+    at = lambda c, r, a: V(c[0] + r * math.cos(a), c[1] + r * math.sin(a))  # noqa: E731
+    a1 = math.atan2(tp[1] - c1[1], tp[0] - c1[0])
+    a2 = math.atan2(tp[1] - c2[1], tp[0] - c2[0])
+    pts = [V(W, YJ), V(xe, YJ), V(xe, yt)]
+    edges = [Part.LineSegment(pts[0], pts[1]).toShape(), Part.LineSegment(pts[1], pts[2]).toShape(),
+             Part.Arc(V(xe, yt), at(c1, r1, a1 / 2), V(*tp)).toShape(),
+             Part.Arc(V(*tp), at(c2, r2, (a2 + math.pi) / 2), V(xl, yb)).toShape(),
+             Part.LineSegment(V(xl, yb), V(xl, yb - 1)).toShape(),
+             Part.LineSegment(V(xl, yb - 1), V(W, yb - 1)).toShape(),
+             Part.LineSegment(V(W, yb - 1), pts[0]).toShape()]
+    return Part.Face(Part.Wire(edges)).extrude(App.Vector(0, 0, BZ - W))
+
 def under_board(tub, panel):
     """Under the board (2026-12-13, "try it all"; as model.py's under_board() and panel_ledge()): the ledge round
     the board's south, west and east edges, the standoffs with their M3 threads, pillar A under each output
@@ -247,14 +281,9 @@ def under_board(tub, panel):
         add.append(j.box(x + P["hpe_x0"], x + P["hpe_x1"], y0, P["hpe_y1"], W, BZ - P["heat_pad_t"]))
     for a in add:
         tub = tub.fuse(a)
-    bw, y0 = P["block_w"], P["block_y0"]                                    # the side blocks (2026-12-14), after the ledge
-    for blk in (j.box(W, W + bw, y0, YJ, W, BZ), j.box(X - W - bw, X - W, y0, YJ, W, BZ)):
-        tub = tub.fuse(blk)
+    for side in (1, -1):                                                    # the side blocks (2026-12-14), after the ledge,
+        tub = tub.fuse(side_block(P, side))                                 # each ending in an S-curve (2026-12-15)
     tub = tub.removeSplitter()
-    h, d = P["tail_slot_w"] / 2, P["tail_slot_d"]                           # a slot for the pin tail that passes over each
-    for x, y in ((P["j904_x"], P["j904_y"]), (P["j909_x"] + P["tail_pitch"], P["j909_y"])):
-        end = y + P["slide"]
-        tub = tub.cut(j.box(x - h, x + h, y0 - 0.5, end, BZ - d, BZ + 1)).cut(j.cyl(2 * h, d + 1, (x, end, BZ - d), (0, 0, 1)))
     for m in MOUNTS:
         tub = tub.cut(j.tap(P["m3_depth"], (P[f"{m}_x"], P[f"{m}_y"], BZ - P["m3_depth"]), (0, 0, 1), d=j.M3_MODEL))
     panel = panel.fuse(j.box(W, X - W, YJ, YN, W, BZ).cut(                    # its own floor's ledge, round the

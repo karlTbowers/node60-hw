@@ -75,8 +75,8 @@ block is solid from the floor to the board's underside along its side wall (`Sid
 `SideBlocksNorth` in the panel, which holds the last `panel_inset` of each, so the joint face at y 108 gains both
 blocks' sections):
 
-- **The user's outline (2026-12-14):** `block_w` 23.0 mm from the side wall's inside face and `block_y0` y 27.5,
-  measured off the user's sketch (until then 29.8 mm and y 39.6, Claude's figures, with MH902 and MH904 each in a
+- **The user's outline (2026-12-14):** `block_w` 23.0 mm from the side wall's inside face and, until the S-curve below,
+  a south face at y 27.5, measured off the user's sketch (until then 29.8 mm and y 39.6, Claude's figures, with MH902 and MH904 each in a
   tongue south of its block). All four mounting holes are now inside the blocks. Inside corners R1.5 (`block_r`).
 - **What it took:** nothing on a net sits under the outline with the board in place; everything in the way came
   from the 15.1 mm slide (`slide`). C606 (OUT1) and C805 (OUT6) swept over it, so the user moved them on the
@@ -87,15 +87,21 @@ blocks' sections):
   take M2.5 at most and would put plastic in the clamp, and the tub would press on output copper 0.2 mm from the
   holes). Each header is held by its soldered pins and, once designed, its flange screws (#6-19 through the front
   wall into its flange).
-- **Pin-tail slots** (`TailSlots`): J904 pin 1 and J909 pin 2 (Ø1.58, 1.04 mm under the board in Amphenol's
-  model, 1.5 mm at the drawing's longest pin) pass over the blocks on the way in, so each block has a slot down
-  from its top, `tail_slot_w` 3.6 mm wide and `tail_slot_d` 2.0 mm deep, open to the south face and ending in a
-  round at the tail's start (y 35.4): 0.96 mm to the tail. J904 pin 2 and J909 pin 1 pass 1.5 mm beside the blocks.
-  Figures Claude's. With the mounting holes 10 mm from the board edges (the user's board edit of 2026-12-15;
-  15 mm before, which left 0.75 mm) the slot keeps 5.75 mm of metal to the M3 thread at MH902 and MH904.
+- **The south end, one S-curve (2026-12-15):** the user drew it on a picture of the model ("simplify this shape a
+  little bit and smooth out the corners"; both sides). Each block now ends in a curve with no corner, drawn by
+  `Sk.scurve`: down the block's inner face (x 26, mirrored on the east) to `block_top` y 49.0, a convex arc
+  (R24.5, which follows from the rest), then a concave arc of `block_fillet` R5 tangent to it, ending vertical
+  on the ledge's inside face (x 5.85) at `block_foot` y 21.0. The sketch holds the arcs by their tangency, so
+  changing any of the three parameters keeps the S (tried in a scratch design). The numbers are Claude's, near
+  the user's sketch (about y 45.6 to 23.4), chosen so that the M3 thread at MH902 and MH904 keeps 3.2 mm of
+  metal to the curve (4.69 mm from the hole's centre) and the pin tails of J904 pin 1 and J909 pin 2 (Ø1.58)
+  pass south of it on the slide: 1.13 mm at the closest, swept in 0.25 mm steps. **The pin-tail slots of
+  2026-12-14 are gone** (`TailSlots`, `tail_slot_w`, `tail_slot_d`, `block_y0`). The concave R5 takes a cutter up
+  to 10 mm.
 - **C805 moved** (2026-12-15, `placement/2026-12-15-c805/`): it hit the east block 4.25 mm into the slide; now
   3.45 mm west on the OUT6 pour. Swept in 0.25 mm steps over the 15.1 mm slide against the reference tub,
-  nothing touches either block. Built as `node60-board` version 5 and `node60-enclosure` version 23.
+  nothing touches either block. Built as `node60-board` version 5 and `node60-enclosure` version 23; the
+  S-curves are version 24, and 25 drops the slots' parameters.
 - **The heat pads** keep 1.0 mm from the output connectors' through-hole pads (user: their pins go through the
   board, "we should not be pressing on them"): `hpw_y1` 16.5 -> 15.85, `hpe_x1` 17.05 -> 15.95.
 - **Contact:** where the board sits, the blocks press no copper on a net; they cover the two bottom fiducials
