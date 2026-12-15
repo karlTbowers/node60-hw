@@ -5,7 +5,7 @@ Run with freecadcmd after build.py (the case's STEP from Fusion) and board_step.
 
     freecadcmd mechanical/print/make_print.py
 
-Writes mechanical/build/print/ (not committed; run again after the model or the board changes):
+Writes the STL files to mechanical/print/stl/ (committed: run again and commit after the model or the board changes):
 
     tub.stl          black  floor down, as installed
     northpanel.stl   black  on its outer (north) face: the T1S cutouts stand vertical and need no support
@@ -30,7 +30,8 @@ MECH = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(MECH.parent / "scripts"))
 import enclosure_geometry as geo  # noqa: E402
 
-OUT = MECH / "build" / "print"
+OUT = MECH / "build" / "print"          # board.step for print_fit.py (not committed)
+STL = MECH / "print" / "stl"            # the STL files, committed (user, 2026-12-15)
 P = json.loads((MECH / "build" / "params.json").read_text())["params"]
 SEAL_TRIM = 0.3        # each connector's seal stops this far short of its wall (the model's seals reach 1 mm in)
 J401 = (178.0, 186.0, 85.0, 92.0)     # x0, x1, y0, y1: the debug header's body and pins, printed as one block
@@ -42,9 +43,9 @@ def mesh(shape, name, rot=None):
         s.rotate(App.Vector(0, 0, 0), App.Vector(*rot[0]), rot[1])
     b = s.BoundBox
     s.translate(App.Vector(0, 0, -b.ZMin))
-    m = MeshPart.meshFromShape(Shape=s, LinearDeflection=0.03, AngularDeflection=0.15, Relative=False)
-    OUT.mkdir(parents=True, exist_ok=True)
-    m.write(str(OUT / f"{name}.stl"))
+    m = MeshPart.meshFromShape(Shape=s, LinearDeflection=0.05, AngularDeflection=0.3, Relative=False)   # far under
+    STL.mkdir(parents=True, exist_ok=True)                                                           # the nozzle
+    m.write(str(STL / f"{name}.stl"))
     b = s.BoundBox
     print(f"PRINT {name}.stl: {b.XLength:.1f} x {b.YLength:.1f} x {b.ZLength:.1f} mm, {s.Volume / 1000:.0f} cm3 solid, "
           f"{m.CountFacets} facets")
@@ -107,6 +108,7 @@ tub, panel, lid = (Part.read(str(MECH / "build" / f"{n}.step")) for n in ("tub",
 mesh(tub, "tub")
 mesh(panel, "northpanel", rot=((1, 0, 0), -90))        # outer (north) face down
 mesh(lid, "lid")
+OUT.mkdir(parents=True, exist_ok=True)
 b = board(tub, panel)
 b.exportStep(str(OUT / "board.step"))     # for checks/print_fit.py
 (MECH / "step").mkdir(exist_ok=True)

@@ -6,7 +6,7 @@ carries its top side only, screws self-tap into the PLA, the parts go straight t
 and no printer MCP is used for now.
 
 ```
-freecadcmd mechanical/print/make_print.py    # after build.py and board_step.py: STLs in mechanical/build/print/
+freecadcmd mechanical/print/make_print.py    # after build.py and board_step.py: STLs in mechanical/print/stl/
 freecadcmd mechanical/print/print_fit.py     # the printed board against the case: in place, slide, panel
 ```
 
