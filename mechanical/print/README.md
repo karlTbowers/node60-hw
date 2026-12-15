@@ -21,6 +21,13 @@ Each piece is one print on its own plate. The H2D takes 325 × 320 mm with one n
 
 ## Suggested settings (Bambu Studio, 0.4 mm nozzle, PLA)
 
+**The preset:** `Node60 fit model 0.20mm @BBL H2D.json` in this folder holds the settings below. It is a
+process preset built on Bambu's "0.20mm Standard @BBL H2D" (0.4 mm nozzle), so everything else comes from
+Bambu's own profile. In Bambu Studio choose **File > Import > Import Configs...**, pick the file, then select
+"Node60 fit model 0.20mm @BBL H2D" under Process with the H2D 0.4 mm nozzle printer and your PLA filament. Its
+supports are on for every part: turn them off for the north panel, and block any the slicer puts in the gasket
+groove or the screw holes.
+
 - **Layers:** 0.20 mm.
 - **Walls:** 4. Around a 3.3 mm hole that is about 1.8 mm of solid PLA for a screw to cut into.
 - **Top and bottom shells:** 5 layers. **Infill:** 15 %, gyroid.
