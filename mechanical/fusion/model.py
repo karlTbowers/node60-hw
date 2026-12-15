@@ -598,25 +598,27 @@ def under_board(body, p):
     feature(body, "Pad", "HeatPads", s, f"{BZ} - params.heat_pad_t - {W}")
 
 
-SOUTH = ("mh902", "mh904")                                # the holes south of the blocks, each in a tongue
+TAILS = (("west", "params.j904_x", "params.j904_y"),                      # J904 pin 1 and J909 pin 2: the pin
+         ("east", "(params.j909_x + params.tail_pitch)", "params.j909_y"))  # tails that pass over the blocks
 
 
 def side_blocks(body, p):
-    """The two blocks along the side walls (user, 2026-12-14), from block_y0 to the joint, with a tongue to each
-    south hole; their inside corners rounded to block_r. The panel holds their last panel_inset (panel_ledge())."""
+    """The two blocks along the side walls (user, 2026-12-14), from block_y0 to the joint, MH902/MH904 inside them
+    since the user's outline of 2026-12-14 (no tongues). A slot down from the top of each for the pin tail of
+    J904 pin 1 (west) and J909 pin 2 (east) as the board slides in, ending in a round at the tail's start. The
+    panel holds the blocks' last panel_inset (panel_ledge())."""
     c = body["comp"]
-    bw, y0, r = "params.block_w", "params.block_y0", "(params.standoff_d / 2)"
+    bw, y0 = "params.block_w", "params.block_y0"
     s = Sk(c, "SideBlocksSketch", W, p)
     s.rect("west", W, f"({W} + {bw})", y0, YJ)
     s.rect("east", f"({X} - {W} - {bw})", f"({X} - {W})", y0, YJ)
-    for ref in SOUTH:
-        x, y = f"params.{ref}_x", f"params.{ref}_y"
-        s.rect(ref, f"({x} - {r})", f"({x} + {r})", y, y0)
-        s.circle(f"{ref}_end", x, y, "params.standoff_d")
     feature(body, "Pad", "SideBlocks", s, f"{BZ} - {W}")
-    h = p["standoff_d"] / 2
-    upright_radius(body, "SideBlockRadius", "params.block_r", p["board_z0"] + 0.01,
-                   [(p[f"{ref}_x"] + d * h, p["block_y0"]) for ref in SOUTH for d in (-1, 1)])
+    s = Sk(c, "TailSlotsSketch", BZ, p)
+    for name, x, y in TAILS:
+        h, end = "(params.tail_slot_w / 2)", f"({y} + params.slide)"
+        s.rect(name, f"({x} - {h})", f"({x} + {h})", f"({y0} - 0.5 mm)", end)
+        s.circle(f"{name}_end", x, end, "params.tail_slot_w")
+    feature(body, "Pocket", "TailSlots", s, "params.tail_slot_d")
 
 
 def panel_ledge(body, p):

@@ -63,11 +63,13 @@ def open_design(app, folder, name):
 
 def board(app):
     folder = folder_of(app)
-    doc = open_design(app, folder, CFG["board"])
-    new = doc is None
-    if new:
-        doc = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType)
-    elif doc.isModified:
+    f = data_file(folder, CFG["board"])
+    new = f is None
+    # Always a fresh tab (2026-12-15): with node60-enclosure open Fusion lists the board twice, once for the
+    # enclosure's link, and an import into that copy never saved (the save showed no new version, the tab stayed
+    # modified and offered only Save As; seen 2026-12-14 and 2026-12-15). A tab opened here saves normally.
+    doc = app.documents.add(adsk.core.DocumentTypes.FusionDesignDocumentType) if new else app.documents.open(f, True)
+    if doc.isModified:
         raise RuntimeError(f"{CFG['board']} has unsaved changes in Fusion: save or discard them first")
     design = adsk.fusion.Design.cast(doc.products.itemByProductType("DesignProductType"))
     if new:

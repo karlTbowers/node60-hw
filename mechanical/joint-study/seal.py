@@ -247,15 +247,14 @@ def under_board(tub, panel):
         add.append(j.box(x + P["hpe_x0"], x + P["hpe_x1"], y0, P["hpe_y1"], W, BZ - P["heat_pad_t"]))
     for a in add:
         tub = tub.fuse(a)
-    bw, y0, h = P["block_w"], P["block_y0"], P["standoff_d"] / 2          # the side blocks (2026-12-14), after the ledge
-    blocks = [j.box(W, W + bw, y0, YJ, W, BZ), j.box(X - W - bw, X - W, y0, YJ, W, BZ)]
-    for m in ("mh902", "mh904"):
-        x, y = P[f"{m}_x"], P[f"{m}_y"]
-        blocks += [j.box(x - h, x + h, y, y0, W, BZ), j.cyl(2 * h, BZ - W, (x, y, W), (0, 0, 1))]
-    for b in blocks:
-        tub = tub.fuse(b)
-    tub = fillet(tub.removeSplitter(), [(P[f"{m}_x"] + d * h, y0) for m in ("mh902", "mh904") for d in (-1, 1)], 2,
-                 P["block_r"], zmax=BZ + 0.01)
+    bw, y0 = P["block_w"], P["block_y0"]                                    # the side blocks (2026-12-14), after the ledge
+    for blk in (j.box(W, W + bw, y0, YJ, W, BZ), j.box(X - W - bw, X - W, y0, YJ, W, BZ)):
+        tub = tub.fuse(blk)
+    tub = tub.removeSplitter()
+    h, d = P["tail_slot_w"] / 2, P["tail_slot_d"]                           # a slot for the pin tail that passes over each
+    for x, y in ((P["j904_x"], P["j904_y"]), (P["j909_x"] + P["tail_pitch"], P["j909_y"])):
+        end = y + P["slide"]
+        tub = tub.cut(j.box(x - h, x + h, y0 - 0.5, end, BZ - d, BZ + 1)).cut(j.cyl(2 * h, d + 1, (x, end, BZ - d), (0, 0, 1)))
     for m in MOUNTS:
         tub = tub.cut(j.tap(P["m3_depth"], (P[f"{m}_x"], P[f"{m}_y"], BZ - P["m3_depth"]), (0, 0, 1), d=j.M3_MODEL))
     panel = panel.fuse(j.box(W, X - W, YJ, YN, W, BZ).cut(                    # its own floor's ledge, round the

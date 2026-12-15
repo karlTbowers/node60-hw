@@ -75,18 +75,32 @@ block is solid from the floor to the board's underside along its side wall (`Sid
 `SideBlocksNorth` in the panel, which holds the last `panel_inset` of each, so the joint face at y 108 gains both
 blocks' sections):
 
-- **Width `block_w` 29.8 mm** from the side wall's inside face, 1.0 mm short of the REDCUBE terminals' pads (J911
-  west, J902 east), the same both sides; wider than the user's sketch (about 22 mm), for the user's three reasons.
-- **South face `block_y0` y 39.6:** the board slides 15.1 mm south onto its place, and C805 (east) hangs under it to
-  y 23.48, so it passes to y 38.6; J904's and J909's pins pass to 35.25, C606 (west) to 32.5. MH901 and MH903 are
-  in the blocks; MH902 and MH904 (y 33.5) each in a tongue 5.5 mm wide (`standoff_d`) with a round end, south of
-  the block, which clears J904's and J909's pin tails by about 0.5 mm as before. Inside corners R1.5 (`block_r`).
-  All these figures are Claude's.
+- **The user's outline (2026-12-14):** `block_w` 23.0 mm from the side wall's inside face and `block_y0` y 27.5,
+  measured off the user's sketch (until then 29.8 mm and y 39.6, Claude's figures, with MH902 and MH904 each in a
+  tongue south of its block). All four mounting holes are now inside the blocks. Inside corners R1.5 (`block_r`).
+- **What it took:** nothing on a net sits under the outline with the board in place; everything in the way came
+  from the 15.1 mm slide (`slide`). C606 (OUT1) and C805 (OUT6) swept over it, so the user moved them on the
+  board. The #4-20 thread-forming screws that Amphenol recommends from the solder side into each output header's
+  three bosses would have swept through both blocks (and sat a head on one heat pad per header): **left out**
+  (user, 2026-12-14: "Leave them out"), so the footprints' 3.43 mm holes stay empty. Screws from the top through
+  the headers into the tub were looked at and not taken (the middle boss is under the housing, the outer ears
+  take M2.5 at most and would put plastic in the clamp, and the tub would press on output copper 0.2 mm from the
+  holes). Each header is held by its soldered pins and, once designed, its flange screws (#6-19 through the front
+  wall into its flange).
+- **Pin-tail slots** (`TailSlots`): J904 pin 1 and J909 pin 2 (Ø1.58, 1.04 mm under the board in Amphenol's
+  model, 1.5 mm at the drawing's longest pin) pass over the blocks on the way in, so each block has a slot down
+  from its top, `tail_slot_w` 3.6 mm wide and `tail_slot_d` 2.0 mm deep, open to the south face and ending in a
+  round at the tail's start (y 35.4): 0.96 mm to the tail. J904 pin 2 and J909 pin 1 pass 1.5 mm beside the blocks.
+  Figures Claude's. With the mounting holes 10 mm from the board edges (the user's board edit of 2026-12-15;
+  15 mm before, which left 0.75 mm) the slot keeps 5.75 mm of metal to the M3 thread at MH902 and MH904.
+- **C805 moved** (2026-12-15, `placement/2026-12-15-c805/`): it hit the east block 4.25 mm into the slide; now
+  3.45 mm west on the OUT6 pour. Swept in 0.25 mm steps over the 15.1 mm slide against the reference tub,
+  nothing touches either block. Built as `node60-board` version 5 and `node60-enclosure` version 23.
 - **The heat pads** keep 1.0 mm from the output connectors' through-hole pads (user: their pins go through the
   board, "we should not be pressing on them"): `hpw_y1` 16.5 -> 15.85, `hpe_x1` 17.05 -> 15.95.
 - **Contact:** where the board sits, the blocks press no copper on a net; they cover the two bottom fiducials
-  FID904 and FID905 (no net, needed only for assembly). On the way in, TP404, TP802, J904 pin 1 and J909 pin 2 pass
-  over them, which the user does not mind (the board is not powered then); TP605, TP705 and TP805 lie under the
+  FID904 and FID905 (no net, needed only for assembly). On the way in, TP404 and TP802 pass over them, which the
+  user does not mind (the board is not powered then); TP605, TP705 and TP805 lie under the
   heat pads' thermal pads, which do not conduct (user: fine).
 
 ## Test points and exposed copper under the board (2026-12-14)
@@ -396,9 +410,11 @@ translation into the enclosure frame: the PCB body's lowest corner to the board 
 - **The design is yours to edit in Fusion.** Scripts only write its user parameters (`Modify > Change
   Parameters`, comment "mechanical/params.py") and let it recompute. `build.py --create` builds it once and
   refuses when a design of that name is in the folder.
-- **A build refuses to run while the design has unsaved changes**: save or discard them in Fusion first, so a
-  build's new version holds only the parameter change. An update that changes no value neither recomputes nor
-  saves.
+- **Every build starts from a clean state** (user, 2026-12-15): `build.py` first runs `fusion/clean.py`, which
+  closes `node60-enclosure` and `node60-board` without saving if they have unsaved changes and opens them again
+  at their latest version, without asking, so a build's new version holds only the parameter change. Save a
+  hand edit before running a build, or it is lost. The scripts' own refusal on unsaved changes stays as a guard.
+  An update that changes no value neither recomputes nor saves.
 - **Take dimensions from the user parameters** (`lid_t`, `J901_x`, ...), so they follow the board. A number
   typed into a sketch stays where it is when a connector moves. The scripted sketches' dimensions are named
   `<sketch>_<point>` (for example `BlockSketch_block_x0`) and their expressions use only user parameters.

@@ -27,7 +27,7 @@ def _post(body, session=None):
         "Content-Type": "application/json", "Accept": "application/json, text/event-stream",
         **({"MCP-Session-Id": session} if session else {})})
     try:
-        with urllib.request.urlopen(req, timeout=900) as r:
+        with urllib.request.urlopen(req, timeout=3600) as r:
             text = r.read().decode()
             sid = r.headers.get("MCP-Session-Id")
     except OSError as e:

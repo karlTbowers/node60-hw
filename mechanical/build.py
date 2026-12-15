@@ -16,6 +16,10 @@ mechanical/fusion/model.py.
                                                  # model.py at git revision REV makes (no hand-made feature);
                                                  # REV may also be a folder holding fusion/model.py and params.py
 
+Every run starts by discarding unsaved changes in node60-enclosure and node60-board (fusion/clean.py; user,
+2026-12-15: always start from a clean state, without asking), so a design that was only looked at does not
+stop the build.
+
 The design is edited by hand and by script; this only ever writes its user parameters. Exports go to
 build/{tub,northpanel,lid}.step (or --step-dir) and, for the design itself, node60-enclosure.f3d with
 node60-enclosure.f3d.json (the design's version it holds), both committed; the archive is written again only
@@ -52,6 +56,17 @@ def check(step_dir):
     keep = ("tub:", "northpanel:", "lid:", "  extra", "  missing", "  the difference", "  (inside", "  beyond", "  in the cones", "  the cut", "  tub:", "  northpanel:", "  lid:", "reference:")
     print("\n".join(line for line in r.stdout.splitlines() if line.startswith(keep)), flush=True)
     return "reference: ok" in r.stdout
+
+
+def clean():
+    """Discard unsaved changes in the designs the scripts write (user, 2026-12-15), before anything else."""
+    src = (MECH / "fusion" / "clean.py").read_text()
+    cfg = {"names": [DOCUMENT, BOARD], "folder": FOLDER}
+    try:
+        print(bridge.run(src.replace("__CFG__", repr(cfg), 1)), flush=True)
+    except bridge.FusionError as e:
+        print(e)
+        sys.exit("Fusion run failed (clean)")
 
 
 def board():
@@ -117,6 +132,7 @@ def _listing(design):
 
 
 def main(argv):
+    clean()
     if "--board" in argv:
         return board()
     mode = ("create" if "--create" in argv else "scratch" if "--scratch" in argv
