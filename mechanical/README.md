@@ -67,6 +67,10 @@ python3 mechanical/build.py --save-as NAME     # a design of its own beside node
 freecadcmd mechanical/checks/gasket.py       # after a build: the groove round the whole loop
 ```
 
+## Two pieces instead of three: four designs (2026-12-16)
+
+Built on the user's word, two with an O-ring and two with silicone, none chosen: `two-piece/README.md`. The three-piece case below is unchanged.
+
 ## The locating lip (2026-12-15)
 
 The user asked for the lip's inside corners to be filleted, whether it should be taller so it aligns the lid
