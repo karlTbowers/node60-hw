@@ -124,7 +124,10 @@ blocks' sections):
 - **C805 moved** (2026-12-15, `placement/2026-12-15-c805/`): it hit the east block 4.25 mm into the slide; now
   3.45 mm west on the OUT6 pour. Swept in 0.25 mm steps over the 15.1 mm slide against the reference tub,
   nothing touches either block. Built as `node60-board` version 5 and `node60-enclosure` version 23; the
-  S-curves are version 24, and 25 drops the slots' parameters.
+  S-curves are version 24, and 25 drops the slots' parameters. The user then moved C805 by hand (commit
+  `a41ef10`) to page (243.9, 118.09), turned 90°: 2.44 mm from the tub in place and over the whole slide.
+  Imported as `node60-board` version 6, linked into `node60-enclosure` version 27; Fusion's fit check finds the
+  eight connector seals only.
 - **The heat pads** keep 1.0 mm from the output connectors' through-hole pads (user: their pins go through the
   board, "we should not be pressing on them"): `hpw_y1` 16.5 -> 15.85, `hpe_x1` 17.05 -> 15.95.
 - **Contact:** where the board sits, the blocks press no copper on a net; they cover the two bottom fiducials
