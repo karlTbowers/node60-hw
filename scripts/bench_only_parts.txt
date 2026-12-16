@@ -2,3 +2,6 @@
 # out of every render and of the enclosure's fit checks (user, 2026-12-09). One reference per line.
 # J402: the 2 x 6 bring-up header (Samtec TSM-106-01-L-DV), 9.65 mm tall where the low lid leaves 9.0 mm.
 J402
+# J401: the Cortex debug header (Samtec FTSH-105). Shipping boards leave it off (user, 2026-12-15): customers update
+# firmware over T1S, and the factory programs the board through pogo pins. Its footprint stays on the board.
+J401
