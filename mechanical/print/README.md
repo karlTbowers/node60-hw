@@ -49,7 +49,7 @@ would not make the fit any more accurate.
   - Each connector's seal is cut 0.3 mm short of its wall. In the model the seals reach about 1 mm into the wall,
     and a printed seal does not compress.
   - The 0.08 mm gap under each busbar is filled.
-  - J401 is one block the size of its outline, since its pins are 0.4 mm wide.
+  - J401 and J402 are left out: shipping boards don't carry them (`scripts/bench_only_parts.txt`).
   - Nothing under the board: the underside's clearances are checked in CAD (`check_fit.py`, `board_contact.py`).
 - **Not modelled:** the SurLok receptacles in the lid, cables and plugs.
 
@@ -60,7 +60,7 @@ would not make the fit any more accurate.
    the M3 holes in the blocks.
 2. **North panel:** slide it on over the T1S shrouds. It should meet the tub's end face flat at the joint.
 3. **Lid:** drop it on. It should clear the connectors (1.6 mm above the outputs, 1.0 mm above the T1S), the
-   busbars and J401.
+   busbars.
 4. **Measure with calipers:**
    - cavity inside width 231.7 mm against the board's 230.0;
    - board depth 110.0;

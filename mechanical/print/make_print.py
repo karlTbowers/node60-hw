@@ -34,7 +34,6 @@ OUT = MECH / "build" / "print"          # board.step for print_fit.py (not commi
 STL = MECH / "print" / "stl"            # the STL files, committed (user, 2026-12-15)
 P = json.loads((MECH / "build" / "params.json").read_text())["params"]
 SEAL_TRIM = 0.3        # each connector's seal stops this far short of its wall (the model's seals reach 1 mm in)
-J401 = (178.0, 186.0, 85.0, 92.0)     # x0, x1, y0, y1: the debug header's body and pins, printed as one block
 
 
 def mesh(shape, name, rot=None):
@@ -53,14 +52,14 @@ def mesh(shape, name, rot=None):
 
 def board(tub, panel):
     """The board as a 2 mm slab (outline 230 x 110 mm, corners R5, the four M3 holes Ø3.2) with its top-side parts
-    from KiCad's STEP above the top face: the six AT13 and two ATM13 connectors, both busbars, C207, J401 and the
-    rest, so the model checks the wall cutouts, the north panel, the lid's band, hood and bosses, the busbars under
+    from KiCad's STEP above the top face: the six AT13 and two ATM13 connectors, both busbars, C207 and the
+    rest (J401 and J402 are left out of board.step: bench-only, scripts/bench_only_parts.txt), so the model checks the wall cutouts, the north panel, the lid's band, hood and bosses, the busbars under
     the lid and the mounting holes over the side blocks. Changed for printing:
     - nothing under the board (the underside's clearances are checked in CAD) and no pin tails;
     - each connector's seal trimmed SEAL_TRIM short of its wall (the case shifted by that much and cut away), since
       a printed seal does not compress;
     - the 0.08 mm gap under each busbar filled down to the board;
-    - parts under 1 mm tall left out; J401 one block (its pins are 0.4 mm)."""
+    - parts under 1 mm tall left out."""
     B = geo.spec(geo.CURRENT)["board"]
     sol = Part.read(str(MECH / "build" / "joint" / "board.step")).Solids
     pcb = max(sol, key=lambda s: s.BoundBox.XLength * s.BoundBox.YLength)
@@ -76,16 +75,13 @@ def board(tub, panel):
         slab = slab.cut(Part.makeCylinder(1.6, t + 2, App.Vector(P[f"{m}_x"], P[f"{m}_y"], z0 - 1)))
     above = Part.makeBox(400, 400, 100, App.Vector(-100, -100, top - 0.05))
     front, north = tub.translated(App.Vector(0, SEAL_TRIM, 0)), panel.translated(App.Vector(0, -SEAL_TRIM, 0))
-    parts, j401 = [], App.BoundBox()
+    parts = []
     for s in sol:
         if s is pcb:
             continue
         s = s.translated(sh)
         b = s.BoundBox
         if b.ZMax < top + 1.0:
-            continue
-        if J401[0] <= b.XMin and b.XMax <= J401[1] and J401[2] <= b.YMin and b.YMax <= J401[3]:
-            j401.add(b)
             continue
         s = s.common(above)
         if s.Volume < 1e-3:
@@ -97,8 +93,6 @@ def board(tub, panel):
         elif b.XLength > 40 and 3.0 < b.ZLength < 3.6:  # a busbar: fill the gap under it
             s = s.fuse(Part.makeBox(b.XLength, b.YLength, b.ZMin - top + 0.1, App.Vector(b.XMin, b.YMin, top - 0.05)))
         parts.append(s)
-    assert j401.isValid(), "J401 not found where expected"
-    parts.append(Part.makeBox(j401.XLength, j401.YLength, j401.ZMax - top + 0.05, App.Vector(j401.XMin, j401.YMin, top - 0.05)))
     out = slab.multiFuse(parts).removeSplitter()
     print(f"board: {len(parts)} top-side parts on the slab")
     return out
