@@ -38,7 +38,14 @@ def _post(body, session=None):
     return (json.loads(text) if text.strip() else None), sid
 
 
+def isolated(source):
+    """The script run in a namespace of its own. Fusion keeps one Python session for all scripts, and names left by
+    earlier runs hid that model.py had lost five of its own (2026-12-12 to 2026-12-16)."""
+    return f"def run(_context):\n    ns = {{'__name__': 'node60_script'}}\n    exec(compile({source!r}, 'node60_script', 'exec'), ns)\n    ns['run'](_context)\n"
+
+
 def run(source, read_only=False):
+    source = isolated(source)
     _, sid = _post({"jsonrpc": "2.0", "id": 0, "method": "initialize", "params": {
         "protocolVersion": "2025-03-26", "capabilities": {}, "clientInfo": {"name": "node60-mechanical", "version": "1"}}})
     _post({"jsonrpc": "2.0", "method": "notifications/initialized"}, sid)

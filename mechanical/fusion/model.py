@@ -463,6 +463,53 @@ def strip(a, d, run):
     return [(a, SEAT), (f"({a} {d} {run})", SEAT), (f"({a} {d} {run})", "params.low_z"), (a, "params.front_z")]
 
 
+# Lost from this file on 2026-12-12 (commit 07e7439) and back since 2026-12-16: until then the build only worked
+# because Fusion's Python session still held them from earlier runs. bridge.py now runs every script in a namespace
+# of its own, so a missing name fails at once.
+RS, RH, HP = "params.slope_side_run", "params.slope_hood_run", "params.hip_run"
+A = "params.front_y1"                             # the side walls' high seat ends at the band's outer face
+
+
+def knee(a, sg, run, t):
+    """The wall top's section across a slope, with its two knees rounded (params.knee_r): the slope runs from
+    (a, HI) down to (a sg run, SEAT), sg "+" or "-" the way it descends along the sketch's u; the profile reaches
+    knee_m past each sharp corner and 1 mm below SEAT. Returns (points, fillets) for Sk.filleted."""
+    m, ng = "params.knee_m", "-" if sg == "+" else "+"
+    low = f"({a} {sg} {run})"
+    pts = [(f"({a} {ng} {m})", f"({SEAT} - 1 mm)"), (f"({a} {ng} {m})", HI), (a, HI), (low, SEAT),
+           (f"({low} {sg} {m})", SEAT), (f"({low} {sg} {m})", f"({SEAT} - 1 mm)")]
+    return pts, {2: ("params.knee_r", 0, f"({a} {ng} {t})"), 3: ("params.knee_r", 0, f"({low} {sg} {t})")}
+
+
+def groove_band(u0, u1, slopes):
+    """The groove along a straight run, in the run's own vertical plane: its bottom is the wall top (as knee())
+    lowered by groove_d across the surface, from u0 to u1; its top 1 mm above the highest seat, so the cut also
+    takes the air over the groove. slopes: (a, sg, run, t, k) for each slope along the run, in order, as knee();
+    k is groove_d * tan(half the slope angle). The bottom's rounds share the wall top's centres."""
+    gd, r = "params.groove_d", "params.knee_r"
+    top, hi, lo = f"({HI} + 1 mm)", f"({HI} - {gd})", f"({SEAT} - {gd})"
+    first_high = slopes[0][1] == "+"
+    pts, fillets = [(u0, top), (u0, hi if first_high else lo)], {}
+    for i, (a, sg, run, t, k) in enumerate(slopes):
+        ng = "-" if sg == "+" else "+"
+        low = f"({a} {sg} {run})"
+        high_corner = (f"({a} {ng} {k})" if sg == "+" else f"({a} + {k})", hi)
+        low_corner = (f"({low} - {k})" if sg == "+" else f"({low} + {k})", lo)
+        high = (len(pts), (f"({r} - {gd})", 0, f"({a} {ng} {t})"))
+        if sg == "-" and i + 1 < len(slopes):               # a level run between two rounds: hold its height too
+            high = (high[0], high[1] + (f"({HI} - {r})",))
+        lowf = (len(pts) + 1, (f"({r} + {gd})", 0, f"({low} {sg} {t})"))
+        if sg == "+":                                       # walking along u: high corner, then down to the low one
+            pts += [high_corner, low_corner]
+            fillets.update([high, lowf])
+        else:                                               # walking along u: low corner, then up to the high one
+            pts += [low_corner, high_corner]
+            fillets.update([(len(pts) - 2, lowf[1]), (len(pts) - 1, high[1])])
+    last_high = slopes[-1][1] == "-"
+    pts += [(u1, hi if last_high else lo), (u1, top)]
+    return pts, fillets
+
+
 def lid_screws(level):
     """(name, x, y) of the lid screws whose seat is at `level`: "hi" under the band, "low", "panel_low", "panel_hi"."""
     mids = [(f"front_{k}", f"((params.{a}_x + params.{b}_x) / 2)", NS) for k, (a, b) in enumerate(zip(OUTPUTS, OUTPUTS[1:]), 1)]

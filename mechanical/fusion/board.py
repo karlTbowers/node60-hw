@@ -128,6 +128,8 @@ def link(app):
         occ = root.occurrences.addByInsert(bf, adsk.core.Matrix3D.create(), True)
         assert occ, "insert failed"
         occ.isGrounded = True
+        design.timeline.moveToEnd()                          # else the grounding's timeline item stays "rolled back"
+        design.computeAll()                                  # and the next build takes it for a fault (2026-12-16)
         print(f"linked {CFG['board']} version {occ.documentReference.version} into {CFG['document']}, grounded at the origin")
         changed = True
     else:
@@ -148,7 +150,7 @@ def fit(app):
     doc = open_design(app, folder_of(app), CFG["document"])
     design = adsk.fusion.Design.cast(doc.products.itemByProductType("DesignProductType"))
     root = design.rootComponent
-    case = {n: root.occurrences.itemByName(f"{n}:1").bRepBodies.item(0) for n in ("Tub", "NorthPanel", "Lid")}
+    case = {n: root.occurrences.itemByName(f"{n}:1").bRepBodies.item(0) for n in CFG.get("bodies", ("Tub", "NorthPanel", "Lid"))}
     links = [o for o in root.occurrences if o.isReferencedComponent and o.documentReference.dataFile.name == CFG["board"]]
     assert links, f"{CFG['board']} is not linked into {CFG['document']}: run build.py --board"
     ref = links[0].documentReference
