@@ -67,6 +67,29 @@ python3 mechanical/build.py --save-as NAME     # a design of its own beside node
 freecadcmd mechanical/checks/gasket.py       # after a build: the groove round the whole loop
 ```
 
+## The locating lip (2026-12-15)
+
+The user asked for the lip's inside corners to be filleted, whether it should be taller so it aligns the lid
+with the O-ring already in the tub, and then for it to be "slightly thicker to help with machining". Their
+answer to the options: "Fillet + gap + lead-in + 4 mm". The figures are Claude's.
+
+- **Gap, 0.2 mm each side (`lip_gap`):** the lip's outside faces were exactly on the cavity's walls (line to
+  line), so a machined lid could bind and a printed one would not go in. 0.2 mm is less than an M4 screw's
+  0.25 mm of play in its 4.5 mm clearance hole, so the lip locates the lid, not the screws. Its outside corners
+  are R4.3 (`cavity_r - lip_gap`), about the cavity's corner centres.
+- **Height, 4 mm (`lip_h`, 2.5 before):** the cord stands 0.46 mm proud of the wall top (0.59 at the worst
+  tolerances: 1.86 mm cord in a 1.27 mm groove), which lifts the lid 0.65 to 0.83 mm on the 45° side slopes
+  and 0.92 to 1.18 mm on the 60° hood slopes before it is squeezed. At 2.5 mm the lip was 1.3 to 2.0 mm into the
+  cavity when the lid first touched the cord; at 4 mm, 2.8 to 3.4 mm. Its bottom (z 16.2, level with the
+  receptacle pads' bottoms) is 4.9 mm above the board; under its footprint, within 2.7 mm of the board's west,
+  east and north edges outside the hood, the top side has only the fiducials.
+- **Thickness, 3 mm (`lip_t`, 2 before):** 4 mm tall on 3 mm.
+- **Inside corners R3 (`inside_r`, `LipInsideRadius`):** the 6 mm cutter that mills the lid's underside inside
+  the lip. Keeping the lip 3 mm thick round the corners would have left R1.3 there, so it is 3.7 mm across them.
+- **Lead-in, 0.5 × 45° (`lip_chamfer`, `LipLeadIn`)** on the lip's bottom outside edge, round both corners.
+- **Checked:** Fusion against `joint-study/seal.py`'s reference (its `lip_corners()`), 0 mm³ beyond the rounds
+  and chamfers; measured on the STEP, the lip is 0.20 mm from the tub and the panel above the lead-in.
+
 ## Two side blocks in place of the four posts (2026-12-14)
 
 The user asked for "2 larger solid structures" along the side walls in place of the four posts: less to machine out
@@ -454,7 +477,7 @@ Three components (Tub, NorthPanel, Lid), one body each, every dimension an expre
   for the two T1S connectors; nine clearance holes; tap holes for the lid on its top.
 - **Lid:** 4 mm low plate, raised front band and T1S hood, receptacle holes and sixteen bosses as
   before; now reaching over the thick walls to their outer faces (the screws stay on the line 4 mm
-  outside version 15's walls, Claude's choice), with 19 clearance holes, a 2 × 2.5 mm locating lip
+  outside version 15's walls, Claude's choice), with 19 clearance holes, a locating lip (2 × 2.5 mm; 3 × 4 mm since 2026-12-15, see "The locating lip")
   inside the side walls and the north panel, and a 2 × 1.5 mm gasket groove.
 - **Sloped shoulders (user, 2026-12-09: "Sloped shoulders"):** where the lid's seat steps from the
   low level up to the band's (on each side wall, north of the band) and up to the hood's (on the

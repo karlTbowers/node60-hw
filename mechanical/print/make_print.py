@@ -10,7 +10,7 @@ Writes the STL files to mechanical/print/stl/ (committed: run again and commit a
     tub.stl          black  floor down, as installed
     northpanel.stl   black  on its outer (north) face: the T1S cutouts stand vertical and need no support
     lid.stl          black  right side up: tree supports under the low plate (the receptacle pads and the lip
-                            reach 4 mm and 2.5 mm below it) and inside the band and the hood
+                            both reach 4 mm below it) and inside the band and the hood
     board.stl        green  the board, bottom down; top side only (see board())
 
 and the printed board's STEP to mechanical/step/fit-model-board.step, which is committed.
