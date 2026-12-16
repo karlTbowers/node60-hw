@@ -1,5 +1,7 @@
 # Fit model on the H2D (2026-12-15)
 
+The two-piece cases 1 and 5 have print files of their own since 2026-12-16: [TWO-PIECE.md](TWO-PIECE.md).
+
 A full-size fit model of the case and the board, printed at home on the user's Bambu Lab H2D. The case is in black
 PLA and the board with its connectors in green PLA, using the 0.4 mm nozzle. The user decided: the board model
 carries its top side only, screws self-tap into the PLA, the parts go straight to full size with no test coupons,
