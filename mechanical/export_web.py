@@ -1,4 +1,4 @@
-"""Meshes for the docs site's 3D pages (docs/src/mockups/node60-case.html): the current case and the four two-piece ones.
+"""Meshes for the docs site's 3D pages (docs/src/mockups/node60-case.html): the current case and the five two-piece ones.
 
     python3 mechanical/build.py && python3 mechanical/board_step.py     # the model's STEP files, the board's
     freecadcmd mechanical/export_web.py
@@ -6,7 +6,7 @@
 Reads build/{tub,northpanel,lid}.step (Fusion's exports, which build.py has just checked against their
 reference solids), two-piece/step/ (the same for the two-piece cases, committed) and build/joint/board.step (the
 production board: no bench-only parts), and writes to docs/public/models/, each a .bin (triangles) and a .json (what is
-in it, and the facts the page shows): node60-case, node60-two-piece-1 to -4, and node60-board.bin, which they share.
+in it, and the facts the page shows): node60-case, node60-two-piece-1 to -5, and node60-board.bin, which they share.
 The docs build has no FreeCAD, so the files are committed: run this again after a model or the board changes.
 
 Mesh frame: the viewer's (x east, y up, z south), in mm, from the enclosure's (x east, y north, z up).
@@ -186,7 +186,8 @@ sys.path.insert(0, str(HERE / "two-piece"))
 import seals  # noqa: E402
 import variants  # noqa: E402
 for k, (name, prefix, screws, pins) in enumerate((("cover", "", (15, 9), 0), ("clamshell", "", (20, 0), 2),
-                                                  ("wedge", "wedge-", (15, 9), 0), ("sealed", "sealed-", (20, 0), 2)), 1):
+                                                  ("wedge", "wedge-", (15, 9), 0), ("sealed", "sealed-", (20, 0), 2),
+                                                  ("wedge_oring", "wedge-oring-", (15, 9), 0)), 1):
     low, up = variants.BODIES[name]
     shapes = {n: Part.read(str(HERE / "two-piece" / "step" / f"{prefix}{n.lower()}.step")).Solids[0] for n in (low, up)}
     q = variants.params(name)

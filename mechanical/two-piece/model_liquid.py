@@ -285,4 +285,4 @@ def create_sealed_shell(root, p):
 
 
 BODIES = BODIES or {"wedge": {"Tub": create_wedge_tub, "Cover": create_wedge_cover},
-                    "sealed": {"Tray": create_sealed_tray, "Shell": create_sealed_shell}}[CASE]
+                    "sealed": {"Tray": create_sealed_tray, "Shell": create_sealed_shell}}.get(CASE)       # else model_oring.py's

@@ -5,8 +5,10 @@ values for the three-piece case, with what each two-piece case changes or adds. 
     clamshell  2: tray (floor and a rim) + shell (lid and all four walls in one piece), split flat under the outputs
     wedge      3, no O-ring: tub and cover as 1, but the tub's top is one plane falling north that the cover closes on
     sealed     4, no O-ring: tray and shell as 2, a ring of silicone round each connector from outside
+    wedge_oring  5: tub and cover as 3 with the O-ring back: the wedge's top in two slopes, so the cord has room to turn
+               down the north end
 
-Used by build.py (the Fusion designs), reference.py and liquid.py (the check solids), check.py and check_liquid.py.
+Used by build.py (the Fusion designs), reference.py, liquid.py and wedge_oring.py (the check solids), check.py and check_liquid.py.
 """
 import sys
 from pathlib import Path
@@ -81,10 +83,42 @@ SEALED = dict(
     moat_lo=3.0, moat_hi=3.0, moat_r=3.0,         # under the joint, over the cutout, corners
     thread=8.0, thread_len=7.0,     # 28.7 mm of shell takes an M4 x 35
 )
-EXTRA = {"cover": COVER, "clamshell": CLAMSHELL, "wedge": WEDGE, "sealed": SEALED}
+WEDGE_ORING = dict(
+    {k: v for k, v in WEDGE.items() if not k.startswith(("seal_", "end_", "wrib", "wend", "wfloor", "screw_in", "rail_y2"))},
+    front_ease=0.9,         # less than 3's: the cover's flat has to reach past the groove's inner edge
+    wscrew_y2=47.0, rail_y0=42.5, rail_y1=51.5, wscrew_y3=84.0,
+    bend_y=62.0,            # south of here the plane of 3, 14 degrees; north of it a gentler one (tan 9.3 degrees) that ends
+    end_z=16.1,             # at this height on the north face: the cord then has room for the edge's round (knee_r) and the
+                            # corner at the floor (end_r), one after the other
+    bend_r=60.0,            # the round between the two slopes
+    end_rib_z=5.5, end_rib_t=2.3, end_r=5.5, floor_screw_z=-1.15,       # as 1's
+    end_screw_z1=1.5, end_screw_z2=7.5,         # lower than 1's: clear of the north edge's round, which ends at z 10.2
+)
+EXTRA = {"wedge_oring": WEDGE_ORING, "cover": COVER, "clamshell": CLAMSHELL, "wedge": WEDGE, "sealed": SEALED}
 DOCUMENT = {"cover": "node60-two-piece-cover", "clamshell": "node60-two-piece-clamshell",
-            "wedge": "node60-two-piece-wedge", "sealed": "node60-two-piece-sealed-clamshell"}
-BODIES = {"cover": ("Tub", "Cover"), "clamshell": ("Tray", "Shell"), "wedge": ("Tub", "Cover"), "sealed": ("Tray", "Shell")}
+            "wedge": "node60-two-piece-wedge", "sealed": "node60-two-piece-sealed-clamshell",
+            "wedge_oring": "node60-two-piece-wedge-oring"}
+BODIES = {"cover": ("Tub", "Cover"), "clamshell": ("Tray", "Shell"), "wedge": ("Tub", "Cover"), "sealed": ("Tray", "Shell"),
+          "wedge_oring": ("Tub", "Cover")}
+
+
+def slopes(p):
+    """What follows from the wedge's two slopes: the second's fall per mm, the rounds' centres, and the corners of the
+    groove's bottom, groove_d under the top square to it. Sketches take them as parameters (a sketch holds no such sums)."""
+    from math import cos, sin, tan, atan
+    w, yn, t1, yb, rb, rk, d = p["wall"], p["outside_y"] - p["wall"], p["wedge_t"], p["bend_y"], p["bend_r"], p["knee_r"], p["groove_d"]
+    zb = p["wedge_z"] - (yb - w) * t1
+    t2 = (zb - p["end_z"]) / (yn - yb)
+    a1, a2 = atan(t1), atan(t2)
+    cut = rb * tan((a1 - a2) / 2)                               # from the bend's corner to where its round starts
+    n1, n2 = (1 + t1 * t1) ** 0.5, (1 + t2 * t2) ** 0.5
+    yk = yn - rk
+    g1, g2 = (lambda y: zb - (y - yb) * t1 - d * n1), (lambda y: zb - (y - yb) * t2 - d * n2)      # the groove's bottom
+    yg = yb - d * (n1 - n2) / (t1 - t2)                          # where its two slopes meet
+    return {"bend_z": zb, "wedge_t2": t2, "wedge_n2": n2,
+            "bend_cy": yb - cut * cos(a1) + rb * sin(a1), "bend_cz": zb + cut * sin(a1) + rb * cos(a1),
+            "knee_cz": zb - (yk - yb) * t2 - rk * n2,
+            "gbend_y": yg, "gbend_z": g1(yg), "gfront_z": g1(w + p["cavity_r"]), "gend_z": g2(yn - d)}
 
 
 def params(variant):
@@ -92,11 +126,13 @@ def params(variant):
     import params as base
     p = base.params(geo.CURRENT)
     p.update(EXTRA[variant])
-    if variant in ("cover", "wedge"):
+    if variant in ("cover", "wedge", "wedge_oring"):
         p["hood_y0"] = round(p["hood_y0"] - p["hood_ext"], 6)
     else:
         p["joint_z"] = round(p["at13_z"] - p["at13_near"], 6)        # the output cutouts' bottoms
-    if variant == "wedge":
+    if variant == "wedge_oring":
+        p.update({k: round(v, 6) for k, v in slopes(p).items()})
+    if variant in ("wedge", "wedge_oring"):
         p["wedge_n"] = round((1 + p["wedge_t"] ** 2) ** 0.5, 6)      # the plane's length per mm of y
     if variant == "sealed":
         p["back_z"] = round(p["board_z0"] + 1.93, 6)                 # the board's top, where the flange seals start

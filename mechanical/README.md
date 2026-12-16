@@ -53,7 +53,7 @@ mechanical/drawing.py           -> docs/src/drawings/case/     dimensioned views
                                                                measured on the exported bodies; committed (the docs
                                                                build has neither Fusion nor FreeCAD)
 mechanical/export_web.py        -> docs/public/models/         meshes and facts for the site's 3D pages of the
-                                                               current case and the four two-piece ones (docs/src/
+                                                               current case and the five two-piece ones (docs/src/
                                                                mockups/node60-case.html); committed, for the same reason
 ```
 
@@ -67,9 +67,9 @@ python3 mechanical/build.py --save-as NAME     # a design of its own beside node
 freecadcmd mechanical/checks/gasket.py       # after a build: the groove round the whole loop
 ```
 
-## Two pieces instead of three: four designs (2026-12-16)
+## Two pieces instead of three: five designs (2026-12-16)
 
-Built on the user's word, two with an O-ring and two with silicone, none chosen: `two-piece/README.md`. The three-piece case below is unchanged.
+Built on the user's word, three with an O-ring and two with silicone, none chosen: `two-piece/README.md`. The three-piece case below is unchanged.
 
 ## The locating lip (2026-12-15)
 
@@ -785,11 +785,11 @@ the lid receptacles, plugs and cables are drawn as the mockup draws them. After 
 changes: `python3 mechanical/build.py && python3 mechanical/board_step.py`, then
 `freecadcmd mechanical/export_web.py`, then commit what it wrote.
 
-**Each two-piece case has the same page since 2026-12-16 (user):** `node60-two-piece-1.html` to `-4.html`, linked from one
+**Each two-piece case has the same page since 2026-12-16 (user):** `node60-two-piece-1.html` to `-5.html`, linked from one
 another and from the Enclosure options page. `node60-case.html` is the template; `docs/src/mockups/case-pages.mjs` holds
-what differs (words and how the pieces move), and `docs/scripts/wrap-mockups.mjs` writes the five pages. `export_web.py`
+what differs (words and how the pieces move), and `docs/scripts/wrap-mockups.mjs` writes the six pages. `export_web.py`
 meshes the two-piece bodies from `two-piece/step/` and the O-ring or silicone from `two-piece/seals.py`; the board's
-meshes are in one file that all five share (`node60-board.bin`).
+meshes are in one file that all six share (`node60-board.bin`).
 
 **Since 2026-12-10 the band's and the hood's upright walls are 2.5 mm, not 3 (`riser_t`, Claude's
 figure; the outside is unchanged):** 0.50 mm beside the T1S connectors, 0.87 mm behind them, 0.70 mm

@@ -1,4 +1,4 @@
-"""What seals each two-piece case, as solids to look at: the O-ring of 1 and 2, the silicone of 3 and 4. For the site's 3D
+"""What seals each two-piece case, as solids to look at: the O-ring of 1, 2 and 5, the silicone of 3 and 4. For the site's 3D
 pages (../export_web.py); used inside FreeCAD. Shapes only: the O-ring is drawn filling its groove, the bead as laid (2.2 x
 2.5 mm), each ring as it stands once the case is closed."""
 import os
@@ -6,11 +6,12 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-os.environ["NODE60_REF_LIB"] = os.environ["NODE60_LIQ_LIB"] = "1"
+os.environ["NODE60_REF_LIB"] = os.environ["NODE60_LIQ_LIB"] = os.environ["NODE60_WO_LIB"] = "1"
 sys.path.insert(0, str(HERE))
 import liquid as L  # noqa: E402
 import reference as r  # noqa: E402
 import variants  # noqa: E402
+import wedge_oring as wo  # noqa: E402
 
 box, s, j = L.box, L.s, L.j
 X, W, R, YN, YF, YNO, HI = L.X, L.W, L.R, L.YN, L.YF, L.YNO, L.HI
@@ -81,4 +82,9 @@ def sealed(_):
     return {"seal": [join(out)], "rings": rings}
 
 
-CASES = {"cover": cover, "clamshell": clamshell, "wedge": wedge, "sealed": sealed}
+def wedge_oring(_):
+    """The O-ring of 5: wedge_oring.py's cuts for the tub's groove, only as far up as the tub's own top."""
+    return {"seal": [join(wo.groove()).common(s.yz(-R, X + R, wo.section(YF)))]}
+
+
+CASES = {"wedge_oring": wedge_oring, "cover": cover, "clamshell": clamshell, "wedge": wedge, "sealed": sealed}

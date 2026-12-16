@@ -1,6 +1,6 @@
 """The two-piece cases put together, step by step, and their O-ring grooves. Run with freecadcmd:
 
-    NODE60_CASE=cover|clamshell [NODE60_STEP_DIR=...] freecadcmd mechanical/two-piece/check.py
+    NODE60_CASE=cover|clamshell|wedge_oring [NODE60_STEP_DIR=...] freecadcmd mechanical/two-piece/check.py
 
 Reads each body's STEP (build/two-piece/<case>/ from Fusion, or the folder given: the reference solids are in
 build/two-piece/reference) and the board's (build/joint/board.step, from board_step.py).
@@ -42,7 +42,7 @@ def solid(path):
     return sh.Solids[0]
 
 
-low, up = (solid(DIR / f"{n.lower()}.step") for n in variants.BODIES[CASE])
+low, up = (solid(DIR / f"{os.environ.get('NODE60_STEP_PREFIX', '')}{n.lower()}.step") for n in variants.BODIES[CASE])
 LOWN, UPN = variants.BODIES[CASE]
 raw = Part.read(str(MECH / "build" / "joint" / "board.step")).Solids
 pcb = max(raw, key=lambda q: q.BoundBox.XLength * q.BoundBox.YLength).BoundBox
@@ -127,17 +127,19 @@ def connectors(name, conn, limit):
     say(f"{name}: the connectors touch only from {reach:.2f} mm before home (their seals)")
 
 
-if CASE == "cover":
+SLID = CASE in ("cover", "wedge_oring")
+if SLID:
     T = S["insert"]["main_travel"]                                       # the board into the tub: the tub moves instead
     down = move("board lowered 15.1 mm north of home", low, line(V(0, -T, -40), V(0, -T, 0), 2.0))
     connectors("board lowered", down, 0.0)
     connectors("board slid south", move("board slid south into the front wall", low, line(V(0, -T, 0), Z, 0.5)), 1.2)
     back = S["parts"]["ATM13"]["shroud"] + S["insert"]["clear"]          # the cover: 13.4 mm north, held `ride` high
-    r = P["ride"]
+    r = P.get("ride", 0.0)
     connectors("cover lowered", move(f"cover lowered {back:.1f} mm north of home", up, line(V(0, back, 60), V(0, back, r), 2.0), low), 0.0)
-    slide = move(f"cover slid south, held {r} mm high", up, line(V(0, back, r), V(0, 0, r), 0.25), low)
+    slide = move("cover slid south" + (f", held {r} mm high" if r else ""), up, line(V(0, back, r), V(0, 0, r), 0.25), low)
     connectors("cover slid south", slide, 1.6)
-    connectors("cover screwed down", move(f"cover pulled down {r} mm", up, line(V(0, 0, r), Z, 0.2), low), 1.0)
+    if r:
+        connectors("cover screwed down", move(f"cover pulled down {r} mm", up, line(V(0, 0, r), Z, 0.2), low), 1.0)
 else:
     d = move("board lowered into the tray", low, line(V(0, 0, -40), Z, 1.0))
     far = max((t[1].Length for q in d.values() for t in q), default=0)
@@ -172,15 +174,16 @@ corner = lambda cx, cy, a0, a1, r: [(cx + r * math.cos(math.radians(a0 + (a1 - a
 xw, xe, ys = W - off, X - W + off, W - off
 front = corner(W + CR, W + CR, 180, 270, CR + off) + [(x, ys) for x in range(9, int(X - 8), 3)] + corner(X - W - CR, W + CR, 270, 360, CR + off)
 TOPZ = 60.0
-if CASE == "cover":
+if SLID:
     KR = P["knee_r"]
     loop += plan_run(front, TOPZ)
     sides = [8 + 1.0 * k for k in range(int(YN - KR - 8) + 1)]
     for x in (xw, xe):
         loop += plan_run([(x, y) for y in sides], TOPZ)
-        yc, zc = YN - KR, P["low_z"] - P["lid_t"] - KR                   # the north end's knee, then down the end
+        yc, zc = YN - KR, P.get("knee_cz", P["low_z"] - P["lid_t"] - KR)     # the north end's knee, then down the end
+        a0 = 90 - math.degrees(math.atan(P.get("wedge_t2", 0)))
         for k in range(1, 12):
-            a = math.radians(90 - 90 * k / 12)
+            a = math.radians(a0 * (1 - k / 12))
             n = V(0, math.cos(a), math.sin(a))
             loop.append((V(x, yc, zc) + n * (KR + 8), n * -1))
         r, cz = P["end_r"], P["end_rib_z"] - GL + P["end_r"]
@@ -212,8 +215,18 @@ at = lambda t: f"({t[1].x:.1f}, {t[1].y:.1f}, {t[1].z:.1f})"      # noqa: E731
 say(f"O-ring: {len(depth)} points round the loop, gland depth {lo[0]:.4f} at {at(lo)} to {hi[0]:.4f} at {at(hi)}; groove {GD}")
 if hi[0] - GD > 0.005 or GD - lo[0] > 0.005:
     bad.append(f"gland depth {lo[0]:.3f} to {hi[0]:.3f} mm where {GD} is meant")
-if CASE == "cover" and open_:
+if SLID and open_:
     bad.append(f"{len(open_)} points of the loop have nothing pressing on the cord, first {at(open_[0])}")
+if CASE == "wedge_oring":                                  # the last of the slide is with the cover on the cord
+    least = []
+    for name, i in (("front", len(front) // 2), ("side, first slope", len(front) + 30), ("side, second slope", len(front) + 75), ("north face", len(loop) - 30)):
+        g, n = next((g, n) for q, g, n in depth if (g - loop[i][0]).cross(loop[i][1]).Length < 1e-6)
+        n = (g - up.distToShape(Part.Vertex(g))[1][0][0]).normalize()     # square to the surface, into the tub
+        crest, sl = g - n * 1.86, 0.0
+        while sl < 12 and up.translated(V(0, sl, 0)).isInside(crest, 1e-4, True):
+            sl += 0.05
+        least.append(f"{name} {sl:.1f}")
+    say("the cover first touches a cord at its thickest (1.86 mm) this far from home: " + ", ".join(least) + " mm")
 if CASE == "clamshell":
     cut = [(P[f"{r}_x"], P["at13_w"] / 2, "front") for r in ("J904", "J905", "J906", "J907", "J908", "J909")] + \
           [(P[f"{r}_x"], P["atm13_w"] / 2, "north") for r in ("J912", "J903")]

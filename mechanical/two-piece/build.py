@@ -26,7 +26,7 @@ PROJECT, FOLDER, BOARD = "Default Project", "Node60", "node60-board"
 def source(case, p, cfg):
     src = (MECH / "fusion" / "model.py").read_text()
     src = src.replace("__DATA__", repr({"params": p, "overrides": {}}), 1).replace("__CFG__", repr(cfg), 1)
-    return src + "\n\n" + (HERE / "model.py").read_text().replace("__CASE__", case, 1) + "\n\n" + (HERE / "model_liquid.py").read_text()
+    return src + "\n\n" + (HERE / "model.py").read_text().replace("__CASE__", case, 1) + "\n\n" + (HERE / "model_liquid.py").read_text() + "\n\n" + (HERE / "model_oring.py").read_text()
 
 
 def fusion(src, **kw):

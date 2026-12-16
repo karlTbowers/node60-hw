@@ -35,7 +35,7 @@ const THREE = {
 	],
 };
 
-const NOTE = (k) => `<b>One of four two-piece designs, none chosen.</b> It holds the same board as the <a href="node60-case.html">three-piece case</a> and is the same size outside. It has not been printed, put together or leak tested. The Fusion design is ${k}.`;
+const NOTE = (k) => `<b>One of five two-piece designs, none chosen.</b> It holds the same board as the <a href="node60-case.html">three-piece case</a> and is the same size outside. It has not been printed, put together or leak tested. The Fusion design is ${k}.`;
 const BOARD_SLID = 'Board: lowered {board} mm north of its place, then slid south so the six output connectors pass through the front wall.';
 const BOARD_DOWN = 'Board: lowered straight into the tray.';
 
@@ -146,6 +146,38 @@ export const pages = [
 			'Whether silicone sticks to the connectors\' plastic. That needs a test.',
 			'Eight rings to lay by hand, on two faces.',
 			'Opening the case again means cutting the silicone.',
+		],
+	},
+	{
+		file: 'node60-two-piece-5',
+		name: '5 Wedge with O-ring',
+		title: 'Node60 Two-Piece Case 5: Wedge with O-ring',
+		h1: 'Two-piece case 5: wedge with O-ring',
+		kind: 'Tub and cover, sealed by an O-ring',
+		walls: ['tub'], upper: 'cover', upperLabel: 'Cover', lowerLabel: 'Tub', sealLabel: 'O-ring', north: 'north wall',
+		note: NOTE('node60-two-piece-wedge-oring'),
+		motion: {
+			board: [[0, '{board}', 110], [0.3, '{board}', 0], [0.5, 0, 0]],
+			upper: [[0, '{panel}', 170], [0.5, '{panel}', 170], [0.8, '{panel}', 0], [1, 0, 0]],
+		},
+		assembly: [
+			BOARD_SLID,
+			'The O-ring goes into its groove on the tub\'s top and round its north face.',
+			'Cover: lowered {panel} mm north of its place and slid south. It clears the O-ring until the last 2 to 3.4 mm, then squeezes it as the slope closes.',
+			'Screws through the north wall pull it home, then the ones on top.',
+		],
+		joint: [
+			'The tub\'s top falls to the north, so sliding the cover south closes the gap: nothing has to hold the cover up on the way.',
+			'The fall is 14° over the front half and 9° behind it. The gentler end leaves the O-ring room to turn down the north face.',
+			'One O-ring, squeezed all the way round. Metal beside it stops the cover.',
+			'The front wall stands up as a step in front of the cover\'s edge.',
+			'It opens again with the screws.',
+		],
+		openTitle: 'Still open',
+		open: [
+			'The cover drags the O-ring sideways along the front for its last 2 mm. The groove holds it there, but that needs a trial.',
+			'The O-ring itself: no supplier is chosen for a loop this size.',
+			'Between the side blocks, the board\'s north edge rests on nothing.',
 		],
 	},
 ];
