@@ -246,12 +246,13 @@ class Sk:
         gc = self.s.geometricConstraints
         (gc.addHorizontal if on_sketch_x else gc.addVertical)(line)
 
-    def filleted(self, name, pts, fillets):
+    def filleted(self, name, pts, fillets, safe=False):
         """A closed polygon through the model points pts [(u, v) expressions] whose corners k in `fillets` are
         rounded: fillets[k] = (radius, axis, centre[, other]), the round's centre held at `centre` along model axis
         `axis` (0 u, 1 v), and at `other` along the other axis if given (where tangency alone leaves it free, as on
         a line between two rounds), and its radius at `radius`; tangency places the rest. The other corners are held where pts say.
-        A line from a rounded corner that runs along u or v is held level with it."""
+        A line from a rounded corner that runs along u or v is held level with it. safe: a corner that lines up with
+        the one before it has its other coordinate held first (two-piece/model_liquid.py's poly() says why)."""
         vals = [(self.val(a), self.val(b)) for a, b in pts]
         ls = self.closed(vals)
         n = len(pts)
@@ -274,8 +275,9 @@ class Sk:
                 self.dim(1 - axis, a.centerSketchPoint, other[0], f"{name}_d{k}")
         for k, (a, b) in enumerate(pts):
             if k not in fillets:
-                self.dim(0, ls[k].startSketchPoint, a, f"{name}_x{k}")
-                self.dim(1, ls[k].startSketchPoint, b, f"{name}_y{k}")
+                lined_up = safe and any(abs(vals[k][0] - vals[q % n][0]) < 1e-6 for q in (k - 1, k + 1))
+                for axis in ((1, 0) if lined_up else (0, 1)):
+                    self.dim(axis, ls[k].startSketchPoint, (a, b)[axis], f"{name}_{'xy'[axis]}{k}")
 
     def sector(self, name, cx, cy, r_in, r_out, quadrant):
         """A quarter of a ring about (cx, cy): radii r_in to r_out, from 90 x quadrant degrees to 90 more

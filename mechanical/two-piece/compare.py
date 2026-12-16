@@ -1,6 +1,6 @@
 """A two-piece case's Fusion bodies against reference.py's solids, built on their own. Run with freecadcmd:
 
-    NODE60_CASE=cover|clamshell|wedge|sealed freecadcmd mechanical/two-piece/compare.py
+    NODE60_CASE=cover|clamshell|wedge|sealed|wedge_oring freecadcmd mechanical/two-piece/compare.py
 
 Reads build/two-piece/<case>/ and build/two-piece/reference/ (liquid.py's solids, in liquid/, for wedge and sealed). Two things are Fusion's alone, the reference leaves them
 sharp: the rounds on the lid's outside and the 0.5 mm chamfers on the case's outside edges. So every piece of
@@ -58,6 +58,12 @@ def outside(p):
          abs(p.x - h0), abs(p.x - h1), abs(p.y - A)]
     if CASE == "cover":                                        # the sloped blocks' tops (45 degrees)
         d.append(abs((p.y - A) * (TOP - LOW) + (p.z - TOP) * run) / (run * run + (TOP - LOW) ** 2) ** 0.5)
+    if CASE == "wedge_oring":                                  # the side rails' tops and inner sides
+        q, t1, t2, yb, zb = P["rail_t"], P["wedge_t"], P["wedge_t2"], P["bend_y"], P["bend_z"] + P["rail_t"]
+        level = P["wedge_z"] - (P["rail_y0"] - W) * t1 + q
+        k = (level - zb) / (yb - P["rail_y1"])
+        d += [abs(p.z - P["wedge_z"] + (p.y - W) * t1 - q) / P["wedge_n"], abs(p.z - level), abs(p.z - zb - k * (yb - p.y)) / (1 + k * k) ** 0.5,
+              abs(p.z - zb + (p.y - yb) * t2) / P["wedge_n2"], abs(p.x - 2 * W), abs(p.x - X + 2 * W)]
     if WEDGE:                                                  # the side rails' tops and inner sides, the front step
         t, q, zr = P["wedge_t"], P["rail_t"], lambda y: P["wedge_z"] - (y - W) * P["wedge_t"]       # noqa: E731
         n, y0, y1, y2 = P["wedge_n"], P["rail_y0"], P["rail_y1"], P["rail_y2"]
@@ -92,7 +98,8 @@ def samples(s):
 
 bad = 0
 for name in variants.BODIES[CASE]:
-    ref = B / "reference" / f"{name.lower()}.step" if CASE in ("cover", "clamshell") else B / "liquid" / f"{CASE}-{name.lower()}.step"
+    ref = B / "reference" / f"{name.lower()}.step" if CASE in ("cover", "clamshell") else \
+        B / ("reference" if CASE == "wedge_oring" else "liquid") / f"{CASE}-{name.lower()}.step"
     m, r = (Part.read(str(q)).Solids[0] for q in (B / CASE / f"{name.lower()}.step", ref))
     whole = (m, r)
     for c in cones if name == "Cover" else []:

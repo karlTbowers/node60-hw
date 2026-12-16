@@ -1,4 +1,4 @@
-# The case in two pieces: four designs (2026-12-16)
+# The case in two pieces: five designs (2026-12-16)
 
 The user asked what the case would look like in two pieces instead of three, with that ahead of every other requirement,
 the O-ring included, then for both proposals to be built, then for versions without an O-ring, and for those to be built
@@ -6,7 +6,7 @@ too ("Build both versions 3 and 4. Keep versions 1 and 2. Don't delete them."). 
 `node60-enclosure` (the three-piece case, untouched), with the board linked. **None is chosen.** Every figure is
 Claude's. Frame: the enclosure's (x east, y north, z up, mm).
 
-1 and 2 have an O-ring, 3 and 4 a liquid gasket (silicone).
+1, 2 and 5 have an O-ring, 3 and 4 a liquid gasket (silicone).
 
 | | Option 1, sliding cover | Option 2, clamshell |
 |---|---|---|
@@ -128,14 +128,39 @@ What changed from the proposal, and why:
 faces, and the two T1S ones filled to a depth; less hold from the flange screws, whose heads must be #6 socket heads
 (5.7 mm) to fit the recess; 1.15 mm of wall between the hood's middle screw and the T1S recesses.
 
+## Version 5: wedge with an O-ring
+
+The user, same day: "could you make another version - the wedge shape but using an o-ring". Fusion design
+`node60-two-piece-wedge-oring`: tub 462 cm³, cover 258 cm³, 1.94 kg; 15 screws down, 9 through the north wall.
+
+**The wedge suits an O-ring.** The cover slides on at its own height with the slope open, and first touches the cord (at its
+thickest, 1.86 mm) 2.2 mm from home at the front, 3.4 mm along the gentler slope and 0.5 mm at the north face. So nothing
+has to hold it up on the way, as version 1 needs (0.8 mm), its screw holes are plain, and no last drop drags the cord and
+the T1S seals. It opens again with the screws, as 3 does not.
+
+- **Two slopes, not one plane** (`bend_y`, `end_z`): 14 degrees to y 62, then 9.3. The cord turns over the north edge (R7,
+  5.95 mm of height) and then round the corner at the floor (R5.5 inside, from z 10.0), one after the other, so the top
+  must end at z 16.1; one plane to there would lift the side rails into the J911 and J902 plugs. The slopes meet in an R60.
+- **Groove** 1.32 deep square to the surface, 2.65 wide (2.73 along the slope at the front), 1 mm from the cavity; the north
+  end, floor rib and floor screws as version 1.
+- **The front step, side rails and their inner parts** as version 3, the rail's level place at y 47 and the third side screw
+  at y 84. The cover's inside front edge is broken 0.9 mm, not 1.3, so its flat reaches past the groove; it passes the
+  output headers by about 0.5 mm.
+- **North corner screws at z 1.5 and 7.5**, under the north edge's round: at 10, as version 1 has them, a sliver of the cover
+  stood across the hole (found by `compare.py`).
+
+**Open:** the cover drags the cord sideways across the front groove for its last 2 mm: a trial. The board's north edge has no
+ledge between the side blocks, as 1 and 3. J911 and J902 plugs pointing outward clear the rails by 1.9 mm. The O-ring's
+supplier is not chosen (a loop of about 730 mm).
+
 ## Files and checks
 
-`variants.py` parameters, `model.py` (1, 2) and `model_liquid.py` (3, 4) the Fusion features, appended to
-`../fusion/model.py`, `build.py` runs them, `reference.py` (1, 2) and `liquid.py` (3, 4) the same cases as plain FreeCAD
+`variants.py` parameters, `model.py` (1, 2), `model_liquid.py` (3, 4) and `model_oring.py` (5) the Fusion features, appended to
+`../fusion/model.py`, `build.py` runs them, `reference.py` (1, 2), `liquid.py` (3, 4) and `wedge_oring.py` (5) the same cases as plain FreeCAD
 solids built separately, `compare.py` one against the other, `check.py` the assembly and the O-ring, `check_liquid.py`
 the assembly of 3 and 4, `seals.py` the O-ring and silicone shapes for the site's 3D pages. `step/` holds each body, `*.f3d` each design with its board link.
 
-    python3 mechanical/two-piece/build.py cover            # clamshell, wedge, sealed; --scratch, --create, --rebuild "why"
+    python3 mechanical/two-piece/build.py cover            # clamshell, wedge, sealed, wedge_oring; --scratch, --create, --rebuild "why"
     freecadcmd mechanical/two-piece/reference.py
     NODE60_CASE=cover freecadcmd mechanical/two-piece/compare.py
     NODE60_CASE=cover freecadcmd mechanical/two-piece/check.py          # after board_step.py and params.py
@@ -153,5 +178,9 @@ The pieces meet with no overlap, and at home the wedge's faces with no gap. Ever
 from the wedge (J911, J902 outward), 3.09 mm from the sealed clamshell. Planted faults are found. Fusion's own fit check
 finds only the seals: 8 overlaps for 3, 16 for 4 (each seal against both pieces).
 
-Not checked for any of the four: bringing the pieces together by hand, the seal itself, strength, machining quotes. No drawings
+5, on the Fusion bodies (2026-12-16): matches its reference; the gland is 1.3200 mm at all 452 points round the loop, each with the
+cover on it; every step touches nothing but the seals; plugs 1.90 mm (J911, J902 outward); planted faults are found;
+Fusion's fit check finds only the eight seals.
+
+Not checked for any of the five: bringing the pieces together by hand, the seal itself, strength, machining quotes. No drawings
 or print files were made for them. Each has a 3D page on the site (`docs/src/mockups/case-pages.mjs`).
