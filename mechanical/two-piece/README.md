@@ -153,6 +153,16 @@ the T1S seals. It opens again with the screws, as 3 does not.
 ledge between the side blocks, as 1 and 3. J911 and J902 plugs pointing outward clear the rails by 1.9 mm. The O-ring's
 supplier is not chosen (a loop of about 730 mm).
 
+## Narrowed to 1 and 5 (user, 2026-12-16)
+
+"I have narrowed down my decision for the case to either the sliding cover or the wedge with O-ring." Print files for a
+trial of both: `../print/TWO-PIECE.md`. **Found while comparing them: the wedge's cover is stopped twice at once.** Slope and
+north wall close at the same moment, and the slope has leverage: with the tub's top 0.05 mm high the cover stands 0.31 mm
+off the north face, at 0.1 mm 0.61 mm, more than the cord's whole squeeze (0.46). Version 1 only stands that much higher.
+Before 5 is made, its cover needs a little play on the slopes (about 0.1 mm), so that the north wall always closes first and
+the top screws take up the rest; the Fusion design does not have it yet. About 450 mm of 5's 720 mm of groove lie on slopes,
+about 50 of 1's 729; 1's top screws are all one length (4 mm of cover), 5's need three.
+
 ## Files and checks
 
 `variants.py` parameters, `model.py` (1, 2), `model_liquid.py` (3, 4) and `model_oring.py` (5) the Fusion features, appended to
