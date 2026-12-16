@@ -1,6 +1,6 @@
 {
  "facts": {
-  "exported": "2026-12-15",
+  "exported": "2026-12-16",
   "version": "v15",
   "outside_mm": [
    253.7,
@@ -21,13 +21,7 @@
    "floor": 8.0,
    "lid": 4.0
   },
-  "lid_screws": 22,
-  "panel_screws": 9,
   "screw": "M4",
-  "slopes_deg": {
-   "side walls": 45.0,
-   "beside the hood": 60.0
-  },
   "board_mm": [
    230.0,
    110.0,
@@ -38,11 +32,21 @@
    "board": 15.100000000000001,
    "panel": 13.399999999999999
   },
+  "plugs_3d": {
+   "mm": 3.09,
+   "what": "J901's plug pointing north and J910's plug pointing north"
+  },
   "centre": [
    118.85,
    19.83,
    -57.55
-  ]
+  ],
+  "lid_screws": 22,
+  "panel_screws": 9,
+  "slopes_deg": {
+   "side walls": 45.0,
+   "beside the hood": 60.0
+  }
  },
  "power": {
   "receptacle": {
@@ -206,6 +210,7 @@
    "label": "Tub",
    "color": "#5b626a",
    "piece": "tub",
+   "file": "node60-case.bin",
    "positions": [
     0,
     64608
@@ -221,6 +226,7 @@
    "label": "North panel",
    "color": "#6a727b",
    "piece": "northpanel",
+   "file": "node60-case.bin",
    "positions": [
     776112,
     30996
@@ -236,6 +242,7 @@
    "label": "Lid",
    "color": "#4d545c",
    "piece": "lid",
+   "file": "node60-case.bin",
    "positions": [
     1148736,
     90567
@@ -251,13 +258,14 @@
    "label": "Board",
    "color": "#1f6b45",
    "piece": "board",
+   "file": "node60-board.bin",
    "positions": [
-    2236740,
+    0,
     4152
    ],
    "triangles": 2956,
    "indices": [
-    2253348,
+    16608,
     8868
    ]
   },
@@ -266,13 +274,14 @@
    "label": "Busbars",
    "color": "#b87333",
    "piece": "board",
+   "file": "node60-board.bin",
    "positions": [
-    2288820,
+    52080,
     13560
    ],
    "triangles": 9048,
    "indices": [
-    2343060,
+    106320,
     27144
    ]
   },
@@ -281,13 +290,14 @@
    "label": "Connectors",
    "color": "#9aa0a6",
    "piece": "board",
+   "file": "node60-board.bin",
    "positions": [
-    2451636,
+    214896,
     72654
    ],
    "triangles": 48392,
    "indices": [
-    2742252,
+    505512,
     145176
    ]
   },
@@ -296,13 +306,14 @@
    "label": "Parts",
    "color": "#23262a",
    "piece": "board",
+   "file": "node60-board.bin",
    "positions": [
-    3322956,
+    1086216,
     8952
    ],
    "triangles": 4476,
    "indices": [
-    3358764,
+    1122024,
     13428
    ]
   }

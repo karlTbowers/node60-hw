@@ -1,10 +1,11 @@
-<title>Node60 Case Model</title>
+<title>CASE_PAGE_TITLE</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
-/* The current case as modelled in Fusion (mechanical/node60-enclosure.f3d), shown from meshes that
-   mechanical/export_web.py writes to docs/public/models/. Unlike node60-enclosure.html this fragment is not
-   self-contained: it fetches ../models/node60-case.json and .bin, so it works on the site, not as an artifact. */
+/* A template: wrap-mockups.mjs fills it once for each entry in case-pages.mjs (the current three-piece case and the
+   four two-piece ones). Each shows a Fusion model from meshes that mechanical/export_web.py writes to
+   docs/public/models/. Unlike node60-enclosure.html these pages are not self-contained: they fetch ../models/,
+   so they work on the site, not as artifacts. */
 :root {
   --bg: #eef0f2; --panel: #f8f9fa; --fg: #1c2127; --muted: #5d6670; --line: #cfd4da;
   --accent: #2f6fd6; --warn: #c2410c; --warn-bg: #fdf0e8; --scene: #e4e7eb; --ok: #15803d; --ok-bg: #e8f5ec;
@@ -43,6 +44,10 @@ body { background: var(--bg); color: var(--fg); font-family: var(--f-ui); font-s
 .status { font: 500 12px var(--f-data); padding: 6px 8px; border-radius: 4px; margin-top: 8px; }
 .status.ok { color: var(--ok); background: var(--ok-bg); }
 .status.bad { color: var(--warn); background: var(--warn-bg); }
+.cases { display: flex; flex-wrap: wrap; gap: 6px; }
+.cases a { font: 500 12px var(--f-ui); color: var(--fg); border: 1px solid var(--line); border-radius: 4px; padding: 4px 9px; text-decoration: none; }
+.cases a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--panel); }
+.cases a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .msg { position: absolute; left: 12px; bottom: 12px; font: 500 12px var(--f-data); color: var(--muted); }
 .rail { background: var(--panel); border-left: 1px solid var(--line); overflow-y: auto;
   padding-block: 20px; padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px));
@@ -67,11 +72,12 @@ a { color: var(--accent); }
 <div class="app">
   <div class="view" id="view">
     <div class="tools">
-      <button id="b-lid" aria-pressed="true">Lid</button>
-      <button id="b-walls" aria-pressed="true">Walls</button>
+      <button id="b-lid" aria-pressed="true"></button>
+      <button id="b-walls" aria-pressed="true"></button>
+      <button id="b-seal" aria-pressed="true" hidden></button>
       <button id="b-plugs" aria-pressed="true">Plugs</button>
       <button id="b-board" aria-pressed="true">Board</button>
-      <button id="b-explode" aria-pressed="false">Lift lid</button>
+      <button id="b-explode" aria-pressed="false"></button>
       <button id="b-labels" aria-pressed="true">Labels</button>
       <button id="b-edges" aria-pressed="true">Edges</button>
       <label class="pick" for="assembly">Assembly
@@ -88,16 +94,21 @@ a { color: var(--accent); }
   </div>
   <aside class="rail">
     <div>
-      <h1>Node60 case, current CAD model</h1>
+      <h1 id="h1"></h1>
       <p class="sub" id="summary"></p>
     </div>
-    <div class="note"><b>Work in progress, not ready to make.</b> This is the Fusion model as it stands. It is the case decided in DEC-032, round the board and placement of enclosure version 15 (DEC-025). The <a href="node60-enclosure.html">enclosure options mockup</a> and the drawings on the enclosure pages show version 15's placement with the 3 mm walls it assumed, 237.7 × 117 mm outside; this case keeps that inside and adds material outside it.</div>
+    <nav aria-label="Case designs">
+      <h2>Case design</h2>
+      <div class="cases" id="cases"></div>
+    </nav>
+    <div class="note" id="note"></div>
     <div>
       <h2>Plug directions</h2>
       <div class="plugs" id="plugs"></div>
       <div class="presets" id="presets"></div>
       <div class="status" id="status" role="status"></div>
       <p style="margin-top:8px;color:var(--muted)" id="sweep"></p>
+      <p style="margin-top:4px;color:var(--muted)" id="plugs3d"></p>
     </div>
     <div>
       <h2>Case</h2>
@@ -109,20 +120,11 @@ a { color: var(--accent); }
     </div>
     <div>
       <h2>Joint</h2>
-      <ul>
-        <li>The front wall and the north panel are as thick as their connectors are long, so the connector ends sit flush with the outside.</li>
-        <li>A lip under the lid drops inside the side walls and the north panel and locates it before the screws go in.</li>
-        <li>Where the lid's seat climbs to the raised band and to the T1S hood, wall and lid slope, so one gasket groove runs all the way round and the lid screws squeeze it.</li>
-      </ul>
+      <ul id="joint"></ul>
     </div>
     <div>
-      <h2>Not designed yet</h2>
-      <ul>
-        <li>The gasket itself, and the two north corners where the panel's seal meets the lid's.</li>
-        <li>Threads or inserts, screw head recesses, every radius.</li>
-        <li>How the board is held, a vent, mounting to the vehicle.</li>
-        <li>The connector flange screws through the thick walls.</li>
-      </ul>
+      <h2 id="open-title"></h2>
+      <ul id="open"></ul>
     </div>
     <p style="color:var(--muted)" id="source"></p>
   </aside>
@@ -134,12 +136,22 @@ a { color: var(--accent); }
 (async () => {
   const view = document.getElementById('view'), msg = document.getElementById('msg');
   const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-  let data, buf;
+  const PAGE = /*CASE_PAGE_JSON*/null, PAGES = /*CASE_PAGES_JSON*/null;
+  document.getElementById('h1').textContent = PAGE.h1;
+  document.getElementById('note').innerHTML = PAGE.note;
+  for (const q of PAGES) {
+    const a = document.createElement('a'); a.href = q.file + '.html'; a.textContent = q.name;
+    if (q.file === PAGE.file) a.setAttribute('aria-current', 'page');
+    document.getElementById('cases').appendChild(a);
+  }
+  document.getElementById('b-lid').textContent = PAGE.upperLabel;
+  document.getElementById('b-walls').textContent = PAGE.lowerLabel;
+  document.getElementById('b-explode').textContent = 'Lift ' + PAGE.upper;
+  let data; const bufs = {};
   try {
-    data = await (await fetch('../models/node60-case.json')).json();
-    const r = await fetch('../models/node60-case.bin');
-    if (!r.ok) throw new Error(r.status);
-    buf = await r.arrayBuffer();
+    const get = async f => { const r = await fetch('../models/' + f); if (!r.ok) throw new Error(f + ' ' + r.status); return r; };
+    data = await (await get(PAGE.file + '.json')).json();
+    await Promise.all([...new Set(data.meshes.map(m => m.file))].map(async f => { bufs[f] = await (await get(f)).arrayBuffer(); }));
   } catch (e) {
     msg.textContent = 'The model files could not be loaded (' + e.message + ').';
     return;
@@ -148,30 +160,34 @@ a { color: var(--accent); }
 
   // Facts, all from the export's own file.
   const mm = v => v.toFixed(1).replace(/\.0$/, '');
+  const words = t => t.replace(/\{(\w+)\}/g, (_, k) => mm(k === 'ride' ? F.ride_mm : F.travel_mm[k]));
+  const items = list => list.map(t => `<li>${words(t)}</li>`).join('');
   document.getElementById('summary').textContent =
-    `Tub, north panel and lid, ${mm(F.outside_mm[0])} × ${mm(F.outside_mm[1])} × ${mm(F.outside_mm[2])} mm outside. Exported ${F.exported}.`;
+    `${PAGE.kind}, ${mm(F.outside_mm[0])} × ${mm(F.outside_mm[1])} × ${mm(F.outside_mm[2])} mm outside. Exported ${F.exported}.`;
   const rows = [
     ['outside', `${mm(F.outside_mm[0])} × ${mm(F.outside_mm[1])} × ${mm(F.outside_mm[2])} mm`],
     ['inside', `as ${F.inside_unchanged_from}`],
     ['board', `${mm(F.board_mm[0])} × ${mm(F.board_mm[1])} × ${mm(F.board_mm[2])} mm`],
     ['side walls', `${mm(F.walls_mm.sides)} mm`],
     ['front wall', `${mm(F.walls_mm.front)} mm`],
-    ['north panel', `${mm(F.walls_mm.north)} mm`],
+    [PAGE.north, `${mm(F.walls_mm.north)} mm`],
     ['floor', `${mm(F.walls_mm.floor)} mm`],
     ['lid', `${mm(F.walls_mm.lid)} mm`],
-    ['lid screws', `${F.lid_screws} × ${F.screw}`],
-    ['panel screws', `${F.panel_screws} × ${F.screw}`],
-    ['slopes', Object.entries(F.slopes_deg).map(([k, v]) => `${v}° ${k}`).join(', ')],
-    ['aluminium', `${Math.round(F.volume_total_cm3)} cm³, about ${F.mass_kg_6061.toFixed(1)} kg`],
+    [F.panel_screws ? 'top screws' : 'screws', `${F.lid_screws} × ${F.screw}` + (F.pins ? ` and ${F.pins} pins` : '')],
+    ...(F.panel_screws ? [['north screws', `${F.panel_screws} × ${F.screw}`]] : []),
+    ...(F.slopes_deg ? [['slopes', Object.entries(F.slopes_deg).map(([k, v]) => `${v}° ${k}`).join(', ')]] : []),
+    ['aluminium', `${Math.round(F.volume_total_cm3)} cm³, about ${F.mass_kg_6061.toFixed(2)} kg`],
   ];
   document.getElementById('dims').innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('');
-  document.getElementById('asm').innerHTML = [
-    `Board: lowered ${mm(F.travel_mm.board)} mm north of its place, then slid south so the six output connectors pass through the front wall.`,
-    `North panel: slid ${mm(F.travel_mm.panel)} mm south onto the two T1S connectors, then screwed to the wall ends and the floor's edge.`,
-    'Lid: lowered onto the walls and the panel; its lip locates it, then the screws go in.',
-  ].map(t => `<li>${t}</li>`).join('');
+  document.getElementById('asm').innerHTML = items(PAGE.assembly);
+  document.getElementById('joint').innerHTML = items(PAGE.joint);
+  document.getElementById('open-title').textContent = PAGE.openTitle;
+  document.getElementById('open').innerHTML = items(PAGE.open);
+  document.getElementById('plugs3d').textContent =
+    `In 3D, with the sloped parts this check leaves out, the ${PAGE.upper} is ${F.plugs_3d.mm.toFixed(1)} mm or more from every plug and cable (nearest: ${F.plugs_3d.what}).`;
   document.getElementById('source').textContent =
-    'Case shown from the Fusion model\'s own export. The wall connectors are the makers\' models, coarsened; the small parts on the board are blocks; parts fitted only on bench prototypes are left out. The lid receptacles, plugs and cables are envelopes from Amphenol\'s catalog and drawing, as in the enclosure options mockup; the cable is an assumed 11 mm.';
+    'Case shown from the Fusion model\'s own export. The wall connectors are the makers\' models, coarsened; the small parts on the board are blocks; parts fitted only on bench prototypes are left out. The lid receptacles, plugs and cables are envelopes from Amphenol\'s catalog and drawing, as in the enclosure options mockup; the cable is an assumed 11 mm.'
+    + (PAGE.sealLabel === 'O-ring' ? ' The O-ring, in red, is drawn filling its groove.' : PAGE.sealLabel ? ' The silicone, in red, is drawn as laid: a sketch of where it goes, not a measured bead.' : '');
 
   // Scene
   const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -190,24 +206,25 @@ a { color: var(--accent); }
   const pieces = {}, edges = [];
   for (const m of data.meshes) {
     const g = new THREE.BufferGeometry();
-    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(buf, m.positions[0], m.positions[1]), 3));
-    g.setIndex(new THREE.BufferAttribute(new Uint32Array(buf, m.indices[0], m.indices[1]), 1));
-    const metal = m.piece !== 'board' || m.name === 'busbars';
+    g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(bufs[m.file], m.positions[0], m.positions[1]), 3));
+    g.setIndex(new THREE.BufferAttribute(new Uint32Array(bufs[m.file], m.indices[0], m.indices[1]), 1));
+    const seal = m.piece === 'seal' || m.piece === 'rings', metal = !seal && (m.piece !== 'board' || m.name === 'busbars');
     const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({
       color: m.color, flatShading: true, side: THREE.DoubleSide, metalness: metal ? 0.35 : 0.05, roughness: metal ? 0.6 : 0.8 }));
     const group = pieces[m.piece] || (pieces[m.piece] = new THREE.Group());
     group.add(mesh);
-    if (m.piece !== 'board' || m.name === 'pcb' || m.name === 'busbars') {
+    if ((m.piece !== 'board' && !seal) || m.name === 'pcb' || m.name === 'busbars') {
       const e = new THREE.LineSegments(new THREE.EdgesGeometry(g, 25), new THREE.LineBasicMaterial({ color: 0x8b939c }));
       group.add(e); edges.push(e);
     }
   }
-  // Lid group: the lid, and with it the receptacles and their cable plugs, drawn as the enclosure options
+  // Lid group: the piece on top (lid, cover or shell), and with it the receptacles and their cable plugs, drawn as the enclosure options
   // mockup draws them (envelopes from Amphenol's catalog and drawing; shapes inside them are estimates).
-  const walls = new THREE.Group(); walls.add(pieces.tub, pieces.northpanel);
-  const lid = new THREE.Group(); lid.add(pieces.lid);
+  const walls = new THREE.Group(); walls.add(...PAGE.walls.map(n => pieces[n]));
+  const lid = new THREE.Group(); lid.add(pieces[PAGE.upper]);
+  const seal = new THREE.Group(); if (pieces.seal) seal.add(pieces.seal); if (pieces.rings) seal.add(pieces.rings);
   const plugs = new THREE.Group(); lid.add(plugs);
-  root.add(walls, pieces.board, lid);
+  root.add(walls, pieces.board, lid, seal);
   const W = data.power, REC = W.receptacle, PL = W.plug;
   const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, metalness: 0.05, ...o });
   const M = { red: mat(0xc0262d), black: mat(0x2a2d31), redPlug: mat(0xd8434a), blackPlug: mat(0x565c64), gasket: mat(0xd5d8da),
@@ -319,15 +336,20 @@ a { color: var(--accent); }
     document.getElementById('sweep').textContent = `${n - fail} of ${n} allowed combinations clear; the tightest leaves ${tight.toFixed(1)} mm.`;
   }
 
-  // Assembly: the board comes down north of its place and slides south; the north panel slides on; the lid
-  // comes down with the receptacles and plugs.
-  const seg = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
-  let asmLid = 0, lift = 0, liftTarget = 0;
+  // Assembly: each piece follows PAGE.motion, [time, mm north, mm up]. Lifting takes the top piece off the way it
+  // went on: a cover first slides north off the T1S connectors.
+  const val = v => typeof v === 'string' ? (v === '{ride}' ? F.ride_mm : F.travel_mm[v.slice(1, -1)]) : v;
+  const track = keys => { const k = keys.map(q => q.map(val)); return t => {
+    if (t <= k[0][0]) return k[0].slice(1);
+    for (let i = 1; i < k.length; i++) if (t <= k[i][0]) { const f = (t - k[i - 1][0]) / (k[i][0] - k[i - 1][0]);
+      return [1, 2].map(j => k[i - 1][j] + (k[i][j] - k[i - 1][j]) * f); }
+    return k[k.length - 1].slice(1); }; };
+  const tracks = Object.fromEntries(Object.entries(PAGE.motion).map(([n, k]) => [n, track(k)]));
+  const off = PAGE.motion.upper[0].map(val)[1], SLIDE = off ? 15 : 0;              // of the lift, what goes into sliding
+  let now = 1, lift = 0, liftTarget = 0;
   function assemble(t) {
-    const a = seg(t, 0, 0.3), b = seg(t, 0.3, 0.5), c = seg(t, 0.5, 0.75), d = seg(t, 0.75, 1);
-    pieces.board.position.set(0, 110 * (1 - a), -F.travel_mm.board * (1 - b));     // scene z = south
-    pieces.northpanel.position.set(0, 0, -70 * (1 - c));
-    asmLid = 140 * (1 - d);
+    now = t;
+    for (const n of ['board', 'northpanel']) if (tracks[n]) { const [north, up] = tracks[n](t); pieces[n].position.set(0, up, -north); }   // z = south
   }
   const slider = document.getElementById('assembly');
   slider.addEventListener('input', () => assemble(slider.value / 100));
@@ -338,8 +360,10 @@ a { color: var(--accent); }
   toggle('b-lid', on => { lid.visible = on; });
   toggle('b-walls', on => { walls.visible = on; });
   toggle('b-plugs', on => { plugs.visible = on; });
+  if (PAGE.sealLabel) { const b = document.getElementById('b-seal'); b.hidden = false; b.textContent = PAGE.sealLabel;
+    toggle('b-seal', on => { seal.visible = on; }); }
   toggle('b-board', on => { pieces.board.visible = on; });
-  toggle('b-explode', on => { liftTarget = on ? 60 : 0; });
+  toggle('b-explode', on => { liftTarget = on ? 60 + SLIDE : 0; });
   toggle('b-labels', on => { labelBox.hidden = !on; });
   toggle('b-edges', on => { edges.forEach(e => { e.visible = on; }); });
 
@@ -361,13 +385,15 @@ a { color: var(--accent); }
   const v = new THREE.Vector3(), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   (function frame() {
     lift += reduce ? (liftTarget - lift) : (liftTarget - lift) * 0.12;
-    lid.position.y = lift + asmLid;
+    const [north, up] = tracks.upper(now);
+    lid.position.set(0, up + Math.max(0, lift - SLIDE), -north - (SLIDE ? Math.min(lift / SLIDE, 1) * Math.max(0, off - north) : 0));
+    if (pieces.rings) pieces.rings.visible = now > 0.98 && lift < 0.5;               // laid once the case is closed
     controls.update();
     renderer.render(scene, camera);
     const w = view.clientWidth, h = view.clientHeight;
     for (const l of labels) {
       v.copy(l.pos).add(root.position);
-      if (l.group === 'lid') v.y += lift + asmLid;
+      if (l.group === 'lid') v.add(lid.position);
       if (l.group === 'board') v.add(pieces.board.position);
       v.project(camera);
       l.el.style.left = ((v.x + 1) / 2 * w) + 'px'; l.el.style.top = ((1 - v.y) / 2 * h) + 'px';

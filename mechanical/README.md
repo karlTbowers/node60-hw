@@ -52,9 +52,9 @@ mechanical/joint-study/check_fit.py                            the pieces agains
 mechanical/drawing.py           -> docs/src/drawings/case/     dimensioned views and sections of the case, drawn and
                                                                measured on the exported bodies; committed (the docs
                                                                build has neither Fusion nor FreeCAD)
-mechanical/export_web.py        -> docs/public/models/         meshes and facts for the site's 3D page of the
-                                                               current case (docs/src/mockups/node60-case.html);
-                                                               committed, for the same reason
+mechanical/export_web.py        -> docs/public/models/         meshes and facts for the site's 3D pages of the
+                                                               current case and the four two-piece ones (docs/src/
+                                                               mockups/node60-case.html); committed, for the same reason
 ```
 
 ```bash
@@ -783,7 +783,13 @@ assembly, views, each cable plug's direction and the clearance check). The case 
 `export_web.py`'s meshes (`docs/public/models/node60-case.bin` and `.json`, about 2 MB, committed);
 the lid receptacles, plugs and cables are drawn as the mockup draws them. After the model or the board
 changes: `python3 mechanical/build.py && python3 mechanical/board_step.py`, then
-`freecadcmd mechanical/export_web.py`, then commit the two files.
+`freecadcmd mechanical/export_web.py`, then commit what it wrote.
+
+**Each two-piece case has the same page since 2026-12-16 (user):** `node60-two-piece-1.html` to `-4.html`, linked from one
+another and from the Enclosure options page. `node60-case.html` is the template; `docs/src/mockups/case-pages.mjs` holds
+what differs (words and how the pieces move), and `docs/scripts/wrap-mockups.mjs` writes the five pages. `export_web.py`
+meshes the two-piece bodies from `two-piece/step/` and the O-ring or silicone from `two-piece/seals.py`; the board's
+meshes are in one file that all five share (`node60-board.bin`).
 
 **Since 2026-12-10 the band's and the hood's upright walls are 2.5 mm, not 3 (`riser_t`, Claude's
 figure; the outside is unchanged):** 0.50 mm beside the T1S connectors, 0.87 mm behind them, 0.70 mm

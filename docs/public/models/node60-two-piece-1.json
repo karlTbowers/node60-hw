@@ -1,0 +1,320 @@
+{
+ "facts": {
+  "exported": "2026-12-16",
+  "version": "v15",
+  "outside_mm": [
+   253.7,
+   138.7,
+   49.7
+  ],
+  "volume_cm3": {
+   "tub": 458.8,
+   "cover": 262.8
+  },
+  "volume_total_cm3": 721.7,
+  "mass_kg_6061": 1.95,
+  "walls_mm": {
+   "sides": 11.0,
+   "front": 14.8,
+   "north": 12.9,
+   "floor": 8.0,
+   "lid": 4.0
+  },
+  "screw": "M4",
+  "board_mm": [
+   230.0,
+   110.0,
+   2.0
+  ],
+  "inside_unchanged_from": "enclosure version 15",
+  "travel_mm": {
+   "board": 15.100000000000001,
+   "panel": 13.399999999999999
+  },
+  "plugs_3d": {
+   "mm": 3.09,
+   "what": "J901's plug pointing north and J910's plug pointing north"
+  },
+  "centre": [
+   118.85,
+   19.83,
+   -57.55
+  ],
+  "lid_screws": 15,
+  "panel_screws": 9,
+  "pins": 0,
+  "design": "node60-two-piece-cover",
+  "design_version": 3,
+  "ride_mm": 0.8
+ },
+ "power": {
+  "receptacle": {
+   "name": "Amphenol SurLok Plus 5.7 mm (SLPRATPSR / SLPRATPSB)",
+   "contact_z": 14.95,
+   "panel_z": 24.2,
+   "seal": 1.0,
+   "flange_t": 3.0,
+   "front": 17.5,
+   "body_d": 14.0,
+   "stud": 9.95,
+   "flange": 27.0
+  },
+  "plug": {
+   "name": "SLPPA25BSx",
+   "width": 18.0,
+   "back": 9.0,
+   "ahead": 46.1,
+   "height": 22.6
+  },
+  "terms": [
+   {
+    "ref": "J901",
+    "label": "VBAT_IN",
+    "x": 171.85,
+    "y": 43.900000000000006,
+    "plug_dirs": [
+     "E",
+     "N"
+    ]
+   },
+   {
+    "ref": "J902",
+    "label": "GND",
+    "x": 197.35,
+    "y": 72.9,
+    "plug_dirs": [
+     "E",
+     "N"
+    ]
+   },
+   {
+    "ref": "J910",
+    "label": "VBAT_IN",
+    "x": 65.85,
+    "y": 43.900000000000006,
+    "plug_dirs": [
+     "W",
+     "N"
+    ]
+   },
+   {
+    "ref": "J911",
+    "label": "GND",
+    "x": 40.349999999999994,
+    "y": 72.9,
+    "plug_dirs": [
+     "W",
+     "N"
+    ]
+   }
+  ],
+  "raised": [
+   {
+    "x0": 0,
+    "x1": 237.70000000000002,
+    "y0": 0,
+    "y1": 28.099999999999994,
+    "label": "raised front"
+   },
+   {
+    "x0": 77.94,
+    "x1": 159.76,
+    "y0": 79.65,
+    "y1": 117.0,
+    "label": "T1S hood"
+   }
+  ],
+  "outside_v15": [
+   237.70000000000002,
+   117.0
+  ],
+  "tags": [
+   {
+    "text": "J904 OUT1",
+    "pos": [
+     25.599999999999994,
+     43.015,
+     -18.5
+    ],
+    "group": "board"
+   },
+   {
+    "text": "J905 OUT2",
+    "pos": [
+     62.900000000000006,
+     43.015,
+     -18.5
+    ],
+    "group": "board"
+   },
+   {
+    "text": "J906 OUT3",
+    "pos": [
+     100.19999999999999,
+     43.015,
+     -18.5
+    ],
+    "group": "board"
+   },
+   {
+    "text": "J907 OUT4",
+    "pos": [
+     137.5,
+     43.015,
+     -18.5
+    ],
+    "group": "board"
+   },
+   {
+    "text": "J908 OUT5",
+    "pos": [
+     174.79999999999998,
+     43.015,
+     -18.5
+    ],
+    "group": "board"
+   },
+   {
+    "text": "J909 OUT6",
+    "pos": [
+     212.1,
+     43.015,
+     -18.5
+    ],
+    "group": "board"
+   },
+   {
+    "text": "J903 T1S upstream",
+    "pos": [
+     138.35,
+     43.655,
+     -97.5
+    ],
+    "group": "board"
+   },
+   {
+    "text": "J912 T1S downstream",
+    "pos": [
+     99.35,
+     43.655,
+     -97.5
+    ],
+    "group": "board"
+   }
+  ]
+ },
+ "meshes": [
+  {
+   "name": "tub",
+   "label": "Tub",
+   "color": "#5b626a",
+   "piece": "tub",
+   "file": "node60-two-piece-1.bin",
+   "positions": [
+    0,
+    69972
+   ],
+   "triangles": 46716,
+   "indices": [
+    279888,
+    140148
+   ]
+  },
+  {
+   "name": "cover",
+   "label": "Cover",
+   "color": "#4d545c",
+   "piece": "cover",
+   "file": "node60-two-piece-1.bin",
+   "positions": [
+    840480,
+    82965
+   ],
+   "triangles": 55442,
+   "indices": [
+    1172340,
+    166326
+   ]
+  },
+  {
+   "name": "seal",
+   "label": "seal",
+   "color": "#d3382c",
+   "piece": "seal",
+   "file": "node60-two-piece-1.bin",
+   "positions": [
+    1837644,
+    3192
+   ],
+   "triangles": 2128,
+   "indices": [
+    1850412,
+    6384
+   ]
+  },
+  {
+   "name": "pcb",
+   "label": "Board",
+   "color": "#1f6b45",
+   "piece": "board",
+   "file": "node60-board.bin",
+   "positions": [
+    0,
+    4152
+   ],
+   "triangles": 2956,
+   "indices": [
+    16608,
+    8868
+   ]
+  },
+  {
+   "name": "busbars",
+   "label": "Busbars",
+   "color": "#b87333",
+   "piece": "board",
+   "file": "node60-board.bin",
+   "positions": [
+    52080,
+    13560
+   ],
+   "triangles": 9048,
+   "indices": [
+    106320,
+    27144
+   ]
+  },
+  {
+   "name": "connectors",
+   "label": "Connectors",
+   "color": "#9aa0a6",
+   "piece": "board",
+   "file": "node60-board.bin",
+   "positions": [
+    214896,
+    72654
+   ],
+   "triangles": 48392,
+   "indices": [
+    505512,
+    145176
+   ]
+  },
+  {
+   "name": "parts",
+   "label": "Parts",
+   "color": "#23262a",
+   "piece": "board",
+   "file": "node60-board.bin",
+   "positions": [
+    1086216,
+    8952
+   ],
+   "triangles": 4476,
+   "indices": [
+    1122024,
+    13428
+   ]
+  }
+ ]
+}

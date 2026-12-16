@@ -7,6 +7,10 @@ import { Aside } from '@astrojs/starlight/components';
 import Ref from '../../../../components/Ref.astro';
 import idx from '../../../../diagrams/build/enclosure-versions.json';
 import kase from '../../../../../public/models/node60-case.json';
+import two1 from '../../../../../public/models/node60-two-piece-1.json';
+import two2 from '../../../../../public/models/node60-two-piece-2.json';
+import two3 from '../../../../../public/models/node60-two-piece-3.json';
+import two4 from '../../../../../public/models/node60-two-piece-4.json';
 
 export const f = (v) => Number(v.toFixed(2));
 export const top = (g) => Math.max(g.outside.z, ...g.raised.map((r) => r.z));
@@ -35,6 +39,21 @@ Version 15 fixes the board, the connector placement and the inside. The case rou
 | Aluminium | {Math.round(kase.facts.volume_total_cm3)} cm³, about {kase.facts.mass_kg_6061.toFixed(1)} kg |
 
 **[Open the 3D model of the case](../../mockups/node60-case.html)** to take the lid off, turn the plugs and watch it go together. **[The dimensioned drawings](./case/)** are drawn from the same model.
+
+## The case in two pieces
+
+Four more designs hold the same board in a two-piece case of the same outside size. They were built in Fusion on 2026-12-16 to compare with the three-piece case. **None is chosen**, and none has been printed or leak tested. Their numbers, 1 to 4, have nothing to do with the placement versions further down.
+
+| Design | Seal | How the top goes on | Screws | Aluminium | 3D |
+|---|---|---|---|---|---|
+| 1. Sliding cover | O-ring, squeezed all the way round | slides on from the north, then down {two1.facts.ride_mm} mm | {two1.facts.lid_screws + two1.facts.panel_screws} | {two1.facts.mass_kg_6061.toFixed(2)} kg | [Open](../../mockups/node60-two-piece-1.html) |
+| 2. Clamshell | O-ring, not squeezed under the eight connectors | straight down | {two2.facts.lid_screws} and {two2.facts.pins} pins | {two2.facts.mass_kg_6061.toFixed(2)} kg | [Open](../../mockups/node60-two-piece-2.html) |
+| 3. Wedge | one bead of silicone | slides on from the north, closing a sloping joint | {two3.facts.lid_screws + two3.facts.panel_screws} | {two3.facts.mass_kg_6061.toFixed(2)} kg | [Open](../../mockups/node60-two-piece-3.html) |
+| 4. Sealed clamshell | a bead of silicone and a ring round each connector | straight down | {two4.facts.lid_screws} and {two4.facts.pins} pins | {two4.facts.mass_kg_6061.toFixed(2)} kg | [Open](../../mockups/node60-two-piece-4.html) |
+
+The three-piece case has {kase.facts.lid_screws + kase.facts.panel_screws} screws and {kase.facts.mass_kg_6061.toFixed(2)} kg of aluminium. Its north panel meets the tub with no seal between them, which a two-piece case avoids. The designs, their checks and what is still open are in `mechanical/two-piece/README.md`.
+
+## The placement options
 
 <Aside type="caution" title="The drawings below are version 15's">
 The table and the version pages below are the placement options, drawn with the 3 mm walls they assumed; for the case's own dimensions use [The case, dimensioned](./case/), which is drawn from the Fusion model. For version 15 the connector positions, panel cutouts, busbars and inside heights are right; its outline (237.7 × 117 mm) and wall thickness are replaced by the case above. The case is not ready to make: the gasket, the threads, how the board is held, a vent and the mounting are not designed.
