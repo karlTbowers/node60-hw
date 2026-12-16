@@ -761,18 +761,37 @@ def create_lid(root, p):
 
     # Locating lip: inside the two side walls north of the band, and inside the north panel either
     # side of the hood. Under the band and the hood the connectors leave no room for one.
-    lt = "params.lip_t"
+    # lip_gap from the walls (2026-12-15; line to line before), its inside corners rounded to inside_r (user: "filet
+    # the inside corners"), a lead-in on its bottom outside edge.
+    lt, g = "params.lip_t", "params.lip_gap"
+    WG, XG, YG = f"({W} + {g})", f"({X} - {W} - {g})", f"({YN} - {g})"     # the lip's outside faces
     s = Sk(c, "LipSidesSketch", SEAT, p)
-    s.rect("west", W, f"({W} + {lt})", f"({BY} + 2 * {W})", f"({YN} - {lt})")
-    s.rect("east", f"({X} - {W} - {lt})", f"({X} - {W})", f"({BY} + 2 * {W})", f"({YN} - {lt})")
+    s.rect("west", WG, f"({WG} + {lt})", f"({BY} + 2 * {W})", f"({YG} - {lt})")
+    s.rect("east", f"({XG} - {lt})", XG, f"({BY} + 2 * {W})", f"({YG} - {lt})")
     feature(body, "Pad", "LipSides", s, "params.lip_h", Reversed=True)
     s = Sk(c, "LipNorthSketch", SEAT, p)
-    s.rect("west", W, "(params.hood_x0 - 1 mm)", f"({YN} - {lt})", YN)
-    s.rect("east", "(params.hood_x1 + 1 mm)", f"({X} - {W})", f"({YN} - {lt})", YN)
+    s.rect("west", WG, "(params.hood_x0 - 1 mm)", f"({YG} - {lt})", YG)
+    s.rect("east", "(params.hood_x1 + 1 mm)", XG, f"({YG} - {lt})", YG)
     feature(body, "Pad", "LipNorth", s, "params.lip_h", Reversed=True)
+    ro = f"(params.cavity_r - {g})"
     s = Sk(c, "LipCornersSketch", SEAT, p)                 # the lip follows the cavity's rounded north corners
-    corner_fills(s)
+    s.corner_fill("west", WG, YG, ro, 1, -1)
+    s.corner_fill("east", XG, YG, ro, -1, -1)
     feature(body, "Pocket", "LipCorners", s, "params.lip_h")
+    v = lambda k: p[k]                                       # noqa: E731
+    wg, xg, yg = v("wall") + v("lip_gap"), v("outside_x") - v("wall") - v("lip_gap"), v("outside_y") - v("wall") - v("lip_gap")
+    seat = v("low_z") - v("lid_t")
+    upright_radius(body, "LipInsideRadius", "params.inside_r", seat + 0.01,
+                   [(wg + v("lip_t"), yg - v("lip_t")), (xg - v("lip_t"), yg - v("lip_t"))])
+    zb = seat - v("lip_h")
+    edges = adsk.core.ObjectCollection.create()
+    for pt in ((wg, (yg + v("front_y1")) / 2, zb), (xg, (yg + v("front_y1")) / 2, zb)):   # each side's outside
+        edges.add(edge_through(body, pt))                                                # bottom edge, chained
+    ch = c.features.chamferFeatures                                                      # round its corner
+    inp = ch.createInput2()
+    inp.chamferEdgeSets.addEqualDistanceChamferEdgeSet(edges, VI(fx("params.lip_chamfer")), True)
+    f = ch.add(inp)
+    f.name = "LipLeadIn"
 
     s = Sk(c, "ReceptacleHoleSketch", "params.low_z", p)
     for ref in RECEPTACLES:

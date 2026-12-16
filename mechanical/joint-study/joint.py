@@ -53,6 +53,7 @@ R, D = J["rim"], J["thread"]
 TAP, CLEAR = J["tap_d"], J["clear_d"]
 GROOVE_W, GROOVE_D = J["groove_w"], J["groove_d"]
 LIP_T, LIP_H = J["lip_t"], J["lip_h"]
+LIP_G = J["lip_gap"]                               # lip to the cavity's walls (2026-12-15)
 RISER = J["riser_t"]                               # the band's and the hood's upright walls
 BY = BAND["y1"] - RISER                            # the band's riser is y BY to the band's north face
 POCKET = 1.0     # the study's relief round each wall connector = its seal area + this; not in "flat" since 2026-12-09
@@ -229,10 +230,11 @@ def lid(version, flush=False, groove=True):
     add = bosses
     if version == "step":
         z = SEAT - LIP_H
-        add = bosses + [box(W, W + LIP_T, BY + W + W, YN - LIP_T, z, SEAT),          # inside the west wall
-                        box(X - W - LIP_T, X - W, BY + W + W, YN - LIP_T, z, SEAT),  # inside the east wall
-                        box(W, HX0 - 1, YN - LIP_T, YN, z, SEAT),                    # inside the north panel
-                        box(HX1 + 1, X - W, YN - LIP_T, YN, z, SEAT)]
+        g = LIP_G
+        add = bosses + [box(W + g, W + g + LIP_T, BY + W + W, YN - g - LIP_T, z, SEAT),          # inside the west wall
+                        box(X - W - g - LIP_T, X - W - g, BY + W + W, YN - g - LIP_T, z, SEAT),  # inside the east wall
+                        box(W + g, HX0 - 1, YN - g - LIP_T, YN - g, z, SEAT),                    # inside the north panel
+                        box(HX1 + 1, X - W - g, YN - g - LIP_T, YN - g, z, SEAT)]
     s = fuse([s] + add)
     for c in TOP:
         s = s.cut(cyl(S["cutout_types"][c["type"]]["d"], 60, (c["x"], c["y"], 0), (0, 0, 1)))

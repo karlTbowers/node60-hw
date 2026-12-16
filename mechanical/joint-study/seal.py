@@ -225,10 +225,39 @@ def slope():
     tub, panel, lid = one(tub), one(panel), one(lid)
     tub = fillet(tub, [(W, W), (X - W, W)], 2, j.J["cavity_r"])              # the cavity's two front corners
     lid = fillet(lid, [(HX0 + RISER, HY0 + RISER), (HX1 - RISER, HY0 + RISER)], 2, j.J["inside_r"], zmax=HI + 0.01)
+    lid = lip_corners(lid)
     tub, panel = under_board(tub, panel)
     g = gasket_groove()
     return {"Tub": one(tub.cut(g)), "NorthPanel": one(panel.cut(g)), "Lid": one(lid)}, len(j.LID_SCREWS)
 
+
+
+def lip_corners(lid):
+    """The lid's locating lip round the cavity's north corners and its lead-in (2026-12-15, as model.py's
+    create_lid()): lip_gap from the walls, so its outside corners are CR - lip_gap about the cavity's corner centres
+    and its inside corners inside_r; lip_chamfer at 45 degrees on its bottom outside edge."""
+    g, lt, h, c = j.J["lip_gap"], j.LIP_T, j.LIP_H, j.J["lip_chamfer"]
+    ro = CR - g
+    z0 = SEAT - h
+    for x0, su in ((W + g, 1), (X - W - g, -1)):
+        y0 = YN - g
+        sq = j.box(min(x0, x0 + su * ro), max(x0, x0 + su * ro), y0 - ro, y0, z0 - 1, SEAT)
+        lid = lid.cut(sq.cut(j.cyl(2 * ro, h + 3, (x0 + su * ro, y0 - ro, z0 - 2), (0, 0, 1))))
+    lid = one(lid)
+    lid = fillet(lid, [(W + g + lt, YN - g - lt), (X - W - g - lt, YN - g - lt)], 2, j.J["inside_r"], zmax=SEAT + 0.01)
+    edges = []
+    for e in lid.Edges:
+        b = e.BoundBox
+        if abs(b.ZMin - z0) > 1e-6 or abs(b.ZMax - z0) > 1e-6:
+            continue
+        if e.Curve.TypeId == "Part::GeomLine":
+            if (abs(b.XMin - b.XMax) < 1e-6 and min(abs(b.XMin - (W + g)), abs(b.XMin - (X - W - g))) < 1e-6) or \
+                    (abs(b.YMin - b.YMax) < 1e-6 and abs(b.YMin - (YN - g)) < 1e-6):
+                edges.append(e)
+        elif e.Curve.TypeId == "Part::GeomCircle" and abs(e.Curve.Radius - ro) < 1e-6:
+            edges.append(e)
+    assert len(edges) == 6, len(edges)
+    return lid.makeChamfer(c, edges)
 
 
 def block_curve(P):

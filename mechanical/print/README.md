@@ -14,7 +14,7 @@ freecadcmd mechanical/print/print_fit.py     # the printed board against the cas
 |---|---|---|---|---|
 | `tub.stl` | black | floor down | 253.7 × 119.8 × 45.7 | in the six front-wall cutouts only |
 | `northpanel.stl` | black | on its outer (north) face | 253.7 × 45.7 × 18.9 | none expected |
-| `lid.stl` | black | right side up | 253.7 × 138.7 × 28.5 | under the low plate (the receptacle pads hang 4 mm below it and the lip 2.5 mm), inside the band and the hood |
+| `lid.stl` | black | right side up | 253.7 × 138.7 × 28.5 | under the low plate (the receptacle pads and the lip both hang 4 mm below it), inside the band and the hood |
 | `board.stl` | green | bottom down | 230.0 × 138.7 × 30.5 | under the connector shrouds past the board's front and north edges |
 
 Each piece is one print on its own plate. The H2D takes 325 × 320 mm with one nozzle, so every piece fits.

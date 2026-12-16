@@ -57,8 +57,18 @@ JOINT = {
     "riser_t": 2.5,          # the upright walls of the raised band and the hood (C; 3 mm, the wall's, until 2026-12-10):
                              # at 3 mm the hood's inside was exactly as wide as the two T1S connectors (0.00 mm) and the
                              # band's riser 0.20 mm behind the output connectors; thinner leaves 0.5 mm, outside unchanged
-    "lip_t": 2.0,            # locating lip under the lid, inside the walls (C)
-    "lip_h": 2.5,
+    "lip_t": 3.0,            # locating lip under the lid, inside the walls (C); 2.0 until 2026-12-15 (user: "slightly
+                             # thicker to help with machining"): 4 mm tall on 3 mm, and its inside corners take inside_r
+    "lip_h": 4.0,            # 2.5 until 2026-12-15 (user: "Fillet + gap + lead-in + 4 mm"): the cord stands 0.46 to 0.59 mm
+                             # proud of the wall top and lifts the lid up to 1.18 mm on the 60 degree slopes before it
+                             # is squeezed, so the lip is 2.8 to 3.4 mm into the cavity when the lid first touches the
+                             # cord (1.3 to 2.0 at 2.5 mm); its bottom stays 4.9 mm above the board (C)
+    "lip_gap": 0.2,          # between the lip and the cavity's walls, each side (2026-12-15; line to line before) (C):
+                             # less than an M4 screw's play in its 4.5 mm clearance hole, so the lip locates, not the
+                             # screws; its outside corners are cavity_r - lip_gap about the cavity's corner centres; its
+                             # inside corners (user, 2026-12-15: "filet the inside corners") are inside_r, the 6 mm cutter
+                             # that mills the lid's underside inside the lip, so the lip is thicker across the corner
+    "lip_chamfer": 0.5,      # lead-in, 45 degrees, on the lip's bottom outside edge (2026-12-15) (C)
     "rec_hole": 6.0,         # the receptacles' M4 screw holes, blind in the lid's screw pads (user, 2026-12-13: tapped in
                              # the aluminium, no way through into the cavity): drilled 3.3 this deep from the lid's top,
                              # 5 mm of full thread; pad and plate are 8 mm, so 2 mm of floor, about 1 mm under the drill's
