@@ -133,7 +133,7 @@ faces, and the two T1S ones filled to a depth; less hold from the flange screws,
 `variants.py` parameters, `model.py` (1, 2) and `model_liquid.py` (3, 4) the Fusion features, appended to
 `../fusion/model.py`, `build.py` runs them, `reference.py` (1, 2) and `liquid.py` (3, 4) the same cases as plain FreeCAD
 solids built separately, `compare.py` one against the other, `check.py` the assembly and the O-ring, `check_liquid.py`
-the assembly of 3 and 4. `step/` holds each body, `*.f3d` each design with its board link.
+the assembly of 3 and 4, `seals.py` the O-ring and silicone shapes for the site's 3D pages. `step/` holds each body, `*.f3d` each design with its board link.
 
     python3 mechanical/two-piece/build.py cover            # clamshell, wedge, sealed; --scratch, --create, --rebuild "why"
     freecadcmd mechanical/two-piece/reference.py
@@ -153,5 +153,5 @@ The pieces meet with no overlap, and at home the wedge's faces with no gap. Ever
 from the wedge (J911, J902 outward), 3.09 mm from the sealed clamshell. Planted faults are found. Fusion's own fit check
 finds only the seals: 8 overlaps for 3, 16 for 4 (each seal against both pieces).
 
-Not checked for any of the four: bringing the pieces together by hand, the seal itself, strength, machining quotes. No drawings,
-print files or web model were made for them.
+Not checked for any of the four: bringing the pieces together by hand, the seal itself, strength, machining quotes. No drawings
+or print files were made for them. Each has a 3D page on the site (`docs/src/mockups/case-pages.mjs`).

@@ -8,6 +8,7 @@
 import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pages } from '../src/mockups/case-pages.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'src/mockups');
@@ -40,9 +41,17 @@ if (process.argv[2] === '--fill') {
 	process.exit(0);
 }
 
+const write = (file, body) => {
+	writeFileSync(join(out, file), `${head}</head>\n<body>\n${body}\n</body>\n</html>\n`);
+	console.log(`mockup: ${file}`);
+};
 for (const file of readdirSync(src).sort()) {
 	if (!file.endsWith('.html')) continue;
 	const body = fill(readFileSync(join(src, file), 'utf8'));
-	writeFileSync(join(out, file), `${head}</head>\n<body>\n${body}\n</body>\n</html>\n`);
-	console.log(`mockup: ${file}`);
+	if (body.includes('/*CASE_PAGE_JSON*/null')) {
+		// the 3D case page: one for the current case and one for each two-piece design
+		const names = JSON.stringify(pages.map(({ file, name }) => ({ file, name })));
+		for (const page of pages) write(`${page.file}.html`, body.replace('CASE_PAGE_TITLE', page.title)
+			.replace('/*CASE_PAGE_JSON*/null', () => JSON.stringify(page)).replace('/*CASE_PAGES_JSON*/null', () => names));
+	} else write(file, body);
 }
