@@ -21,9 +21,14 @@ freecadcmd mechanical/print/print_fit.py     # the printed board against the cas
 
 **The board has a ready Bambu Studio project too** (2026-12-16), `stl/board.3mf`, made and test-sliced by
 `python3 mechanical/print/projects.py board`: H2D, 0.4 mm nozzle, green Bambu PLA Basic, the preset below, textured
-PEI plate; 6 h 9 min and 165 g, 11 g of it support. Its support stands under the shrouds and between the connectors
+PEI plate; 6 h 7 min and 164 g, 10 g of it support. Its support stands under the shrouds and between the connectors
 and the board, none in the four mounting holes or on the busbars. Trim the brim flush: the board has 0.85 mm
 each side in the tub. Run it again when `board.stl` changes.
+**Remade on 2026-12-16 after Bambu Studio showed two warnings on the first one:** 108 non-manifold edges (slivers at the
+output connectors' flange-screw lips, where the seals were trimmed) and six overhangs without support (each output
+connector's base, 0.2 mm past the board's front edge). Seven small parts also floated 0.09 to 0.24 mm above the board,
+which nothing had reported. `make_print.py` now refuses to write a mesh that is not closed or a board in more than one
+piece, and `projects.py` prints the slicer's own warnings.
 
 Each piece is one print on its own plate. The H2D takes 325 × 320 mm with one nozzle, so every piece fits.
 
@@ -54,9 +59,10 @@ would not make the fit any more accurate.
 - **Board:**
   - A 230 × 110 × 1.93 mm slab with R5 corners and the four Ø3.2 holes, carrying every top-side part from KiCad's
     STEP that stands 1 mm or more above the board.
-  - Each connector's seal is cut 0.3 mm short of its wall. In the model the seals reach about 1 mm into the wall,
+  - Each connector's seal, with its lips round the flange screws, is cut 0.3 mm short of its wall. In the model the seals reach about 1 mm into the wall,
     and a printed seal does not compress.
-  - The 0.08 mm gap under each busbar is filled.
+  - The gap under each part is filled (0.08 mm under a busbar, 0.24 mm under C207), and the output connectors stand
+    solid on the board.
   - J401 and J402 are left out: shipping boards don't carry them (`scripts/bench_only_parts.txt`).
   - Nothing under the board: the underside's clearances are checked in CAD (`check_fit.py`, `board_contact.py`).
 - **Not modelled:** the SurLok receptacles in the lid, cables and plugs.
