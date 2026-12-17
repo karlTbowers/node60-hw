@@ -15,7 +15,7 @@ python3 mechanical/print/projects.py              # Bambu Studio projects from t
 | `case1-cover.3mf` | on its north wall | 7 h 45 min | 254 g |
 | `case5-tub.3mf` | on its front wall | 8 h 0 min | 280 g |
 | `case5-cover.3mf` | on its north wall | 7 h 55 min | 253 g |
-| `../stl/board.3mf` (green; one board fits both) | bottom down | 6 h 9 min | 165 g |
+| `../stl/board.3mf` (green; one board fits both) | bottom down | 6 h 7 min | 164 g |
 
 Times and weights are Bambu Studio 02.09.02.65's own, for the H2D with 0.4 mm nozzle and Bambu PLA Basic: 31 hours and 1.06 kg
 for both cases without the board, a little more than one 1 kg spool. The board is the green one of the three-piece fit model (`stl/board.stl`);

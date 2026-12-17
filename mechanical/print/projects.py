@@ -47,10 +47,11 @@ def resolved(kind, name=None, path=None):
 
 
 def bambu(args, cwd):
-    r = subprocess.run([str(APP / "MacOS" / "BambuStudio"), "--datadir", str(cwd / "data"), "--debug", "1", *args],
+    r = subprocess.run([str(APP / "MacOS" / "BambuStudio"), "--datadir", str(cwd / "data"), "--debug", "4", *args],
                        cwd=cwd, capture_output=True, text=True)
     if "error, exit" in r.stdout + r.stderr:
         raise SystemExit((r.stdout + r.stderr)[-800:])
+    return sorted(set(re.findall(r"warning_step=\d+, message=([^\n]+)|(Uncovered overhang region: [^\n]+)", r.stdout + r.stderr)))
 
 
 def stl(path):
@@ -150,11 +151,13 @@ def main(names):
             project(t / "p.3mf", dst, blocker if piece.endswith("cover") else None)
             out = t / piece
             out.mkdir()
-            bambu(["--slice", "0", "--outputdir", str(out), "--export-3mf", "s.3mf", str(dst)], t)      # the project itself, as opened
+            warned = bambu(["--slice", "0", "--outputdir", str(out), "--export-3mf", "s.3mf", str(dst)], t)      # the project itself, as opened
             info, sup, lo, hi = read(out / "plate_1.gcode")
             (TMP / f"{piece}-support.json").write_text(json.dumps({"support": sup[::3], "lo": lo, "hi": hi}))
             shutil.copy(out / "plate_1.gcode", TMP / f"{piece}.gcode")
             print(f"{piece}.3mf: {info.get('time')}, {info['grams']} g of PLA, {info['support']} g of it support; {dst.stat().st_size / 1e6:.1f} MB", flush=True)
+            for w in warned:                                                # what the app would show beside the plate
+                print("    WARNING " + "".join(w), flush=True)
 
 
 if __name__ == "__main__":
