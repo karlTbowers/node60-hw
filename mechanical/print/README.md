@@ -19,6 +19,12 @@ freecadcmd mechanical/print/print_fit.py     # the printed board against the cas
 | `lid.stl` | black | right side up | 253.7 × 138.7 × 28.5 | under the low plate (the receptacle pads and the lip both hang 4 mm below it), inside the band and the hood |
 | `board.stl` | green | bottom down | 230.0 × 138.7 × 30.5 | under the connector shrouds past the board's front and north edges |
 
+**The board has a ready Bambu Studio project too** (2026-12-16), `stl/board.3mf`, made and test-sliced by
+`python3 mechanical/print/projects.py board`: H2D, 0.4 mm nozzle, green Bambu PLA Basic, the preset below, textured
+PEI plate; 6 h 9 min and 165 g, 11 g of it support. Its support stands under the shrouds and between the connectors
+and the board, none in the four mounting holes or on the busbars. Trim the brim flush: the board has 0.85 mm
+each side in the tub. Run it again when `board.stl` changes.
+
 Each piece is one print on its own plate. The H2D takes 325 × 320 mm with one nozzle, so every piece fits.
 
 ## Suggested settings (Bambu Studio, 0.4 mm nozzle, PLA)

@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Bambu Studio projects for make_two_piece.py's STL files, sliced once to check them. Run after it:
+"""Bambu Studio projects for the two-piece cases' STL files (make_two_piece.py) and the board's (make_print.py), sliced once
+to check them. Run after those:
 
-    python3 mechanical/print/projects.py
+    python3 mechanical/print/projects.py [board case1-tub ...]      # no names: all of them
 
-For each piece a .3mf in print/two-piece/ that opens in Bambu Studio with the H2D (0.4 mm nozzle), Bambu PLA Basic in black
-and the fit model's process preset (this folder's .json, outer brim 5 mm) already set. The covers carry a support blocker
-where the tub's walls and north end stand, so no tree's foot lands on a sealing face. Nothing is sliced in the project:
+For each piece a .3mf beside its .stl that opens in Bambu Studio with the H2D (0.4 mm nozzle), Bambu PLA Basic in black
+(the board: green) and the fit model's process preset (this folder's .json, outer brim 5 mm) already set. The covers carry
+a support blocker where the tub's walls and north end stand, so no tree's foot lands on a sealing face. Nothing is sliced in the project:
 open it, check the plate type, slice, print. Case 1's two strips are on its tub's plate.
 
 Uses the Bambu Studio app's own command line, with a data folder of its own (the user's settings are not touched), and
@@ -14,12 +15,21 @@ import json
 import re
 import shutil
 import subprocess
+import sys
 import tempfile
 import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 OUT, TMP = HERE / "two-piece", HERE.parent / "build" / "print"
+BLACK, GREEN = "#1A1A1A", "#00AE42"
+PIECES = {                                      # name: (the STL files on its plate, its own first; PLA colour)
+    "case1-tub": ([OUT / "case1-tub.stl", OUT / "case1-strips.stl"], BLACK),
+    "case1-cover": ([OUT / "case1-cover.stl"], BLACK),
+    "case5-tub": ([OUT / "case5-tub.stl"], BLACK),
+    "case5-cover": ([OUT / "case5-cover.stl"], BLACK),
+    "board": ([HERE / "stl" / "board.stl"], GREEN),
+}
 APP = Path("/Applications/BambuStudio.app/Contents")
 PROFILES = APP / "Resources" / "profiles" / "BBL"
 PRESET = HERE / "Node60 fit model 0.20mm @BBL H2D.json"
@@ -121,21 +131,22 @@ def read(gcode):
     return info, sup, lo, hi
 
 
-def main():
+def main(names):
+    assert set(names) <= set(PIECES), f"pieces are {', '.join(PIECES)}"
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
         machine, filament, process = resolved("machine", "Bambu Lab H2D 0.4 nozzle"), resolved("filament", "Bambu PLA Basic @BBL H2D"), resolved("process", path=PRESET)
         process["curr_bed_type"] = PLATE
-        filament["filament_colour"] = filament["default_filament_colour"] = ["#1A1A1A"]
-        for n, d in (("machine", machine), ("filament", filament), ("process", process)):
-            d["from"] = "system"
-            (t / f"{n}.json").write_text(json.dumps(d))
         (t / "data").mkdir()
-        for piece in ("case1-tub", "case1-cover", "case5-tub", "case5-cover"):
-            stls = [OUT / f"{piece}.stl"] + ([OUT / "case1-strips.stl"] if piece == "case1-tub" else [])
+        for piece in names or PIECES:
+            stls, colour = PIECES[piece]
+            filament["filament_colour"] = filament["default_filament_colour"] = [colour]
+            for n, d in (("machine", machine), ("filament", filament), ("process", process)):
+                d["from"] = "system"
+                (t / f"{n}.json").write_text(json.dumps(d))
             bambu(["--load-settings", f"{t}/machine.json;{t}/process.json", "--load-filaments", f"{t}/filament.json", "--arrange", "1", "--orient", "0", "--slice", "0",
                    "--outputdir", str(t), "--export-3mf", "p.3mf", *map(str, stls)], t)
-            dst, blocker = OUT / f"{piece}.3mf", TMP / f"{piece}-blocker.stl"
+            dst, blocker = stls[0].with_suffix(".3mf"), TMP / f"{piece}-blocker.stl"
             project(t / "p.3mf", dst, blocker if piece.endswith("cover") else None)
             out = t / piece
             out.mkdir()
@@ -147,4 +158,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
